@@ -1,0 +1,304 @@
+{
+  "primary": "both",
+  "recipe": {
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "files": {
+      "context.md": "ffa0d1d98987d6c6eccf9f7eea2ea252ef89ab7c345c0a5f00a2c01570088d9e",
+      "context_samples.py": "8f2caf101c37f7569df82689ee339f9a222ecb135df379e03b8b2996c277da35",
+      "context_core.py": "7c9ab7f49194b12861f6b611703ac1d0daeb34e6ddf73e72bc906fe5bc032d84",
+      "context_metric.py": "26899ab4f14d03105b1b23c8aef152f95817606e58571a56a4569098706fd186",
+      "context_route.py": "fcd1b27ebdef2ead1dcddfd3dd79f67b274c9a9d69c9f40f24865fd0b1812290",
+      "context_reader.py": "c9a698fe6fca72aea76a5ce009cd9765614830103b3b67a2c5d7951a08edccb5",
+      "context_study.py": "1b8898fdbae49a7fea74a5541ae9758203cfba5e2fd841163793bb3fa3117d35",
+      "context_physical.py": "be9e20414989d7c4da30e3e38fdd34b631e80bd590b8dbc0c6c08d8cc0b82705",
+      "curvature.py": "596bcddf09f54b386bc622dc7138b6c9368a39901b365e6474379a1aaf17ce71",
+      "prose.py": "a701db6e4ab9065fa325c483eaa01e672351e53fd758cfedde0445b2cc48748b",
+      "retention.py": "f2c69b11e7c3fbc4df9066c8b6e6c3dfcdbd3a98aa8027d1a9098a4e26636386",
+      "refinement.py": "050a1136c0159c3590b98624122ebadc66dc1e15e38aa24ad6ed2d43cae57ace",
+      "protection.py": "de5ee7b1e59711fabf509af6b5d9e59d8d5091edbea65a5f2dcb277a4c4b51b8"
+    },
+    "prior": {
+      "lock": "3a7f7f8adc87fcb52f689ebc47084a80007442570e6a7bb195efc14031bc395b",
+      "record": "13a845bfa0819342cd46be92e5c40b7761a0e002563c47651cebfdb8a636fab3",
+      "old_lock": "4542b55c5c8f41b1ca0b5de7968d40063b515b854e510a8035177cb74c8507ea",
+      "choice": "61bb5bda54e559cfd6debbbd7245daa7404acd9ecbf22c172b6eb035292a3e16",
+      "scores": "08eb9926aae2c1b3cd7dad28bdbfab3d7ec8b2fa69d1ede271b2372574dcdb8d",
+      "curvature": "e5434d4c44c8a3d92ce8cd8830b9ca1458845201a88024230bbb2c38d8933141",
+      "live": "d6ce0d6d8de7ea8fcd59164c0e4119a53f1632889dd5264bb04011808ca802ab"
+    },
+    "calibration": "eb0c68a54be56a2bb5fa617e88969ad7398d470824d159c7e4f17791f69a45ec",
+    "calibration_raw": "dc520d20a5d39d5f15cfafb70d3bbac29ce8c8c4ac80a2c683d8bda992ab72f6",
+    "state": "d4037f19343fb8e9135eb67c7ffcfd16b171b2a1bcc3925bda69beef3a674c11"
+  },
+  "diagnostics": {
+    "equality_max": 9.681144774731365e-14,
+    "stationarity_max": 3.007299270718633e-12,
+    "train_relative_change": 0.10755772700721082,
+    "penalty": 0.01
+  },
+  "relative_norm": {
+    "earlier": 0.7609697272368258,
+    "mixed": 0.8000534165418768,
+    "both": 0.7884676987870888
+  },
+  "rule": {
+    "positive": 3798,
+    "negative": 2512,
+    "cutoff": 0.022042794354090182,
+    "assistant_validation": 1600,
+    "triggered": 16
+  },
+  "validation": {
+    "rows": 1139,
+    "groups": 1132,
+    "methods": {
+      "original": {
+        "correct": 930,
+        "calls": 0,
+        "vs_earlier": {
+          "before": 1000,
+          "after": 930,
+          "changed": 145,
+          "fixed": 17,
+          "broken": 87
+        }
+      },
+      "earlier": {
+        "correct": 1000,
+        "calls": 0,
+        "vs_earlier": {
+          "before": 1000,
+          "after": 1000,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        }
+      },
+      "mixed": {
+        "correct": 1000,
+        "calls": 0,
+        "vs_earlier": {
+          "before": 1000,
+          "after": 1000,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        }
+      },
+      "both": {
+        "correct": 998,
+        "calls": 0,
+        "vs_earlier": {
+          "before": 1000,
+          "after": 998,
+          "changed": 15,
+          "fixed": 4,
+          "broken": 6
+        }
+      },
+      "call": {
+        "correct": 998,
+        "calls": 1101,
+        "vs_earlier": {
+          "before": 1000,
+          "after": 998,
+          "changed": 5,
+          "fixed": 1,
+          "broken": 3
+        }
+      },
+      "combined": {
+        "correct": 996,
+        "calls": 1101,
+        "vs_earlier": {
+          "before": 1000,
+          "after": 996,
+          "changed": 19,
+          "fixed": 5,
+          "broken": 9
+        }
+      },
+      "ideal": {
+        "correct": 1000,
+        "calls": 1139,
+        "vs_earlier": {
+          "before": 1000,
+          "after": 1000,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        }
+      }
+    },
+    "intervals": {
+      "original": {
+        "change": -0.061457418788410885,
+        "low": -0.07908785491372634,
+        "high": -0.044379055171048315
+      },
+      "earlier": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "mixed": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "both": {
+        "change": -0.001755926251097454,
+        "low": -0.007048458149779736,
+        "high": 0.0035211267605633804
+      },
+      "call": {
+        "change": -0.001755926251097454,
+        "low": -0.005277044854881266,
+        "high": 0.0017513134851138354
+      },
+      "combined": {
+        "change": -0.003511852502194908,
+        "low": -0.010471432817394087,
+        "high": 0.002638522427440633
+      },
+      "ideal": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    }
+  },
+  "calibration": {
+    "rows": 512,
+    "methods": {
+      "original": {
+        "hits": 205,
+        "top_changes": 0,
+        "mean_kl": 0.0,
+        "max_kl": 0.0,
+        "mean_loss": 3.037830201469118,
+        "calls": 0
+      },
+      "earlier": {
+        "hits": 191,
+        "top_changes": 118,
+        "mean_kl": 0.12180651718311813,
+        "max_kl": 1.7144081113530802,
+        "mean_loss": 3.1742770767105086,
+        "calls": 0
+      },
+      "mixed": {
+        "hits": 188,
+        "top_changes": 61,
+        "mean_kl": 0.08152928137618977,
+        "max_kl": 1.649976900334002,
+        "mean_loss": 3.113414785077045,
+        "calls": 0
+      },
+      "both": {
+        "hits": 205,
+        "top_changes": 0,
+        "mean_kl": 7.335847196522673e-17,
+        "max_kl": 7.801869623193818e-16,
+        "mean_loss": 3.037830201469118,
+        "calls": 0
+      },
+      "call": {
+        "hits": 205,
+        "top_changes": 0,
+        "mean_kl": 0.0,
+        "max_kl": 0.0,
+        "mean_loss": 3.037830201469118,
+        "calls": 0
+      },
+      "combined": {
+        "hits": 205,
+        "top_changes": 0,
+        "mean_kl": 0.0,
+        "max_kl": 0.0,
+        "mean_loss": 3.037830201469118,
+        "calls": 0
+      },
+      "ideal": {
+        "hits": 205,
+        "top_changes": 0,
+        "mean_kl": 0.0,
+        "max_kl": 0.0,
+        "mean_loss": 3.037830201469118,
+        "calls": 0
+      }
+    },
+    "intervals": {
+      "original_loss": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "original_divergence": {
+        "change": -0.12180651718311813,
+        "low": -0.1346918270148809,
+        "high": -0.11002962218276191
+      },
+      "earlier_loss": {
+        "change": 0.13644687524139057,
+        "low": 0.08994751784552983,
+        "high": 0.18229959411005955
+      },
+      "earlier_divergence": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "mixed_loss": {
+        "change": 0.07558458360792668,
+        "low": 0.03910657982303732,
+        "high": 0.11158494228482176
+      },
+      "mixed_divergence": {
+        "change": -0.040277235806928366,
+        "low": -0.04605559549986029,
+        "high": -0.03458118123732951
+      },
+      "both_loss": {
+        "change": -1.1924191018267138e-16,
+        "low": -2.9955828399416684e-16,
+        "high": 6.256812152801226e-17
+      },
+      "both_divergence": {
+        "change": -0.12180651718311807,
+        "low": -0.13469182701488083,
+        "high": -0.11002962218276185
+      },
+      "call_loss": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "call_divergence": {
+        "change": -0.12180651718311813,
+        "low": -0.1346918270148809,
+        "high": -0.11002962218276191
+      },
+      "combined_loss": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "combined_divergence": {
+        "change": -0.12180651718311813,
+        "low": -0.1346918270148809,
+        "high": -0.11002962218276191
+      },
+      "ideal_loss": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "ideal_divergence": {
+        "change": -0.12180651718311813,
+        "low": -0.1346918270148809,
+        "high": -0.11002962218276191
+      }
+    }
+  }
+}
