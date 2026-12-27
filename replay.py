@@ -234,6 +234,7 @@ def main():
             "articles",
             "blind",
             "blind_timing",
+            "reuse",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True

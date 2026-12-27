@@ -58,3 +58,14 @@ The selector took longer in this implementation. A small factorized change costs
 | Preview before prepending | 88.04 ms | 8, plus 16 previews |
 
 The [timing record](../results/blind/timing.json) shows a median 47.22 ms to build the whole enrollment bundle. Installing the dense update took a median 0.96 ms and restoring the projection took 0.29 ms. Storing the original text as 256 int64 IDs used 2,048 bytes. The two float32 weight factors used 4,423,680 bytes. The fast and physical weight paths agreed on every top choice in this check. The two live selectors also agreed with the batch test on all 32 decisions and all their top choices. The [timing protocol](timing.md) specifies what the clock includes.
+
+## Can the model do the reading once?
+
+Yes. [Repeating the timing comparison](reuse.md) on exactly the same 16 requests, we stored the attention keys and values for the earlier passage once. Each new request got a private copy. Every routing decision and all 1,536 top predictions matched the full replay for each policy.
+
+| Policy | Read the passage again | Reuse attention | Median reduction |
+|---|---:|---:|---:|
+| Always prepend | 51.43 ms | 31.47 ms | 38.8% |
+| Check the visible prefix first | 85.42 ms | 65.91 ms | 22.8% |
+
+Compare within each row. Device timings can drift between runs. [Storing those 256 tokens as attention](../results/blind/reuse.json) cost 6 MiB per passage in float32 and an average of 33.16 ms upfront. For each policy, the mean saving covered setup on the second request. This estimate assumes the same mix and an available cache. Keeping only the token IDs costs 2 KiB. These are teacher-forced scores at batch size one on the same laptop, with 48 timings per path.

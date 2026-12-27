@@ -1,0 +1,135 @@
+{
+  "lock": "3c5071b60b1d64e13a0caea97b6aeaf8f831487d87acb6c765e41861cbad53c2",
+  "benchmark": {
+    "device": "cuda",
+    "torch": "2.5.1+cu121",
+    "seed": 510416,
+    "pairs": 4,
+    "rounds": 3,
+    "requests": 16,
+    "targets": 1536,
+    "warmups_per_method_per_pair": 1,
+    "setup": [
+      {
+        "store_text_ns": 352400,
+        "profile_ns": 186753500,
+        "cache_ns": 38758600,
+        "text_bytes": 2048,
+        "profile_bytes": 69648,
+        "cache_bytes": 6291456,
+        "cache_unchanged": true
+      },
+      {
+        "store_text_ns": 336500,
+        "profile_ns": 33369800,
+        "cache_ns": 30117000,
+        "text_bytes": 2048,
+        "profile_bytes": 70528,
+        "cache_bytes": 6291456,
+        "cache_unchanged": true
+      },
+      {
+        "store_text_ns": 344400,
+        "profile_ns": 32257700,
+        "cache_ns": 31944200,
+        "text_bytes": 2048,
+        "profile_bytes": 70144,
+        "cache_bytes": 6291456,
+        "cache_unchanged": true
+      },
+      {
+        "store_text_ns": 313800,
+        "profile_ns": 33758100,
+        "cache_ns": 31821200,
+        "text_bytes": 2048,
+        "profile_bytes": 70768,
+        "cache_bytes": 6291456,
+        "cache_unchanged": true
+      }
+    ],
+    "methods": {
+      "text": {
+        "round_ns": [
+          1152982900,
+          805400800,
+          811387500
+        ],
+        "calls": 16,
+        "probes": 0,
+        "correct": 747,
+        "nll_sum": 4006.9489877250635,
+        "peak_extra_bytes": 117932544,
+        "p50_ns": 51426650.0
+      },
+      "cached_text": {
+        "round_ns": [
+          1005018000,
+          503283600,
+          421164000
+        ],
+        "calls": 16,
+        "probes": 0,
+        "correct": 747,
+        "nll_sum": 4006.949128081138,
+        "peak_extra_bytes": 126355456,
+        "p50_ns": 31470300.0,
+        "break_even_requests": 2
+      },
+      "blind_text": {
+        "round_ns": [
+          1557706900,
+          1368706500,
+          1364565700
+        ],
+        "calls": 8,
+        "probes": 16,
+        "correct": 760,
+        "nll_sum": 3938.0251032239503,
+        "peak_extra_bytes": 127276544,
+        "p50_ns": 85418000.0
+      },
+      "cached_blind_text": {
+        "round_ns": [
+          1218803400,
+          1038993600,
+          1046642800
+        ],
+        "calls": 8,
+        "probes": 16,
+        "correct": 760,
+        "nll_sum": 3938.025047894629,
+        "peak_extra_bytes": 126359040,
+        "p50_ns": 65914900.0,
+        "break_even_requests": 2
+      }
+    },
+    "checks": {
+      "cached_text": {
+        "requests": 16,
+        "decision_disagreements": 0,
+        "probe_disagreements": 0,
+        "winner_disagreements": 0,
+        "max_abs_loss": 2.956390380859375e-05
+      },
+      "cached_blind_text": {
+        "requests": 16,
+        "decision_disagreements": 0,
+        "probe_disagreements": 0,
+        "winner_disagreements": 0,
+        "max_abs_loss": 2.193450927734375e-05
+      },
+      "repeats": {
+        "requests": 128,
+        "decision_disagreements": 0,
+        "probe_disagreements": 0,
+        "winner_disagreements": 0,
+        "max_abs_loss": 0.0
+      }
+    },
+    "preview_disagreements": {
+      "blind_text": 0,
+      "cached_blind_text": 0
+    }
+  },
+  "restored": true
+}

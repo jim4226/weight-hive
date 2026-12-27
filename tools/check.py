@@ -80,6 +80,7 @@ def main():
         run("-I", "-S", "tools/audit_articles.py")
         run("-I", "-S", "tools/audit_blind.py")
         run("-I", "-S", "tools/audit_blind_timing.py")
+        run("-I", "-S", "tools/audit_reuse.py")
         run("-I", "-S", "web/blind.py", "--check")
         run("-I", "-S", "web/read.py", "--check")
         run("-I", "-S", "web/write.py", "--check")

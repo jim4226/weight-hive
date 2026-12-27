@@ -38,3 +38,15 @@ Replace `cuda` with `cpu` and omit `--thermal` on CPU. The flag only reads the N
 Calibration saves local parameters in `cache/blind/model.json`. Only the digest and aggregate validation results appear in the public lock. Scoring accepts each complete shard once, with the same device, runtime and plan. Rerun the score command to resume. Timing deliberately replays the first four evaluation pairs. Neither evaluation writes to the source model. Final summaries go in `runs/blind`. Timing is machine dependent and floating-point differences can affect a threshold or top choice. Use a fresh checkout for another independent run.
 
 [Data sampling and prefix features](source.md) · [Decision plan](design.md) · [Timing details](timing.md)
+
+## Reuse the first 256 tokens
+
+The [follow-up](reuse.md) uses the same model and local calibration. Run the first command to inspect the public record without a model. The remaining commands freeze and measure a new local comparison using the setup above.
+
+```sh
+python -I -S tools/audit_reuse.py
+python -m blind.speed freeze --lock cache/blind/lock.json
+python -m blind.speed score --assets assets --device cuda --pause 0.65 --thermal --lock cache/blind/lock.json --plan cache/blind/reuse_lock.json
+```
+
+The [frozen protocol](../results/blind/reuse_lock.json) preceded the paired measurement. Compare the two columns within each rerun. The archive check recomputes the setup break-even count and validates agreement with the previous run on the same four pairs.
