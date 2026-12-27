@@ -1,0 +1,30 @@
+<section id="speech" class="card">
+ <div class="panelhead">
+   <div>
+     <p class="eyebrow">03 &nbsp; / &nbsp; MInDS-14</p>
+     <h2>Let Qwen decide what to keep</h2>
+   </div>
+   <label class="select">Update<select id="round">@@ROUNDS@@</select></label>
+ </div>
+ <p>Fourteen batches of labeled speech transcripts produced fourteen candidate changes. Qwen could share a change with everyone, keep it as a local specialist, or skip it. See what happened after we corrected its tendency to favor one answer position.</p>
+ <div class="situation">
+   <div><p class="eyebrow" id="decisionTitle">Practice check</p><h3 id="voted"></h3><p id="why" aria-live="polite"></p></div>
+   <div class="tablewrap"><table id="voteTable"><caption>Practice answers correct out of 1,139</caption><thead><tr><th>Choice</th><th>Correct</th><th>Qwen score</th></tr></thead><tbody></tbody></table>
+    <p class="small">Qwen picks the largest adjusted score. The scores measure relative preference and can be negative. Each choice changes the history of later votes.</p></div>
+ </div>
+ <details>
+  <summary>How did the voting correction work?</summary>
+  <p>Qwen originally chose the first digit in all 42 prompts. Rotating the options tied all 14 decisions. Our tie rule skipped every update. Averaging scores across all six orders still produced 14 skips. Next we subtracted Qwen’s scores when all three options showed identical practice results. That left eight shared updates, three local specialists and three skips.</p>
+ </details>
+ <div class="speechresults"><div><h3>What happened on fresh requests?</h3><p>@@VOTERESULT@@</p></div>
+   <div class="tablewrap"><table><caption>2,658 unseen transcripts · 14 language varieties</caption><thead><tr><th>Decision rule</th><th>Calls</th><th>Accuracy</th></tr></thead><tbody>@@VOTES@@</tbody></table></div></div>
+ <p>@@CHANCE@@</p>
+ <p class="small">This study varies where a change applies. The earlier slider varies when to ask a second classifier. Accuracy levels across different tasks and feedback budgets are not interchangeable.</p>
+</section>
+<section class="duo" id="memory">
+  <div><p class="eyebrow">04 &nbsp; / &nbsp; Interference</p><h2>What happened to the old task?</h2><p>@@PROTECTION@@</p></div>
+  <div class="tablewrap">
+   <table><caption>Old decisions changed out of 7,004 per classifier</caption><thead><tr><th>Scores protected</th><th>Pooled</th><th>Routed</th></tr></thead><tbody>@@OLD@@</tbody></table>
+   <p class="small">These checks reuse earlier examples. The constraint applies to named linear classifiers. Other behavior can still change.</p>
+  </div>
+</section>

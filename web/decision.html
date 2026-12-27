@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Weight Hive · When to call a specialist</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#replay">Skip to replay</a>
+<header class="bar">
+  <div class="logo"><svg aria-hidden="true" viewBox="0 0 40 36" width="37" height="34"><path fill="currentColor" d="M10 0l8 4.6v9.2l-8 4.6-8-4.6V4.6zm20 0 8 4.6v9.2l-8 4.6-8-4.6V4.6z"/><path fill="var(--rust)" d="M20 17l8 4.6v9.2l-8 4.6-8-4.6v-9.2z"/></svg> Weight Hive</div>
+  <nav aria-label="Study sections"><a href="#replay">Call budget</a><a href="#traffic">Traffic mix</a><a href="#speech">Votes</a><a href="https://github.com/jim4226/weight-hive">GitHub ↗</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div><p class="eyebrow">Field notes &nbsp;/&nbsp; 02 &nbsp; · &nbsp; Qwen2.5 0.5B</p>
+     <h1>Which requests need a specialist?</h1>
+     <p class="dek">@@LEAD@@</p>
+    </div>
+    <aside class="stamp" aria-label="Follow-up rule on all four languages">
+     <span class="eyebrow">Fresh test · 2,448 requests</span>
+     <strong>@@RATE@@</strong>
+     <span>of messages sent to a local classifier</span>
+     <p>@@SCORE@@</p>
+    </aside>
+  </div>
+  <noscript><p>The comparisons are available below. Turn on JavaScript to replay the recorded decisions offline.</p></noscript>
+  <section id="replay" class="card">
+    <div class="panelhead">
+      <div><p class="eyebrow">01 &nbsp; / &nbsp; MASSIVE</p><h2>Call on the closest decisions first</h2></div>
+      <div class="select"><label class="select">Replay<select id="which"><option value="reserve">Fresh test</option><option value="prior">First test</option></select></label><label class="select">Show<select id="lang"><option value="-1">All languages</option>@@OPTIONS@@</select></label></div>
+    </div>
+    <p>The shared classifier scores 60 possible intents. When its two best answers are close, a local classifier can break the tie. Drag to replay calls in order from the smallest score gap to the largest.</p>
+    <div class="tally" aria-live="polite" aria-atomic="true">
+      <div><span>Classifier calls</span><b id="calls">—</b><small id="callrate">—</small></div>
+      <div><span>Repaired</span><b id="fixed">—</b><small>Wrong to right</small></div>
+      <div><span>Broken</span><b id="broken">—</b><small>Right to wrong</small></div>
+      <div><span>Accuracy</span><b id="accuracy">—</b><small id="change">—</small></div>
+    </div>
+    <div class="charthead"><span>Net correct answers vs. shared alone</span><strong id="mode">Preselected rule</strong></div>
+    <svg id="curve" role="img" aria-labelledby="chartTitle chartDesc"><title id="chartTitle">Change in answers correct by classifier calls</title><desc id="chartDesc"></desc><g id="drawing"></g></svg>
+    <label class="slider"><span class="sr">Number of specialist calls</span><input id="budget" type="range" value="0" min="0" max="7004"></label>
+    <div class="buttons"><button id="none">No calls</button><button id="reset">Preselected</button><button id="all">Call on all</button></div>
+    <p class="small"><span id="studyinfo"></span> The dashed line marks the rule chosen before scoring. Moving the slider explores recorded answers. It cannot establish a new rule without another test.</p>
+    <details><summary>Data behind the curve</summary><div class="tablewrap"><table id="steps"><caption>Sampled every tenth of the call budget, plus the current and preselected points.</caption><thead><tr><th>Calls</th><th>Repaired</th><th>Broken</th><th>Net</th><th>Accuracy</th></tr></thead><tbody></tbody></table></div></details>
+  </section>
+  <section class="duo">
+    <div><p class="eyebrow">The blind comparison</p><h2>What did the calls buy?</h2><p>@@CONCLUSION@@</p><p class="small">Each of 612 new requests appears in four languages. The paired 95% interval resamples whole requests. Seven additional local rule lookups changed one wrong answer to right and one right to wrong.</p></div>
+    <div class="tablewrap"><table><caption>Fresh test · 2,448 messages</caption><thead><tr><th>Method</th><th>Calls</th><th>Correct</th></tr></thead><tbody>@@METHODS@@</tbody></table><p class="small">@@RUNTIME@@</p></div>
+  </section>
+  <section class="strip"><div><p class="eyebrow">Before the follow-up</p><h2>Why change the rule?</h2></div><div><p>@@PRIOR@@</p><p>@@MECHANISM@@</p></div></section>
+  <section class="strip light"><div><p class="eyebrow">Controlled test</p><h2>Same words, different local rules</h2></div><div><p>@@CONFLICT@@</p><p>@@ERROR@@</p></div></section>
+  <section id="traffic" class="card">
+    <div class="panelhead">
+      <div><p class="eyebrow">02 &nbsp; / &nbsp; HINT3</p><h2>Who else pays for an update?</h2></div>
+      <label class="select">New examples from<select id="focus">@@BUSINESSES@@</select></label>
+    </div>
+    <p>A second test changed one business at a time. The incoming question had no business ID. Vary that business’s share of future requests while splitting the rest equally between the other two.</p>
+    <div class="traffic">
+      <div>
+        <label class="label" for="mix">Share from <span id="source"></span></label>
+        <output for="mix" id="share">—</output>
+        <input id="mix" type="range" value="100" min="0" max="300">
+        <div class="ends"><span>0%</span><button id="equal">Equal mix</button><span>100%</span></div>
+      </div>
+      <div class="business">
+        <div class="item"><span>Leave unchanged</span><b id="base"></b><i></i></div>
+        <div class="item"><span>Update shared</span><b id="shared"></b><i></i></div>
+        <div class="item"><span>Call specialist</span><b id="specialist"></b><i></i></div>
+      </div>
+    </div>
+    <p id="switch" aria-live="polite"></p>
+    <p class="small">These are reweighted test accuracies, assuming the mix within a business stays fixed. Across all three updates at equal traffic, the specialist scored 46.11% versus 45.22% for the shared refit. Its paired 95% interval for the difference ran from −0.73 to +2.48 percentage points. There was no clear winner.</p>
+  </section>
+  @@SPEECH@@
+  <section class="notes"><h2>Inspect the evidence</h2>
+    <p>All examples are offline classifications. No devices or services are connected. Each control uses the same underlying language model. The experiment uses labeled corrections and a numerical optimizer. It does not demonstrate autonomous learning on arbitrary tasks.</p>
+    <ul><li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/retention_results.md">Old task and language outcomes ↗</a></li><li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/speech.md">Fourteen updates ↗</a></li><li><a href="https://github.com/jim4226/weight-hive/tree/main/forwarding">Follow-up, speech test and CPU timings ↗</a></li><li><a href="https://github.com/jim4226/weight-hive/tree/main/scope">Decision rule and paired comparisons ↗</a></li><li><a href="https://github.com/jim4226/weight-hive/tree/main/transfercase">Business update study ↗</a></li><li><a href="https://github.com/jim4226/weight-hive/tree/main/results/scope">Numeric decisions and verification ↗</a></li></ul>
+  </section>
+</main>
+<footer class="bar"><span>Weight Hive &nbsp; / &nbsp; Jaron Mohammed</span><span>Self-contained · Works offline</span></footer>
+<script type="application/json" id="evidence">@@JSON@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

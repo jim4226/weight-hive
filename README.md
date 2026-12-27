@@ -1,6 +1,32 @@
 # Weight Hive
 
-**Can one small language model edit its own weights, save each change as a specialist, and call the right specialist later?**
+**When should one model change its own weights, and when should it call a specialist?**
+
+One small Qwen model. A shared weight change affects every future request. A specialist keeps the change separate and applies it only when called. A third option leaves the weights alone.
+
+[Download the interactive report](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-call.html) · [Check the numbers](docs/reproduce.md) · [Try a request](scope/README.md#reproduce) · [Research notes](docs/research.md)
+
+![MInDS-14 held-out accuracy. Original vote 84.91%, adjusted vote 87.40%, local specialists 87.74%, validation count 87.81%, all shared 88.04%.](docs/placement.svg)
+
+## What earned a change?
+
+* **Sharing corrections helped when the task was the same.** On [spoken banking requests](forwarding/speech.md), updating shared weights fixed 118 mistakes and broke 35 good answers. The net gain was 83 out of 2,658, or 3.12 percentage points. Only eight answers separated that approach from using one specialist per locale. The paired interval for that difference included zero.
+* **The model's own vote was fragile.** Qwen picked the same digit 42 times. Rotating choices and correcting for its preferences raised accuracy from 84.91% to 87.40%. A rule using validation counts did better. Across [all 4,782,969 placements](forwarding/enumeration.md), even knowing the answers could only add 13 correct predictions over sharing all 14 corrections.
+* **Skip calls that cannot pay for themselves.** On [2,448 fresh requests](forwarding/README.md), 994 specialist calls reproduced every decision made by always calling, errors included. That cut calls by 59.4% and median classifier time by 7.7% on one CPU. This excludes Qwen's forward pass. A precombined classifier gave the same answers even faster. On the [speech task](forwarding/speech.md#a-different-question-about-call-frequency) skipping 81.4% of calls cost two correct answers.
+* **Check what else uses the weights.** The adjusted vote changed 44 decisions in one older classifier and 39 in another. [Protecting both classifiers](forwarding/retention_results.md) reduced those counts to zero. It still changed the language model's preferred next token on four of 256 prompts.
+* **Keep a no-change option.** In a [customer support test](transfercase/README.md), leaving the model alone beat both a globally shared update and a local specialist on the equal-business average. An [artificial conflict](scope/README.md#when-the-correct-action-depends-on-context) shows why a local answer rule matters when the same intent requires different actions.
+
+For the speech study, a numerical solver turns labeled errors into candidate changes to Qwen's final feed-forward projection. The model chooses where they go. We verified decisions on the live weights, then restored them. This is bounded learning with a fixed classifier and explicit feedback. It offers no evidence that a general assistant can improve itself indefinitely.
+
+## Run the offline audit
+
+```sh
+python -I -S -O replay.py --verify --tool 11
+```
+
+Python 3.11 and the standard library suffice. Open [the saved HTML file](docs/when-to-call.html) locally to adjust the call budget, switch languages, inspect every model vote or change the mix of customers. Save the raw file first if your browser displays the source. For the full tests and model reruns, see [reproduction instructions](docs/reproduce.md). Model weights, source messages and private activations stay out of Git.
+
+## Earlier experiments
 
 We tried this locally with Qwen2.5-0.5B-Instruct. The model proposed changes to its own weights. We stored each specialist as a small difference from the parent, so there was only one language model in memory.
 
@@ -11,18 +37,17 @@ We tried this locally with Qwen2.5-0.5B-Instruct. The model proposed changes to 
 
 [Eight-page research brief](docs/research-brief.pdf) · [Offline dashboard](docs/lab.html) · [Follow a specialist](oncall/README.md) · [Qwen chooses a specialist](choice/README.md) · [Learning from mistakes](rejection/README.md) · [Methods and results](docs/results.md) · [Research notes](docs/research.md) · [Reproduce](docs/reproduce.md)
 
-## Try it without a model
+### Try the original demo
 
 [Download the dashboard](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/lab.html) and open the saved HTML file in your browser. You can also open `docs/lab.html` from a local copy. Change the number of specialists in the simulated experiment, browse every Qwen pair and compare how much feedback the classifier got. The simulation runs in your browser. The Qwen sections show measured results from the saved experiments. The file works offline.
 
-Python 3.11 alone can check the archived scores and replay the specialist that distinguished asking for a refund from waiting for one.
+To replay every call for one tool, including the cases the caller handled alone, run the following command.
 
 ```bash
-python -I -S replay.py --verify --tool 11
 python -I -S replay.py --tool 1 --every
 ```
 
-## What was allowed to change?
+### What was allowed to change?
 
 1. **A real model weight.** The same Qwen model proposed signed changes to eight coefficients. A fixed formula turned them into a rank-one edit to the final feed-forward layer. We kept changes only if the score improved on labeled practice cases. The second round used the accepted weights from the first. A specialist call applies its stored change and restores the original weights afterward.
 2. **Which tool exists.** A classifier ranked 76 possible answers. A fixed rule created a tool after the same two labels competed three times. On later visits a separate vote decided whether to ask the tool. A tool shares the parent checkpoint and keeps 38,928 private bytes. There is no larger model directing it.
@@ -30,7 +55,7 @@ python -I -S replay.py --tool 1 --every
 
 The controller bounds every edit and checks it before use. Qwen outputs signed coefficients to edit weights and scores letters to select tools. The code never executes a generated program. The system has no banking permissions.
 
-## What worked?
+### What worked?
 
 | Question | Result | Evidence |
 |---|---|---|
@@ -62,7 +87,7 @@ The first command builds and calls specialists as messages arrive. The second le
 
 To try changing the answer with a rejection, run `python -m rejection.play`. Type a short public example, then `no` if the current answer is wrong. Try a paraphrase. Type `:undo` and try it again to see the effect of one row of weights. Nothing is saved after the session.
 
-For full verification, install the [documented dependencies](docs/reproduce.md#python-environment) and run `python tools/check.py`. The source archive includes code, numeric results and ten standalone score checks. The [data and model notes](docs/sources.md) explain provenance and separate downloads. No model checkpoints or private conversations are bundled.
+For full verification, install the [documented dependencies](docs/reproduce.md#python-environment) and run `python tools/check.py`. The source archive includes code, numeric results and standalone score checks. The [data and model notes](docs/sources.md) explain provenance and separate downloads. No model checkpoints or private conversations are bundled.
 
 ## The design decision
 
@@ -72,4 +97,4 @@ Keep the first answer available. Collect reliable feedback. Give a candidate spe
 
 The first public commit is a snapshot of the original experiments. Short commit IDs in the initial reports refer to local development history. The included protocols, decisions and checks let readers recompute the reported scores. They cannot independently certify the chronology of the earlier experiments. Subsequent protocols and results are recorded in this repository.
 
-See [sources and licenses](docs/sources.md) for the four datasets, model checkpoint and derived tables. The local model, original messages and training caches are separate downloads.
+See [sources and licenses](docs/sources.md) for the datasets, model checkpoint and derived tables. The local model, original messages and training caches are separate downloads.

@@ -103,7 +103,9 @@ def scores():
         )
     )
     print(
-        "CLINC by request   {:6.2%} frozen     {:6.2%} confirmed".format(c["frozen"], c["confirmed"])
+        "CLINC by request   {:6.2%} frozen     {:6.2%} confirmed".format(
+            c["frozen"], c["confirmed"]
+        )
     )
     print(
         "MASSIVE by label   {:6.2%} frozen     {:6.2%} confirmed".format(
@@ -128,8 +130,23 @@ def scores():
     reserve = read("reserve")
     print(
         "Fresh 76-way test  {:6.2%} ridge      {:6.2%} quarter       {:6.2%} full".format(
-            *(reserve["test"][k]["correct"] / reserve["cases"] for k in ("frozen", "quarter", "full"))
+            *(
+                reserve["test"][k]["correct"] / reserve["cases"]
+                for k in ("frozen", "quarter", "full")
+            )
         )
+    )
+    reserve = read("forwarding")
+    speech = read("speech")
+    rotation = read("speech", "rotation.json")
+    print(
+        f"Selective calls    {reserve['calls']['call']:,}/{reserve['rows']:,} on new requests"
+        f"    {reserve['comparisons']['selective_minus_always']['disagree']} differing decisions"
+    )
+    print(
+        f"Choose an edit     {speech['correct']['self'] / speech['rows']:.2%} original"
+        f"    {rotation['correct']['centered'] / speech['rows']:.2%} adjusted"
+        f"    {speech['correct']['write'] / speech['rows']:.2%} all shared"
     )
     for corpus, study in read("capacity").items():
         head, packed = (study["scores"][k]["macro"] for k in ("head", "packed"))
@@ -164,11 +181,26 @@ def main():
             "rejection",
             "ridge",
             "reserve",
+            "transfercase",
+            "scope",
+            "forwarding",
+            "speech",
+            "vote",
+            "enumeration",
+            "retention",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True
             )
-        subprocess.run([sys.executable, "-I", "-S", "web/build.py", "--check"], cwd=ROOT, check=True)
+        subprocess.run(
+            [sys.executable, "-I", "-S", "web/build.py", "--check"], cwd=ROOT, check=True
+        )
+        subprocess.run(
+            [sys.executable, "-I", "-S", "web/decision.py", "--check"], cwd=ROOT, check=True
+        )
+        subprocess.run(
+            [sys.executable, "-I", "-S", "web/placement.py", "--check"], cwd=ROOT, check=True
+        )
     b = scores()
     try:
         print()

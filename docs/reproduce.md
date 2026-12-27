@@ -2,6 +2,18 @@
 
 Start from the repository root. Use a fresh checkout for model reruns. The committed `results/` directory is the evidence for the original experiments. Write new results under `runs/`. Several commands refuse an existing destination so that two runs cannot be silently mixed.
 
+## The edit-or-call series
+
+Open [the interactive decision report](when-to-call.html) from a local copy. It works without a network. Its controls recompute scores from archived decisions. See the individual guides to repeat each run on the original sources.
+
+* [One business changes](../transfercase/README.md) tests whether the update travels to other settings.
+* [Four languages](../scope/README.md) compares a shared correction, local calls and an answer table.
+* [A fresh evaluation](../forwarding/README.md) measures how often the specialist can be skipped. It includes actual classifier timings.
+* [Three decisions for each of 14 speech updates](../forwarding/speech.md) lets the same Qwen model choose where to install weights. [The placement census](../forwarding/enumeration.md) checks how much placement alone could improve the predictions.
+* [Interference](../forwarding/retention_results.md) compares edits that protect old services with edits that may change their responses.
+
+Run `python -I -S web/decision.py` to rebuild the page or add `--check` to verify it byte for byte.
+
 ## Inspect without a model
 
 Open [lab.html](lab.html) in a browser. Its 40-visit experiment uses real signed calibration rows drawn from one simulated world. It runs entirely in the browser. The language tabs display saved results.
@@ -21,6 +33,15 @@ python -I -S tools/audit_choice.py
 python -I -S tools/audit_rejection.py
 python -I -S tools/audit_ridge.py
 python -I -S tools/audit_reserve.py
+python -I -S tools/audit_transfercase.py
+python -I -S tools/audit_scope.py
+python -I -S tools/audit_forwarding.py
+python -I -S tools/audit_speech.py
+python -I -S tools/audit_vote.py
+python -I -S tools/audit_enumeration.py
+python -I -S tools/audit_retention.py
+python -I -S web/decision.py --check
+python -I -S web/placement.py --check
 python -I -S web/build.py --check
 ```
 

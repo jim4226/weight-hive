@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="390" viewBox="0 0 970 390" role="img" aria-labelledby="title desc">
+<title id="title">What changed when the model got feedback?</title>
+<desc id="desc">Each row shows accuracy on the same held-out speech transcripts. The original vote left the model unchanged. Adjusting that vote helped. Sharing all corrections scored highest on this set.</desc>
+<rect width="970" height="390" rx="18" fill="#f5f6f1"/>
+<text x="28" y="37" text-anchor="start" font-size="14" font-family="Arial,sans-serif" font-weight="bold" fill="#00634F">WEIGHT HIVE     /     14 LANGUAGE VARIETIES</text>
+<text x="28" y="76" text-anchor="start" font-size="28" font-family="Arial,sans-serif" font-weight="bold" fill="#102f33">Which changes helped on 2,658 held-out requests?</text>
+<rect x="16" y="291" width="938" height="40" rx="9" fill="#D4EAE0"/>
+<text x="265" y="114" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" font-weight="normal" fill="#3D5758">84%</text>
+<path d="M265 124 V331" stroke="#C1CECA"/>
+<text x="349" y="114" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" font-weight="normal" fill="#3D5758">85%</text>
+<path d="M349 124 V331" stroke="#C1CECA"/>
+<text x="433" y="114" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" font-weight="normal" fill="#3D5758">86%</text>
+<path d="M433 124 V331" stroke="#C1CECA"/>
+<text x="517" y="114" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" font-weight="normal" fill="#3D5758">87%</text>
+<path d="M517 124 V331" stroke="#C1CECA"/>
+<text x="601" y="114" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" font-weight="normal" fill="#3D5758">88%</text>
+<path d="M601 124 V331" stroke="#C1CECA"/>
+<text x="685" y="114" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" font-weight="normal" fill="#3D5758">89%</text>
+<path d="M685 124 V331" stroke="#C1CECA"/>
+<text x="28" y="114" text-anchor="start" font-size="14" font-family="Arial,sans-serif" font-weight="bold" fill="#3D5758">Decision rule</text>
+<text x="825" y="114" text-anchor="end" font-size="14" font-family="Arial,sans-serif" font-weight="bold" fill="#3D5758">Accuracy</text>
+<text x="938" y="114" text-anchor="end" font-size="14" font-family="Arial,sans-serif" font-weight="bold" fill="#3D5758">Extra calls</text>
+<text x="28" y="153" text-anchor="start" font-size="17" font-family="Arial,sans-serif" font-weight="normal" fill="#102f33">Original vote</text>
+<text x="825" y="153" text-anchor="end" font-size="17" font-family="Arial,sans-serif" font-weight="normal" fill="#102f33">84.91%</text>
+<text x="938" y="153" text-anchor="end" font-size="17" font-family="Arial,sans-serif" font-weight="normal" fill="#102f33">0</text>
+<circle cx="341.73" cy="147" r="8" fill="#943F25" stroke="#FFFFFF" stroke-width="2"/>
+<text x="28" y="194" text-anchor="start" font-size="17" font-family="Arial,sans-serif" font-weight="normal" fill="#102f33">Adjusted vote</text>
+<text x="825" y="194" text-anchor="end" font-size="17" font-family="Arial,sans-serif" font-weight="normal" fill="#102f33">87.40%</text>
+<text x="938" y="194" text-anchor="end" font-size="17" font-family="Arial,sans-serif" font-weight="normal" fill="#102f33">590</text>
+<circle cx="550.31" cy="188" r="8" fill="#00634F" stroke="#FFFFFF" stroke-width="2"/>
+<text x="28" y="235" text-anchor="start" font-size="17" font-family="Arial,sans-serif" font-weight="normal" fill="#102f33">Use local specialists</text>
+<text x="825" y="235" text-anchor="end" font-size="17" font-family="Arial,sans-serif" font-weight="normal" fill="#102f33">87.74%</text>
+<text x="938" y="235" text-anchor="end" font-size="17" font-family="Arial,sans-serif" font-weight="normal" fill="#102f33">2,658</text>
+<circle cx="578.75" cy="229" r="8" fill="#254A51" stroke="#FFFFFF" stroke-width="2"/>
+<text x="28" y="276" text-anchor="start" font-size="17" font-family="Arial,sans-serif" font-weight="normal" fill="#102f33">Choose by validation</text>
+<text x="825" y="276" text-anchor="end" font-size="17" font-family="Arial,sans-serif" font-weight="normal" fill="#102f33">87.81%</text>
+<text x="938" y="276" text-anchor="end" font-size="17" font-family="Arial,sans-serif" font-weight="normal" fill="#102f33">615</text>
+<circle cx="585.07" cy="270" r="8" fill="#254A51" stroke="#FFFFFF" stroke-width="2"/>
+<text x="28" y="317" text-anchor="start" font-size="17" font-family="Arial,sans-serif" font-weight="bold" fill="#102f33">Share every update</text>
+<text x="825" y="317" text-anchor="end" font-size="17" font-family="Arial,sans-serif" font-weight="bold" fill="#102f33">88.04%</text>
+<text x="938" y="317" text-anchor="end" font-size="17" font-family="Arial,sans-serif" font-weight="bold" fill="#102f33">0</text>
+<circle cx="604.03" cy="311" r="8" fill="#00634F" stroke="#FFFFFF" stroke-width="2"/>
+<text x="28" y="364" text-anchor="start" font-size="16" font-family="Arial,sans-serif" font-weight="normal" fill="#3D5758">MInDS-14   /   Same labeled feedback. Calls count extra local corrections at test time.</text>
+</svg>

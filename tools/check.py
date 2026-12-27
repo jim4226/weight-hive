@@ -46,6 +46,7 @@ def main():
         "unittest",
         "stress.test_study",
         "transfer.test_experiment",
+        "transfercase.test_study",
         "recall.test_experiment",
         "field.returning.test_returning",
     )
@@ -60,6 +61,15 @@ def main():
         run("-I", "-S", "tools/audit_rejection.py")
         run("-I", "-S", "tools/audit_ridge.py")
         run("-I", "-S", "tools/audit_reserve.py")
+        run("-I", "-S", "tools/audit_transfercase.py")
+        run("-I", "-S", "tools/audit_scope.py")
+        run("-I", "-S", "tools/audit_forwarding.py")
+        run("-I", "-S", "tools/audit_speech.py")
+        run("-I", "-S", "tools/audit_vote.py")
+        run("-I", "-S", "tools/audit_enumeration.py")
+        run("-I", "-S", "tools/audit_retention.py")
+        run("-I", "-S", "web/decision.py", "--check")
+        run("-I", "-S", "web/placement.py", "--check")
         run("stream/verify.py")
         run("-I", "-S", "web/build.py", "--check")
     node = shutil.which("node")

@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Weight Hive · When to call a specialist</title>
+<style>:root {
+  --ink: #132e29;
+  --soft: #465d57;
+  --rule: #ccd4c9;
+  --sheet: #fffefa;
+  --pine: #00614b;
+  --rust: #9c411a;
+  --mint: #d9ebe1;
+  --paper: #f6f5ef;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    17px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+b,
+strong,
+button,
+output,
+table {
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h2,
+p,
+ul,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+.stamp strong {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.03;
+  font-weight: 400;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(48px, 6.3vw, 85px);
+  max-width: 15ch;
+}
+h2 {
+  font-size: clamp(31px, 3.05vw, 45px);
+  line-height: 1.13;
+}
+a {
+  color: var(--pine);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--rust);
+}
+:focus-visible {
+  outline: 3px solid #9b4800;
+  outline-offset: 4px;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bar,
+main {
+  width: min(1120px, 91.5%);
+  margin: auto;
+}
+.bar,
+.logo,
+nav,
+.panelhead,
+.select,
+.buttons,
+.charthead,
+.item,
+.ends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.bar {
+  padding: 21px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+.logo {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  gap: 11px;
+}
+.logo svg {
+  color: var(--pine);
+}
+nav {
+  gap: clamp(18px, 3vw, 44px);
+}
+nav a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+.hero,
+.duo,
+.strip,
+.traffic {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(32px, 7vw, 90px);
+  align-items: center;
+}
+.hero {
+  padding: clamp(44px, 5.8vw, 80px) 0;
+}
+.eyebrow,
+.charthead,
+.select,
+.label,
+.tally div > span {
+  font-weight: 650;
+  line-height: 1.48;
+  font-size: 14px;
+}
+.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--pine);
+  margin-bottom: 14px;
+}
+.dek {
+  font-size: clamp(18px, 1.5vw, 21px);
+  max-width: 57ch;
+  margin-top: 23px;
+  line-height: 1.53;
+  color: var(--soft);
+}
+.stamp {
+  border-left: 1px solid #98aa9e;
+  padding: 7px 0 7px clamp(26px, 4vw, 60px);
+  display: grid;
+  gap: 6px;
+}
+.stamp .eyebrow {
+  margin: 0;
+}
+.stamp strong {
+  font-size: clamp(52px, 6vw, 81px);
+  color: var(--pine);
+}
+.stamp span:not(.eyebrow) {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.stamp p {
+  font-size: 16px;
+  color: var(--soft);
+  margin-top: 9px;
+  max-width: 38ch;
+}
+section {
+  scroll-margin-top: 20px;
+}
+.card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: clamp(21px, 3.8vw, 48px);
+}
+.panelhead {
+  align-items: end;
+}
+.panelhead + .intro,
+.panelhead + p {
+  margin: 15px 0 27px;
+  max-width: 74ch;
+  color: var(--soft);
+}
+.select {
+  flex: none;
+  gap: 9px;
+  color: var(--soft);
+  flex-wrap: wrap;
+}
+select,
+button,
+input {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+select,
+button {
+  border: 1px solid #869f94;
+  border-radius: 7px;
+  background: transparent;
+  padding: 9px 14px;
+  min-height: 42px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25;
+}
+select {
+  max-width: 100%;
+  padding-right: 10px;
+}
+button[aria-pressed="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: white;
+}
+button:hover:not([aria-pressed="true"]) {
+  background: var(--mint);
+}
+.tally {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 22px 0;
+  margin-bottom: 28px;
+}
+.tally > div {
+  padding: 0 14px 0 clamp(22px, 3vw, 42px);
+  display: grid;
+  gap: 4px;
+  border-left: 1px solid var(--rule);
+}
+.tally > div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.tally > div:last-child {
+  padding-right: 0;
+}
+.tally b {
+  font-size: clamp(29px, 3.1vw, 43px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.tally small {
+  color: var(--soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#fixed,
+#accuracy {
+  color: var(--pine);
+}
+#broken,
+#mode {
+  color: var(--rust);
+}
+#mode {
+  text-align: right;
+}
+#curve {
+  display: block;
+  width: 100%;
+  height: 213px;
+  margin-top: 5px;
+}
+#drawing text {
+  font:
+    13px "Segoe UI",
+    Arial,
+    sans-serif;
+  fill: var(--soft);
+}
+.slider {
+  display: block;
+  margin: -18px 5px 6px 21px;
+}
+input[type="range"] {
+  margin: 0;
+  width: 100%;
+  height: 35px;
+  accent-color: var(--pine);
+  display: block;
+}
+.buttons {
+  margin: 0 0 20px;
+}
+.small,
+caption,
+summary,
+details,
+footer.bar {
+  font-size: 15px;
+  color: var(--soft);
+}
+details {
+  border-top: 1px solid var(--rule);
+  margin-top: 21px;
+  padding-top: 15px;
+}
+summary {
+  color: var(--pine);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+}
+.duo {
+  grid-template-columns: 1.03fr 1fr;
+  align-items: start;
+  margin: 60px 0;
+}
+.duo h2 + p,
+.notes h2 + p,
+.duo p + .small,
+.strip p + p {
+  margin-top: 15px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 16px;
+}
+caption {
+  text-align: left;
+  padding: 2px 0 10px;
+}
+th,
+td {
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 8px;
+  font-weight: 400;
+}
+thead th {
+  font-weight: 650;
+  font-size: 14px;
+  color: var(--soft);
+}
+th:first-child {
+  text-align: left;
+}
+.marked > * {
+  background: var(--mint);
+  color: #13352f;
+  font-weight: 600;
+}
+table + .small {
+  margin-top: 15px;
+}
+.strip {
+  grid-template-columns: 0.73fr 1.3fr;
+  padding: clamp(22px, 4vw, 48px);
+  color: #fffefa;
+  background: var(--ink);
+  align-items: start;
+  border-radius: 15px;
+  margin: 0 auto 36px;
+}
+.strip .eyebrow {
+  color: #b6e8cf;
+}
+.traffic {
+  grid-template-columns: 0.85fr 1.2fr;
+  align-items: start;
+  padding: 25px 0 28px;
+  border-block: 1px solid var(--rule);
+  margin-bottom: 20px;
+}
+#share {
+  display: block;
+  color: var(--pine);
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+.ends {
+  color: var(--soft);
+  font-size: 14px;
+}
+.item {
+  font-size: 16px;
+  line-height: 1.4;
+  position: relative;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+}
+.item:last-child {
+  margin-bottom: 0;
+}
+.item:after,
+.item i {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 8px;
+  background: #e7ece5;
+  width: 100%;
+  border-radius: 2px;
+}
+.item i {
+  background: #536964;
+  z-index: 1;
+}
+#specialist + i {
+  background: var(--pine);
+}
+#shared + i {
+  background: var(--rust);
+}
+#switch {
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+.notes {
+  max-width: 83ch;
+  padding: 50px 0;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 17px;
+}
+li {
+  margin-top: 9px;
+}
+footer.bar {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 920px) {
+  .hero,
+  .duo {
+    gap: 34px;
+  }
+  .hero {
+    grid-template-columns: 1.32fr 1fr;
+  }
+  .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+  .panelhead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .duo table {
+    font-size: 15px;
+  }
+  .select {
+    flex: none;
+  }
+  .tally > div {
+    padding: 0 8px 0 15px;
+  }
+}
+@media (max-width: 720px) {
+  .hero,
+  .duo,
+  .strip,
+  .traffic {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .bar {
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  nav {
+    gap: 19px;
+  }
+  .hero {
+    padding: 39px 0;
+  }
+  .stamp {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 20px 0 0;
+    grid-template-columns: auto 1fr;
+    gap: 8px 20px;
+    align-items: center;
+  }
+  .stamp .eyebrow,
+  .stamp p {
+    grid-column: 1/-1;
+    max-width: none;
+    margin: 0;
+  }
+  .stamp span:not(.eyebrow) {
+    max-width: 20ch;
+  }
+  .tally {
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 0;
+    padding: 17px 0;
+  }
+  .tally > div:nth-child(odd) {
+    padding-left: 0;
+    border: 0;
+  }
+  .charthead {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .charthead strong {
+    min-width: 100%;
+    text-align: left !important;
+  }
+  .buttons button,
+  .ends button {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 7px 10px;
+  }
+  .buttons {
+    gap: 5px;
+  }
+  .duo {
+    margin: 40px 0;
+  }
+  th,
+  td {
+    padding: 9px 5px;
+  }
+  table,
+  #steps,
+  .duo table {
+    font-size: 15px;
+  }
+  #steps th,
+  #steps td {
+    font-size: 13px;
+    padding: 9px 2px;
+  }
+  .traffic {
+    align-items: start;
+  }
+}
+@media (max-width: 450px) {
+  body {
+    font-size: 16px;
+  }
+  .bar,
+  main {
+    width: 93%;
+  }
+  .bar {
+    padding: 15px 0;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  nav {
+    width: 100%;
+  }
+  .hero {
+    padding: 30px 4px;
+  }
+  .card {
+    padding: 18px 14px;
+  }
+  .buttons button {
+    font-size: 13px;
+    padding: 8px 7px;
+  }
+  .tally small {
+    font-size: 13px;
+  }
+  .tally > div {
+    padding: 0 2px 0 12px;
+  }
+  .tally b {
+    font-size: 27px;
+  }
+  .stamp {
+    column-gap: 14px;
+  }
+  .stamp strong {
+    font-size: 46px;
+  }
+  .stamp span:not(.eyebrow) {
+    font-size: 15px;
+  }
+  .tablewrap {
+    overflow-x: auto;
+  }
+  #steps th,
+  #steps td {
+    font-size: 12px;
+  }
+  .label,
+  .select {
+    font-size: 15px;
+  }
+  h1 {
+    font-size: 45px;
+  }
+}
+@media print {
+  body {
+    background: white;
+    font-size: 12pt;
+  }
+  .bar,
+  main {
+    width: 100%;
+  }
+  .hero,
+  .duo {
+    padding: 15px 0;
+    margin: 0;
+  }
+  .strip {
+    color: var(--ink);
+    background: white;
+    border: 1px solid var(--rule);
+  }
+  .strip .eyebrow {
+    color: var(--pine);
+  }
+  section,
+  .card,
+  .tally {
+    break-inside: avoid;
+  }
+  button,
+  nav,
+  input,
+  .skip,
+  summary {
+    display: none !important;
+  }
+  .card {
+    padding: 16px;
+  }
+  h1 {
+    font-size: 33pt;
+  }
+  h2 {
+    font-size: 22pt;
+  }
+}
+
+.strip.light {
+  color: var(--ink);
+  background: var(--mint);
+}
+.strip.light .eyebrow {
+  color: var(--pine);
+}
+@media (max-width: 1080px) {
+  .panelhead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (min-width: 1081px) {
+  .panelhead > .select {
+    max-width: 46%;
+    justify-content: end;
+  }
+}
+@media (max-width: 540px) {
+  .select {
+    width: 100%;
+  }
+  .select select {
+    min-width: 65%;
+  }
+}
+
+#speech {
+  margin-top: 36px;
+}
+.situation,
+.speechresults {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: start;
+  gap: 35px;
+}
+.situation {
+  padding: 27px;
+  background: var(--paper);
+  border-radius: 11px;
+  margin: 27px 0;
+}
+h3 {
+  margin: 0 0 13px;
+  font:
+    400 31px/1.12 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.speechresults {
+  margin: 20px 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 27px;
+}
+#voteTable {
+  font-variant-numeric: tabular-nums;
+}
+#speech details[open] p {
+  margin-top: 12px;
+  max-width: 80ch;
+}
+#memory {
+  padding-bottom: 42px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0;
+}
+@media (max-width: 800px) {
+  .situation,
+  .speechresults {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .situation {
+    padding: 15px;
+  }
+  h3 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 450px) {
+  nav {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .situation {
+    padding: 13px;
+  }
+  .situation th,
+  .situation td {
+    font-size: 13px;
+  }
+  .situation td {
+    padding: 8px 3px;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#replay">Skip to replay</a>
+<header class="bar">
+  <div class="logo"><svg aria-hidden="true" viewBox="0 0 40 36" width="37" height="34"><path fill="currentColor" d="M10 0l8 4.6v9.2l-8 4.6-8-4.6V4.6zm20 0 8 4.6v9.2l-8 4.6-8-4.6V4.6z"/><path fill="var(--rust)" d="M20 17l8 4.6v9.2l-8 4.6-8-4.6v-9.2z"/></svg> Weight Hive</div>
+  <nav aria-label="Study sections"><a href="#replay">Call budget</a><a href="#traffic">Traffic mix</a><a href="#speech">Votes</a><a href="https://github.com/jim4226/weight-hive">GitHub ↗</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div><p class="eyebrow">Field notes &nbsp;/&nbsp; 02 &nbsp; · &nbsp; Qwen2.5 0.5B</p>
+     <h1>Which requests need a specialist?</h1>
+     <p class="dek">One small model reached the same 2,448 decisions with 59.4% fewer specialist calls. A simpler approach came within one correct answer.</p>
+    </div>
+    <aside class="stamp" aria-label="Follow-up rule on all four languages">
+     <span class="eyebrow">Fresh test · 2,448 requests</span>
+     <strong>40.6%</strong>
+     <span>of messages sent to a local classifier</span>
+     <p>994 calls. 1,706 correct. Even the mistakes matched the always-on blend.</p>
+    </aside>
+  </div>
+  <noscript><p>The comparisons are available below. Turn on JavaScript to replay the recorded decisions offline.</p></noscript>
+  <section id="replay" class="card">
+    <div class="panelhead">
+      <div><p class="eyebrow">01 &nbsp; / &nbsp; MASSIVE</p><h2>Call on the closest decisions first</h2></div>
+      <div class="select"><label class="select">Replay<select id="which"><option value="reserve">Fresh test</option><option value="prior">First test</option></select></label><label class="select">Show<select id="lang"><option value="-1">All languages</option><option value="0">English · US</option><option value="1">Spanish · Spain</option><option value="2">German</option><option value="3">French</option></select></label></div>
+    </div>
+    <p>The shared classifier scores 60 possible intents. When its two best answers are close, a local classifier can break the tie. Drag to replay calls in order from the smallest score gap to the largest.</p>
+    <div class="tally" aria-live="polite" aria-atomic="true">
+      <div><span>Classifier calls</span><b id="calls">—</b><small id="callrate">—</small></div>
+      <div><span>Repaired</span><b id="fixed">—</b><small>Wrong to right</small></div>
+      <div><span>Broken</span><b id="broken">—</b><small>Right to wrong</small></div>
+      <div><span>Accuracy</span><b id="accuracy">—</b><small id="change">—</small></div>
+    </div>
+    <div class="charthead"><span>Net correct answers vs. shared alone</span><strong id="mode">Preselected rule</strong></div>
+    <svg id="curve" role="img" aria-labelledby="chartTitle chartDesc"><title id="chartTitle">Change in answers correct by classifier calls</title><desc id="chartDesc"></desc><g id="drawing"></g></svg>
+    <label class="slider"><span class="sr">Number of specialist calls</span><input id="budget" type="range" value="0" min="0" max="7004"></label>
+    <div class="buttons"><button id="none">No calls</button><button id="reset">Preselected</button><button id="all">Call on all</button></div>
+    <p class="small"><span id="studyinfo"></span> The dashed line marks the rule chosen before scoring. Moving the slider explores recorded answers. It cannot establish a new rule without another test.</p>
+    <details><summary>Data behind the curve</summary><div class="tablewrap"><table id="steps"><caption>Sampled every tenth of the call budget, plus the current and preselected points.</caption><thead><tr><th>Calls</th><th>Repaired</th><th>Broken</th><th>Net</th><th>Accuracy</th></tr></thead><tbody></tbody></table></div></details>
+  </section>
+  <section class="duo">
+    <div><p class="eyebrow">The blind comparison</p><h2>What did the calls buy?</h2><p>Compared with the shared classifier and its local rules, the new rule fixed 50 errors and introduced 34. The gain was 0.65 percentage points. The paired 95% interval ran from -0.04 to +1.35, so the accuracy gain is uncertain. Keeping the old cutoff and changing just the specialist vote from 12.5% to 25% got one more right with 272 calls. It changed 36 decisions compared with the full blend.</p><p class="small">Each of 612 new requests appears in four languages. The paired 95% interval resamples whole requests. Seven additional local rule lookups changed one wrong answer to right and one right to wrong.</p></div>
+    <div class="tablewrap"><table><caption>Fresh test · 2,448 messages</caption><thead><tr><th>Method</th><th>Calls</th><th>Correct</th></tr></thead><tbody><tr><th scope="row">Ordinary pooled fit</th><td>0</td><td>1,705 · 69.65%</td></tr><tr><th scope="row">Shared + rules</th><td>0</td><td>1,690 · 69.04%</td></tr><tr><th scope="row">First rule</th><td>272</td><td>1,703 · 69.57%</td></tr><tr><th scope="row">Change vote only</th><td>272</td><td>1,707 · 69.73%</td></tr><tr class="marked"><th scope="row">New rule</th><td>994</td><td>1,706 · 69.69%</td></tr><tr><th scope="row">Always call</th><td>2,448</td><td>1,706 · 69.69%</td></tr><tr><th scope="row">Precombined head</th><td>0 extra</td><td>1,706 · 69.69%</td></tr></tbody></table><p class="small">For one message, the median classification time was 98.8 µs with the new rule and 107.0 µs when always calling. Preparing one combined head per language took 81.3 µs at query time. Shared alone took 59.9 µs. All timings exclude Qwen encoding.</p></div>
+  </section>
+  <section class="strip"><div><p class="eyebrow">Before the follow-up</p><h2>Why change the rule?</h2></div><div><p>On the first 7,004 messages the rule called 696 times. It fixed 67 errors and broke 36 answers. That gained 0.44 points over shared plus rules. It missed the one-point target and trailed the best always-on blend by 23 answers.</p><p>We increased the local vote to 25% and measured the largest lead it overturned on that first set. On new messages we skipped the second classifier above that lead. This test found no disagreements, but a future request can still overturn a larger lead.</p></div></section>
+  <section class="strip light"><div><p class="eyebrow">Controlled test</p><h2>Same words, different local rules</h2></div><div><p>In a simulation, we changed what 20 of the 60 intents should do across locales. With local exceptions disabled, the same classifier got 46.93% right. Restoring them raised accuracy to 71.10%. We changed labels for the same messages. This isolates the value of a local rule in a constructed case.</p><p>On the real labels the learner wrongly swapped two German smart-home actions. That swap still fixed 7 answers and broke 2. A mistaken rule can increase test accuracy by compensating for other errors.</p></div></section>
+  <section id="traffic" class="card">
+    <div class="panelhead">
+      <div><p class="eyebrow">02 &nbsp; / &nbsp; HINT3</p><h2>Who else pays for an update?</h2></div>
+      <label class="select">New examples from<select id="focus"><option value="curekart">Curekart</option><option value="powerplay11">Powerplay11</option><option value="sofmattress">SOFMattress</option></select></label>
+    </div>
+    <p>A second test changed one business at a time. The incoming question had no business ID. Vary that business’s share of future requests while splitting the rest equally between the other two.</p>
+    <div class="traffic">
+      <div>
+        <label class="label" for="mix">Share from <span id="source"></span></label>
+        <output for="mix" id="share">—</output>
+        <input id="mix" type="range" value="100" min="0" max="300">
+        <div class="ends"><span>0%</span><button id="equal">Equal mix</button><span>100%</span></div>
+      </div>
+      <div class="business">
+        <div class="item"><span>Leave unchanged</span><b id="base"></b><i></i></div>
+        <div class="item"><span>Update shared</span><b id="shared"></b><i></i></div>
+        <div class="item"><span>Call specialist</span><b id="specialist"></b><i></i></div>
+      </div>
+    </div>
+    <p id="switch" aria-live="polite"></p>
+    <p class="small">These are reweighted test accuracies, assuming the mix within a business stays fixed. Across all three updates at equal traffic, the specialist scored 46.11% versus 45.22% for the shared refit. Its paired 95% interval for the difference ran from −0.73 to +2.48 percentage points. There was no clear winner.</p>
+  </section>
+  <section id="speech" class="card">
+ <div class="panelhead">
+   <div>
+     <p class="eyebrow">03 &nbsp; / &nbsp; MInDS-14</p>
+     <h2>Let Qwen decide what to keep</h2>
+   </div>
+   <label class="select">Update<select id="round"><option value="0">1 · cs-CZ</option><option value="1">2 · de-DE</option><option value="2">3 · en-AU</option><option value="3">4 · en-GB</option><option value="4">5 · en-US</option><option value="5">6 · es-ES</option><option value="6">7 · fr-FR</option><option value="7">8 · it-IT</option><option value="8">9 · ko-KR</option><option value="9">10 · nl-NL</option><option value="10">11 · pl-PL</option><option value="11">12 · pt-PT</option><option value="12">13 · ru-RU</option><option value="13">14 · zh-CN</option></select></label>
+ </div>
+ <p>Fourteen batches of labeled speech transcripts produced fourteen candidate changes. Qwen could share a change with everyone, keep it as a local specialist, or skip it. See what happened after we corrected its tendency to favor one answer position.</p>
+ <div class="situation">
+   <div><p class="eyebrow" id="decisionTitle">Practice check</p><h3 id="voted"></h3><p id="why" aria-live="polite"></p></div>
+   <div class="tablewrap"><table id="voteTable"><caption>Practice answers correct out of 1,139</caption><thead><tr><th>Choice</th><th>Correct</th><th>Qwen score</th></tr></thead><tbody></tbody></table>
+    <p class="small">Qwen picks the largest adjusted score. The scores measure relative preference and can be negative. Each choice changes the history of later votes.</p></div>
+ </div>
+ <details>
+  <summary>How did the voting correction work?</summary>
+  <p>Qwen originally chose the first digit in all 42 prompts. Rotating the options tied all 14 decisions. Our tie rule skipped every update. Averaging scores across all six orders still produced 14 skips. Next we subtracted Qwen’s scores when all three options showed identical practice results. That left eight shared updates, three local specialists and three skips.</p>
+ </details>
+ <div class="speechresults"><div><h3>What happened on fresh requests?</h3><p>Adjusted voting got 66 more answers right than doing nothing. Sharing all 14 updates got 17 more right than adjusted voting and made no specialist calls.</p></div>
+   <div class="tablewrap"><table><caption>2,658 unseen transcripts · 14 language varieties</caption><thead><tr><th>Decision rule</th><th>Calls</th><th>Accuracy</th></tr></thead><tbody><tr><th scope="row">Unchanged</th><td>0</td><td>84.91%</td></tr><tr><th scope="row">Qwen · original</th><td>0</td><td>84.91%</td></tr><tr class="marked"><th scope="row">Qwen · adjusted</th><td>590</td><td>87.40%</td></tr><tr><th scope="row">Validation count</th><td>615</td><td>87.81%</td></tr><tr><th scope="row">Local only</th><td>2,658</td><td>87.74%</td></tr><tr><th scope="row">Share all</th><td>0</td><td>88.04%</td></tr></tbody></table></div></div>
+ <p>We tried every way to assign eight shared changes, three local specialists and three skips. Adjusted Qwen beat 66.6% of those 60,060 assignments. Choosing the highest validation count beat 95.6%. Even with access to the answers, the best placement with any mix of actions gained just 13 over sharing all. This is a retrospective ceiling.</p>
+ <p class="small">This study varies where a change applies. The earlier slider varies when to ask a second classifier. Accuracy levels across different tasks and feedback budgets are not interchangeable.</p>
+</section>
+<section class="duo" id="memory">
+  <div><p class="eyebrow">04 &nbsp; / &nbsp; Interference</p><h2>What happened to the old task?</h2><p>After Qwen’s adjusted vote, the shared weight change altered decisions on our earlier multilingual task. We redirected the update around the directions used by both old classifiers. That preserved their decisions and all 2,658 new ones. The new change was 35.7% larger in matrix norm. On 256 prompts, the protected edit still changed Qwen’s top next token four times.</p></div>
+  <div class="tablewrap">
+   <table><caption>Old decisions changed out of 7,004 per classifier</caption><thead><tr><th>Scores protected</th><th>Pooled</th><th>Routed</th></tr></thead><tbody><tr><th scope="row">None</th><td>44</td><td>39</td></tr><tr><th scope="row">Pooled only</th><td>0</td><td>3</td></tr><tr class="marked"><th scope="row">Both classifiers</th><td>0</td><td>0</td></tr></tbody></table>
+   <p class="small">These checks reuse earlier examples. The constraint applies to named linear classifiers. Other behavior can still change.</p>
+  </div>
+</section>
+
+  <section class="notes"><h2>Inspect the evidence</h2>
+    <p>All examples are offline classifications. No devices or services are connected. Each control uses the same underlying language model. The experiment uses labeled corrections and a numerical optimizer. It does not demonstrate autonomous learning on arbitrary tasks.</p>
+    <ul><li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/retention_results.md">Old task and language outcomes ↗</a></li><li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/speech.md">Fourteen updates ↗</a></li><li><a href="https://github.com/jim4226/weight-hive/tree/main/forwarding">Follow-up, speech test and CPU timings ↗</a></li><li><a href="https://github.com/jim4226/weight-hive/tree/main/scope">Decision rule and paired comparisons ↗</a></li><li><a href="https://github.com/jim4226/weight-hive/tree/main/transfercase">Business update study ↗</a></li><li><a href="https://github.com/jim4226/weight-hive/tree/main/results/scope">Numeric decisions and verification ↗</a></li></ul>
+  </section>
+</main>
+<footer class="bar"><span>Weight Hive &nbsp; / &nbsp; Jaron Mohammed</span><span>Self-contained · Works offline</span></footer>
+<script type="application/json" id="evidence">{"reserve":{"points":[[2,0,0,1],[0,1,1,1],[1,0,0,1],[3,0,1,1],[2,0,0,1],[0,1,0,1],[1,1,1,1],[2,1,0,1],[2,0,0,1],[3,0,1,1],[1,0,1,1],[0,1,0,1],[2,0,1,1],[0,0,1,1],[2,0,1,1],[2,0,0,1],[2,0,0,1],[2,0,0,1],[2,0,1,1],[3,0,0,1],[3,0,1,1],[1,0,0,1],[3,0,0,1],[2,1,0,1],[0,1,1,1],[2,0,0,1],[2,0,1,1],[2,0,0,1],[3,0,0,1],[0,0,0,1],[3,0,0,1],[3,0,0,1],[2,0,1,1],[0,0,1,1],[1,0,0,1],[2,1,1,1],[1,0,0,1],[2,1,1,1],[3,1,0,1],[3,0,0,1],[3,1,0,1],[2,1,1,1],[2,1,1,1],[1,0,0,1],[3,1,1,1],[2,0,1,1],[2,0,0,1],[3,1,0,1],[3,0,0,1],[1,1,0,1],[1,0,0,1],[2,0,0,1],[3,0,0,1],[2,0,0,1],[1,1,0,1],[3,0,1,1],[2,1,1,1],[2,0,1,1],[2,0,0,1],[2,0,0,1],[1,1,1,1],[3,1,0,1],[1,0,1,1],[3,1,1,1],[2,0,0,1],[3,0,0,1],[3,0,0,1],[2,0,0,1],[0,1,0,1],[2,0,0,1],[2,0,1,1],[3,0,0,1],[2,0,0,1],[0,0,0,1],[1,1,1,1],[1,1,1,1],[0,1,1,1],[2,0,0,1],[1,1,0,1],[2,0,0,1],[2,0,0,1],[1,1,1,1],[0,0,0,1],[0,0,1,1],[0,0,0,1],[1,0,0,1],[1,0,0,1],[0,1,0,1],[3,0,0,1],[1,0,0,1],[2,1,1,1],[3,0,0,1],[2,0,0,1],[2,0,0,1],[1,0,1,1],[0,0,1,1],[0,0,0,1],[2,0,1,1],[1,0,0,1],[3,0,0,1],[0,1,0,1],[0,0,1,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[0,1,1,1],[3,1,0,1],[2,0,0,1],[1,0,0,1],[2,0,0,1],[0,1,0,1],[2,1,1,1],[1,0,1,1],[2,0,0,1],[2,0,0,1],[2,1,1,1],[0,0,0,1],[1,0,0,1],[0,1,1,1],[2,0,0,1],[3,0,0,1],[2,1,0,1],[1,1,1,1],[2,0,0,1],[3,0,0,1],[3,0,0,1],[3,1,1,1],[2,1,0,1],[2,0,0,1],[0,1,1,1],[3,0,0,1],[1,0,1,1],[1,0,0,1],[2,0,1,1],[2,0,0,1],[1,0,0,1],[3,0,0,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[3,0,0,1],[2,0,1,1],[3,0,0,1],[0,1,1,1],[3,0,0,1],[2,0,1,1],[1,0,0,1],[1,1,1,1],[2,1,1,1],[2,0,0,1],[2,1,1,1],[1,0,1,1],[2,0,0,1],[2,0,0,1],[2,0,0,1],[3,0,0,1],[2,1,1,1],[2,1,1,1],[3,0,0,1],[1,0,0,1],[1,0,1,1],[2,0,0,1],[3,0,0,1],[1,1,0,1],[3,1,0,1],[1,0,0,1],[1,1,1,1],[1,0,0,1],[3,0,0,1],[2,1,0,1],[1,1,1,1],[0,0,0,1],[2,0,0,1],[3,0,0,1],[2,1,1,1],[0,1,1,1],[0,0,0,1],[3,0,1,1],[0,0,1,1],[2,0,0,1],[3,0,0,1],[1,0,0,1],[0,0,0,1],[1,0,0,1],[0,1,1,1],[3,0,0,1],[1,0,0,1],[1,1,1,1],[1,0,0,1],[2,1,1,1],[3,1,1,1],[2,0,1,1],[1,0,1,1],[0,1,1,1],[2,0,0,1],[1,0,1,1],[2,0,0,1],[3,0,0,1],[2,1,1,1],[2,0,0,1],[0,1,1,1],[0,0,0,1],[3,0,0,1],[1,0,0,1],[3,0,1,1],[2,0,0,1],[2,0,0,1],[3,1,1,1],[1,0,1,1],[3,1,1,1],[1,0,0,1],[0,1,1,1],[3,1,1,1],[3,0,1,1],[2,1,1,1],[1,0,0,1],[1,1,1,1],[3,0,0,1],[0,0,0,1],[3,0,0,1],[0,0,0,1],[3,0,0,1],[3,0,0,1],[1,0,0,1],[3,0,0,1],[2,1,1,1],[2,1,1,1],[1,0,0,1],[2,0,0,1],[0,0,0,1],[1,0,0,1],[3,0,0,1],[1,1,1,1],[3,0,0,1],[3,0,0,1],[1,0,0,1],[2,0,0,1],[2,0,1,1],[2,0,0,1],[1,0,0,1],[2,0,0,1],[1,1,1,1],[2,1,1,1],[2,0,0,1],[1,0,0,1],[3,0,0,1],[3,1,1,1],[1,0,0,1],[3,0,0,1],[3,1,1,1],[2,0,0,1],[1,0,0,1],[3,0,0,1],[2,0,0,1],[3,1,1,1],[0,0,0,1],[2,1,1,1],[1,0,0,1],[3,1,1,1],[2,0,0,1],[1,0,0,1],[3,0,1,1],[3,0,0,1],[2,0,0,1],[2,1,1,1],[1,0,0,1],[2,0,0,1],[1,0,0,1],[0,0,0,1],[2,0,0,1],[0,0,0,1],[3,0,0,1],[3,0,0,1],[0,0,0,1],[1,1,1,1],[0,0,1,1],[3,0,0,1],[3,0,0,1],[1,0,0,1],[3,0,0,1],[2,0,0,1],[0,0,0,1],[1,1,1,1],[2,0,1,1],[3,1,1,1],[2,1,1,1],[1,0,0,1],[1,0,0,1],[2,1,0,1],[0,0,1,1],[2,0,0,1],[0,1,1,1],[1,0,0,1],[2,0,0,1],[2,1,1,1],[3,0,0,1],[2,1,1,1],[3,1,1,1],[1,0,0,1],[1,0,0,1],[3,0,0,1],[2,0,0,1],[1,0,0,1],[3,1,1,1],[0,0,0,1],[3,0,0,1],[1,0,0,1],[3,0,0,1],[1,1,1,1],[2,0,1,1],[3,0,0,1],[2,1,1,1],[0,0,0,1],[2,1,0,1],[1,1,1,1],[2,0,0,1],[3,1,1,1],[2,0,0,1],[3,0,0,1],[1,0,0,1],[3,1,1,1],[2,0,0,1],[2,0,0,1],[1,0,0,1],[3,0,0,1],[2,1,1,1],[2,0,0,1],[0,0,1,1],[2,0,0,1],[0,0,0,1],[2,0,0,1],[1,0,0,1],[2,1,1,1],[1,0,0,1],[2,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[0,0,0,1],[1,1,1,1],[1,1,0,1],[3,0,0,1],[2,1,1,1],[3,0,0,1],[2,0,0,1],[1,1,0,1],[3,1,1,1],[3,0,0,1],[0,1,1,1],[1,0,0,1],[1,0,0,1],[2,1,0,1],[0,1,1,1],[3,0,0,1],[3,0,0,1],[0,1,1,1],[3,0,0,1],[1,0,0,1],[3,1,1,1],[2,0,0,1],[0,1,0,1],[3,1,1,1],[1,1,1,1],[3,1,1,1],[1,1,1,1],[2,0,0,1],[3,1,0,1],[3,0,0,1],[0,0,0,1],[3,1,1,1],[1,0,1,1],[3,0,0,1],[3,0,1,1],[3,1,1,1],[0,1,1,1],[1,0,0,1],[3,0,0,1],[2,1,1,1],[3,0,0,1],[2,1,1,1],[0,1,1,1],[0,0,0,1],[2,1,1,1],[1,1,1,1],[0,0,0,1],[2,0,0,1],[0,0,0,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[2,0,0,1],[0,0,0,1],[1,0,0,1],[1,0,0,1],[0,1,1,1],[1,1,1,1],[0,1,1,1],[3,1,1,1],[3,0,0,1],[3,0,0,1],[2,0,1,1],[1,1,1,1],[2,1,1,1],[3,0,0,1],[0,1,1,1],[3,1,1,1],[2,0,0,1],[2,0,0,1],[3,1,1,1],[3,0,0,1],[2,0,0,1],[0,0,0,1],[0,0,0,1],[3,0,1,1],[2,1,1,1],[0,1,1,1],[1,1,1,1],[3,1,1,1],[3,0,0,1],[1,1,1,1],[0,0,0,1],[1,0,0,1],[2,1,1,1],[2,1,1,1],[0,1,1,1],[1,0,0,1],[2,1,1,1],[1,0,0,1],[3,0,0,1],[3,0,0,1],[3,0,0,1],[3,0,0,1],[2,0,0,1],[1,1,1,1],[0,0,0,1],[0,0,0,1],[3,0,0,1],[2,1,1,1],[3,1,1,1],[2,1,1,1],[2,0,0,1],[0,0,0,1],[3,0,0,1],[0,0,0,1],[3,1,1,1],[1,0,0,1],[1,0,0,1],[2,1,1,1],[2,1,1,1],[3,0,0,1],[1,1,1,1],[1,0,0,1],[2,0,0,1],[2,1,1,1],[0,0,0,1],[2,0,0,1],[1,1,1,1],[3,0,0,1],[2,1,1,1],[1,0,0,1],[2,0,0,1],[0,1,1,1],[0,0,0,1],[0,0,0,1],[1,1,0,1],[0,0,0,1],[3,0,0,1],[1,1,1,1],[2,1,0,1],[2,0,0,1],[1,0,0,1],[2,0,0,1],[1,1,1,1],[1,0,0,1],[3,0,0,1],[2,1,1,1],[1,1,1,1],[3,1,1,1],[3,1,1,1],[0,0,0,1],[0,1,1,1],[1,0,0,1],[2,0,0,1],[2,1,0,1],[1,1,1,1],[3,1,1,1],[2,1,1,1],[3,0,0,1],[2,0,0,1],[2,0,0,1],[2,0,0,1],[1,1,1,1],[3,1,1,1],[1,1,0,1],[3,0,1,1],[2,1,1,1],[1,0,0,1],[1,1,1,1],[2,0,0,1],[0,1,1,1],[3,0,1,1],[1,1,1,1],[1,0,0,1],[2,0,0,1],[1,1,1,1],[3,1,1,1],[0,1,1,1],[0,0,0,1],[2,1,1,1],[1,0,0,1],[0,1,1,1],[1,1,1,1],[3,0,0,1],[2,1,1,1],[1,1,1,1],[1,1,1,1],[3,0,0,1],[0,1,1,1],[1,1,1,1],[2,1,1,1],[1,1,1,1],[1,1,1,1],[3,0,0,1],[2,0,0,1],[0,0,0,1],[2,0,0,1],[0,0,0,1],[1,0,0,1],[2,0,0,1],[1,0,0,1],[0,1,1,1],[1,1,1,1],[2,1,1,1],[2,1,1,1],[1,0,0,1],[3,1,1,1],[2,0,0,1],[3,0,0,1],[3,0,0,1],[3,0,0,1],[3,0,0,1],[2,0,0,1],[3,0,0,1],[3,0,0,1],[1,0,0,1],[2,1,1,1],[1,0,0,1],[0,0,1,1],[1,1,0,1],[2,1,1,1],[0,0,0,1],[1,0,0,1],[2,1,1,1],[2,0,0,1],[1,0,0,1],[3,0,0,1],[2,1,1,1],[1,0,0,1],[3,1,1,1],[3,0,0,1],[1,1,1,1],[0,1,1,1],[3,1,1,1],[0,0,0,1],[3,0,0,1],[3,0,0,1],[1,1,1,1],[0,0,0,1],[1,1,1,1],[3,0,0,1],[0,1,1,1],[1,0,0,1],[3,0,0,1],[2,1,1,1],[2,0,0,1],[0,0,0,1],[1,1,1,1],[3,0,0,1],[3,0,0,1],[2,1,1,1],[2,1,1,1],[1,1,1,1],[0,0,0,1],[2,0,0,1],[3,0,0,1],[0,0,0,1],[1,0,0,1],[2,1,1,1],[1,1,1,1],[2,0,0,1],[3,0,0,1],[1,0,0,1],[3,0,0,1],[2,1,1,1],[1,0,0,1],[2,1,1,1],[1,0,0,1],[1,0,0,1],[2,1,1,1],[2,1,1,1],[1,1,1,1],[2,1,1,1],[0,1,1,1],[1,0,0,1],[1,1,1,1],[3,0,0,1],[3,0,0,1],[2,0,0,1],[1,0,0,1],[2,1,1,1],[2,1,1,1],[0,0,0,1],[0,0,0,1],[3,1,1,1],[1,0,0,1],[2,1,1,1],[2,0,0,1],[1,1,1,1],[3,0,0,1],[1,0,0,1],[1,1,1,1],[2,0,0,1],[1,1,1,1],[1,1,1,1],[3,0,0,1],[0,1,1,1],[3,1,1,1],[1,0,0,1],[3,1,1,1],[0,1,1,1],[3,0,0,1],[1,0,0,1],[1,0,0,1],[0,1,1,1],[0,0,0,1],[1,0,0,1],[0,0,0,1],[2,0,0,1],[1,1,1,1],[2,0,0,1],[3,0,0,1],[2,0,0,1],[3,0,0,1],[2,1,1,1],[2,1,1,1],[2,0,0,1],[2,0,0,1],[1,0,0,1],[1,1,1,1],[1,1,1,1],[2,0,0,1],[3,1,1,1],[1,0,0,1],[0,1,1,1],[1,1,1,1],[3,0,0,1],[2,0,0,1],[1,1,1,1],[1,0,0,1],[3,1,1,1],[2,0,0,1],[2,1,1,1],[1,0,0,1],[1,0,0,1],[1,1,1,1],[0,1,0,1],[0,0,0,1],[2,1,1,1],[1,1,1,1],[0,0,0,1],[1,0,0,1],[0,1,1,1],[0,0,0,1],[0,0,0,1],[1,0,0,1],[2,0,0,1],[3,1,1,1],[2,1,1,1],[3,1,1,1],[0,1,1,1],[2,0,0,1],[3,0,0,1],[2,0,0,1],[0,0,0,1],[3,1,1,1],[0,0,0,1],[1,0,0,1],[2,1,1,1],[0,1,1,1],[2,1,1,1],[0,1,1,1],[1,0,0,1],[2,0,0,1],[1,0,0,1],[1,1,1,1],[1,0,0,1],[3,1,1,1],[2,0,0,1],[3,1,1,1],[2,1,1,1],[0,1,1,1],[1,1,1,1],[3,0,0,1],[1,1,1,1],[1,0,0,1],[2,0,0,1],[2,1,1,1],[1,1,1,1],[0,1,1,1],[1,1,1,1],[2,1,1,1],[1,1,1,1],[2,1,1,1],[0,1,1,1],[0,0,0,1],[3,0,0,1],[3,0,0,1],[1,1,1,1],[1,0,0,1],[2,0,0,1],[2,1,1,1],[1,0,0,1],[0,1,1,1],[0,1,1,1],[2,1,1,1],[0,1,1,1],[2,0,0,1],[1,1,1,1],[1,0,0,1],[1,1,1,1],[3,0,0,1],[2,0,0,1],[2,0,0,1],[0,0,0,1],[3,1,1,1],[2,0,0,1],[2,1,1,1],[2,1,1,1],[3,0,0,1],[0,0,0,1],[3,0,0,1],[0,1,1,1],[3,0,0,1],[2,1,1,1],[1,1,1,1],[0,0,0,1],[3,1,1,1],[0,1,1,1],[2,0,0,1],[3,1,1,1],[1,0,0,1],[0,0,0,1],[3,1,1,1],[3,1,1,1],[2,0,0,1],[0,1,1,1],[2,1,1,1],[2,1,1,1],[3,1,1,1],[1,0,0,1],[3,0,0,1],[3,1,1,1],[3,1,1,1],[0,0,0,1],[1,1,1,1],[3,0,0,1],[3,1,1,1],[3,1,1,1],[0,0,0,1],[2,1,1,1],[1,1,1,1],[1,1,1,1],[0,1,1,1],[2,1,1,1],[2,1,1,1],[2,0,0,1],[1,1,1,1],[1,1,1,1],[3,1,1,1],[3,0,0,1],[1,0,0,1],[3,0,0,1],[3,0,0,1],[2,0,0,1],[2,0,0,1],[0,0,0,1],[0,0,0,1],[0,0,0,1],[1,0,0,1],[2,0,0,1],[2,0,0,1],[0,1,1,1],[2,1,1,1],[3,0,0,1],[3,0,0,1],[1,1,1,1],[0,1,1,1],[0,0,0,1],[2,0,0,1],[1,0,0,1],[1,1,1,1],[1,1,1,1],[3,1,1,1],[2,0,0,1],[2,0,0,1],[0,1,1,1],[2,0,0,1],[2,1,1,1],[0,0,0,1],[1,0,0,1],[3,0,0,1],[0,1,1,1],[3,0,0,1],[3,0,0,1],[2,0,0,1],[3,1,1,1],[0,1,1,1],[0,1,1,1],[0,1,1,1],[1,1,1,1],[3,1,1,1],[3,1,1,1],[1,0,0,1],[3,1,1,1],[2,0,0,1],[1,0,0,1],[2,0,0,1],[2,0,0,1],[0,1,1,1],[3,0,0,1],[3,0,0,1],[1,1,1,1],[0,1,1,1],[2,0,0,1],[0,1,1,1],[2,0,0,1],[3,0,0,1],[2,1,1,1],[3,0,0,1],[2,0,0,1],[0,1,1,1],[1,1,1,1],[1,1,1,1],[1,0,0,1],[3,1,1,1],[3,1,1,1],[2,1,1,1],[2,1,1,1],[2,1,1,1],[3,1,1,1],[3,1,1,1],[0,0,0,1],[0,0,0,1],[2,1,1,1],[0,0,0,1],[2,1,1,1],[0,0,0,1],[1,1,1,1],[3,1,1,1],[0,1,1,1],[1,0,0,1],[2,0,0,1],[2,1,1,1],[2,0,0,1],[1,0,0,1],[1,1,1,1],[3,0,0,1],[0,0,0,1],[0,1,1,1],[2,1,1,1],[1,0,0,1],[2,1,1,1],[0,1,1,1],[2,1,1,1],[2,1,1,1],[1,0,0,1],[2,0,0,1],[2,1,1,1],[0,0,0,1],[2,1,1,1],[1,1,1,1],[2,1,1,1],[0,1,1,1],[1,0,0,1],[3,1,1,1],[0,0,0,1],[1,1,1,1],[2,0,0,1],[3,1,1,1],[2,1,1,1],[3,1,1,1],[0,0,0,1],[3,1,1,1],[2,0,0,1],[1,1,1,1],[1,0,0,1],[3,0,0,1],[3,1,1,1],[1,0,0,1],[0,1,1,1],[2,1,1,1],[0,1,1,1],[0,0,0,1],[1,0,0,1],[2,0,0,1],[3,0,0,1],[1,0,0,1],[2,1,1,1],[1,0,0,1],[2,0,0,1],[1,1,1,1],[1,1,1,1],[0,0,0,1],[2,0,0,1],[1,1,1,1],[3,0,0,1],[1,0,0,1],[1,1,1,1],[0,1,1,1],[0,1,1,1],[2,1,1,1],[3,1,1,1],[2,1,1,1],[2,1,1,1],[2,0,0,1],[3,1,1,1],[1,0,0,1],[0,1,1,1],[2,1,1,1],[1,0,0,1],[2,1,1,1],[3,1,1,1],[2,0,0,1],[3,0,0,1],[2,0,0,1],[1,0,0,1],[3,0,0,1],[1,1,1,1],[3,0,0,1],[3,1,1,1],[0,0,0,1],[2,1,1,1],[1,1,1,1],[2,0,0,1],[2,1,1,1],[1,0,0,1],[3,0,0,1],[3,1,1,1],[2,0,0,1],[2,0,0,1],[3,1,1,1],[1,1,1,1],[0,1,1,1],[0,0,0,1],[0,1,1,1],[1,1,1,1],[1,1,1,1],[0,0,0,1],[0,1,1,1],[0,1,1,1],[1,0,0,1],[2,1,1,1],[2,0,0,1],[0,0,0,1],[2,1,1,1],[2,1,1,1],[0,0,0,1],[2,0,0,1],[1,0,0,1],[1,1,1,1],[3,0,0,1],[3,0,0,1],[0,1,1,1],[1,1,1,1],[0,1,1,1],[3,1,1,1],[2,1,1,1],[2,1,1,1],[3,1,1,1],[2,1,1,1],[3,1,1,1],[0,1,1,1],[2,0,0,1],[1,1,1,1],[0,0,0,1],[3,1,1,1],[1,0,0,1],[1,1,1,1],[1,1,1,1],[0,0,0,1],[2,1,1,1],[3,0,0,1],[0,1,1,1],[3,0,0,1],[1,1,1,0],[2,1,1,0],[2,0,0,0],[1,1,1,0],[0,0,0,0],[2,0,0,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[0,1,1,0],[3,0,0,0],[2,0,0,0],[3,1,1,0],[2,0,0,0],[2,1,1,0],[1,0,0,0],[2,0,0,0],[3,1,1,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[0,0,0,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[3,0,0,0],[2,0,0,0],[3,1,1,0],[0,1,1,0],[1,0,0,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,0,0,0],[1,0,0,0],[0,0,0,0],[3,0,0,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[0,0,0,0],[2,0,0,0],[3,1,1,0],[0,0,0,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[3,1,1,0],[1,0,0,0],[2,1,1,0],[0,1,1,0],[0,0,0,0],[1,1,1,0],[2,0,0,0],[1,1,1,0],[0,0,0,0],[3,1,1,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[3,0,0,0],[0,1,1,0],[3,0,0,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[2,0,0,0],[3,0,0,0],[3,1,1,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[2,1,1,0],[0,0,0,0],[1,0,0,0],[1,0,0,0],[1,1,1,0],[3,0,0,0],[2,0,0,0],[3,0,0,0],[1,1,1,0],[0,1,1,0],[1,0,0,0],[1,0,0,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,0,0,0],[3,0,0,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[0,0,0,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[1,0,0,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,0,0,0],[3,0,0,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,0,0,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,0,0,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,0,0,0],[0,1,1,0],[1,0,0,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[1,0,0,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[3,1,1,0],[3,0,0,0],[1,0,0,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,0,0,0],[1,0,0,0],[3,0,0,0],[1,0,0,0],[0,1,1,0],[3,1,1,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,0,0,0],[0,0,0,0],[1,0,0,0],[2,1,1,0],[3,1,1,0],[1,0,0,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[3,0,0,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,0,0,0],[1,0,0,0],[1,0,0,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[1,0,0,0],[0,1,1,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[3,0,0,0],[2,1,1,0],[3,1,1,0],[3,0,0,0],[1,1,1,0],[0,1,1,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,0,0,0],[0,1,1,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,0,0,0],[3,1,1,0],[3,0,0,0],[1,0,0,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,0,0,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[0,0,0,0],[3,1,1,0],[3,1,1,0],[3,0,0,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[0,0,0,0],[1,0,0,0],[2,1,1,0],[3,0,0,0],[0,1,1,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,0,0,0],[0,1,1,0],[0,1,1,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[1,0,0,0],[0,1,1,0],[0,0,0,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[2,0,0,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,0,0,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,0,0,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[3,0,0,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[1,0,0,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,0,0,0],[1,0,0,0],[3,1,1,0],[1,0,0,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,0,0,0],[2,1,1,0],[1,0,0,0],[1,0,0,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[2,0,0,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,0,0,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,0,0,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,0,0,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,0,0,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,0,0,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,0,0,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,0,0,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,0,0,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,0,0,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,0,0,0],[1,0,0,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,0,0,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0]],"info":"Fresh test \u00b7 2,448 messages. The specialist has a 25% vote. Its cutoff is the largest lead overturned on the first test."},"prior":{"points":[[3,1,1,1],[2,0,0,1],[0,1,0,1],[1,0,1,1],[2,1,1,1],[0,1,0,1],[2,0,1,1],[3,0,0,1],[3,0,0,1],[2,0,0,1],[2,0,0,1],[2,0,0,1],[1,0,1,1],[0,0,0,1],[0,1,1,1],[1,1,0,1],[2,1,1,1],[2,0,0,1],[3,0,1,1],[2,0,1,1],[3,0,0,1],[1,0,0,1],[3,0,0,1],[2,0,1,1],[1,0,0,1],[2,0,0,1],[3,0,0,1],[0,0,1,1],[2,0,0,1],[2,0,0,1],[1,0,0,1],[1,1,1,1],[2,0,0,1],[2,1,1,1],[1,0,1,1],[0,0,0,1],[1,0,0,1],[2,0,0,1],[3,0,0,1],[1,0,0,1],[2,0,0,1],[3,0,0,1],[3,0,0,1],[1,0,1,1],[2,0,0,1],[0,0,0,1],[2,0,1,1],[1,0,0,1],[1,0,0,1],[3,0,0,1],[3,1,0,1],[1,0,0,1],[1,0,0,1],[0,0,1,1],[3,1,1,1],[2,1,1,1],[1,0,0,1],[1,0,0,1],[3,1,1,1],[2,0,0,1],[2,0,0,1],[1,0,0,1],[3,1,0,1],[3,0,0,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[2,0,1,1],[1,0,0,1],[1,1,0,1],[1,0,1,1],[1,1,0,1],[2,0,1,1],[1,0,0,1],[3,1,0,1],[1,1,0,1],[3,0,0,1],[1,0,0,1],[3,1,0,1],[0,1,1,1],[3,1,0,1],[0,0,0,1],[1,0,1,1],[1,0,1,1],[1,1,0,1],[2,0,1,1],[0,0,0,1],[3,0,0,1],[3,0,0,1],[2,0,0,1],[2,0,0,1],[1,0,0,1],[3,0,0,1],[1,0,0,1],[1,0,0,1],[3,1,1,1],[1,0,0,1],[2,0,0,1],[3,1,1,1],[3,0,0,1],[2,0,1,1],[1,1,0,1],[3,0,0,1],[3,0,0,1],[1,0,0,1],[2,0,0,1],[0,0,0,1],[1,0,0,1],[2,0,0,1],[2,0,0,1],[1,0,0,1],[2,0,0,1],[2,1,0,1],[1,0,1,1],[3,0,1,1],[1,0,0,1],[3,1,1,1],[3,1,1,1],[1,1,1,1],[3,0,0,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[0,0,0,1],[0,0,1,1],[1,1,0,1],[2,0,0,1],[2,0,0,1],[3,0,0,1],[2,0,0,1],[3,0,1,1],[1,0,1,1],[2,1,0,1],[3,0,1,1],[1,1,1,1],[3,0,0,1],[2,0,0,1],[1,0,0,1],[1,0,1,1],[2,0,0,1],[2,1,1,1],[3,0,1,1],[0,0,0,1],[2,1,1,1],[2,1,1,1],[3,1,1,1],[3,1,0,1],[2,0,0,1],[0,1,1,1],[0,1,0,1],[3,0,0,1],[1,1,1,1],[3,1,0,1],[2,1,1,1],[0,1,1,1],[2,0,0,1],[2,0,0,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[3,1,1,1],[1,0,0,1],[0,0,0,1],[3,0,0,1],[1,0,0,1],[1,0,0,1],[2,1,1,1],[2,0,0,1],[3,0,0,1],[1,0,0,1],[1,0,0,1],[3,0,1,1],[2,0,0,1],[1,0,0,1],[2,0,0,1],[0,0,0,1],[3,0,0,1],[0,0,1,1],[2,1,0,1],[2,1,0,1],[2,0,0,1],[1,0,0,1],[3,1,1,1],[0,0,0,1],[2,0,0,1],[3,1,1,1],[1,0,0,1],[2,0,0,1],[0,0,0,1],[2,0,0,1],[1,0,0,1],[2,0,0,1],[1,1,1,1],[3,0,0,1],[3,0,1,1],[0,0,0,1],[3,1,1,1],[3,1,1,1],[0,0,0,1],[3,0,1,1],[2,0,0,1],[3,0,0,1],[0,1,1,1],[0,1,1,1],[0,0,1,1],[0,0,0,1],[1,0,0,1],[1,0,0,1],[3,0,0,1],[1,0,1,1],[1,0,0,1],[2,0,0,1],[3,0,0,1],[0,0,0,1],[2,0,0,1],[2,1,1,1],[1,0,0,1],[3,0,0,1],[2,0,0,1],[0,0,1,1],[2,0,0,1],[2,0,0,1],[0,0,0,1],[1,0,0,1],[1,1,1,1],[2,0,0,1],[2,0,0,1],[3,0,0,1],[2,1,1,1],[3,0,0,1],[1,0,0,1],[3,1,1,1],[1,0,0,1],[2,0,0,1],[2,0,1,1],[2,1,1,1],[2,1,1,1],[2,0,1,1],[1,0,0,1],[0,0,0,1],[0,0,0,1],[3,0,0,1],[1,0,1,1],[0,0,0,1],[2,0,0,1],[2,0,0,1],[2,0,0,1],[1,0,0,1],[2,1,1,1],[3,0,0,1],[0,0,0,1],[1,1,1,1],[3,1,1,1],[0,0,0,1],[1,0,0,1],[1,0,0,1],[3,0,0,1],[2,0,0,1],[3,1,1,1],[2,0,0,1],[0,0,1,1],[2,0,0,1],[3,0,0,1],[0,1,1,1],[3,0,0,1],[1,0,0,1],[1,0,0,1],[3,0,0,1],[3,0,0,1],[2,0,0,1],[2,0,0,1],[0,0,1,1],[2,0,0,1],[3,0,1,1],[2,1,0,1],[3,1,0,1],[1,0,0,1],[2,0,0,1],[2,0,0,1],[0,0,0,1],[0,1,1,1],[2,0,0,1],[2,0,1,1],[2,0,0,1],[0,0,0,1],[1,0,0,1],[2,0,0,1],[2,0,0,1],[2,0,0,1],[1,0,0,1],[2,1,1,1],[2,0,0,1],[3,1,1,1],[1,0,0,1],[3,0,0,1],[3,0,0,1],[3,1,0,1],[2,0,0,1],[3,0,1,1],[2,0,0,1],[1,1,1,1],[1,0,0,1],[1,0,0,1],[2,0,0,1],[1,0,0,1],[0,1,1,1],[2,1,0,1],[1,0,1,1],[1,0,1,1],[2,0,0,1],[1,0,0,1],[1,0,0,1],[0,1,1,1],[2,0,1,1],[3,0,0,1],[2,0,0,1],[1,1,1,1],[0,1,1,1],[1,0,1,1],[1,1,1,1],[2,1,0,1],[1,0,0,1],[0,1,1,1],[1,0,0,1],[3,1,0,1],[2,0,0,1],[1,0,0,1],[0,0,0,1],[1,0,1,1],[2,0,0,1],[1,0,0,1],[2,0,0,1],[0,1,1,1],[3,0,0,1],[1,0,1,1],[0,0,0,1],[3,0,0,1],[1,0,0,1],[2,1,1,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[2,0,0,1],[2,0,0,1],[2,0,0,1],[1,0,0,1],[3,1,1,1],[1,0,0,1],[1,0,0,1],[2,1,0,1],[2,0,0,1],[2,0,0,1],[0,1,1,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[3,0,0,1],[3,0,0,1],[2,0,0,1],[2,0,0,1],[2,0,0,1],[3,0,0,1],[3,0,0,1],[3,0,0,1],[0,1,1,1],[1,0,0,1],[2,0,1,1],[2,1,1,1],[1,1,0,1],[0,0,0,1],[2,1,0,1],[3,0,0,1],[1,0,0,1],[1,0,1,1],[2,0,1,1],[2,0,0,1],[0,1,1,1],[3,0,0,1],[1,0,0,1],[2,1,1,1],[0,0,0,1],[0,0,1,1],[2,0,0,1],[1,1,1,1],[0,1,1,1],[3,1,1,1],[3,1,1,1],[0,0,0,1],[1,0,0,1],[3,0,1,1],[3,0,0,1],[0,1,1,1],[0,1,1,1],[0,1,1,1],[3,0,0,1],[2,1,1,1],[1,0,0,1],[0,0,0,1],[0,0,0,1],[1,0,0,1],[1,1,1,1],[0,0,0,1],[3,1,1,1],[1,0,1,1],[0,0,0,1],[3,0,0,1],[2,0,0,1],[2,0,0,1],[2,0,0,1],[2,1,0,1],[1,1,1,1],[3,0,0,1],[3,0,0,1],[1,0,0,1],[2,0,0,1],[2,0,0,1],[3,0,0,1],[2,0,0,1],[2,0,0,1],[2,0,0,1],[3,0,0,1],[3,0,0,1],[1,1,1,1],[3,1,1,1],[0,0,0,1],[3,1,1,1],[2,0,0,1],[2,0,0,1],[2,1,1,1],[2,1,1,1],[1,0,0,1],[1,0,0,1],[2,1,1,1],[0,0,0,1],[0,1,1,1],[3,0,0,1],[3,0,1,1],[1,1,1,1],[0,0,0,1],[2,0,0,1],[3,1,1,1],[2,0,0,1],[2,0,0,1],[2,0,0,1],[0,1,1,1],[1,0,0,1],[0,0,0,1],[1,0,0,1],[1,0,0,1],[2,1,0,1],[1,0,0,1],[3,1,1,1],[2,0,0,1],[1,0,0,1],[1,0,1,1],[3,1,1,1],[3,0,0,1],[0,0,0,1],[1,0,0,1],[3,0,0,1],[3,0,0,1],[2,1,1,1],[3,0,0,1],[2,0,0,1],[3,1,1,1],[2,0,0,1],[0,0,0,1],[1,0,0,1],[3,1,1,1],[1,0,0,1],[0,0,0,1],[3,0,0,1],[1,0,0,1],[2,0,0,1],[2,0,0,1],[1,1,1,1],[0,0,0,1],[1,1,1,1],[1,0,0,1],[0,0,0,1],[2,1,1,1],[2,1,1,1],[2,0,0,1],[3,0,0,1],[3,0,1,1],[2,0,0,1],[3,0,0,1],[1,0,0,1],[0,0,0,1],[3,0,0,1],[0,0,0,1],[2,0,0,1],[0,1,1,1],[0,1,1,1],[2,0,0,1],[0,1,1,1],[1,0,1,1],[3,1,1,1],[2,0,0,1],[1,1,1,1],[3,1,1,1],[3,0,0,1],[3,0,0,1],[2,0,0,1],[3,1,0,1],[2,0,0,1],[0,0,0,1],[2,0,0,1],[2,1,1,1],[0,1,1,1],[3,0,0,1],[3,0,1,1],[0,0,0,1],[1,1,0,1],[3,1,1,1],[1,1,1,1],[0,1,1,1],[2,1,1,1],[0,0,0,1],[3,0,0,1],[0,0,0,1],[3,0,0,1],[1,0,0,1],[0,1,1,1],[1,0,0,1],[1,0,0,1],[3,0,0,1],[1,0,0,1],[2,0,0,1],[3,0,0,1],[0,0,0,1],[3,1,1,1],[0,0,0,1],[1,0,0,1],[2,0,0,1],[2,0,0,1],[0,0,0,1],[0,0,0,1],[3,0,0,1],[0,1,1,1],[3,0,0,1],[0,0,0,1],[2,1,1,1],[2,0,0,1],[1,0,0,1],[0,0,0,1],[2,0,1,1],[3,0,0,1],[3,0,0,1],[2,1,1,1],[3,0,0,1],[0,1,1,1],[0,0,0,1],[1,0,0,1],[1,1,1,1],[1,0,0,1],[3,0,0,1],[2,0,0,1],[2,0,0,1],[0,0,0,1],[2,0,1,1],[2,1,1,1],[1,0,0,1],[3,0,1,1],[3,0,0,1],[0,1,1,1],[2,0,0,1],[3,0,0,1],[3,1,1,1],[1,1,1,1],[1,0,0,1],[0,1,1,1],[1,0,0,1],[3,0,0,1],[3,0,1,1],[3,1,1,1],[3,0,0,1],[2,0,0,1],[3,1,1,1],[3,1,1,1],[2,0,0,1],[0,1,1,1],[2,0,0,1],[1,0,0,1],[0,0,0,1],[3,0,0,1],[1,0,0,1],[0,0,1,1],[2,0,0,1],[1,0,1,1],[2,0,0,1],[0,0,0,1],[0,1,0,1],[2,0,0,1],[0,0,0,1],[2,0,0,1],[2,0,0,1],[3,0,0,1],[2,0,0,1],[2,1,1,1],[1,0,0,1],[1,0,0,1],[2,0,0,1],[1,0,0,1],[0,1,1,1],[3,1,1,1],[0,0,0,1],[3,0,0,1],[1,0,0,1],[2,0,0,1],[2,0,0,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[0,1,1,1],[2,0,0,1],[0,1,1,1],[3,0,0,1],[1,0,0,1],[1,1,1,1],[3,0,0,1],[0,1,1,1],[0,1,1,1],[1,0,0,1],[2,1,1,1],[3,1,1,1],[1,0,0,1],[1,0,0,1],[1,0,0,1],[0,0,0,1],[1,0,0,1],[1,0,0,1],[3,0,0,1],[2,1,1,1],[3,1,1,1],[3,1,1,1],[3,0,0,1],[1,0,0,1],[2,1,1,1],[1,1,1,1],[3,1,1,1],[2,0,0,1],[3,0,0,1],[3,0,0,1],[2,0,0,1],[2,0,0,1],[1,0,0,1],[1,0,0,1],[0,1,1,1],[3,0,0,1],[3,0,0,1],[3,1,1,1],[1,0,0,1],[0,1,1,1],[1,0,0,1],[0,1,1,1],[1,0,0,1],[0,1,1,1],[0,0,0,1],[2,1,0,1],[3,1,1,1],[1,1,1,1],[2,1,1,1],[0,1,1,1],[2,1,1,1],[1,0,0,1],[3,0,0,1],[2,0,0,1],[2,1,1,1],[2,1,1,1],[1,0,0,1],[3,0,0,1],[3,1,1,1],[0,0,1,1],[3,1,1,1],[1,0,0,1],[2,1,1,1],[0,0,0,1],[1,0,0,1],[2,1,1,1],[2,0,0,1],[2,0,0,1],[3,0,1,1],[0,1,1,1],[1,0,0,1],[3,0,0,1],[1,0,1,1],[2,1,1,1],[0,0,0,1],[2,1,1,1],[2,0,0,1],[3,1,1,1],[2,0,0,1],[2,0,0,1],[0,0,0,1],[3,0,0,0],[2,0,0,0],[0,0,0,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,0,0,0],[2,0,0,0],[3,1,1,0],[3,0,0,0],[3,0,0,0],[1,0,0,0],[3,0,0,0],[3,0,0,0],[0,1,1,0],[3,0,0,0],[2,1,1,0],[2,0,0,0],[0,0,0,0],[1,1,1,0],[2,0,0,0],[0,0,0,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[0,1,1,0],[3,1,0,0],[0,0,0,0],[3,0,0,0],[0,0,0,0],[3,1,1,0],[0,1,1,0],[2,0,0,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,0,0,0],[1,0,0,0],[3,1,1,0],[1,0,1,0],[2,0,1,0],[1,0,0,0],[0,0,0,0],[3,1,1,0],[2,0,0,0],[2,0,0,0],[2,0,0,0],[2,0,0,0],[2,0,0,0],[1,0,0,0],[2,1,0,0],[1,0,0,0],[2,0,0,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[2,0,0,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[3,0,0,0],[2,0,0,0],[1,0,0,0],[0,1,1,0],[1,0,0,0],[3,0,0,0],[3,0,0,0],[1,0,0,0],[3,1,1,0],[2,1,1,0],[3,0,1,0],[3,1,0,0],[0,0,0,0],[1,0,0,0],[0,0,0,0],[2,0,0,0],[2,1,1,0],[2,0,0,0],[0,0,0,0],[1,0,0,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,0,0,0],[2,0,0,0],[3,1,1,0],[1,0,0,0],[0,1,1,0],[1,0,0,0],[2,0,0,0],[1,1,1,0],[2,1,0,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[2,0,0,0],[2,1,1,0],[1,0,0,0],[2,0,0,0],[2,0,0,0],[1,0,0,0],[3,0,0,0],[0,0,0,0],[3,0,0,0],[2,0,0,0],[3,0,0,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[2,0,0,0],[1,1,1,0],[2,0,0,0],[2,1,1,0],[3,1,1,0],[0,0,0,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[1,0,1,0],[3,0,0,0],[2,0,0,0],[3,1,1,0],[3,0,0,0],[2,0,0,0],[0,1,1,0],[0,1,1,0],[1,0,0,0],[3,0,0,0],[1,0,0,0],[2,0,0,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[0,0,0,0],[2,0,0,0],[3,0,0,0],[1,0,0,0],[1,0,0,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[3,0,0,0],[3,0,0,0],[1,0,0,0],[1,1,1,0],[1,0,0,0],[3,0,0,0],[1,1,1,0],[3,0,0,0],[1,0,0,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[3,0,0,0],[1,0,0,0],[2,0,0,0],[0,1,1,0],[3,0,0,0],[1,0,0,0],[3,0,0,0],[2,0,0,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[1,1,1,0],[1,0,0,0],[3,0,0,0],[1,0,1,0],[0,0,0,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[2,0,0,0],[0,1,1,0],[0,0,0,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[1,0,0,0],[1,0,0,0],[0,0,0,0],[3,1,1,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[0,0,0,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[0,0,0,0],[3,0,0,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[0,0,0,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[3,0,0,0],[1,0,0,0],[3,0,0,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[3,1,1,0],[3,0,0,0],[3,0,0,0],[2,1,1,0],[0,0,0,0],[0,0,0,0],[2,1,1,0],[3,0,0,0],[3,0,0,0],[1,0,0,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[0,1,0,0],[3,1,1,0],[2,1,1,0],[0,0,0,0],[1,0,1,0],[1,0,0,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[3,1,1,0],[1,0,0,0],[2,0,0,0],[0,0,0,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[3,0,1,0],[3,0,0,0],[2,0,0,0],[3,1,1,0],[2,1,1,0],[2,0,0,0],[2,0,0,0],[2,0,1,0],[3,0,0,0],[2,0,0,0],[3,0,0,0],[3,1,1,0],[3,0,0,0],[2,0,0,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[1,0,0,0],[3,1,1,0],[2,0,0,0],[3,0,0,0],[1,1,1,0],[2,0,0,0],[2,0,0,0],[3,0,0,0],[3,0,0,0],[2,0,0,0],[1,1,1,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[0,0,0,0],[3,1,1,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[2,0,0,0],[0,0,0,0],[1,0,0,0],[2,0,0,0],[0,1,1,0],[1,0,0,0],[2,0,0,0],[2,0,0,0],[3,0,0,0],[0,0,0,0],[1,1,1,0],[1,0,0,0],[2,0,0,0],[2,0,0,0],[0,1,1,0],[0,0,0,0],[2,0,0,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[3,0,0,0],[1,0,0,0],[1,1,1,0],[0,0,0,0],[0,0,0,0],[2,0,0,0],[0,0,0,0],[1,0,0,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[3,0,0,0],[1,0,0,0],[3,0,0,0],[2,0,0,0],[1,0,0,0],[2,0,1,0],[1,0,0,0],[0,0,0,0],[2,0,0,0],[0,1,1,0],[1,0,0,0],[0,1,1,0],[3,0,0,0],[3,0,0,0],[2,0,0,0],[2,0,0,0],[2,0,0,0],[0,0,0,0],[2,0,0,0],[0,0,0,0],[1,0,0,0],[1,0,0,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[1,0,0,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[0,0,0,0],[3,0,0,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[1,0,0,0],[1,0,0,0],[3,0,0,0],[3,0,0,0],[0,0,0,0],[2,0,0,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[0,1,1,0],[2,0,0,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[0,0,0,0],[1,0,0,0],[3,1,1,0],[2,1,1,0],[2,0,0,0],[3,0,0,0],[1,1,1,0],[1,0,0,0],[0,0,0,0],[1,0,0,0],[1,1,1,0],[1,0,0,0],[3,0,0,0],[3,1,1,0],[3,0,0,0],[3,0,0,0],[2,0,0,0],[3,1,1,0],[1,0,0,0],[1,0,0,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[1,0,0,0],[1,1,1,0],[2,0,0,0],[3,0,0,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[1,1,1,0],[3,1,1,0],[2,0,0,0],[3,1,1,0],[3,0,0,0],[1,1,1,0],[2,0,0,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[0,0,0,0],[0,0,0,0],[2,0,0,0],[3,0,0,0],[3,1,1,0],[2,1,1,0],[2,0,0,0],[2,0,0,0],[1,0,0,0],[3,0,0,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[2,0,0,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[2,0,0,0],[1,1,1,0],[1,0,0,0],[1,0,0,0],[3,0,0,0],[1,0,0,0],[2,0,0,0],[3,1,1,0],[1,0,0,0],[0,0,0,0],[3,1,1,0],[2,0,0,0],[2,0,0,0],[0,0,0,0],[3,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[3,0,0,0],[1,0,0,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[1,1,0,0],[3,1,1,0],[3,0,0,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[1,1,0,0],[2,0,0,0],[2,0,0,0],[2,0,0,0],[2,0,0,0],[0,0,0,0],[3,0,0,0],[0,0,0,0],[0,0,0,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[3,0,0,0],[3,1,1,0],[3,0,0,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[3,0,0,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[1,1,1,0],[1,0,0,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[0,0,0,0],[3,1,1,0],[0,0,0,0],[3,0,0,0],[1,0,0,0],[3,0,0,0],[2,1,1,0],[0,0,0,0],[2,0,0,0],[0,1,1,0],[2,0,0,0],[2,0,0,0],[2,0,0,0],[2,0,0,0],[1,0,0,0],[1,0,0,0],[0,0,0,0],[2,0,0,0],[3,0,0,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[2,0,0,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[3,0,0,0],[2,0,0,0],[3,0,0,0],[3,1,1,0],[1,0,0,0],[3,1,1,0],[3,0,0,0],[3,0,0,0],[2,0,0,0],[1,0,0,0],[2,1,1,0],[0,0,0,0],[1,1,0,0],[3,0,0,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[1,0,0,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[2,0,0,0],[0,1,1,0],[2,0,0,0],[1,0,0,0],[3,0,0,0],[3,0,0,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[3,0,0,0],[3,0,0,0],[2,0,0,0],[2,0,0,0],[1,0,0,0],[1,0,0,0],[3,0,0,0],[1,0,0,0],[0,0,0,0],[0,1,1,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,0,0,0],[2,1,1,0],[3,0,0,0],[2,0,0,0],[1,1,1,0],[1,0,0,0],[1,0,0,0],[3,0,0,0],[1,0,0,0],[3,1,1,0],[2,0,0,0],[2,0,0,0],[2,0,0,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[1,0,0,0],[0,0,0,0],[3,0,0,0],[2,1,1,0],[2,0,0,0],[1,0,0,0],[1,1,1,0],[2,0,0,0],[2,0,0,0],[2,1,1,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[3,0,0,0],[0,1,1,0],[0,0,0,0],[1,1,1,0],[0,0,0,0],[2,0,0,0],[2,0,0,0],[3,0,0,0],[0,0,0,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[2,0,0,0],[3,1,1,0],[3,0,0,0],[2,0,0,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[2,0,0,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[0,0,0,0],[1,1,1,0],[0,1,1,0],[0,0,0,0],[2,0,0,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[1,0,0,0],[1,0,0,0],[1,0,0,0],[3,0,0,0],[2,0,0,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[1,0,0,0],[3,1,1,0],[2,0,0,0],[0,1,1,0],[1,0,0,0],[1,0,0,0],[1,0,0,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,0,0,0],[0,0,0,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[2,0,0,0],[3,1,1,0],[2,0,0,0],[1,0,0,0],[2,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[1,0,0,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[0,0,0,0],[3,0,0,0],[2,0,0,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[2,0,0,0],[3,1,1,0],[0,0,0,0],[3,1,1,0],[1,1,1,0],[0,0,0,0],[2,0,0,0],[2,0,0,0],[0,0,0,0],[3,0,0,0],[2,0,0,0],[1,0,0,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[0,0,0,0],[1,0,0,0],[2,0,0,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[3,0,0,0],[0,0,0,0],[3,0,0,0],[3,0,0,0],[3,0,0,0],[0,1,1,0],[0,0,0,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[0,0,0,0],[0,0,0,0],[1,1,1,0],[1,0,0,0],[1,0,0,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[1,0,0,0],[0,0,0,0],[3,0,0,0],[2,0,0,0],[0,1,1,0],[2,0,0,0],[1,1,1,0],[3,0,0,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,0,0,0],[0,1,1,0],[3,0,0,0],[0,0,0,0],[3,1,1,0],[2,0,0,0],[1,0,0,0],[3,0,0,0],[3,0,0,0],[2,1,1,0],[2,0,0,0],[2,0,0,0],[1,0,0,0],[3,1,1,0],[3,0,0,0],[1,0,0,0],[0,1,1,0],[3,1,1,0],[3,0,0,0],[3,0,0,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,0,0,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[3,0,0,0],[3,0,0,0],[0,0,0,0],[2,1,1,0],[2,1,1,0],[0,0,0,0],[0,0,0,0],[1,0,0,0],[1,1,1,0],[3,0,0,0],[2,1,1,0],[1,1,1,0],[3,0,0,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[0,0,0,0],[1,0,0,0],[2,1,1,0],[3,1,1,0],[1,0,0,0],[3,0,0,0],[2,1,1,0],[3,1,1,0],[3,0,0,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[3,1,1,0],[3,0,0,0],[2,0,0,0],[2,0,0,0],[1,0,0,0],[1,0,0,0],[3,1,1,0],[0,0,0,0],[2,0,0,0],[2,0,0,0],[0,0,0,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[2,0,0,0],[0,1,1,0],[3,0,0,0],[2,0,0,0],[3,1,1,0],[3,0,0,0],[2,0,0,0],[3,0,0,0],[0,0,0,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[3,0,0,0],[0,1,1,0],[1,1,1,0],[3,0,0,0],[2,0,0,0],[2,0,0,0],[0,0,0,0],[3,0,0,0],[2,1,1,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[2,0,0,0],[3,0,0,0],[1,0,0,0],[2,0,0,0],[2,0,0,0],[1,0,0,0],[3,0,0,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,0,0,0],[2,0,0,0],[3,0,0,0],[1,0,0,0],[1,0,0,0],[1,0,0,0],[2,0,0,0],[2,0,0,0],[1,1,1,0],[1,0,0,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[0,0,0,0],[0,1,1,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[3,1,1,0],[1,0,0,0],[1,0,0,0],[3,0,0,0],[1,0,0,0],[2,0,0,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[0,1,1,0],[0,0,0,0],[1,1,1,0],[1,1,1,0],[1,0,0,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[3,0,0,0],[3,0,0,0],[1,1,1,0],[2,0,0,0],[2,0,0,0],[2,0,0,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[0,0,0,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[3,0,0,0],[2,0,0,0],[3,0,0,0],[2,0,0,0],[1,0,0,0],[0,0,0,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,0,0,0],[3,0,0,0],[2,0,0,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,0,0,0],[3,0,0,0],[0,0,0,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[3,0,0,0],[2,1,1,0],[1,0,0,0],[2,0,0,0],[1,0,0,0],[2,0,0,0],[0,0,0,0],[0,1,1,0],[3,0,0,0],[0,0,0,0],[0,0,0,0],[1,1,1,0],[0,0,0,0],[2,0,0,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[1,0,0,0],[1,0,0,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[1,1,1,0],[0,1,1,0],[1,0,0,0],[1,0,0,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[2,0,0,0],[2,0,0,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[3,0,0,0],[3,1,1,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[0,0,0,0],[1,0,0,0],[2,1,1,0],[0,0,0,0],[1,0,0,0],[1,0,0,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[0,1,1,0],[2,0,0,0],[0,0,0,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[2,0,0,0],[2,0,0,0],[2,1,1,0],[3,0,0,0],[3,1,1,0],[2,0,0,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,0,0,0],[0,0,0,0],[2,1,1,0],[3,1,1,0],[1,0,0,0],[2,0,0,0],[3,0,0,0],[1,1,1,0],[3,0,0,0],[2,1,1,0],[3,0,0,0],[0,0,0,0],[0,0,0,0],[2,0,0,0],[1,0,0,0],[3,0,0,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[0,0,0,0],[2,0,0,0],[2,0,0,0],[2,0,0,0],[2,1,1,0],[0,0,0,0],[1,1,1,0],[0,0,0,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[3,0,0,0],[3,0,0,0],[1,1,1,0],[2,0,0,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[2,0,0,0],[0,0,0,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,0,0,0],[2,0,0,0],[3,0,0,0],[2,0,0,0],[3,1,1,0],[2,1,1,0],[0,0,0,0],[0,1,1,0],[2,0,0,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[3,0,0,0],[0,1,1,0],[2,0,0,0],[1,0,0,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[3,1,1,0],[2,0,0,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,0,0,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,0,0,0],[2,0,0,0],[1,1,1,0],[3,0,0,0],[0,0,0,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[3,1,1,0],[0,0,0,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,0,0,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[3,1,1,0],[2,0,0,0],[1,0,0,0],[2,0,0,0],[3,1,1,0],[2,0,0,0],[1,1,1,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[3,0,0,0],[3,0,0,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,0,0,0],[3,0,0,0],[0,1,1,0],[1,0,0,0],[1,1,1,0],[1,0,0,0],[1,1,1,0],[0,0,0,0],[1,0,0,0],[2,1,1,0],[0,0,0,0],[0,1,1,0],[3,0,0,0],[2,0,0,0],[0,0,0,0],[2,1,1,0],[1,0,0,0],[1,0,0,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[1,1,1,0],[0,0,0,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[0,1,1,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[3,0,0,0],[1,0,0,0],[3,1,1,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[1,1,1,0],[3,0,0,0],[3,0,0,0],[2,1,1,0],[1,0,0,0],[3,0,0,0],[3,1,1,0],[2,1,1,0],[3,0,0,0],[0,1,1,0],[2,0,0,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,0,0,0],[0,0,0,0],[2,0,0,0],[0,1,1,0],[0,0,0,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,0,0,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[1,0,0,0],[3,0,0,0],[1,0,0,0],[2,0,0,0],[2,0,0,0],[3,0,0,0],[1,0,0,0],[1,0,0,0],[0,1,1,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[0,1,1,0],[3,0,0,0],[1,1,1,0],[2,0,0,0],[3,0,0,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,0,0,0],[0,1,1,0],[2,0,0,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,0,0,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[1,1,1,0],[3,1,1,0],[0,0,0,0],[1,1,1,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[1,1,1,0],[2,0,0,0],[1,0,0,0],[2,0,0,0],[1,0,0,0],[2,0,0,0],[2,0,0,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,0,0,0],[3,0,0,0],[2,0,0,0],[1,1,1,0],[3,1,1,0],[1,0,0,0],[0,1,1,0],[3,0,0,0],[3,0,0,0],[0,0,0,0],[1,0,0,0],[2,0,0,0],[2,1,1,0],[3,0,0,0],[3,0,0,0],[1,1,1,0],[2,0,0,0],[0,0,0,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[2,1,1,0],[3,0,0,0],[3,0,0,0],[0,1,1,0],[0,1,1,0],[3,0,0,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[2,0,0,0],[1,1,1,0],[0,0,0,0],[3,0,0,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[3,1,1,0],[3,0,0,0],[2,0,0,0],[3,0,0,0],[3,0,0,0],[3,0,0,0],[1,0,0,0],[3,1,1,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[1,0,0,0],[3,0,0,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[0,0,0,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[3,0,0,0],[0,0,0,0],[1,0,0,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[2,0,0,0],[1,0,0,0],[1,1,1,0],[0,0,0,0],[0,0,0,0],[3,1,1,0],[0,0,0,0],[0,0,0,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,0,0,0],[2,0,0,0],[0,1,1,0],[2,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[1,0,0,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,0,0,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[2,0,0,0],[1,0,0,0],[3,0,0,0],[0,1,1,0],[3,0,0,0],[1,1,1,0],[3,1,1,0],[2,0,0,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[1,0,0,0],[0,1,1,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[0,0,0,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[1,0,0,0],[0,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,0,0,0],[2,0,0,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[2,0,0,0],[0,0,0,0],[1,0,0,0],[2,0,0,0],[1,0,0,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[0,0,0,0],[3,1,1,0],[1,0,0,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,0,0,0],[0,1,1,0],[3,0,0,0],[1,0,0,0],[2,0,0,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,0,0,0],[3,0,0,0],[1,1,1,0],[2,0,0,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,0,0,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,0,0,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[2,0,0,0],[3,0,0,0],[0,1,1,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[3,0,0,0],[1,1,1,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[1,0,0,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,0,0,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[3,1,1,0],[0,1,1,0],[1,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,0,0,0],[1,0,0,0],[3,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[1,0,0,0],[3,0,0,0],[3,1,1,0],[3,0,0,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[2,0,0,0],[2,1,1,0],[2,0,0,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,0,0,0],[1,1,1,0],[1,0,0,0],[3,0,0,0],[1,0,0,0],[1,0,0,0],[1,0,0,0],[3,1,1,0],[2,0,0,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[0,0,0,0],[2,0,0,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,0,0,0],[1,0,0,0],[1,0,0,0],[0,1,1,0],[2,0,0,0],[1,1,1,0],[2,1,1,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[2,1,1,0],[1,0,0,0],[2,0,0,0],[2,0,0,0],[3,0,0,0],[0,1,1,0],[3,0,0,0],[3,0,0,0],[2,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,0,0,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[3,0,0,0],[1,0,0,0],[2,0,0,0],[3,0,0,0],[1,0,0,0],[1,0,0,0],[0,0,0,0],[3,0,0,0],[0,1,1,0],[0,0,0,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[2,0,0,0],[3,0,0,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[0,1,1,0],[3,0,0,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[1,0,0,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[1,1,1,0],[0,1,1,0],[2,0,0,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,0,0,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[1,0,0,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[2,0,0,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[3,1,1,0],[2,0,0,0],[3,0,0,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[3,0,0,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[3,0,0,0],[1,1,1,0],[0,0,0,0],[2,0,0,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,0,0,0],[1,1,1,0],[2,0,0,0],[0,0,0,0],[1,1,1,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[3,0,0,0],[0,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,0,0,0],[1,1,1,0],[2,0,0,0],[2,0,0,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[2,0,0,0],[3,0,0,0],[1,0,0,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[2,0,0,0],[1,0,0,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,0,0,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,0,0,0],[3,1,1,0],[1,0,0,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,0,0,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,0,0,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[0,1,1,0],[3,0,0,0],[1,1,1,0],[2,1,1,0],[2,0,0,0],[1,0,0,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[2,0,0,0],[3,0,0,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[2,0,0,0],[1,0,0,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[2,0,0,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,0,0,0],[1,1,1,0],[0,0,0,0],[0,0,0,0],[2,0,0,0],[1,1,1,0],[2,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[2,1,1,0],[1,0,0,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[1,0,0,0],[0,0,0,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[1,0,0,0],[0,1,1,0],[1,0,0,0],[2,0,0,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[3,0,0,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,0,0,0],[3,0,0,0],[0,0,0,0],[1,0,0,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[3,0,0,0],[1,0,0,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,0,0,0],[2,0,0,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[0,1,1,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[0,0,0,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[3,0,0,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[2,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,0,0,0],[1,0,0,0],[3,0,0,0],[0,1,1,0],[2,1,1,0],[0,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[3,1,1,0],[3,0,0,0],[1,0,0,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[3,1,1,0],[2,0,0,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[2,0,0,0],[3,0,0,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[1,0,0,0],[1,1,1,0],[0,0,0,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,0,0,0],[1,0,0,0],[1,0,0,0],[1,0,0,0],[0,0,0,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,0,0,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,0,0,0],[1,0,0,0],[0,1,1,0],[2,0,0,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[2,0,0,0],[3,1,1,0],[1,0,0,0],[1,0,0,0],[2,0,0,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,0,0,0],[0,0,0,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[0,0,0,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[3,1,1,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,0,0,0],[2,0,0,0],[1,1,1,0],[1,0,0,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[0,0,0,0],[0,0,0,0],[3,0,0,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,0,0,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[3,0,0,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[0,0,0,0],[2,1,1,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[1,0,0,0],[2,1,1,0],[0,0,0,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[2,0,0,0],[3,0,0,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,0,0,0],[1,0,0,0],[1,0,0,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,0,0,0],[3,0,0,0],[3,1,1,0],[0,1,1,0],[2,0,0,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[3,0,0,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[1,0,0,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[1,0,0,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,0,0,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,0,0,0],[3,0,0,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,0,0,0],[2,0,0,0],[1,1,1,0],[0,0,0,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,0,0,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,0,0,0],[1,0,0,0],[0,1,1,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[3,1,1,0],[2,0,0,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,0,0,0],[2,0,0,0],[3,0,0,0],[3,1,1,0],[1,0,0,0],[1,0,0,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,0,0,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[0,1,1,0],[1,0,0,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[2,0,0,0],[1,0,0,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,0,0,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,0,0,0],[1,0,0,0],[2,0,0,0],[2,1,1,0],[1,0,0,0],[3,0,0,0],[1,0,0,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[0,0,0,0],[3,0,0,0],[3,1,1,0],[0,0,0,0],[1,1,1,0],[1,1,1,0],[1,0,0,0],[2,0,0,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[1,0,0,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,0,0,0],[0,0,0,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[2,0,0,0],[0,0,0,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,0,0,0],[2,0,0,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,0,0,0],[1,0,0,0],[2,0,0,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[1,0,0,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[1,0,0,0],[0,1,1,0],[3,0,0,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,0,0,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[2,0,0,0],[3,1,1,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,0,0,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[1,0,0,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,0,0,0],[1,1,1,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,0,0,0],[1,0,0,0],[2,0,0,0],[1,1,1,0],[2,0,0,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[1,0,0,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,0,0,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[1,0,0,0],[0,1,1,0],[1,1,1,0],[2,0,0,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,0,0,0],[3,0,0,0],[0,1,1,0],[1,0,0,0],[0,0,0,0],[0,1,1,0],[1,1,1,0],[0,0,0,0],[3,1,1,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[1,0,0,0],[3,1,1,0],[1,0,0,0],[3,0,0,0],[1,0,0,0],[3,0,0,0],[3,1,1,0],[2,0,0,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[2,0,0,0],[2,0,0,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[0,0,0,0],[1,1,1,0],[3,1,1,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,0,0,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[3,0,0,0],[1,0,0,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,0,0,0],[0,1,1,0],[1,0,0,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[1,0,0,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,0,0,0],[2,0,0,0],[0,1,1,0],[1,1,1,0],[3,0,0,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[3,0,0,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[3,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,0,0,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[0,0,0,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[0,0,0,0],[3,1,1,0],[0,0,0,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,0,0,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,0,0,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[2,0,0,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,0,0,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,0,0,0],[2,1,1,0],[3,0,0,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[0,0,0,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,0,0,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[2,0,0,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,0,0,0],[3,1,1,0],[3,1,1,0],[2,0,0,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[0,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[2,0,0,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[2,0,0,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[3,0,0,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,0,0,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,0,0,0],[1,0,0,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,0,0,0],[2,1,1,0],[3,1,1,0],[0,0,0,0],[0,1,1,0],[1,1,1,0],[1,0,0,0],[0,1,1,0],[1,1,1,0],[0,0,0,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[1,0,0,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,0,0,0],[3,1,1,0],[2,0,0,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,0,0,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,0,0,0],[3,1,1,0],[3,0,0,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,0,0,0],[2,1,1,0],[2,0,0,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[1,0,0,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,0,0,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,0,0,0],[3,1,1,0],[3,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,0,0,0],[2,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,0,0,0],[3,1,1,0],[3,1,1,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,0,0,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,0,0,0],[0,1,1,0],[2,1,1,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[0,1,1,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,0,0,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[2,0,0,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[2,0,0,0],[3,1,1,0],[1,0,0,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,0,0,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[1,0,0,0],[0,0,0,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,0,0,0],[1,0,0,0],[3,1,1,0],[1,0,0,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[1,0,0,0],[1,1,1,0],[3,0,0,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,0,0,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,0,0,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,0,0,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,0,0,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,0,0,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[2,0,0,0],[1,0,0,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,0,0,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[1,0,0,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[2,0,0,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,0,0,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,0,0,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,0,0,0],[3,0,0,0],[0,0,0,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,0,0,0],[0,0,0,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,0,0,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[3,0,0,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,0,0,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,0,0,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,0,0,0],[1,1,1,0],[1,0,0,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,0,0,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[1,0,0,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[1,0,0,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[3,0,0,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,0,0,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,0,0,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,0,0,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[2,0,0,0],[3,0,0,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,0,0,0],[1,1,1,0],[3,1,1,0],[3,0,0,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,0,0,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,0,0,0],[1,1,1,0],[1,0,0,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,0,0,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[0,0,0,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[0,0,0,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,0,0,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,0,0,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,0,0,0],[2,1,1,0],[3,0,0,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,0,0,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[0,0,0,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,0,0,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,0,0,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,0,0,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,0,0,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,0,0,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,0,0,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,0,0,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,0,0,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[3,0,0,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,0,0,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,0,0,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[2,0,0,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,0,0,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,0,0,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[2,0,0,0],[0,0,0,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[3,1,1,0],[0,0,0,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[1,1,1,0],[0,0,0,0],[2,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[3,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[1,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[3,1,1,0],[1,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[1,1,1,0],[3,1,1,0],[2,1,1,0],[1,1,1,0],[0,1,1,0],[2,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[2,1,1,0],[3,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[2,1,1,0],[0,1,1,0],[1,1,1,0],[2,1,1,0],[3,1,1,0],[2,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0]],"info":"First test \u00b7 7,004 messages. The specialist has a 12.5% vote. The separately tuned always-on control used 25%."},"mix":{"curekart":{"base":[0.6543778801843319,0.3652885455339594],"shared":[0.7096774193548387,0.35542012448132776],"specialist":[0.7211981566820277,0.3140014195239134]},"powerplay11":{"base":[0.33223684210526316,0.5263590645734937],"shared":[0.3717105263157895,0.4828145017878655],"specialist":[0.40460526315789475,0.5099957932577395]},"sofmattress":{"base":[0.3983402489626556,0.49330736114479756],"shared":[0.5145228215767634,0.3985189788988601],"specialist":[0.4854771784232365,0.4452537593984962]}},"rounds":[{"name":"cs-CZ","correct":[930,935,931],"pick":0,"scores":[0.013669861687554255,-0.019898838467068147,0.006228976779513895]},{"name":"de-DE","correct":[930,936,938],"pick":1,"scores":[0.002918031480577256,0.004901674058702256,-0.007819705539279515]},{"name":"en-AU","correct":[936,938,936],"pick":1,"scores":[-0.0166977776421441,0.02515263027615017,-0.008454852634006077]},{"name":"en-GB","correct":[938,939,938],"pick":1,"scores":[-0.03339947594536675,0.046162393358018666,-0.012762917412651906]},{"name":"en-US","correct":[939,938,939],"pick":1,"scores":[-0.00642575158013238,0.015007442898220482,-0.008581691318088116]},{"name":"es-ES","correct":[938,943,942],"pick":1,"scores":[-0.012158499823676214,0.02697679731580947,-0.014818297492133252]},{"name":"fr-FR","correct":[943,953,947],"pick":0,"scores":[0.0035648345947265673,-5.594889322917129e-05,-0.003508885701497396]},{"name":"it-IT","correct":[943,950,950],"pick":2,"scores":[-0.01803694831000434,0.007564120822482641,0.010472827487521708]},{"name":"ko-KR","correct":[950,956,955],"pick":0,"scores":[0.02110089196099174,-0.017487631903754342,-0.0036132600572374115]},{"name":"nl-NL","correct":[950,947,949],"pick":1,"scores":[-0.020140859815809462,0.02798059251573351,-0.007839732699924032]},{"name":"pl-PL","correct":[947,954,953],"pick":1,"scores":[-0.0038039949205186615,0.023809644911024306,-0.02000564999050564]},{"name":"pt-PT","correct":[954,954,957],"pick":2,"scores":[-0.011411031087239584,-0.01704724629720052,0.028458277384440105]},{"name":"ru-RU","correct":[957,956,958],"pick":1,"scores":[-0.0038616392347547712,0.03419854905870225,-0.03033690982394748]},{"name":"zh-CN","correct":[956,957,957],"pick":2,"scores":[-0.004759576585557726,-0.011525260077582464,0.016284836663140193]}]}</script>
+<script>"use strict";
+(function () {
+  const el = (id) => document.getElementById(id);
+  const ev = JSON.parse(el("evidence").textContent);
+  const pct = (f) => (100 * f).toFixed(2) + "%";
+  const sign = (n) =>
+    (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toLocaleString("en-US");
+  const fmt = (n) => n.toLocaleString("en-US");
+  const set = (id, s) => {
+    el(id).textContent = s;
+  };
+  const budget = el("budget");
+  let rows = [],
+    pin = 0,
+    good = 0,
+    gain = [],
+    loss = [],
+    x,
+    y;
+  function reset() {
+    const l = Number(el("lang").value);
+    const chosen = ev[el("which").value];
+    rows = chosen.points.filter((r) => l === -1 || r[0] === l);
+    set("studyinfo", chosen.info);
+    good = pin = 0;
+    gain = [0];
+    loss = [0];
+    for (const [_, a, b, c] of rows) {
+      good += a;
+      pin += c;
+      gain.push(gain[gain.length - 1] + (b > a ? 1 : 0));
+      loss.push(loss[loss.length - 1] + (b < a ? 1 : 0));
+    }
+    budget.max = rows.length;
+    budget.value = pin;
+    chart();
+  }
+  const net = (i) => gain[i] - loss[i];
+  function chart() {
+    const box = el("curve"),
+      w = Math.max(box.clientWidth, 220),
+      h = 213;
+    const L = 31,
+      R = w - 14,
+      T = 18,
+      B = h - 19;
+    const spread = gain.map((_, i) => net(i));
+    const lo = Math.min(...spread, 0),
+      hi = Math.max(...spread, 0);
+    const step = Math.max(1, Math.ceil((hi - lo) / 4));
+    const min = Math.floor(lo / step) * step,
+      max = Math.max(min + step, Math.ceil(hi / step) * step);
+    x = (i) => L + ((R - L) * i) / rows.length;
+    y = (n) => B - ((n - min) * (B - T)) / (max - min);
+    box.setAttribute("viewBox", "0 0 " + w + " " + h);
+    let out = "";
+    for (let i = min; i <= max; i += step) {
+      out +=
+        '<text text-anchor="end" x="' +
+        (L - 8) +
+        '" y="' +
+        (y(i) + 4) +
+        '">' +
+        i +
+        '</text><path stroke="' +
+        (i === 0 ? "#7a8983" : "#d7dcd4") +
+        '" d="M' +
+        L +
+        " " +
+        y(i) +
+        "H" +
+        R +
+        '"/>';
+    }
+    let path = "";
+    for (let i = 0; i <= rows.length; i++) {
+      if (i === 0) path += "M" + x(i) + " " + y(net(i));
+      else if (net(i) !== net(i - 1) || i === rows.length)
+        path += "H" + x(i).toFixed(2) + "V" + y(net(i)).toFixed(2);
+    }
+    out +=
+      '<path fill="none" stroke="#00654e" stroke-width="2.5" d="' +
+      path +
+      '"/>';
+    out +=
+      '<path stroke="#82431f" stroke-width="1.4" stroke-dasharray="4 4" d="M' +
+      x(pin) +
+      " " +
+      T +
+      "V" +
+      B +
+      '"/><circle fill="white" stroke="#82431f" stroke-width="2" r="5" cx="' +
+      x(pin) +
+      '" cy="' +
+      y(net(pin)) +
+      '"/>';
+    out +=
+      '<line id="needle" y1="' +
+      T +
+      '" y2="' +
+      B +
+      '" stroke="#162d29" stroke-width="1.4"/><circle id="dot" r="5.5" stroke="white" stroke-width="1.5" fill="#132e28"/>';
+    el("drawing").innerHTML = out;
+    update();
+  }
+  function update() {
+    const i = Number(budget.value),
+      t = rows.length;
+    set("calls", fmt(i));
+    set("callrate", pct(i / t) + " of " + fmt(t));
+    set("fixed", fmt(gain[i]));
+    set("broken", fmt(loss[i]));
+    set("accuracy", pct((good + net(i)) / t));
+    set("change", sign(net(i)) + " net correct");
+    set(
+      "mode",
+      i === pin ? "Preselected rule" : "Exploring · preset at " + fmt(pin),
+    );
+    budget.setAttribute("aria-valuetext", fmt(i) + " of " + fmt(t) + " calls");
+    for (const e of ["x1", "x2"]) el("needle").setAttribute(e, x(i));
+    el("dot").setAttribute("cx", x(i));
+    el("dot").setAttribute("cy", y(net(i)));
+    for (const [k, a] of Object.entries({ all: t, none: 0, reset: pin }))
+      el(k).setAttribute("aria-pressed", i === a);
+    set(
+      "chartDesc",
+      "The dashed marker is the preselected cap of " +
+        pin +
+        " calls. At " +
+        i +
+        " calls, " +
+        gain[i] +
+        " errors are fixed and " +
+        loss[i] +
+        " correct answers are lost. Calling on all changes the total by " +
+        sign(net(t)) +
+        ".",
+    );
+    const stops = new Set([i, pin]);
+    for (let j = 0; j <= 10; j++) stops.add(Math.round((t * j) / 10));
+    el("steps").tBodies[0].innerHTML = Array.from(stops)
+      .sort((a, b) => a - b)
+      .map(
+        (k) =>
+          "<tr" +
+          (k === i ? ' class="marked"' : "") +
+          '><th scope="row">' +
+          fmt(k) +
+          "</th><td>" +
+          gain[k] +
+          "</td><td>" +
+          loss[k] +
+          "</td><td>" +
+          sign(net(k)) +
+          "</td><td>" +
+          pct((good + net(k)) / t) +
+          "</td></tr>",
+      )
+      .join("");
+  }
+  function traffic() {
+    const s = Number(el("mix").value) / 300;
+    const business = ev.mix[el("focus").value];
+    set("share", (s * 100).toFixed(1) + "%");
+    el("mix").setAttribute("aria-valuetext", el("share").value);
+    set("source", el("focus").selectedOptions[0].textContent);
+    const scores = {};
+    for (const id of ["base", "shared", "specialist"]) {
+      const [local, rest] = business[id];
+      const rate = local * s + rest * (1 - s);
+      scores[id] = rate;
+      set(id, pct(rate));
+      el(id).nextElementSibling.style.width = rate * 100 + "%";
+    }
+    const d = (scores.specialist - scores.shared) * 100;
+    set(
+      "switch",
+      Math.abs(d) < 0.005
+        ? "At this mix, the shared and specialist choices tie to two decimal places."
+        : "At this mix, the specialist scores " +
+            Math.abs(d).toFixed(2) +
+            " percentage points " +
+            (d > 0 ? "above" : "below") +
+            " the shared update." +
+            (scores.base > Math.max(scores.shared, scores.specialist)
+              ? " Leaving the model alone scores higher than either."
+              : ""),
+    );
+  }
+  for (const [button, fn] of [
+    ["none", () => 0],
+    ["all", () => rows.length],
+    ["reset", () => pin],
+  ])
+    el(button).onclick = () => {
+      budget.value = fn();
+      update();
+    };
+  function vote() {
+    const id = Number(el("round").value),
+      obj = ev.rounds[id];
+    const names = ["Leave alone", "Share update", "Call locally"],
+      actions = [
+        "Skipped the update",
+        "Changed shared weights",
+        "Kept a local specialist",
+      ];
+    const best = Math.max(...obj.correct),
+      chosen = obj.pick;
+    const delta = best - obj.correct[chosen];
+    set(
+      "decisionTitle",
+      "Update " + (id + 1) + " of " + ev.rounds.length + " · " + obj.name,
+    );
+    set("voted", actions[chosen]);
+    set(
+      "why",
+      delta > 0
+        ? "The chosen option got " +
+            delta +
+            " fewer practice answers right than the best alternative."
+        : obj.correct.filter((n) => n === best).length > 1
+          ? "This tied for the most correct practice answers."
+          : "This got the most practice answers right.",
+    );
+    el("voteTable").tBodies[0].innerHTML = names
+      .map(
+        (label, i) =>
+          "<tr" +
+          (i === chosen ? ' class="marked"' : "") +
+          '><th scope="row">' +
+          label +
+          (i === chosen ? " ✓" : "") +
+          "</th><td>" +
+          obj.correct[i] +
+          "</td><td>" +
+          obj.scores[i].toFixed(5) +
+          "</td></tr>",
+      )
+      .join("");
+  }
+  el("round").onchange = vote;
+  vote();
+  el("which").onchange = reset;
+  el("lang").onchange = reset;
+  el("mix").oninput = traffic;
+  el("focus").onchange = traffic;
+  el("equal").onclick = () => {
+    el("mix").value = 100;
+    traffic();
+  };
+  budget.oninput = update;
+  window.addEventListener("resize", chart);
+  reset();
+  traffic();
+})();
+</script>
+</body>
+</html>

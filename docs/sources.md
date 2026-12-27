@@ -1,6 +1,6 @@
 # Data and model credits
 
-The code uses four public research datasets and a local model checkpoint. The source archive includes derived score tables and one fully synthetic browser episode. Original natural-language requests, raw sensor recordings, activations, learned model dumps and downloaded checkpoint files stay outside the distribution.
+The code uses six public research datasets and a local model checkpoint. The source archive includes derived score tables and one fully synthetic browser episode. Original natural-language requests, raw sensor recordings, activations, learned model dumps and downloaded checkpoint files stay outside the distribution.
 
 ## CLINC150
 
@@ -19,7 +19,15 @@ Iñigo Casanueva, Tadas Temčinas, Daniela Gerz, Matthew Henderson and Ivan Vuli
 
 ## MASSIVE
 
-Jack FitzGerald et al. [MASSIVE, a multilingual natural language understanding dataset](https://aclanthology.org/2023.acl-long.235/). ACL 2023. The [1.0 release](https://github.com/alexa/massive) is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We used the en-US file, split its intent names into three menus and assigned numbers within each. Only numeric decisions, split-relative identifiers, intent labels and derived scores appear in the released tables. No translation or change to the original utterances is distributed.
+Jack FitzGerald et al. [MASSIVE, a multilingual natural language understanding dataset](https://aclanthology.org/2023.acl-long.235/). ACL 2023. The [1.0 release](https://github.com/alexa/massive) is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The first study used the en-US file, split its intent names into three menus and assigned numbers within each. The later [scope](../scope/README.md) and [call-budget](../forwarding/README.md) studies also use es-ES, de-DE and fr-FR. They keep the four translations of each source ID together and include a clearly marked simulation of context-dependent action labels. Only numeric decisions, split-relative identifiers, intent labels and derived scores appear in the released tables. No translation or change to the original utterances is distributed.
+
+## HINT3
+
+Gaurav Arora, Chirag Jain, Manas Chaturvedi and Krupal Modi. [HINT3, Raising the bar for intent detection in the wild](https://aclanthology.org/2020.insights-1.16/). Insights 2020. Haptik's [version 2 data](https://github.com/hellohaptik/HINT3/tree/99965c892ea9a6801a87083d3861b0b04c91a4e7/dataset/v2) carry [ODbL 1.0 and DbCL 1.0](https://github.com/hellohaptik/HINT3/blob/99965c892ea9a6801a87083d3861b0b04c91a4e7/LICENSE.md). The [business update study](../transfercase/README.md) removes unsupported and overlapping requests and reports aggregate outcomes. No source messages are distributed.
+
+## MInDS-14
+
+Daniela Gerz et al. [Multilingual and Cross-Lingual Intent Detection from Spoken Data](https://aclanthology.org/2021.emnlp-main.591/). EMNLP 2021. The [split notes](../forwarding/minds.md) detail filtering, recording-group assignment and the difference between the dataset card and the license inside the source ZIP. We follow the embedded [CC BY-NC-SA 4.0 notice](https://creativecommons.org/licenses/by-nc-sa/4.0/) for this noncommercial experiment. We read only transcripts and publish aggregate measurements. No audio, requests or trained heads are distributed.
 
 ## UCI HAPT
 
