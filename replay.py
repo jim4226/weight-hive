@@ -1,0 +1,181 @@
+"""Rebuild the headline scores and trace one specialist from the public tables.
+
+Run with Python 3.11 and no packages. This reads the scored decisions, never the
+raw user requests. The separately documented live session loads the real model.
+"""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "results"
+
+
+def read(folder, file="summary.json"):
+    return json.loads((DATA / folder / file).read_bytes())
+
+
+def load_rows(folder, file):
+    with (DATA / folder / file).open(encoding="utf8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def trace(archive, slot, every=False):
+    tools = load_rows("oncall", "tools.csv")
+    if not 0 <= slot < len(tools):
+        raise ValueError(f"Choose a one-based tool number between 1 and {len(tools)}")
+    tool = tools[slot]
+    if int(tool["slot"]) != slot:
+        raise ValueError("Unexpected tool ordering")
+    label = archive["labels"]
+    pair = {int(tool["first"]), int(tool["second"])}
+    name = " / ".join(label[k] for k in sorted(pair))
+    events = [f"Tool {slot + 1}   {name}"]
+    visits = calls = fixed = broken = 0
+    for n, p in enumerate(load_rows("oncall", "predictions.csv"), 1):
+        first, other, near, answer = map(int, (p["caller"], p["runner"], p["memory"], p["target"]))
+        if {first, other} != pair:
+            continue
+        visits += 1
+        if visits == 3 and n != int(tool["born"]):
+            raise ValueError("Unexpected creation time")
+        if int(p["slot"]) != (slot if visits > 3 else -1):
+            raise ValueError("Bad specialist availability")
+        before = label[first]
+        if visits <= 3:
+            action = f"kept {before}"
+            if visits == 3:
+                action += f", then created a tool. Changed coefficients {tool['edits']}/8"
+        elif near != other:
+            if not every:
+                continue
+            action = f"kept {before} without a second pass"
+        else:
+            calls += 1
+            after = int(p["writer"])
+            if after not in pair:
+                raise ValueError("Specialist chose outside its pair")
+            fixed += int(after == answer and first != answer)
+            broken += int(after != answer and first == answer)
+            outcome = (
+                "unchanged"
+                if first == after
+                else "fixed"
+                if after == answer
+                else "spoiled"
+                if first == answer
+                else "still wrong"
+            )
+            action = f"{before} -> {label[after]} ({outcome}, target {label[answer]})"
+        events.append(f"  {n:4}   {action}")
+    if visits != 3 + int(tool["uses"]):
+        raise ValueError("Unexpected return count")
+    events.append(
+        f"  Returns {visits - 3}   |   Extra calls {calls}   |   Fixes {fixed}   |   Losses {broken}"
+    )
+    return events
+
+
+def scores():
+    d = read("direct")["accuracy"]
+    fresh = read("routing")
+    c = read("coverage")["summary"]["384"]["accuracy"]
+    m = read("replication")["summary"]["scores"]
+    b = read("oncall")
+    print("WEIGHT HIVE    /    recorded outcomes")
+    print(
+        "Direct editing     {:6.2%} unedited   {:6.2%} self-edited   {:6.2%} random".format(
+            d["base"], d["writer"], d["random"]
+        )
+    )
+    print(
+        "Forced calls       {:6.2%} caller     {:6.2%} after specialist".format(
+            fresh["accuracy"]["caller"], fresh["accuracy"]["routed_writer"]
+        )
+    )
+    print(
+        "Recurring choices  {:6.2%} caller     {:6.2%} conditional   {:6.2%} switch".format(
+            *(b["methods"][k]["accuracy"] for k in ("caller", "writer_checked", "switch"))
+        )
+    )
+    print(
+        "CLINC by request   {:6.2%} frozen     {:6.2%} confirmed".format(c["frozen"], c["confirmed"])
+    )
+    print(
+        "MASSIVE by label   {:6.2%} frozen     {:6.2%} confirmed".format(
+            m["frozen"]["macro"], m["confirmed"]["macro"]
+        )
+    )
+    routing = read("choice")
+    print(
+        "Model picks tool   {:6.2%} caller     {:6.2%} agreement     {:6.2%} unedited".format(
+            *(
+                routing["methods"][k]["correct"] / routing["cases"]
+                for k in ("caller", "agree", "unedited")
+            )
+        )
+    )
+    correction = read("rejection")["test"]
+    print(
+        "All 76 labels      {:6.2%} frozen     {:6.2%} rejections    {:6.2%} refit once".format(
+            *(correction[k]["correct"] / 2048 for k in ("frozen", "reject", "ridge"))
+        )
+    )
+    reserve = read("reserve")
+    print(
+        "Fresh 76-way test  {:6.2%} ridge      {:6.2%} quarter       {:6.2%} full".format(
+            *(reserve["test"][k]["correct"] / reserve["cases"] for k in ("frozen", "quarter", "full"))
+        )
+    )
+    for corpus, study in read("capacity").items():
+        head, packed = (study["scores"][k]["macro"] for k in ("head", "packed"))
+        print(
+            f"Equal storage      {head:6.2%} head       {packed:6.2%} four packed examples per label ({corpus})"
+        )
+    print("Compare within a row. The studies use different samples or tasks.")
+    return b
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--tool", type=int, default=1, help="One-based index, as in the HTML report")
+    cli.add_argument(
+        "--every", action="store_true", help="Include returns that did not trigger a call"
+    )
+    cli.add_argument(
+        "--verify",
+        action="store_true",
+        help="Check all seven score archives and the report before the trace",
+    )
+    args = cli.parse_args()
+    if args.verify:
+        for name in (
+            "scores",
+            "direct",
+            "routing",
+            "oncall",
+            "replication",
+            "capacity",
+            "choice",
+            "rejection",
+            "ridge",
+            "reserve",
+        ):
+            subprocess.run(
+                [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True
+            )
+        subprocess.run([sys.executable, "-I", "-S", "web/build.py", "--check"], cwd=ROOT, check=True)
+    b = scores()
+    try:
+        print()
+        print("\n".join(trace(b, args.tool - 1, args.every)))
+    except ValueError as e:
+        cli.error(str(e))
+
+
+if __name__ == "__main__":
+    main()

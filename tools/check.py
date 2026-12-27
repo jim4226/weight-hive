@@ -1,0 +1,74 @@
+"""Local regression checks. Does not fetch data or load the Qwen checkpoint."""
+
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ENV = dict(
+    os.environ,
+    USE_TF="0",
+    USE_FLAX="0",
+    PYTHONUTF8="1",
+    PYTHONDONTWRITEBYTECODE="1",
+    HF_HUB_OFFLINE="1",
+    PYTHONPATH=str(ROOT),
+    OPENBLAS_NUM_THREADS="2",
+    MKL_NUM_THREADS="2",
+    OMP_NUM_THREADS="2",
+    TOKENIZERS_PARALLELISM="false",
+)
+
+
+def run(*args, folder=".", exe=sys.executable):
+    print("→", folder, " ".join(args), flush=True)
+    subprocess.run([exe, *args], cwd=ROOT / folder, env=ENV, check=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--code-only", action="store_true", help="skip result and report checks")
+    opts = parser.parse_args()
+    run("-m", "unittest", "discover", "-s", "tests")
+    for folder, mod in [
+        ("micro", "test_experiment"),
+        ("stream", "test_stream"),
+        ("stream", "test_fair"),
+        ("field", "test_study"),
+    ]:
+        run("-m", "unittest", mod, folder=folder)
+    run(
+        "-m",
+        "unittest",
+        "stress.test_study",
+        "transfer.test_experiment",
+        "recall.test_experiment",
+        "field.returning.test_returning",
+    )
+    if not opts.code_only:
+        run("-I", "-S", "tools/audit_scores.py")
+        run("-I", "-S", "tools/audit_direct.py")
+        run("-I", "-S", "tools/audit_replication.py")
+        run("-I", "-S", "tools/audit_routing.py")
+        run("-I", "-S", "tools/audit_oncall.py")
+        run("-I", "-S", "tools/audit_capacity.py")
+        run("-I", "-S", "tools/audit_choice.py")
+        run("-I", "-S", "tools/audit_rejection.py")
+        run("-I", "-S", "tools/audit_ridge.py")
+        run("-I", "-S", "tools/audit_reserve.py")
+        run("stream/verify.py")
+        run("-I", "-S", "web/build.py", "--check")
+    node = shutil.which("node")
+    if node:
+        run("web/engine.test.cjs", exe=node)
+    else:
+        print("Browser replay test skipped because Node is unavailable.")
+    print("All requested checks passed.")
+
+
+if __name__ == "__main__":
+    main()

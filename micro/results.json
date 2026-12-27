@@ -1,0 +1,229 @@
+{
+  "rmse": {
+    "unedited": {
+      "mean": 0.12706682657431406,
+      "sd": 0.006011271751867392
+    },
+    "affine": {
+      "mean": 0.03746891833947186,
+      "sd": 0.0018024657763630186
+    },
+    "interpolation": {
+      "mean": 0.031858135939266854,
+      "sd": 0.0005446178635572718
+    },
+    "ridge": {
+      "mean": 0.023691289845537165,
+      "sd": 0.0009225953099192414
+    },
+    "analytic": {
+      "mean": 0.02143155989540364,
+      "sd": 0.0008357009962740745
+    },
+    "emitted": {
+      "mean": 0.021804582962287385,
+      "sd": 0.000998017472450854
+    },
+    "wrong_key": {
+      "mean": 0.17494580965601275,
+      "sd": 0.015184413391233931
+    },
+    "stale": {
+      "mean": 0.15203675681894044,
+      "sd": 0.002672295757034518
+    },
+    "refreshed": {
+      "mean": 0.026314450132317514,
+      "sd": 0.0016343051466090233
+    }
+  },
+  "paired": {
+    "emitted_minus_unedited": {
+      "mean": -0.10526224361202667,
+      "lo": -0.11343038406872005,
+      "hi": -0.09709410315533329
+    },
+    "emitted_minus_interpolation": {
+      "mean": -0.010053552976979466,
+      "lo": -0.011245446055905741,
+      "hi": -0.008861659898053192
+    },
+    "emitted_minus_ridge": {
+      "mean": -0.0018867068832497814,
+      "lo": -0.0024447746182083567,
+      "hi": -0.001328639148291206
+    },
+    "emitted_minus_analytic": {
+      "mean": 0.0003730230668837417,
+      "lo": 0.0001234956404298313,
+      "hi": 0.0006225504933376521
+    },
+    "stale_minus_refreshed": {
+      "mean": 0.12572230668662293,
+      "lo": 0.12127778931185881,
+      "hi": 0.13016682406138705
+    }
+  },
+  "median_sweep_ms": {
+    "regenerate": 18.2044,
+    "reuse_emitted": 8.0653,
+    "refit": 6.0164,
+    "reuse_refit": 5.5304
+  },
+  "runs": [
+    {
+      "seed": 17,
+      "penalty": 0.1,
+      "rmse": {
+        "unedited": 0.13397904933041282,
+        "affine": 0.03785260283025169,
+        "interpolation": 0.032250551532333555,
+        "ridge": 0.02429962518955429,
+        "analytic": 0.021478642370597947,
+        "emitted": 0.0219502922419407,
+        "wrong_key": 0.19146265986313202,
+        "stale": 0.15361643404967915,
+        "refreshed": 0.028476170209236717
+      },
+      "sweep_ms": {
+        "regenerate": 17.9081,
+        "reuse_emitted": 8.5038,
+        "refit": 6.2701,
+        "reuse_refit": 5.6071
+      },
+      "calls": {
+        "regenerate": 320,
+        "reuse_emitted": 64,
+        "refit": 320,
+        "reuse_refit": 64
+      },
+      "training_s": 4.002985699975397,
+      "max_abs_error": 3.3686260492160613e-07,
+      "parent_parameters": 1658
+    },
+    {
+      "seed": 29,
+      "penalty": 0.1,
+      "rmse": {
+        "unedited": 0.12075697613239772,
+        "affine": 0.036182667704062796,
+        "interpolation": 0.03104993594886364,
+        "ridge": 0.023414535493180056,
+        "analytic": 0.02175766043769467,
+        "emitted": 0.022094199214875404,
+        "wrong_key": 0.15418443135002363,
+        "stale": 0.14860781721845284,
+        "refreshed": 0.027515966525958113
+      },
+      "sweep_ms": {
+        "regenerate": 18.2391,
+        "reuse_emitted": 7.5598,
+        "refit": 5.9012,
+        "reuse_refit": 5.3045
+      },
+      "calls": {
+        "regenerate": 320,
+        "reuse_emitted": 64,
+        "refit": 320,
+        "reuse_refit": 64
+      },
+      "training_s": 2.370691700023599,
+      "max_abs_error": 3.209063574871607e-07,
+      "parent_parameters": 1658
+    },
+    {
+      "seed": 43,
+      "penalty": 0.1,
+      "rmse": {
+        "unedited": 0.13276797460691653,
+        "affine": 0.03565674779756882,
+        "interpolation": 0.031536223360379825,
+        "ridge": 0.02245502121667236,
+        "analytic": 0.020139748621764555,
+        "emitted": 0.020178802124340145,
+        "wrong_key": 0.18379048443040213,
+        "stale": 0.15292378564578446,
+        "refreshed": 0.025054028836633217
+      },
+      "sweep_ms": {
+        "regenerate": 17.9529,
+        "reuse_emitted": 7.5643,
+        "refit": 6.0164,
+        "reuse_refit": 5.3474
+      },
+      "calls": {
+        "regenerate": 320,
+        "reuse_emitted": 64,
+        "refit": 320,
+        "reuse_refit": 64
+      },
+      "training_s": 2.634877600008622,
+      "max_abs_error": 3.15165539221951e-07,
+      "parent_parameters": 1658
+    },
+    {
+      "seed": 61,
+      "penalty": 0.1,
+      "rmse": {
+        "unedited": 0.12240208209844168,
+        "affine": 0.037372839521204175,
+        "interpolation": 0.03226900301994638,
+        "ridge": 0.02342932505504961,
+        "analytic": 0.02134575431445418,
+        "emitted": 0.021886346165129206,
+        "wrong_key": 0.1645954095040218,
+        "stale": 0.14996230274614356,
+        "refreshed": 0.02588254244049334
+      },
+      "sweep_ms": {
+        "regenerate": 25.7089,
+        "reuse_emitted": 8.696,
+        "refit": 5.9947,
+        "reuse_refit": 6.4689
+      },
+      "calls": {
+        "regenerate": 320,
+        "reuse_emitted": 64,
+        "refit": 320,
+        "reuse_refit": 64
+      },
+      "training_s": 2.4592439000261948,
+      "max_abs_error": 3.361712037630582e-07,
+      "parent_parameters": 1658
+    },
+    {
+      "seed": 79,
+      "penalty": 0.1,
+      "rmse": {
+        "unedited": 0.12542805070340152,
+        "affine": 0.04027973384427179,
+        "interpolation": 0.032184965834810834,
+        "ridge": 0.024857942273229506,
+        "analytic": 0.022435993732506855,
+        "emitted": 0.02291327506515146,
+        "wrong_key": 0.18069606313248418,
+        "stale": 0.15507344443464222,
+        "refreshed": 0.024643542649266187
+      },
+      "sweep_ms": {
+        "regenerate": 18.2044,
+        "reuse_emitted": 8.0653,
+        "refit": 6.1042,
+        "reuse_refit": 5.5304
+      },
+      "calls": {
+        "regenerate": 320,
+        "reuse_emitted": 64,
+        "refit": 320,
+        "reuse_refit": 64
+      },
+      "training_s": 2.279648899973836,
+      "max_abs_error": 3.4640604384961193e-07,
+      "parent_parameters": 1658
+    }
+  ],
+  "child_bytes": 104,
+  "python": "3.11.5",
+  "numpy": "2.4.6",
+  "torch": "2.5.1+cu121"
+}

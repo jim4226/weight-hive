@@ -1,0 +1,100 @@
+{
+  "purpose": "Post-run implementation check, no accuracy estimate",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "torch": "2.5.1+cu121",
+  "transformers": "4.51.3",
+  "device": "cuda",
+  "dtype": "float32",
+  "support": 384,
+  "sample_seed": 20261227,
+  "rows_per_route": 4,
+  "unique_requests": 16,
+  "selection": "First four rows per frozen predicted route in a seeded test permutation",
+  "logits": "Final-token A through T, original menu",
+  "max_allowed_logit_error": 0.001,
+  "negative_control": "Same update on penultimate MLP instead of final MLP",
+  "reranker": "Top choice only, add four right-factor scores divided by original RMS",
+  "arms": {
+    "self": {
+      "tools_by_seed": {
+        "11": [
+          "travel",
+          "music"
+        ],
+        "23": [
+          "music"
+        ],
+        "37": [
+          "music"
+        ],
+        "53": [
+          "music"
+        ],
+        "71": [
+          "travel",
+          "music"
+        ]
+      },
+      "edit_batches": 7,
+      "request_edit_pairs": 28,
+      "max_abs_logit_error": {
+        "base_vs_cache": 5.53131103515625e-05,
+        "merged_vs_factors": 6.103515625e-05,
+        "restored_vs_base": 0
+      },
+      "min_batch_max_abs_edit_effect": 2.960359573364258,
+      "min_batch_max_abs_wrong_layer_error": 3.1969947814941406,
+      "wrong_layer_batches_rejected": 7,
+      "changed_choices": 17,
+      "choice_disagreements": 0,
+      "reranker_choice_disagreements": 0
+    },
+    "labeled": {
+      "tools_by_seed": {
+        "11": [
+          "travel",
+          "dining",
+          "planning",
+          "music"
+        ],
+        "23": [
+          "travel",
+          "dining",
+          "planning",
+          "music"
+        ],
+        "37": [
+          "travel",
+          "dining",
+          "planning",
+          "music"
+        ],
+        "53": [
+          "travel",
+          "dining",
+          "planning",
+          "music"
+        ],
+        "71": [
+          "travel",
+          "dining",
+          "planning",
+          "music"
+        ]
+      },
+      "edit_batches": 20,
+      "request_edit_pairs": 80,
+      "max_abs_logit_error": {
+        "base_vs_cache": 6.67572021484375e-05,
+        "merged_vs_factors": 0.0001430511474609375,
+        "restored_vs_base": 0
+      },
+      "min_batch_max_abs_edit_effect": 4.241250991821289,
+      "min_batch_max_abs_wrong_layer_error": 4.376842498779297,
+      "wrong_layer_batches_rejected": 20,
+      "changed_choices": 77,
+      "choice_disagreements": 0,
+      "reranker_choice_disagreements": 0
+    }
+  }
+}

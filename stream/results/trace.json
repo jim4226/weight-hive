@@ -1,0 +1,327 @@
+{
+  "seed": 11,
+  "world": 0,
+  "editor_sha256": "1fd319e19973aa7a6e3e3b2feb26dde0ec0ead51e69bf4f0c8ee30a5205f055f",
+  "writes": [
+    {
+      "visit": 1,
+      "slot": 0,
+      "fresh": true,
+      "evicted": false,
+      "first_coefficient": 1.4876395463943481,
+      "vector_sha256": "1cc5d650b0ce04c90441efede8de78a26faaca687f382a40570bc48e0df7c0f1"
+    },
+    {
+      "visit": 2,
+      "slot": 1,
+      "fresh": true,
+      "evicted": false,
+      "first_coefficient": 0.44834932684898376,
+      "vector_sha256": "29ae4e94915d317b5bf92e39a3c16b5807cd9b29f35c10b2d5b0e776f3468d34"
+    },
+    {
+      "visit": 3,
+      "slot": 2,
+      "fresh": true,
+      "evicted": false,
+      "first_coefficient": -1.5782099962234497,
+      "vector_sha256": "f156b43184316079c7362b12ac7c2e266e3a241ab70e80972e6be3fcf8c3bdf4"
+    },
+    {
+      "visit": 4,
+      "slot": 2,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -1.2354861497879028,
+      "vector_sha256": "83b646ebe0ee4c12136ececc49d7f1dd2f119839bdce4aad38ad9b78435abf72"
+    },
+    {
+      "visit": 5,
+      "slot": 3,
+      "fresh": true,
+      "evicted": false,
+      "first_coefficient": -1.1277155876159668,
+      "vector_sha256": "6c5fb1d5bf8dfdc61575a184bf8e80aa872704a7faa1644e78eae7df2313f649"
+    },
+    {
+      "visit": 6,
+      "slot": 1,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.03317028284072876,
+      "vector_sha256": "408243f1c84a8623b1f7a526924b522cbf238207adbf9761ccbe7698786e9375"
+    },
+    {
+      "visit": 7,
+      "slot": 2,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -1.4077156782150269,
+      "vector_sha256": "ff0d62b81cf94745c9f445fc0f4a7e0a94393f913d4defb704c5212dbfca538d"
+    },
+    {
+      "visit": 8,
+      "slot": 0,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": 1.3072267770767212,
+      "vector_sha256": "c75e0a00047f8753f0f3bede23adb092bf3953d8d962e8cb3473655d4d4f357a"
+    },
+    {
+      "visit": 9,
+      "slot": 3,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -1.5445501804351807,
+      "vector_sha256": "251a6522e5f1362ed8247516ae58d036b66884fe5d13c334e19790ac3b4158aa"
+    },
+    {
+      "visit": 10,
+      "slot": 1,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": 0.24143601953983307,
+      "vector_sha256": "14397b3b1dc0b6203e6c0a6125db997f0d441b72e3ba449808984d68d23bd303"
+    },
+    {
+      "visit": 11,
+      "slot": 2,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -1.2201133966445923,
+      "vector_sha256": "ac2ed3530283c5b084117f3ea0b1c914b090d0c925e08976c488e4b9a8dcec71"
+    },
+    {
+      "visit": 12,
+      "slot": 0,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": 1.557579517364502,
+      "vector_sha256": "992a71a24c67c4fa85a158a21bb97f271c4ce3faf0013c8b39c0a8f49e903356"
+    },
+    {
+      "visit": 13,
+      "slot": 2,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.8958946466445923,
+      "vector_sha256": "1f80cd72647d08caa2171f7921b7a92a07b911adaf301ef2f05be805ed2186c1"
+    },
+    {
+      "visit": 14,
+      "slot": 0,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": 2.06674861907959,
+      "vector_sha256": "a29107641bdc39adfe71fb34ebead7f6416de3c063b7e7c7c239228b7289e7ba"
+    },
+    {
+      "visit": 15,
+      "slot": 1,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": 0.22744975984096527,
+      "vector_sha256": "69ea84fae8e073be2cc15cf3acff8af3ad165ee3f417534128801546bce59f8c"
+    },
+    {
+      "visit": 16,
+      "slot": 3,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.8748148679733276,
+      "vector_sha256": "00da5dcbe5295ad2c6c1c3cb721d597210f6d3e73cbe864071738fdc805ef995"
+    },
+    {
+      "visit": 17,
+      "slot": 3,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -1.2164841890335083,
+      "vector_sha256": "34c6f7e382f838ef48747e47d896904ca282c1e3104e28bdcfdb3dbb214b628b"
+    },
+    {
+      "visit": 18,
+      "slot": 2,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -1.0776370763778687,
+      "vector_sha256": "963aac1e6c70654574174a619dd5d46086cf6bc8a333fb7b50bdb464da81d8d6"
+    },
+    {
+      "visit": 19,
+      "slot": 0,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": 2.1869795322418213,
+      "vector_sha256": "b0983c080558d6397f2c4facaf1575b50ebb4980392fee99e23c251073c9410a"
+    },
+    {
+      "visit": 20,
+      "slot": 1,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.10631774365901947,
+      "vector_sha256": "c2543aff786387bf43db26c83d26615c8a3abe94bafafd88739200b35be7817a"
+    },
+    {
+      "visit": 21,
+      "slot": 1,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.2571222186088562,
+      "vector_sha256": "e4fb8568b401fb581a1fa53c3784cc83e08476c649ee2138a66bff1301b0c5a0"
+    },
+    {
+      "visit": 22,
+      "slot": 2,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.6349986791610718,
+      "vector_sha256": "b272411dfd15af97f2854d46ab8aaf46127693609177b59d7c0eb8ad561b1a91"
+    },
+    {
+      "visit": 23,
+      "slot": 4,
+      "fresh": true,
+      "evicted": false,
+      "first_coefficient": -0.12799963355064392,
+      "vector_sha256": "dc4ece8c104f04f5e0c5db77fa929c9b25b53133ac767ff016efcb44a2f5616d"
+    },
+    {
+      "visit": 24,
+      "slot": 2,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -1.0919663906097412,
+      "vector_sha256": "d6c6dfc9e228155e39aa37dd30d3edbf0b6febba6b5b7cc0e11cfa9a02af82c8"
+    },
+    {
+      "visit": 25,
+      "slot": 0,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": 0.9393324851989746,
+      "vector_sha256": "0548ca43a099f4fff7f0bc2582fc3f0583928a7b75a135681363635fea1bb89e"
+    },
+    {
+      "visit": 26,
+      "slot": 4,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": 0.20866233110427856,
+      "vector_sha256": "09e1da1c94dce9e17f258f78d63be77cba36ab5296ca7fd748a4e29b7f93f25c"
+    },
+    {
+      "visit": 27,
+      "slot": 2,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -1.1013139486312866,
+      "vector_sha256": "00e63bdf98f4ed5429d9243d01b556a07ce619923a569448822df3dc38b60f60"
+    },
+    {
+      "visit": 28,
+      "slot": 2,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -1.1609375476837158,
+      "vector_sha256": "fe16c9da9fccf15cc8748d96b2f066d843d0789521ba2bf4ea06fee5d54214bd"
+    },
+    {
+      "visit": 29,
+      "slot": 2,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -1.3210830688476562,
+      "vector_sha256": "c18a9f7611dbeb869aefc99ea9e0f1eb1961e31debe755067aed3938f55063e6"
+    },
+    {
+      "visit": 30,
+      "slot": 1,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.9284580945968628,
+      "vector_sha256": "28fae5f3bce8cfeb1ada47b16b099b57498990c934cc8f0a0d72cac7b40c757d"
+    },
+    {
+      "visit": 31,
+      "slot": 2,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.8111878037452698,
+      "vector_sha256": "76d8c041920c2ae73ee7545f1234974baca898e52b32e61376cecf2ef25ae449"
+    },
+    {
+      "visit": 32,
+      "slot": 4,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.20516744256019592,
+      "vector_sha256": "360c8fba05dbf2392383b277d2a28a46a575d81b943c78d913dfe7622508d8e1"
+    },
+    {
+      "visit": 33,
+      "slot": 0,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": 1.5039632320404053,
+      "vector_sha256": "9ac500becf87585eb4b7401ec9b13311c83af42e925fd7438df8b3f650806a5f"
+    },
+    {
+      "visit": 34,
+      "slot": 1,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.8694397807121277,
+      "vector_sha256": "117c85b65536a6f508959a2a1d26a6d3f78b10be0e59c839f01c740fb094b2ea"
+    },
+    {
+      "visit": 35,
+      "slot": 3,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -1.266746997833252,
+      "vector_sha256": "5428a3c31615d825b61ec05ac1574793f8401b322581a51301668de2e8fa4eab"
+    },
+    {
+      "visit": 36,
+      "slot": 2,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.8310270309448242,
+      "vector_sha256": "5ea20c454d7ee4cdf02fc5a06424a386cd37fcd252a3026f58ccc57b91b2e9c6"
+    },
+    {
+      "visit": 37,
+      "slot": 5,
+      "fresh": true,
+      "evicted": false,
+      "first_coefficient": -0.4865245819091797,
+      "vector_sha256": "b36f6850597be14817d9b34e32125596b5f624a51244b4c29ffbe4f704755fd5"
+    },
+    {
+      "visit": 38,
+      "slot": 3,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.8641185760498047,
+      "vector_sha256": "f206ff4bdfd42ab538aa435185e4d5552c88da5345ff892f44c0d2458789f5dd"
+    },
+    {
+      "visit": 39,
+      "slot": 3,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -2.01914644241333,
+      "vector_sha256": "f1d2d2964db0ae84900b95aa898a91f760a03e52e58622f4ac65b159a0b81614"
+    },
+    {
+      "visit": 40,
+      "slot": 1,
+      "fresh": false,
+      "evicted": false,
+      "first_coefficient": -0.566414475440979,
+      "vector_sha256": "5923f1fc2975946584ebf6b9552e127740818fe3ac456ded6cabb21da0103f4c"
+    }
+  ]
+}

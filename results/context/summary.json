@@ -1,0 +1,42 @@
+{
+  "accuracy": {
+    "base": 0.5,
+    "writer": 0.5506578947368421,
+    "context": 0.5680921052631579
+  },
+  "context_minus_base": {
+    "difference": 0.0680921052631579,
+    "interval": [
+      0.03355263157894737,
+      0.10921052631578948
+    ],
+    "wins": 16,
+    "losses": 1,
+    "passes": false
+  },
+  "writer_minus_context": {
+    "difference": -0.01743421052631579,
+    "interval": [
+      -0.06019736842105263,
+      0.020065789473684204
+    ],
+    "wins": 14,
+    "losses": 11,
+    "passes": false
+  },
+  "totals": {
+    "tokens": 691184,
+    "short": 223104
+  },
+  "environment": {
+    "model": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "dataset": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+    "device": "cuda",
+    "torch": "2.5.1+cu121",
+    "numpy": "2.4.6",
+    "code": "57dc5d2ed2bfd94424b79a5ccf8bd6ce57ff50e6742c4f1cc6c88c0d269304ba",
+    "dtype": "float32",
+    "batch": 16,
+    "context_code": "9d5779154aaf6e4aa35f5dea3d323c92e4b0a5869bfd4150755dbed68b44a1cc"
+  }
+}

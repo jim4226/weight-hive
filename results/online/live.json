@@ -1,0 +1,230 @@
+{
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "cpu",
+  "torch": "2.5.1+cu121",
+  "selection": "First called test index per topic for each of five streams",
+  "comparisons": 20,
+  "unique_requests": 6,
+  "rows": [
+    {
+      "seed": 11,
+      "tool": "planning",
+      "row": 61,
+      "merged_label": 2,
+      "compact_label": 3,
+      "edit_size": 7.282266616821289,
+      "mlp_error": 7.62939453125e-06,
+      "restore_error": 0.0,
+      "affine_error": 5.90418531842829e-08
+    },
+    {
+      "seed": 11,
+      "tool": "vehicle",
+      "row": 30,
+      "merged_label": 4,
+      "compact_label": 6,
+      "edit_size": 2.252979278564453,
+      "mlp_error": 5.7220458984375e-06,
+      "restore_error": 0.0,
+      "affine_error": 5.600023866847437e-08
+    },
+    {
+      "seed": 11,
+      "tool": "kitchen",
+      "row": 25,
+      "merged_label": 11,
+      "compact_label": 11,
+      "edit_size": 2.3585853576660156,
+      "mlp_error": 5.7220458984375e-06,
+      "restore_error": 0.0,
+      "affine_error": 5.084599508098364e-08
+    },
+    {
+      "seed": 11,
+      "tool": "navigation",
+      "row": 7,
+      "merged_label": 14,
+      "compact_label": 14,
+      "edit_size": 2.439281463623047,
+      "mlp_error": 3.814697265625e-06,
+      "restore_error": 0.0,
+      "affine_error": 5.3261184906894243e-08
+    },
+    {
+      "seed": 23,
+      "tool": "planning",
+      "row": 41,
+      "merged_label": 3,
+      "compact_label": 6,
+      "edit_size": 8.659521102905273,
+      "mlp_error": 3.814697265625e-06,
+      "restore_error": 0.0,
+      "affine_error": 8.592364431070365e-08
+    },
+    {
+      "seed": 23,
+      "tool": "vehicle",
+      "row": 30,
+      "merged_label": 5,
+      "compact_label": 6,
+      "edit_size": 2.2803497314453125,
+      "mlp_error": 5.7220458984375e-06,
+      "restore_error": 0.0,
+      "affine_error": 8.860887401596074e-08
+    },
+    {
+      "seed": 23,
+      "tool": "kitchen",
+      "row": 25,
+      "merged_label": 9,
+      "compact_label": 11,
+      "edit_size": 3.5426177978515625,
+      "mlp_error": 7.62939453125e-06,
+      "restore_error": 0.0,
+      "affine_error": 3.829988926007388e-08
+    },
+    {
+      "seed": 23,
+      "tool": "navigation",
+      "row": 7,
+      "merged_label": 14,
+      "compact_label": 15,
+      "edit_size": 1.7877864837646484,
+      "mlp_error": 5.7220458984375e-06,
+      "restore_error": 0.0,
+      "affine_error": 8.31909600096381e-08
+    },
+    {
+      "seed": 37,
+      "tool": "planning",
+      "row": 66,
+      "merged_label": 3,
+      "compact_label": 3,
+      "edit_size": 7.435270309448242,
+      "mlp_error": 3.814697265625e-06,
+      "restore_error": 0.0,
+      "affine_error": 5.646908907142034e-08
+    },
+    {
+      "seed": 37,
+      "tool": "vehicle",
+      "row": 30,
+      "merged_label": 6,
+      "compact_label": 6,
+      "edit_size": 4.042703628540039,
+      "mlp_error": 7.62939453125e-06,
+      "restore_error": 0.0,
+      "affine_error": 1.2443088326374863e-07
+    },
+    {
+      "seed": 37,
+      "tool": "kitchen",
+      "row": 25,
+      "merged_label": 11,
+      "compact_label": 11,
+      "edit_size": 3.1308727264404297,
+      "mlp_error": 5.7220458984375e-06,
+      "restore_error": 0.0,
+      "affine_error": 8.222907821320291e-08
+    },
+    {
+      "seed": 37,
+      "tool": "navigation",
+      "row": 7,
+      "merged_label": 14,
+      "compact_label": 15,
+      "edit_size": 2.2642745971679688,
+      "mlp_error": 3.814697265625e-06,
+      "restore_error": 0.0,
+      "affine_error": 6.29607916913244e-08
+    },
+    {
+      "seed": 53,
+      "tool": "planning",
+      "row": 41,
+      "merged_label": 1,
+      "compact_label": 6,
+      "edit_size": 6.332258224487305,
+      "mlp_error": 3.814697265625e-06,
+      "restore_error": 0.0,
+      "affine_error": 9.413770618582618e-08
+    },
+    {
+      "seed": 53,
+      "tool": "vehicle",
+      "row": 30,
+      "merged_label": 5,
+      "compact_label": 7,
+      "edit_size": 2.2966365814208984,
+      "mlp_error": 3.814697265625e-06,
+      "restore_error": 0.0,
+      "affine_error": 6.756055231926794e-08
+    },
+    {
+      "seed": 53,
+      "tool": "kitchen",
+      "row": 25,
+      "merged_label": 11,
+      "compact_label": 11,
+      "edit_size": 3.2986717224121094,
+      "mlp_error": 5.7220458984375e-06,
+      "restore_error": 0.0,
+      "affine_error": 8.800633000127789e-08
+    },
+    {
+      "seed": 53,
+      "tool": "navigation",
+      "row": 7,
+      "merged_label": 14,
+      "compact_label": 15,
+      "edit_size": 2.5421218872070312,
+      "mlp_error": 5.7220458984375e-06,
+      "restore_error": 0.0,
+      "affine_error": 5.554253901252082e-08
+    },
+    {
+      "seed": 71,
+      "tool": "planning",
+      "row": 41,
+      "merged_label": 3,
+      "compact_label": 6,
+      "edit_size": 6.762197494506836,
+      "mlp_error": 5.7220458984375e-06,
+      "restore_error": 0.0,
+      "affine_error": 5.7565254008018485e-08
+    },
+    {
+      "seed": 71,
+      "tool": "vehicle",
+      "row": 30,
+      "merged_label": 7,
+      "compact_label": 6,
+      "edit_size": 5.651937484741211,
+      "mlp_error": 5.7220458984375e-06,
+      "restore_error": 0.0,
+      "affine_error": 6.711618316668222e-08
+    },
+    {
+      "seed": 71,
+      "tool": "kitchen",
+      "row": 25,
+      "merged_label": 11,
+      "compact_label": 11,
+      "edit_size": 2.863924026489258,
+      "mlp_error": 3.814697265625e-06,
+      "restore_error": 0.0,
+      "affine_error": 2.9522611383336894e-08
+    },
+    {
+      "seed": 71,
+      "tool": "navigation",
+      "row": 7,
+      "merged_label": 14,
+      "compact_label": 15,
+      "edit_size": 2.790102005004883,
+      "mlp_error": 1.9073486328125e-06,
+      "restore_error": 0.0,
+      "affine_error": 6.235938332377344e-08
+    }
+  ]
+}

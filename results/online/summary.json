@@ -1,0 +1,133 @@
+{
+  "primary": {
+    "accuracy": {
+      "frozen": 0.46249999999999997,
+      "centroid": 0.615,
+      "nearest": 0.4262500000000001,
+      "shared": 0.29583333333333334,
+      "routed_shared": 0.46916666666666673,
+      "hive": 0.4679166666666667,
+      "hive_caller": 0.5629166666666667,
+      "same_centroid": 0.5629166666666667,
+      "same_nearest": 0.5579166666666667,
+      "same_shared": 0.5029166666666668,
+      "same_routed_shared": 0.47250000000000003,
+      "same_wrong": 0.02583333333333334,
+      "self": 0.3270833333333334,
+      "self_caller": 0.4529166666666667
+    },
+    "control_accuracy": {
+      "frozen": 0.6416666666666667,
+      "centroid": 0.66,
+      "nearest": 0.6583333333333333,
+      "shared": 0.66,
+      "routed_shared": 0.6566666666666666,
+      "hive": 0.6566666666666666,
+      "hive_caller": 0.6566666666666666,
+      "same_centroid": 0.6566666666666666,
+      "same_nearest": 0.6566666666666666,
+      "same_shared": 0.6566666666666666,
+      "same_routed_shared": 0.6566666666666666,
+      "same_wrong": 0.6566666666666666,
+      "self": 0.6516666666666666,
+      "self_caller": 0.6516666666666666
+    },
+    "best": "centroid",
+    "difference": -0.1470833333333333,
+    "intent_interval": [
+      -0.23167708333333334,
+      -0.07625000000000001
+    ],
+    "wins": 0,
+    "draws": 5,
+    "control_difference": 0.014999999999999902,
+    "win": false
+  },
+  "self_as_hive_vs_frozen": {
+    "accuracy": {
+      "hive": 0.3270833333333334,
+      "frozen": 0.46249999999999997
+    },
+    "control_accuracy": {
+      "hive": 0.6516666666666666,
+      "frozen": 0.6416666666666667
+    },
+    "best": "frozen",
+    "difference": -0.13541666666666657,
+    "intent_interval": [
+      -0.22666666666666674,
+      -0.04083333333333336
+    ],
+    "wins": 0,
+    "draws": 5,
+    "control_difference": 0.009999999999999898,
+    "win": false
+  },
+  "unique_generations": 120,
+  "matches_to_synthetic": 0,
+  "run": {
+    "labels": [
+      "reminder",
+      "reminder_update",
+      "meeting_schedule",
+      "schedule_meeting",
+      "tire_change",
+      "tire_pressure",
+      "oil_change_how",
+      "oil_change_when",
+      "recipe",
+      "ingredients_list",
+      "ingredient_substitution",
+      "cook_time",
+      "distance",
+      "directions",
+      "current_location",
+      "share_location",
+      "change_speed",
+      "change_accent",
+      "change_volume",
+      "change_language"
+    ],
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "device": "cuda",
+    "batch": 16,
+    "generation": {
+      "seed": 407,
+      "count": 120,
+      "empty_fallbacks": 0,
+      "tokens_in": 7548,
+      "tokens_out": 2583,
+      "seconds": 15.5008
+    },
+    "passes": [
+      {
+        "split": "anchors",
+        "tokens": 24399,
+        "rows": 140,
+        "seconds": 3.1645
+      },
+      {
+        "split": "train",
+        "tokens": 266378,
+        "rows": 1600,
+        "seconds": 36.9888
+      },
+      {
+        "split": "test",
+        "tokens": 99243,
+        "rows": 600,
+        "seconds": 15.2307
+      }
+    ],
+    "torch": "2.5.1+cu121",
+    "dtype": "float32",
+    "peak_allocated_mib": 2130.4,
+    "file_hashes": {
+      "train.npz": "559f03b87358177180968bf0cc344ad508c41c1994f4af4f0191c901dec355bc",
+      "test.npz": "094eb1fae4032803dec9bab6dda662a3ae73c594d179fa2ac0e2005c039556d8",
+      "anchors.npz": "0079e1f514daa3d2c8b116471722343f47598264dc76da02ebe9a5801ec11df3",
+      "decoder.npz": "3a3148371caa45000d65f669c712015be0cda76c55dba2f192a8db4f68b87124",
+      "generated.json": "f995fb674a384324584dc6dfb124928ad58e5a431e51b0f5be9c8136ea75f711"
+    }
+  }
+}

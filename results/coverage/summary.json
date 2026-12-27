@@ -1,0 +1,789 @@
+{
+  "summary": {
+    "96": {
+      "accuracy": {
+        "frozen": 0.5691666666666666,
+        "trust": 0.5875833333333332,
+        "confirmed": 0.6465,
+        "unguarded": 0.6723333333333332,
+        "shuffled": 0.5668333333333333,
+        "nearest": 0.5213333333333334,
+        "labels": 0.72875,
+        "bypass": 0.6706666666666667
+      },
+      "control_accuracy": {
+        "frozen": 0.5800000000000001,
+        "trust": 0.5860000000000001,
+        "confirmed": 0.587,
+        "unguarded": 0.5026666666666666,
+        "shuffled": 0.5846666666666667,
+        "nearest": 0.5800000000000001,
+        "labels": 0.59,
+        "bypass": 0.5069999999999999
+      },
+      "without_exact_matches": {
+        "frozen": 0.5690026096033403,
+        "trust": 0.5873556019485038,
+        "confirmed": 0.6462385177453027,
+        "unguarded": 0.6720918580375782,
+        "shuffled": 0.5665819415448852,
+        "nearest": 0.521034794711204,
+        "labels": 0.7285560194850382,
+        "bypass": 0.6704208420320111
+      },
+      "by_menu": {
+        "frozen": [
+          0.6020833333333333,
+          0.5166666666666667,
+          0.4541666666666667,
+          0.5916666666666667,
+          0.68125
+        ],
+        "trust": [
+          0.6033333333333333,
+          0.5416666666666667,
+          0.4658333333333333,
+          0.6133333333333334,
+          0.7137499999999999
+        ],
+        "confirmed": [
+          0.68125,
+          0.6308333333333334,
+          0.49541666666666667,
+          0.65,
+          0.7750000000000001
+        ],
+        "unguarded": [
+          0.70375,
+          0.6391666666666667,
+          0.5666666666666667,
+          0.6733333333333332,
+          0.7787499999999999
+        ],
+        "shuffled": [
+          0.5883333333333333,
+          0.5183333333333333,
+          0.43374999999999997,
+          0.6100000000000001,
+          0.68375
+        ],
+        "nearest": [
+          0.5141666666666668,
+          0.475,
+          0.42125,
+          0.5704166666666667,
+          0.6258333333333334
+        ],
+        "labels": [
+          0.7725,
+          0.7304166666666667,
+          0.57875,
+          0.7237499999999999,
+          0.8383333333333333
+        ],
+        "bypass": [
+          0.7020833333333334,
+          0.6391666666666667,
+          0.5604166666666668,
+          0.6737500000000001,
+          0.7779166666666667
+        ]
+      },
+      "differences": {
+        "frozen": {
+          "mean": 0.07733333333333335,
+          "by_menu": [
+            0.07916666666666672,
+            0.11416666666666664,
+            0.04124999999999995,
+            0.05833333333333335,
+            0.09375000000000011
+          ],
+          "wins": 5,
+          "interval": [
+            0.05516666666666666,
+            0.09900000000000005
+          ],
+          "control_change_vs_frozen": 0.006999999999999995,
+          "win": true
+        },
+        "trust": {
+          "mean": 0.058916666666666714,
+          "by_menu": [
+            0.07791666666666675,
+            0.08916666666666662,
+            0.02958333333333335,
+            0.036666666666666625,
+            0.06125000000000025
+          ],
+          "wins": 5,
+          "interval": [
+            0.03875000000000004,
+            0.0790833333333334
+          ],
+          "control_change_vs_frozen": 0.006999999999999995,
+          "win": true
+        },
+        "unguarded": {
+          "mean": -0.025833333333333253,
+          "by_menu": [
+            -0.022499999999999964,
+            -0.008333333333333304,
+            -0.07124999999999998,
+            -0.023333333333333206,
+            -0.003749999999999809
+          ],
+          "wins": 0,
+          "interval": [
+            -0.04908333333333329,
+            -0.009333333333333239
+          ],
+          "control_change_vs_frozen": 0.006999999999999995,
+          "win": false
+        },
+        "shuffled": {
+          "mean": 0.07966666666666672,
+          "by_menu": [
+            0.09291666666666676,
+            0.11250000000000004,
+            0.0616666666666667,
+            0.039999999999999925,
+            0.09125000000000016
+          ],
+          "wins": 5,
+          "interval": [
+            0.05733333333333335,
+            0.10041666666666675
+          ],
+          "control_change_vs_frozen": 0.006999999999999995,
+          "win": true
+        },
+        "nearest": {
+          "mean": 0.1251666666666667,
+          "by_menu": [
+            0.16708333333333325,
+            0.15583333333333338,
+            0.07416666666666666,
+            0.07958333333333334,
+            0.14916666666666678
+          ],
+          "wins": 5,
+          "interval": [
+            0.09133333333333335,
+            0.159
+          ],
+          "control_change_vs_frozen": 0.006999999999999995,
+          "win": true
+        },
+        "labels": {
+          "mean": -0.08224999999999992,
+          "by_menu": [
+            -0.09124999999999994,
+            -0.09958333333333336,
+            -0.08333333333333331,
+            -0.07374999999999987,
+            -0.06333333333333313
+          ],
+          "wins": 0,
+          "interval": [
+            -0.09299999999999999,
+            -0.07099999999999984
+          ],
+          "control_change_vs_frozen": 0.006999999999999995,
+          "win": false
+        },
+        "bypass": {
+          "mean": -0.02416666666666668,
+          "by_menu": [
+            -0.02083333333333337,
+            -0.008333333333333304,
+            -0.06500000000000011,
+            -0.02375000000000005,
+            -0.0029166666666665675
+          ],
+          "wins": 0,
+          "interval": [
+            -0.04541666666666674,
+            -0.008666666666666623
+          ],
+          "control_change_vs_frozen": 0.006999999999999995,
+          "win": false
+        }
+      },
+      "trust_vs_frozen": {
+        "mean": 0.018416666666666637,
+        "by_menu": [
+          0.0012499999999999734,
+          0.025000000000000022,
+          0.011666666666666603,
+          0.021666666666666723,
+          0.03249999999999986
+        ],
+        "wins": 5,
+        "interval": [
+          0.008083333333333309,
+          0.0273333333333333
+        ],
+        "control_change_vs_frozen": 0.006000000000000005,
+        "win": false
+      },
+      "criterion": true
+    },
+    "384": {
+      "accuracy": {
+        "frozen": 0.5691666666666666,
+        "trust": 0.6129166666666668,
+        "confirmed": 0.6788333333333334,
+        "unguarded": 0.7098333333333333,
+        "shuffled": 0.6012500000000001,
+        "nearest": 0.5558333333333334,
+        "labels": 0.7364166666666667,
+        "bypass": 0.7065833333333333
+      },
+      "control_accuracy": {
+        "frozen": 0.5800000000000001,
+        "trust": 0.5860000000000001,
+        "confirmed": 0.5866666666666668,
+        "unguarded": 0.4923333333333333,
+        "shuffled": 0.5860000000000001,
+        "nearest": 0.5800000000000001,
+        "labels": 0.5906666666666667,
+        "bypass": 0.49733333333333335
+      },
+      "without_exact_matches": {
+        "frozen": 0.5685634578024523,
+        "trust": 0.6123255866221663,
+        "confirmed": 0.6781688949764042,
+        "unguarded": 0.7092641902160659,
+        "shuffled": 0.6005121216065029,
+        "nearest": 0.555314758645251,
+        "labels": 0.7357947825647251,
+        "bypass": 0.7060066940668162
+      },
+      "by_menu": {
+        "frozen": [
+          0.6020833333333333,
+          0.5166666666666667,
+          0.4541666666666667,
+          0.5916666666666667,
+          0.68125
+        ],
+        "trust": [
+          0.6220833333333334,
+          0.5795833333333333,
+          0.4791666666666667,
+          0.6191666666666668,
+          0.7645833333333334
+        ],
+        "confirmed": [
+          0.7225,
+          0.6683333333333333,
+          0.5291666666666666,
+          0.6625,
+          0.8116666666666668
+        ],
+        "unguarded": [
+          0.7500000000000001,
+          0.6779166666666667,
+          0.6170833333333332,
+          0.6891666666666667,
+          0.8150000000000001
+        ],
+        "shuffled": [
+          0.6129166666666667,
+          0.5666666666666667,
+          0.45499999999999996,
+          0.6212500000000001,
+          0.7504166666666667
+        ],
+        "nearest": [
+          0.54125,
+          0.5170833333333333,
+          0.4341666666666667,
+          0.6108333333333332,
+          0.6758333333333334
+        ],
+        "labels": [
+          0.7820833333333332,
+          0.7254166666666666,
+          0.5841666666666667,
+          0.7358333333333332,
+          0.8545833333333333
+        ],
+        "bypass": [
+          0.7483333333333333,
+          0.6775,
+          0.605,
+          0.6866666666666668,
+          0.8154166666666667
+        ]
+      },
+      "differences": {
+        "frozen": {
+          "mean": 0.10966666666666665,
+          "by_menu": [
+            0.12041666666666673,
+            0.15166666666666662,
+            0.07499999999999984,
+            0.0708333333333333,
+            0.13041666666666674
+          ],
+          "wins": 5,
+          "interval": [
+            0.08241666666666661,
+            0.1369166666666667
+          ],
+          "control_change_vs_frozen": 0.006666666666666677,
+          "win": true
+        },
+        "trust": {
+          "mean": 0.06591666666666661,
+          "by_menu": [
+            0.1004166666666666,
+            0.08875,
+            0.04999999999999988,
+            0.043333333333333224,
+            0.047083333333333366
+          ],
+          "wins": 5,
+          "interval": [
+            0.04616666666666661,
+            0.08741666666666663
+          ],
+          "control_change_vs_frozen": 0.006666666666666677,
+          "win": true
+        },
+        "unguarded": {
+          "mean": -0.031000000000000028,
+          "by_menu": [
+            -0.02750000000000008,
+            -0.009583333333333388,
+            -0.08791666666666664,
+            -0.026666666666666727,
+            -0.0033333333333332993
+          ],
+          "wins": 0,
+          "interval": [
+            -0.06016666666666668,
+            -0.01050000000000002
+          ],
+          "control_change_vs_frozen": 0.006666666666666677,
+          "win": false
+        },
+        "shuffled": {
+          "mean": 0.07758333333333331,
+          "by_menu": [
+            0.10958333333333337,
+            0.10166666666666668,
+            0.0741666666666666,
+            0.0412499999999999,
+            0.06125000000000003
+          ],
+          "wins": 5,
+          "interval": [
+            0.05583333333333329,
+            0.09933333333333334
+          ],
+          "control_change_vs_frozen": 0.006666666666666677,
+          "win": true
+        },
+        "nearest": {
+          "mean": 0.123,
+          "by_menu": [
+            0.18125000000000002,
+            0.15125,
+            0.09499999999999986,
+            0.05166666666666675,
+            0.13583333333333336
+          ],
+          "wins": 5,
+          "interval": [
+            0.0853333333333334,
+            0.16016666666666668
+          ],
+          "control_change_vs_frozen": 0.006666666666666677,
+          "win": true
+        },
+        "labels": {
+          "mean": -0.05758333333333328,
+          "by_menu": [
+            -0.05958333333333321,
+            -0.057083333333333264,
+            -0.05500000000000016,
+            -0.07333333333333325,
+            -0.04291666666666649
+          ],
+          "wins": 0,
+          "interval": [
+            -0.06683333333333326,
+            -0.04908333333333319
+          ],
+          "control_change_vs_frozen": 0.006666666666666677,
+          "win": false
+        },
+        "bypass": {
+          "mean": -0.027750000000000007,
+          "by_menu": [
+            -0.025833333333333264,
+            -0.009166666666666656,
+            -0.07583333333333342,
+            -0.02416666666666678,
+            -0.00374999999999992
+          ],
+          "wins": 0,
+          "interval": [
+            -0.05250000000000003,
+            -0.009999999999999986
+          ],
+          "control_change_vs_frozen": 0.006666666666666677,
+          "win": false
+        }
+      },
+      "trust_vs_frozen": {
+        "mean": 0.04375000000000003,
+        "by_menu": [
+          0.02000000000000013,
+          0.06291666666666662,
+          0.024999999999999967,
+          0.02750000000000008,
+          0.08333333333333337
+        ],
+        "wins": 5,
+        "interval": [
+          0.023500000000000056,
+          0.06658333333333337
+        ],
+        "control_change_vs_frozen": 0.006000000000000005,
+        "win": true
+      },
+      "criterion": true
+    }
+  },
+  "runs": [
+    {
+      "labels": [
+        "international_fees",
+        "application_status",
+        "apr",
+        "shopping_list_update",
+        "freeze_account",
+        "repeat",
+        "accept_reservations",
+        "meaning_of_life",
+        "gas",
+        "who_do_you_work_for",
+        "thank_you",
+        "confirm_reservation",
+        "reset_settings",
+        "shopping_list",
+        "carry_on",
+        "yes",
+        "find_phone",
+        "fun_fact",
+        "card_declined",
+        "payday"
+      ],
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "device": "cuda",
+      "batch": 16,
+      "generation": {
+        "seed": 407,
+        "count": 120,
+        "empty_fallbacks": 0,
+        "tokens_in": 7560,
+        "tokens_out": 2561,
+        "seconds": 62.7578
+      },
+      "passes": [
+        {
+          "split": "anchors",
+          "tokens": 24649,
+          "rows": 140,
+          "seconds": 26.3745
+        },
+        {
+          "split": "train",
+          "tokens": 268232,
+          "rows": 1600,
+          "seconds": 332.7248
+        },
+        {
+          "split": "test",
+          "tokens": 100455,
+          "rows": 600,
+          "seconds": 82.9388
+        }
+      ],
+      "torch": "2.5.1+cu121",
+      "dtype": "float32",
+      "peak_allocated_mib": 2135.7,
+      "file_hashes": {
+        "train.npz": "f65568c20b2f66a57b10f46e8870dd1fe2f900a673354c40da630f190ab86610",
+        "test.npz": "4d393d0893bfd70b28f8cfcdf9b9074703ea9ba0cf06ba77e0c776709c07d4fb",
+        "anchors.npz": "c03962e6a4ed7a414118ccd6c69c0b79825ea92cf713c3b7a1eb728db2d4738d",
+        "decoder.npz": "3a3148371caa45000d65f669c712015be0cda76c55dba2f192a8db4f68b87124",
+        "generated.json": "8abd1214e8cdf5c8027a8a4e3dc0f02366c16332bd8ac465fedb8d06bfef152c"
+      }
+    },
+    {
+      "labels": [
+        "no",
+        "order_status",
+        "what_is_your_name",
+        "maybe",
+        "insurance_change",
+        "damaged_card",
+        "replacement_card_duration",
+        "timezone",
+        "how_old_are_you",
+        "credit_score",
+        "user_name",
+        "next_holiday",
+        "cancel",
+        "measurement_conversion",
+        "what_can_i_ask_you",
+        "improve_credit_score",
+        "credit_limit",
+        "report_lost_card",
+        "last_maintenance",
+        "tell_joke"
+      ],
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "device": "cuda",
+      "batch": 16,
+      "generation": {
+        "seed": 407,
+        "count": 120,
+        "empty_fallbacks": 0,
+        "tokens_in": 7596,
+        "tokens_out": 2547,
+        "seconds": 58.6157
+      },
+      "passes": [
+        {
+          "split": "anchors",
+          "tokens": 25490,
+          "rows": 140,
+          "seconds": 20.2103
+        },
+        {
+          "split": "train",
+          "tokens": 275984,
+          "rows": 1600,
+          "seconds": 193.7158
+        },
+        {
+          "split": "test",
+          "tokens": 103688,
+          "rows": 600,
+          "seconds": 68.4823
+        }
+      ],
+      "torch": "2.5.1+cu121",
+      "dtype": "float32",
+      "peak_allocated_mib": 2139.9,
+      "file_hashes": {
+        "train.npz": "9b9625cc836bcff2a788ca965bcf4a88b156840e36a7ca4dea2feb8bf2ddc697",
+        "test.npz": "879272d0b8ed75555927edf25ef41d4d426625f89d6001f33e0ab07bd1ec381f",
+        "anchors.npz": "516e5f81fd9c2a4e1a7843849413e88542c0cc06a377ea1923ec8abdaf5a2f14",
+        "decoder.npz": "3a3148371caa45000d65f669c712015be0cda76c55dba2f192a8db4f68b87124",
+        "generated.json": "b8d4d0e7519c8f1ef5936065b50803ff004a2dc446a3104b67b39bd73222279c"
+      }
+    },
+    {
+      "labels": [
+        "do_you_have_pets",
+        "pay_bill",
+        "order_checks",
+        "greeting",
+        "jump_start",
+        "food_last",
+        "pto_used",
+        "routing",
+        "insurance",
+        "sync_device",
+        "income",
+        "goodbye",
+        "international_visa",
+        "rewards_balance",
+        "new_card",
+        "pto_balance",
+        "calories",
+        "roll_dice",
+        "transfer",
+        "bill_due"
+      ],
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "device": "cuda",
+      "batch": 16,
+      "generation": {
+        "seed": 407,
+        "count": 120,
+        "empty_fallbacks": 0,
+        "tokens_in": 7542,
+        "tokens_out": 2624,
+        "seconds": 48.7656
+      },
+      "passes": [
+        {
+          "split": "anchors",
+          "tokens": 24305,
+          "rows": 140,
+          "seconds": 16.5864
+        },
+        {
+          "split": "train",
+          "tokens": 263548,
+          "rows": 1600,
+          "seconds": 192.5846
+        },
+        {
+          "split": "test",
+          "tokens": 98955,
+          "rows": 600,
+          "seconds": 72.0266
+        }
+      ],
+      "torch": "2.5.1+cu121",
+      "dtype": "float32",
+      "peak_allocated_mib": 2139.9,
+      "file_hashes": {
+        "train.npz": "f9f1421fbce246ed8c7c9a8c02744afe8b1303ac345480425672ad8447f772f3",
+        "test.npz": "18ce266baf0e88768efcd9ebc2bdc88d210ca2c7d4a82dc249db2b782c279450",
+        "anchors.npz": "46f0be8a516b3abf58b90ecd4d3c1caaff75cbc67a7abb05a2d54bd63015ca13",
+        "decoder.npz": "3a3148371caa45000d65f669c712015be0cda76c55dba2f192a8db4f68b87124",
+        "generated.json": "d308ceafef4c4bada932a62525adbe26e680b64f9901fbc976af6d7804d338e8"
+      }
+    },
+    {
+      "labels": [
+        "order",
+        "smart_home",
+        "uber",
+        "plug_type",
+        "interest_rate",
+        "who_made_you",
+        "vaccines",
+        "definition",
+        "min_payment",
+        "report_fraud",
+        "meal_suggestion",
+        "transactions",
+        "schedule_maintenance",
+        "gas_type",
+        "calculator",
+        "account_blocked",
+        "pto_request",
+        "rollover_401k",
+        "w2",
+        "exchange_rate"
+      ],
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "device": "cuda",
+      "batch": 16,
+      "generation": {
+        "seed": 407,
+        "count": 120,
+        "empty_fallbacks": 0,
+        "tokens_in": 7566,
+        "tokens_out": 2504,
+        "seconds": 48.3941
+      },
+      "passes": [
+        {
+          "split": "anchors",
+          "tokens": 24745,
+          "rows": 140,
+          "seconds": 17.7907
+        },
+        {
+          "split": "train",
+          "tokens": 270860,
+          "rows": 1600,
+          "seconds": 193.1383
+        },
+        {
+          "split": "test",
+          "tokens": 101937,
+          "rows": 600,
+          "seconds": 71.7046
+        }
+      ],
+      "torch": "2.5.1+cu121",
+      "dtype": "float32",
+      "peak_allocated_mib": 2139.9,
+      "file_hashes": {
+        "train.npz": "683fb87c2d6f012deb11e685b083f34464ab76e8076fe6f735992d0565e5b04a",
+        "test.npz": "36644fc2b482bdd2f182bdc513b19670838b19263549ba1eee387e2b297f8e63",
+        "anchors.npz": "166112bfe01b8c5e1d05ce4ae9e74b93def3d393334eea98cde91d5d30ba8795",
+        "decoder.npz": "3a3148371caa45000d65f669c712015be0cda76c55dba2f192a8db4f68b87124",
+        "generated.json": "ad83b04dcb3e3f9191ad66e5e9e6752f56323b15f8f6b64a43727fc3c2728f1d"
+      }
+    },
+    {
+      "labels": [
+        "bill_balance",
+        "traffic",
+        "translate",
+        "mpg",
+        "nutrition_info",
+        "how_busy",
+        "taxes",
+        "travel_suggestion",
+        "spending_history",
+        "make_call",
+        "expiration_date",
+        "where_are_you_from",
+        "travel_alert",
+        "whisper_mode",
+        "change_user_name",
+        "date",
+        "direct_deposit",
+        "are_you_a_bot",
+        "pto_request_status",
+        "travel_notification"
+      ],
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "device": "cuda",
+      "batch": 16,
+      "generation": {
+        "seed": 407,
+        "count": 120,
+        "empty_fallbacks": 0,
+        "tokens_in": 7572,
+        "tokens_out": 2724,
+        "seconds": 63.0222
+      },
+      "passes": [
+        {
+          "split": "anchors",
+          "tokens": 25125,
+          "rows": 140,
+          "seconds": 25.032
+        },
+        {
+          "split": "train",
+          "tokens": 271208,
+          "rows": 1600,
+          "seconds": 216.7433
+        },
+        {
+          "split": "test",
+          "tokens": 101935,
+          "rows": 600,
+          "seconds": 84.0007
+        }
+      ],
+      "torch": "2.5.1+cu121",
+      "dtype": "float32",
+      "peak_allocated_mib": 2139.9,
+      "file_hashes": {
+        "train.npz": "5f5735190cddd580cfac58604da2a8705732e231316e18dc796ce8305450e73a",
+        "test.npz": "0d90e9aedbc3b88e6f7e140eb7c71b3a32d56acc5269f26c7ec6a585f9843f26",
+        "anchors.npz": "a929415120ab15646577680a94f7549f043543e60a1726be0968064035a9e291",
+        "decoder.npz": "3a3148371caa45000d65f669c712015be0cda76c55dba2f192a8db4f68b87124",
+        "generated.json": "3ab2de9a69d87a997af352298c1415475a9a725ed283743fcf54f89150033590"
+      }
+    }
+  ]
+}

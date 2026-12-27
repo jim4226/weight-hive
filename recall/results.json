@@ -1,0 +1,522 @@
+{
+  "useful": true,
+  "recall_minus": {
+    "single": {
+      "first_eight": {
+        "mean": -0.011437936102612786,
+        "lo": -0.014268361824405452,
+        "hi": -0.008607510380820119,
+        "lower_seeds": 5
+      },
+      "first": {
+        "mean": 0.012426513765380004,
+        "lo": 0.006627953203825193,
+        "hi": 0.018225074326934817,
+        "lower_seeds": 0
+      },
+      "two_to_eight": {
+        "mean": -0.01484714322661175,
+        "lo": -0.01846244920422426,
+        "hi": -0.01123183724899924,
+        "lower_seeds": 5
+      },
+      "all_returns": {
+        "mean": -0.01092255819119386,
+        "lo": -0.013165460621501805,
+        "hi": -0.008679655760885915,
+        "lower_seeds": 5
+      },
+      "stable": {
+        "mean": -0.00019272176416919168,
+        "lo": -0.00037696814715784113,
+        "hi": -8.475381180542266e-06,
+        "lower_seeds": 4
+      },
+      "early_threshold": true
+    },
+    "reset": {
+      "first_eight": {
+        "mean": -0.0077084595334552895,
+        "lo": -0.008941216944903458,
+        "hi": -0.006475702122007121,
+        "lower_seeds": 5
+      },
+      "first": {
+        "mean": 0.011684057659027913,
+        "lo": 0.007819111602959266,
+        "hi": 0.01554900371509656,
+        "lower_seeds": 0
+      },
+      "two_to_eight": {
+        "mean": -0.010478819132381457,
+        "lo": -0.012220131431205521,
+        "hi": -0.008737506833557392,
+        "lower_seeds": 5
+      },
+      "all_returns": {
+        "mean": -0.007631650264155314,
+        "lo": -0.009318491961895497,
+        "hi": -0.005944808566415131,
+        "lower_seeds": 5
+      },
+      "stable": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "lower_seeds": 0
+      },
+      "early_threshold": true
+    },
+    "slope": {
+      "first_eight": {
+        "mean": -0.005127244040784062,
+        "lo": -0.006814482295157211,
+        "hi": -0.003440005786410913,
+        "lower_seeds": 5
+      },
+      "first": {
+        "mean": 0.003980814562739797,
+        "lo": 0.0010951645688488955,
+        "hi": 0.006866464556630697,
+        "lower_seeds": 0
+      },
+      "two_to_eight": {
+        "mean": -0.006428395269858897,
+        "lo": -0.008651462657338752,
+        "hi": -0.004205327882379042,
+        "lower_seeds": 5
+      },
+      "all_returns": {
+        "mean": -0.002348670717919893,
+        "lo": -0.0036613251989339943,
+        "hi": -0.0010360162369057917,
+        "lower_seeds": 5
+      },
+      "stable": {
+        "mean": 0.000689116642330858,
+        "lo": -5.5734266996464426e-05,
+        "hi": 0.0014339675516581805,
+        "lower_seeds": 0
+      },
+      "early_threshold": true
+    },
+    "slope_recall": {
+      "first_eight": {
+        "mean": 0.0017585115569147811,
+        "lo": -0.0004140048125158475,
+        "hi": 0.00393102792634541,
+        "lower_seeds": 1
+      },
+      "first": {
+        "mean": 0.0017717745612059938,
+        "lo": -0.00011947764524252629,
+        "hi": 0.003663026767654514,
+        "lower_seeds": 1
+      },
+      "two_to_eight": {
+        "mean": 0.001756616842016037,
+        "lo": -0.0007181223721743572,
+        "hi": 0.004231356056206431,
+        "lower_seeds": 2
+      },
+      "all_returns": {
+        "mean": 0.0015806454327709995,
+        "lo": 8.073521105390002e-05,
+        "hi": 0.0030805556544880987,
+        "lower_seeds": 0
+      },
+      "stable": {
+        "mean": 0.0006891167195942425,
+        "lo": -5.5734330524727154e-05,
+        "hi": 0.0014339677697132122,
+        "lower_seeds": 0
+      },
+      "early_threshold": false
+    }
+  },
+  "runs": [
+    {
+      "seed": 151,
+      "return_devices": 377,
+      "methods": {
+        "single": {
+          "first_eight": 0.05265024596882417,
+          "first": 0.06712616432721104,
+          "two_to_eight": 0.050582257631911764,
+          "all_returns": 0.04469873140123159,
+          "stable": 0.02504409442724698,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 0.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "reset": {
+          "first_eight": 0.048495633167494445,
+          "first": 0.06723750678108384,
+          "two_to_eight": 0.04581822265126738,
+          "all_returns": 0.04157697354476701,
+          "stable": 0.024951884437644307,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 1.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "recall": {
+          "first_eight": 0.040191838305770486,
+          "first": 0.07704639374371416,
+          "two_to_eight": 0.034926901814635675,
+          "all_returns": 0.032458838306190035,
+          "stable": 0.024951884437644307,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 2.0,
+          "returns_recalled_early": 24,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 4
+        },
+        "slope": {
+          "first_eight": 0.044578910400341475,
+          "first": 0.07266245352027581,
+          "two_to_eight": 0.040566975668922284,
+          "all_returns": 0.03494070950499832,
+          "stable": 0.0241692088342659,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 0.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "slope_recall": {
+          "first_eight": 0.037725067744290054,
+          "first": 0.07406101354145972,
+          "two_to_eight": 0.03253421834469439,
+          "all_returns": 0.030738266737307673,
+          "stable": 0.0241692088342659,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 1.9554455445544554,
+          "returns_recalled_early": 16,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 3
+        }
+      }
+    },
+    {
+      "seed": 157,
+      "return_devices": 386,
+      "methods": {
+        "single": {
+          "first_eight": 0.05364302636045179,
+          "first": 0.06696227628553265,
+          "two_to_eight": 0.051740276371154525,
+          "all_returns": 0.04410964835986442,
+          "stable": 0.024710099141959783,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 0.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "reset": {
+          "first_eight": 0.04934423838127597,
+          "first": 0.06976052742205295,
+          "two_to_eight": 0.04642762566116498,
+          "all_returns": 0.0404676073948633,
+          "stable": 0.024433346483931105,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 1.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "recall": {
+          "first_eight": 0.04189831191483822,
+          "first": 0.08061240715221889,
+          "two_to_eight": 0.036367726880926696,
+          "all_returns": 0.033937099835172145,
+          "stable": 0.024433346483931105,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 1.9925742574257426,
+          "returns_recalled_early": 21,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 3
+        },
+        "slope": {
+          "first_eight": 0.04749768770807712,
+          "first": 0.073813860868592,
+          "two_to_eight": 0.043738234399432134,
+          "all_returns": 0.03630513817673458,
+          "stable": 0.02323297219791335,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 0.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "slope_recall": {
+          "first_eight": 0.03764154248248828,
+          "first": 0.07834935229367342,
+          "two_to_eight": 0.031826141080890394,
+          "all_returns": 0.030807567095819118,
+          "stable": 0.02323297211590701,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 1.9970238095238095,
+          "returns_recalled_early": 21,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 3
+        }
+      }
+    },
+    {
+      "seed": 163,
+      "return_devices": 382,
+      "methods": {
+        "single": {
+          "first_eight": 0.04833694065888973,
+          "first": 0.04851165910380672,
+          "two_to_eight": 0.04831198088104444,
+          "all_returns": 0.04291805925980656,
+          "stable": 0.024226131118106377,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 0.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "reset": {
+          "first_eight": 0.04680707694118835,
+          "first": 0.046923634625881575,
+          "two_to_eight": 0.04679042584337504,
+          "all_returns": 0.04077995137151788,
+          "stable": 0.02395656325242953,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 1.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "recall": {
+          "first_eight": 0.04072931274459157,
+          "first": 0.05616615644736603,
+          "two_to_eight": 0.038524049358480944,
+          "all_returns": 0.034824424573866676,
+          "stable": 0.02395656325242953,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 2.0,
+          "returns_recalled_early": 23,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 4
+        },
+        "slope": {
+          "first_eight": 0.043853845257919494,
+          "first": 0.05573717222757408,
+          "two_to_eight": 0.0421562271193974,
+          "all_returns": 0.03540255851029224,
+          "stable": 0.023909583225012215,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 0.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "slope_recall": {
+          "first_eight": 0.0388766338178731,
+          "first": 0.05683138270561029,
+          "two_to_eight": 0.036311669691053504,
+          "all_returns": 0.03253860447395755,
+          "stable": 0.023909583225012215,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 1.6774506200238577,
+          "returns_recalled_early": 10,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 1
+        }
+      }
+    },
+    {
+      "seed": 167,
+      "return_devices": 349,
+      "methods": {
+        "single": {
+          "first_eight": 0.05198705804569461,
+          "first": 0.0670625863100301,
+          "two_to_eight": 0.04983341115078953,
+          "all_returns": 0.04516085027441837,
+          "stable": 0.025237248728947313,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 0.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "reset": {
+          "first_eight": 0.048520712158892525,
+          "first": 0.06986851913653923,
+          "two_to_eight": 0.04547102544780013,
+          "all_returns": 0.042094441731740255,
+          "stable": 0.024896969163386302,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 1.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "recall": {
+          "first_eight": 0.04025828767878846,
+          "first": 0.08689564608716566,
+          "two_to_eight": 0.03359580790616314,
+          "all_returns": 0.03341874748853606,
+          "stable": 0.024896969163386302,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 2.0,
+          "returns_recalled_early": 24,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 4
+        },
+        "slope": {
+          "first_eight": 0.046635249617580504,
+          "first": 0.0833942695655834,
+          "two_to_eight": 0.041383961053580096,
+          "all_returns": 0.036642112865047594,
+          "stable": 0.023574271170605565,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 0.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "slope_recall": {
+          "first_eight": 0.04030258394314353,
+          "first": 0.08558210014464782,
+          "two_to_eight": 0.03383408162864293,
+          "all_returns": 0.032868648530570706,
+          "stable": 0.023574270835926038,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 1.9130465943630837,
+          "returns_recalled_early": 16,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 1
+        }
+      }
+    },
+    {
+      "seed": 173,
+      "return_devices": 419,
+      "methods": {
+        "single": {
+          "first_eight": 0.05366361308759414,
+          "first": 0.05747628823351756,
+          "two_to_eight": 0.05311894520960507,
+          "all_returns": 0.043680842858663804,
+          "stable": 0.023493387535844547,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 0.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "reset": {
+          "first_eight": 0.04846584062681567,
+          "first": 0.05706106682630094,
+          "two_to_eight": 0.04723795116974634,
+          "all_returns": 0.03919461847590357,
+          "stable": 0.0235085887938678,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 1.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "recall": {
+          "first_eight": 0.04001345296440178,
+          "first": 0.06855093965653336,
+          "two_to_eight": 0.03593666915124012,
+          "all_returns": 0.03131623099425053,
+          "stable": 0.0235085887938678,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 2.0,
+          "returns_recalled_early": 23,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 4
+        },
+        "slope": {
+          "first_eight": 0.046161730828392235,
+          "first": 0.06375971409127382,
+          "two_to_eight": 0.04364773321940915,
+          "all_returns": 0.034408175730542175,
+          "stable": 0.02341573349180772,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 0.0,
+          "returns_recalled_early": 0,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 0
+        },
+        "slope_recall": {
+          "first_eight": 0.039752817836021644,
+          "first": 0.06558882159557688,
+          "two_to_eight": 0.03606196015608518,
+          "all_returns": 0.031099027196505397,
+          "stable": 0.023415733522176664,
+          "stable_switches_per_100": 0.0,
+          "stable_recalls_per_100": 0.0,
+          "extra_children_per_return_birth": 1.942902066486972,
+          "returns_recalled_early": 14,
+          "stable_switches": 0,
+          "stable_recalls": 0,
+          "warm_slots": 2
+        }
+      }
+    }
+  ],
+  "python": "3.11.5",
+  "numpy": "2.4.6",
+  "torch": "2.5.1+cu121"
+}

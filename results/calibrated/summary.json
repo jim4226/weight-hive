@@ -1,0 +1,216 @@
+{
+  "summary": {
+    "self": {
+      "accuracy": {
+        "raw": 0.08750000000000001,
+        "cal1": 0.175625,
+        "cal3": 0.235625,
+        "names": 0.41000000000000003,
+        "generated": 0.36687499999999995,
+        "prototypes": 0.45562499999999995,
+        "caller": 0.34875,
+        "teacher": 0.5,
+        "hive": 0.45999999999999996,
+        "unrestricted": 0.26187499999999997,
+        "wrong": 0.059375,
+        "shared16": 0.504375,
+        "shared_route": 0.45562499999999995,
+        "shared4": 0.255625,
+        "nearest": 0.461875,
+        "centroid": 0.47625,
+        "word_nn": 0.453125,
+        "oracle": 0.61375
+      },
+      "control_accuracy": {
+        "raw": 0.0,
+        "cal1": 0.1175,
+        "cal3": 0.245,
+        "names": 0.6025,
+        "generated": 0.4175,
+        "prototypes": 0.58,
+        "caller": 0.505,
+        "teacher": 0.565,
+        "hive": 0.505,
+        "unrestricted": 0.505,
+        "wrong": 0.505,
+        "shared16": 0.505,
+        "shared_route": 0.505,
+        "shared4": 0.505,
+        "nearest": 0.505,
+        "centroid": 0.505,
+        "word_nn": 0.505,
+        "oracle": 0.505
+      },
+      "best": "shared16",
+      "difference": -0.04437500000000005,
+      "intent_interval": [
+        -0.11875,
+        0.01625
+      ],
+      "wins": 0,
+      "draws": 5,
+      "control_difference": 0.0,
+      "win": false
+    },
+    "confirmed": {
+      "accuracy": {
+        "raw": 0.08750000000000001,
+        "cal1": 0.175625,
+        "cal3": 0.235625,
+        "names": 0.41000000000000003,
+        "generated": 0.36687499999999995,
+        "prototypes": 0.45562499999999995,
+        "caller": 0.34875,
+        "teacher": 0.5,
+        "hive": 0.54125,
+        "unrestricted": 0.4075,
+        "wrong": 0.030625,
+        "shared16": 0.62375,
+        "shared_route": 0.533125,
+        "shared4": 0.29937500000000006,
+        "nearest": 0.6675,
+        "centroid": 0.608125,
+        "word_nn": 0.6375,
+        "oracle": 0.690625
+      },
+      "control_accuracy": {
+        "raw": 0.0,
+        "cal1": 0.1175,
+        "cal3": 0.245,
+        "names": 0.6025,
+        "generated": 0.4175,
+        "prototypes": 0.58,
+        "caller": 0.505,
+        "teacher": 0.565,
+        "hive": 0.505,
+        "unrestricted": 0.505,
+        "wrong": 0.505,
+        "shared16": 0.505,
+        "shared_route": 0.505,
+        "shared4": 0.505,
+        "nearest": 0.505,
+        "centroid": 0.505,
+        "word_nn": 0.505,
+        "oracle": 0.505
+      },
+      "best": "nearest",
+      "difference": -0.12624999999999997,
+      "intent_interval": [
+        -0.22189062500000004,
+        -0.048125
+      ],
+      "wins": 0,
+      "draws": 5,
+      "control_difference": 0.0,
+      "win": false
+    },
+    "labeled": {
+      "accuracy": {
+        "raw": 0.08750000000000001,
+        "cal1": 0.175625,
+        "cal3": 0.235625,
+        "names": 0.41000000000000003,
+        "generated": 0.36687499999999995,
+        "prototypes": 0.45562499999999995,
+        "caller": 0.34875,
+        "teacher": 0.5,
+        "hive": 0.675625,
+        "unrestricted": 0.48187499999999994,
+        "wrong": 0.080625,
+        "shared16": 0.855,
+        "shared_route": 0.67,
+        "shared4": 0.31625000000000003,
+        "nearest": 0.856875,
+        "centroid": 0.805625,
+        "word_nn": 0.7493750000000001,
+        "oracle": 0.941875
+      },
+      "control_accuracy": {
+        "raw": 0.0,
+        "cal1": 0.1175,
+        "cal3": 0.245,
+        "names": 0.6025,
+        "generated": 0.4175,
+        "prototypes": 0.58,
+        "caller": 0.505,
+        "teacher": 0.565,
+        "hive": 0.505,
+        "unrestricted": 0.505,
+        "wrong": 0.505,
+        "shared16": 0.505,
+        "shared_route": 0.505,
+        "shared4": 0.505,
+        "nearest": 0.505,
+        "centroid": 0.505,
+        "word_nn": 0.505,
+        "oracle": 0.505
+      },
+      "best": "nearest",
+      "difference": -0.18125000000000002,
+      "intent_interval": [
+        -0.298125,
+        -0.0825
+      ],
+      "wins": 0,
+      "draws": 5,
+      "control_difference": 0.0,
+      "win": false
+    }
+  },
+  "generation": {
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "synthetic": {
+      "seed": 407,
+      "count": 120,
+      "empty_fallbacks": 0,
+      "tokens_in": 7542,
+      "tokens_out": 2645,
+      "seconds": 17.4191
+    },
+    "passes": [
+      {
+        "group": "names",
+        "order": 0,
+        "rows": 20,
+        "tokens": 3157,
+        "seconds": 0.3998
+      },
+      {
+        "group": "generated",
+        "order": 0,
+        "rows": 120,
+        "tokens": 21161,
+        "seconds": 2.9694
+      },
+      {
+        "group": "validation",
+        "order": 0,
+        "rows": 400,
+        "tokens": 66747,
+        "seconds": 9.6141
+      },
+      {
+        "group": "validation",
+        "order": 7,
+        "rows": 400,
+        "tokens": 66747,
+        "seconds": 10.1283
+      },
+      {
+        "group": "validation",
+        "order": 13,
+        "rows": 400,
+        "tokens": 66747,
+        "seconds": 10.6591
+      }
+    ],
+    "file_hashes": {
+      "validation.npz": "b839aa5b5b298fa5398ab5d1540885b322e20328575bb1da80e4014953b0ec64",
+      "names.npz": "97b996519197c9e4b1ce8cb95e8e5360042bec4406695b74664c230ad5c4a7e4",
+      "generated.npz": "ed66504ebfedd73828ae0a2569a68e7edaed69eeec01cc524c9446696050519c",
+      "synthetic.json": "9384d37feda78e1b7c39ccd9da3a04e0525cbf9855b53eb485c2b5d0063a1c2a"
+    }
+  },
+  "unique_synthetic": 120,
+  "validation_matches_to_synthetic": 0
+}

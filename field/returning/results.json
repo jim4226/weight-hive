@@ -1,0 +1,92 @@
+{
+  "training_people": 21,
+  "test_people": 9,
+  "pairs_per_person": 168,
+  "query_windows": 630,
+  "historical_labels": 72,
+  "current_labels": 4,
+  "history_bytes": {
+    "frozen": 0,
+    "fresh": 0,
+    "pooled": 600,
+    "bank": 3600,
+    "centers": 3600,
+    "examples": 7200
+  },
+  "validation_choices": {
+    "shared": 0.1,
+    "fresh": 100.0,
+    "pooled": [
+      100.0,
+      100.0
+    ],
+    "bank": [
+      100.0,
+      100.0
+    ],
+    "centers": [
+      15,
+      0.1
+    ],
+    "examples": [
+      15,
+      0.1
+    ]
+  },
+  "present_pct": {
+    "frozen": 78.72058497,
+    "fresh": 78.84404176,
+    "pooled": 78.52689638,
+    "bank": 78.24187497,
+    "centers": 78.61311143,
+    "examples": 79.16307678
+  },
+  "absent_pct": {
+    "frozen": 78.72058497,
+    "fresh": 78.84404176,
+    "pooled": 78.4938276,
+    "bank": 78.49855171,
+    "centers": 78.60405688,
+    "examples": 78.98004773
+  },
+  "history_gain_pp": {
+    "frozen": 0.0,
+    "fresh": 0.0,
+    "pooled": 0.03306878,
+    "bank": -0.25667674,
+    "centers": 0.00905455,
+    "examples": 0.18302905
+  },
+  "bank_minus_control_present_pp": {
+    "frozen": -0.47871,
+    "fresh": -0.60216679,
+    "pooled": -0.28502142,
+    "centers": -0.37123646,
+    "examples": -0.92120181
+  },
+  "bank_minus_control_history_gain_pp": {
+    "frozen": -0.25667674,
+    "fresh": -0.25667674,
+    "pooled": -0.28974553,
+    "centers": -0.26573129,
+    "examples": -0.4397058
+  },
+  "strongest_reference": {
+    "frozen": 0,
+    "fresh": 0,
+    "pooled": 0,
+    "centers": 0,
+    "examples": 1
+  },
+  "bank_minus_reference_present_pp": -0.92120181,
+  "bank_present_wins": 1,
+  "bank_history_wins": 1,
+  "bank_history_ties": 5,
+  "bank_minus_fresh_absent_pp": -0.34549005,
+  "checks": {
+    "reference_margin": 0,
+    "history_helped": 0,
+    "absence_limit": 1
+  },
+  "passed": 0
+}

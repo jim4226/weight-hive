@@ -1,0 +1,83 @@
+{
+  "train": {
+    "frozen": 1163,
+    "trust": 970,
+    "confirm": 1110,
+    "reject": 1234,
+    "signed": 1185
+  },
+  "selected": {
+    "mean": 7,
+    "recent": 5,
+    "scalar": 2
+  },
+  "test": {
+    "frozen": {
+      "correct": 1172,
+      "fixed": 0,
+      "broken": 0,
+      "macro": 0.5945871883556999
+    },
+    "trust": {
+      "correct": 949,
+      "fixed": 54,
+      "broken": 277,
+      "macro": 0.49486134675653676
+    },
+    "confirm": {
+      "correct": 1092,
+      "fixed": 73,
+      "broken": 153,
+      "macro": 0.5556553386564425
+    },
+    "reject": {
+      "correct": 1347,
+      "fixed": 235,
+      "broken": 60,
+      "macro": 0.6747887834055291
+    },
+    "signed": {
+      "correct": 1259,
+      "fixed": 159,
+      "broken": 72,
+      "macro": 0.6287014308249409
+    },
+    "ridge": {
+      "correct": 1487,
+      "fixed": 419,
+      "broken": 104,
+      "macro": 0.7380033447405342
+    },
+    "recent": {
+      "correct": 1075,
+      "fixed": 147,
+      "broken": 244,
+      "macro": 0.5555177287548126
+    },
+    "scalar": {
+      "correct": 987,
+      "fixed": 118,
+      "broken": 303,
+      "macro": 0.5085590908211234
+    },
+    "tuned_mean": {
+      "correct": 1347,
+      "fixed": 235,
+      "broken": 60,
+      "macro": 0.6747887834055291
+    },
+    "tuned_recent": {
+      "correct": 1181,
+      "fixed": 56,
+      "broken": 47,
+      "macro": 0.5998189987989972
+    },
+    "tuned_scalar": {
+      "correct": 1176,
+      "fixed": 9,
+      "broken": 5,
+      "macro": 0.5957840263526434
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Post-run, one float64 matrix against grouped float32 heads. Same embeddings and streams at both checkpoints. Test questions repeat.",
+  "by_policy": {
+    "confirmed": {
+      "training_blocks": 300,
+      "block_mismatches": 0,
+      "comparisons": 30000,
+      "differences": 0
+    },
+    "trust": {
+      "training_blocks": 300,
+      "block_mismatches": 0,
+      "comparisons": 30000,
+      "differences": 0
+    }
+  }
+}

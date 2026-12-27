@@ -1,0 +1,154 @@
+{
+  "seeds": {
+    "11": {
+      "fit_s": 4.184,
+      "tune_s": 0.696,
+      "validation_choices": {
+        "ridge": 10.0,
+        "retrieve": [
+          0.4,
+          0.5
+        ],
+        "single_fixed": [
+          0.5,
+          1.0
+        ],
+        "hand_fixed": [
+          8,
+          1.0,
+          3.0
+        ]
+      }
+    },
+    "29": {
+      "fit_s": 2.914,
+      "tune_s": 0.696,
+      "validation_choices": {
+        "ridge": 1.0,
+        "retrieve": [
+          0.4,
+          0.5
+        ],
+        "single_fixed": [
+          0.5,
+          3.0
+        ],
+        "hand_fixed": [
+          9,
+          1.0,
+          3.0
+        ]
+      }
+    },
+    "47": {
+      "fit_s": 3.008,
+      "tune_s": 0.685,
+      "validation_choices": {
+        "ridge": 10.0,
+        "retrieve": [
+          0.4,
+          0.5
+        ],
+        "single_fixed": [
+          0.5,
+          1.0
+        ],
+        "hand_fixed": [
+          9,
+          1.0,
+          3.0
+        ]
+      }
+    },
+    "89": {
+      "fit_s": 2.901,
+      "tune_s": 0.704,
+      "validation_choices": {
+        "ridge": 10.0,
+        "retrieve": [
+          0.4,
+          0.5
+        ],
+        "single_fixed": [
+          0.5,
+          1.0
+        ],
+        "hand_fixed": [
+          9,
+          1.0,
+          3.0
+        ]
+      }
+    },
+    "131": {
+      "fit_s": 2.909,
+      "tune_s": 0.704,
+      "validation_choices": {
+        "ridge": 1.0,
+        "retrieve": [
+          0.4,
+          0.5
+        ],
+        "single_fixed": [
+          0.5,
+          1.0
+        ],
+        "hand_fixed": [
+          9,
+          1.0,
+          3.0
+        ]
+      }
+    },
+    "173": {
+      "fit_s": 3.004,
+      "tune_s": 0.697,
+      "validation_choices": {
+        "ridge": 10.0,
+        "retrieve": [
+          0.4,
+          0.5
+        ],
+        "single_fixed": [
+          0.5,
+          1.0
+        ],
+        "hand_fixed": [
+          9,
+          1.0,
+          3.0
+        ]
+      }
+    }
+  },
+  "checks": {
+    "memory": {
+      "control": "single_learned",
+      "gain_pp": 5.33269,
+      "wins": 6,
+      "minimum_pp": 2.0,
+      "passed": true
+    },
+    "conventional": {
+      "control": "hand_fixed",
+      "gain_pp": -0.52287,
+      "wins": 0,
+      "minimum_pp": 1.0,
+      "passed": false
+    },
+    "routing": {
+      "control": "hand_learned",
+      "gain_pp": 0.01195,
+      "wins": 2,
+      "minimum_pp": 0.5,
+      "passed": false
+    },
+    "editing": {
+      "control": "learned_fixed",
+      "gain_pp": -0.43005,
+      "wins": 0,
+      "minimum_pp": 0.5,
+      "passed": false
+    }
+  }
+}

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6ef">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Weight Hive • A working experiment in reusable specialist models</title>
+<style>%%STYLES%%</style>
+</head>
+<body>
+<header class="wrap">
+<a class="brand" href="#top" aria-label="Weight Hive, back to top"><svg aria-hidden="true" viewBox="0 0 40 40" height="36" width="36" fill="none" stroke="currentColor" stroke-width="2.2">
+<path d="m20 2 16 9v18l-16 9-16-9V11ZM4 11l16 9 16-9M20 20v18M12 6.5v9l8 4.5 8-4.5v-9M4 20l8-4.5m16 0 8 4.5M12 33.5v-9l8-4.5 8 4.5v9"/><circle cx="20" cy="20" r="4" stroke="none" fill="currentColor"/></svg>
+Weight Hive</a>
+<nav aria-label="Sections"><a href="#replay">Run the hive</a><a href="#direct">Self-edits</a><a href="#decision">Tool choice</a><a href="#feedback">Feedback</a><a href="#notes">Sources</a></nav>
+</header>
+<main id="top">
+<noscript>This report runs locally with JavaScript. Read docs/results.md in the source package for the complete text and scores.</noscript>
+<section class="wrap intro">
+<div>
+<p class="kicker"><span class="dot"></span> Experimental notebook &nbsp; / &nbsp; 27 Dec 2026</p>
+<h1>Can one model grow its own <em>specialists?</em></h1>
+<p class="lead">One small language model proposed its own weight changes. We saved them as tools. On 2,048 requests, the tools fixed 14 mistakes and caused 13. What makes a second opinion worthwhile?</p>
+<div class="actions"><a class="button" href="#replay">Run a 40-visit experiment <span aria-hidden="true">↓</span></a><a class="link" href="#direct">See the Qwen test</a></div>
+</div>
+<aside class="result">
+<div class="kicker">Recurring synthetic tasks</div>
+<div class="headline" id="repeat-score"></div>
+<p>Gain in accuracy over one continually updated model. Each bank holds up to six editable classifiers.</p>
+<div class="chart" id="repeat-chart"></div>
+<p class="small">The single model trained on the same examples with its own update rule. A hand-written rule beat the learned bank on five of six seeds.</p>
+</aside>
+</section>
+<section class="wrap findings" aria-label="Three results from Qwen">
+<a href="#foresight"><span class="kicker">On demand</span><strong>Which tool got the call?</strong><span>Trace how 16 specialists arose, which disagreements they settled and where they went wrong.</span></a>
+<a href="#language"><span class="kicker">Learning</span><strong>Feedback made a difference</strong><span>Confirmed answers lifted a small classifier from 56.92% to 67.88% on CLINC150.</span></a>
+<a href="#equal-bytes"><span class="kicker">Equal storage</span><strong>Four memories or one update?</strong><span>At the same storage cost, four compressed examples scored higher in seven of eight groups.</span></a>
+</section>
+<section id="replay" class="dark">
+<div class="wrap">
+<div class="kicker"><span>01</span> Interactive experiment</div>
+<div class="split">
+<h2>Which copy would you call?</h2>
+<p>Imagine a lighting controller moving between rooms. It gets 12 examples of what the occupants want, without a room ID. It edits one copy, then makes 64 decisions. You can change how it chooses.</p>
+</div>
+<div class="machine">
+<div class="controls">
+<div><label for="visit" class="label">Visit <output id="pos" for="visit"></output></label>
+<div class="scrub"><button id="prev" aria-label="Previous visit">←</button><input id="visit" type="range" min="1" max="40" step="1" value="8"><button id="next" aria-label="Next visit">→</button></div></div>
+<label for="capacity" class="label">Memory <select id="capacity"><option value="1">1 slot</option><option value="2">2 slots</option><option value="4">4 slots</option><option value="6" selected>6 slots</option></select></label>
+<label for="threshold" class="label">Reuse at <select id="threshold"><option value="6">6 of 12 hits</option><option value="7">7 of 12 hits</option><option value="8" selected>8 of 12 hits</option><option value="9">9 of 12 hits</option><option value="10">10 of 12 hits</option><option value="11">11 of 12 hits</option><option value="12">12 of 12 hits</option></select></label>
+<button id="reset" class="subtle">Reset</button>
+</div>
+<div class="jumps"><span>Jump to</span><button data-jump="1">First visit</button><button data-jump="21">Two rooms change</button><button data-jump="33">Old rules return</button><button data-jump="40">Final visit</button></div>
+<div class="dashboard">
+<div>
+<div class="machine-label">Stored copies <small>5 weights each</small></div>
+<div id="slots"></div>
+<div class="legend"><span><i></i> Negative</span><span><i></i> Positive</span><span>Bar length shows magnitude</span></div>
+</div>
+<div class="decision" aria-live="polite" aria-atomic="true">
+<div id="phase" class="machine-label"></div>
+<h3 id="what"></h3><p id="why"></p><p id="match"></p>
+<div id="this-score"></div>
+</div>
+</div>
+<div class="tallies">
+<div><div class="machine-label">Bank accuracy</div><strong id="bank"></strong><small id="bank-desc"></small></div>
+<div><div class="machine-label">One moving model</div><strong id="single"></strong><small id="one-desc"></small></div>
+<div><div class="machine-label">Right rule reused</div><strong id="matched"></strong><small id="evicted"></small></div>
+</div>
+<details><summary>Inspect the five edited weights</summary><div class="coeffs" id="weights"></div></details>
+</div>
+<p class="small">This runs the hand-written rule locally on one simulated sequence (seed 11, world 0). Each change starts again from visit one. The true rule and the 64 test answers are revealed only after the update. Here the totals include first visits, changes and returns. The headline uses only recurring visits across 384 separate sequences and six fresh training seeds.</p>
+</div>
+</section>
+
+<section id="direct" class="tint" hidden>
+<div class="wrap block">
+<div class="kicker"><span>02</span> Direct weight edits &nbsp; / &nbsp; Qwen2.5 0.5B Instruct</div>
+<div class="split">
+<h2>Can it write a better version of itself?</h2>
+<p>For each of 38 pairs of labels, Qwen sees its scores and the right answers on eight examples. It proposes eight numbers. Each one nudges a decision toward A, toward B or leaves it alone. A fixed formula turns those numbers into a change to Qwen’s final feed-forward layer.</p>
+</div>
+<div class="panes">
+<div>
+<div class="kicker">3,040 held-out requests &nbsp; / &nbsp; Two choices per call</div>
+<h3 id="direct-title"></h3>
+<p id="direct-findings"></p>
+<p>Each round allows eight attempts. A change sticks only if it gets more of 24 separate practice questions right. Qwen then uses the accepted weights to propose a second change. It never sees its test scores.</p>
+<p id="direct-control" class="small"></p>
+<p id="direct-bias" class="small"></p>
+</div>
+<div><div class="small caps">Test accuracy &nbsp; / &nbsp; Banking77</div><div id="binary-bars" class="chart"></div></div>
+</div>
+<div class="audit">
+<div class="metric-row"><h3>Inspect any specialist</h3><div class="case-step"><button id="tool-prev" aria-label="Previous specialist">←</button><button id="tool-next" aria-label="Next specialist">→</button></div></div>
+<label for="pair-select">Choose a pair of intents</label>
+<select id="pair-select"></select>
+<p class="small">Read left to right from the original score through the first and second rounds.</p><div class="twocol" aria-live="polite">
+<div><div class="kicker">Practice &nbsp; / &nbsp; 24 questions</div><p id="before-after" class="reading"></p><p id="edit-trace"></p></div>
+<div><div class="kicker">Test &nbsp; / &nbsp; 80 questions</div><p id="actual-test" class="reading"></p><p id="trial-trace"></p></div>
+</div>
+</div>
+<p class="small legend-note">The software supplies the pair of labels. This score covers a choice between two intents. Qwen and each random search get the same number of attempts. Random search is averaged over 100 separate runs. The eight-shot prompt sees the examples without the practice set. <a href="#language">Next, try 20 choices and less feedback.</a></p>
+<div id="routed" hidden>
+<div class="metric-row"><h3>What if nobody tells it which tool to call?</h3></div>
+<p>On a fresh set of 1,216 messages, Qwen reads the request. A classifier compares its last hidden state with the average for each of 76 intents, built from 16 labeled examples apiece. The closest match supplies an answer and selects one of 38 specialists. Would a second pass help?</p>
+<div class="stage-picker" role="group" aria-label="Route information">
+<button data-route="routed">Classifier chooses the tool</button>
+<button data-route="given">Correct tool supplied</button>
+</div>
+<div class="panes" aria-live="polite">
+<div><div class="kicker" id="route-label"></div><h3 id="route-title"></h3><p id="route-body"></p><p id="route-note" class="small"></p></div>
+<div><div class="small caps">Fresh requests &nbsp; / &nbsp; accuracy</div><div id="routed-bars" class="chart"></div></div></div>
+<p class="small">This follow-up uses 1,216 previously unused training questions from the same 76 classes. Every tool sets a new threshold using the average score on its eight original examples. The blind writer still sees raw scores. It uses the same new threshold for choosing and scoring edits.</p>
+</div>
+</div>
+</section>
+<section class="wrap block" id="foresight" hidden>
+<div class="kicker"><span>02b</span> New tools &nbsp; / &nbsp; Banking77</div>
+<div class="split">
+<h2>What if it can build the tool it needs?</h2>
+<p>Only 18 mistakes in the earlier trial could have been fixed by the chosen pair. This time the system watches which two answers compete. After their third appearance together it creates a specialist from their original training examples. The next such message can put it to work.</p>
+</div>
+<div class="stage-picker" role="group" aria-label="When to call a specialist">
+<button data-invoke="checked">Ask for a second vote</button>
+<button data-invoke="always">Call on every return</button>
+</div>
+<div class="panes" aria-live="polite">
+<div><div class="kicker" id="call-label"></div><h3 id="call-title"></h3><p id="call-body"></p><p id="call-note" class="small"></p></div>
+<div><div class="small caps">Across 2,048 new requests</div><div class="chart" id="call-bars"></div></div></div>
+<div class="tool-review">
+<label for="new-tool" class="label">Inspect a specialist with the second vote</label>
+<select id="new-tool"></select>
+<p id="tool-story" aria-live="polite"></p>
+</div>
+<p class="small legend-note">One shuffled stream. Only the ranking and edit proposals come from models. Code counts visits, assigns up to 16 slots and checks edits. The first three visits are always answered by the caller. Extra passes shown here exclude the work of creating each tool and the separate diagnostic checks.</p>
+</section>
+<section class="tint" id="decision" hidden><div class="wrap block">
+<div class="kicker"><span>02c</span> Model choice &nbsp; / &nbsp; 1,024 fresh requests</div>
+<div class="split">
+<h2>Can Qwen tell when to call for help?</h2>
+<p>We described the 16 specialists and gave Qwen a seventeenth choice, keeping the general answer. Then we moved every option eight places, including that last one. Qwen saw the message but no hints about the caller’s prediction.</p>
+</div>
+<div class="stage-picker" role="group" aria-label="How to choose a tool">
+<button data-policy="agree">Require agreement</button>
+<button data-policy="raw0">Original order</button>
+<button data-policy="raw1">Rotated order</button>
+<button data-policy="cal0">Adjusted original</button>
+<button data-policy="cal1">Adjusted rotation</button>
+<button data-policy="average">Combine scores</button>
+<button data-policy="checked">Extra check</button>
+<button data-policy="unedited">No edits</button>
+</div>
+<div class="panes" aria-live="polite">
+<div><div class="kicker" id="select-caption"></div><h3 id="select-effect"></h3><p id="select-summary"></p><p class="small" id="select-explain"></p></div>
+<div><div class="small caps">Accuracy across all requests</div><div id="select-bars" class="chart"></div><p id="select-order" class="small"></p></div>
+</div>
+<div class="inspect">
+<div class="row-controls">
+<div><label class="label" for="scenario">Look at a recorded decision</label><select id="scenario"><option value="all">All requests</option><option value="fix">Caller got it wrong, tool fixed it</option><option value="loss">Caller got it right, tool spoiled it</option><option value="missing">No specialist had the answer</option><option value="moved">Adjusted choice changed after rotation</option><option value="letter">Same letter, different options</option><option value="asked">Requests that called a tool</option></select></div>
+<div class="case-step"><button id="earlier">Previous</button><button id="later">Next</button></div>
+</div>
+<div id="decision-flow" role="status"></div>
+<p class="small">See how two matching choices can still lose a correct answer. The caller recognized an automatic top-up. Both adjusted menus picked the same specialist for disposable cards. <button type="button" id="case1205">Show request 1,205</button></p>
+</div>
+<p class="small legend-note">Adjusted scores subtract the same option’s score for a blank “N/A” request. This can reduce a preference for a position and can also suppress a sensible decision to skip a tool. The caller knows 76 labels. Across all specialists only 26 are available. All 1,024 requests count, including every case the bank could never solve.</p>
+</div></section>
+<section id="language" class="wrap block">
+<div class="kicker"><span>03</span> Language model &nbsp; / &nbsp; Qwen2.5 0.5B Instruct</div>
+<div class="split">
+<h2>How much can it learn from a single bit?</h2>
+<p>Qwen turns a request into numbers. A classifier picks one label from the supplied menu of 20. In the confirmed version, a verifier marks each training guess right or wrong. Only correct active guesses update the label weights. The verifier never supplies a missing answer.</p>
+</div>
+<div class="stage-picker" role="group" aria-label="Choose language experiment">
+<button data-stage="coverage">100 new labels</button><button data-stage="heads">Small heads</button><button data-stage="online">Online edits</button><button data-stage="calibrated">Calibrated edits</button><button data-stage="intent">Raw edits</button>
+</div>
+<div id="report" aria-live="polite">
+<div class="panes">
+<div><div class="kicker" id="sample"></div><h3 id="stage-title"></h3><p id="stage-body"></p><p class="small" id="stage-foot"></p></div>
+<div><div class="small caps">Active intent accuracy</div><div id="results" class="chart"></div></div>
+</div>
+<div id="menu-detail">
+<div class="metric-row"><h3>All five menus</h3><div id="stops" role="group" aria-label="Training requests"><button data-stop="96">96 requests</button><button data-stop="384">384 requests</button></div></div>
+<p id="menu-note"></p>
+<div id="menu-grid" class="menu-grid"></div>
+<div class="intent-panel">
+<div class="kicker">Every active intent &nbsp; / &nbsp; select a cell</div>
+<p id="distribution"></p>
+<div id="heat" aria-label="Changes by intent, grouped by menu" role="group"></div>
+<div class="breakout" aria-live="polite">
+<div><div id="intent-name"></div><div id="intent-details" class="small"></div></div><b id="intent-score"></b>
+</div></div>
+<p id="guard" class="small"></p>
+</div>
+</div>
+<p class="small legend-note">Each experiment averages five draws of training requests. They reuse the same evaluation questions within a menu. Compare strategies within a tab. The label sets, prompts and data splits change across tabs.</p>
+<div class="rule"></div>
+<div class="twocol">
+<div><h3>Where did an edit help?</h3>
+<p>The calibrated model can overrule its own first answer. Step through every changed outcome on its active questions. See when a shared update would have made the same call.</p>
+<p class="small">These are paired predictions, including repeat evaluations of the same request under different training draws. Request numbers use the row IDs in <code>results/calibrated/predictions.csv</code>. The raw text stays outside the report.</p>
+</div>
+<div class="casebox">
+<div class="metric-row">
+<div role="group" aria-label="Prediction changes" id="outcomes"><button data-outcome="fixed">Fixed</button><button data-outcome="broke">Broke</button></div>
+<div class="case-step"><button id="case-prev" aria-label="Previous prediction">←</button><button id="case-next" aria-label="Next prediction">→</button></div>
+</div>
+<div aria-live="polite"><div id="case-label" class="small"></div><dl id="case"></dl></div>
+</div>
+</div>
+<div class="twocol live">
+<div><div class="kicker">Two live CPU calls</div><h3>“What should the pressure in my tires be?”</h3><p>The frozen classifier picked <b>tire change</b>. After 384 training requests, the vehicle head picked <b>tire pressure</b>.</p></div>
+<div><div class="kicker">The cost of a guard</div><h3>“Please change the voice to French”</h3><p>The first guess was <b>change speed</b>, one of the protected classes. The guard kept the bad answer. No specialist got a chance to fix it.</p></div>
+</div>
+<p class="small">Illustrative prompts from the local command line, outside the benchmark. This is intent classification. It takes no external action.</p>
+</section>
+<section class="tint" id="replication" hidden><div class="wrap block">
+<div class="kicker"><span>04</span> Second intent dataset &nbsp; / &nbsp; MASSIVE</div>
+<div class="split"><h2>Could it just look up an example?</h2><p>The first retrieval rule could only predict labels already stored in its memory. Here, all labels stay available. Change who collects the examples to see how that affects the comparison.</p></div>
+<div class="stage-picker" role="group" aria-label="Who collects accepted examples?">
+<button data-pool="own">Each policy</button><button data-pool="matched">Updating classifier</button><button data-pool="neutral">Frozen classifier</button>
+</div>
+<div class="panes" aria-live="polite">
+<div><div class="kicker" id="pool-label"></div><h3 id="pool-title"></h3><p id="pool-body"></p><p class="small" id="pool-note"></p></div>
+<div><div class="small caps">Mean accuracy by active class</div><div id="pool-bars" class="chart"></div></div>
+</div>
+<p class="small legend-note">The benchmark supplies the correct 20-label menu. All methods share a frozen Qwen encoder. The open lookup keeps the highest score from an example or original prototype. A blend averages the original score and the closest one or three examples of that class. Five training draws per group reuse the same test requests.</p>
+</div></section>
+<section class="wrap block" id="equal-bytes" hidden>
+<div class="kicker"><span>04b</span> Equal storage &nbsp; / &nbsp; 57,408 extra bytes</div>
+<div class="split"><h2>One weight vector or four memories?</h2>
+<p>For every active label, one full-precision vector takes the same space as four compressed examples. We gave both methods exactly the same correct guesses from a frozen classifier. What would you keep?</p></div>
+<div class="stage-picker" role="group" aria-label="Equal storage dataset">
+<button data-budget="clinc">CLINC150</button><button data-budget="massive">MASSIVE</button></div>
+<div class="panes" aria-live="polite">
+<div><div class="kicker" id="byte-name"></div><h3 id="byte-title"></h3><p id="byte-text"></p><p class="small" id="byte-note"></p></div>
+<div><div class="small caps">Mean accuracy by active label</div><div id="byte-bars" class="chart"></div></div>
+</div>
+<p class="small legend-note">Each method can keep 16 counts and 57,344 bytes of vectors. The two larger comparisons exceed this budget. Storage excludes the shared model and temporary calculations. We reused the original test sets. Each run knew its 20-label menu.</p>
+</section>
+<section class="wrap block" id="feedback" hidden>
+<div class="kicker"><span>04c</span> Feedback quality &nbsp; / &nbsp; 384 training requests</div>
+<div class="split"><h2>How reliable must the feedback be?</h2>
+<p>Some users skip the question. Others might confirm the wrong answer. Pick a dataset and a cell to see how much the small classifiers learned when we randomly hid replies or flipped the feedback bit.</p></div>
+<div class="stage-picker" role="group" aria-label="Feedback dataset">
+<button data-source="clinc">CLINC150</button><button data-source="massive">MASSIVE</button></div>
+<div class="panes">
+<div><table class="sweep">
+<caption>Accuracy by label &nbsp; / &nbsp; share of replies flipped</caption>
+<thead><tr><th scope="col">Replies</th><th scope="col">0%</th><th scope="col">10%</th><th scope="col">25%</th><th scope="col">50%</th></tr></thead>
+<tbody id="sweep-rows"></tbody>
+</table>
+<p class="small">Rows give the chance of receiving a reply. A flip can turn a correct answer into a rejection or a mistake into an approval. With 50% flips the bit tells us nothing about correctness.</p></div>
+<div aria-live="polite"><div class="kicker" id="sweep-label"></div><h3 id="sweep-title"></h3><p id="sweep-body"></p><p id="sweep-note" class="small"></p></div>
+</div>
+<p class="small legend-note">Each cell averages five training draws and eight feedback simulations. The same test questions recur. Each active label counts equally. People may be much more likely to speak up on some requests than on others. These simulations do not model that behavior.</p>
+<div class="panes progression">
+<div>
+<div class="kicker">During training &nbsp; / &nbsp; accurate feedback on every request</div>
+<h3>When did the next answer get better?</h3>
+<p id="gain-total"></p><p class="small">Guesses count before each group of 32 gets feedback. Each point pools five training draws across all menus. Requests can recur in other draws. These are training responses, separate from the test scores above.</p>
+</div>
+<div>
+<svg id="trajectory" viewBox="0 0 440 173" aria-hidden="true"></svg>
+<label for="batch" class="small caps">Group <output id="batch-id" for="batch"></output></label>
+<input type="range" id="batch" min="1" max="12" step="1" value="12">
+<div id="trend-values" class="small" aria-live="polite"></div>
+</div>
+</div>
+</section>
+<section class="tint" id="rejection" hidden><div class="wrap block">
+<div class="kicker"><span>04d</span> Full label set &nbsp; / &nbsp; Banking77</div>
+<div class="split">
+<h2>What can it learn from “wrong”?</h2>
+<p>All 76 options compete. The classifier answers 32 requests at a time. A rejection tells it which answer to discourage on similar requests. Nobody tells it which answer to give instead. After 2,048 practice messages we froze the weights and tested another 2,048.</p>
+</div>
+<div class="stage-picker" role="group" aria-label="How to use a rejection">
+<button data-correction="reject">Learn from errors</button>
+<button data-correction="confirm">Keep successes</button>
+<button data-correction="signed">Use both</button>
+<button data-correction="trust">Trust guesses</button>
+<button data-correction="recent">Last mistake</button>
+<button data-correction="scalar">Flat penalty</button>
+<button data-correction="ridge">Refit once</button>
+<button data-correction="tuned_mean">Tuned errors</button>
+<button data-correction="tuned_recent">Tuned last</button>
+<button data-correction="tuned_scalar">Tuned penalty</button>
+</div>
+<div class="panes" aria-live="polite">
+<div><div class="kicker" id="correction-caption"></div><h3 id="correction-gain"></h3><p id="correction-method"></p><p class="small" id="correction-note"></p></div>
+<div><div class="small caps">Accuracy on new requests</div><div class="chart" id="correction-bars"></div><p class="small" id="correction-result"></p></div>
+</div>
+<p class="small legend-note">These updates affect classifier weights above a frozen Qwen encoder. The initial fit had 16 labeled examples per class. The last mistake and flat penalty controls use exactly the rejections recorded by the first policy. Tuned controls also use 1,216 development labels to select their strength.</p>
+</div></section>
+<section class="wrap block" id="reserve" hidden>
+<div class="kicker"><span>04e</span> A stronger starting point &nbsp; / &nbsp; Banking77</div>
+<div class="split">
+<h2>How far should the weights move?</h2>
+<p>One ridge regression fit on the original examples beat the first adaptive classifier. We tried updating this stronger model. Quarter strength won on the development set, so we locked that setting and tested all 2,327 remaining requests.</p>
+</div>
+<div class="stage-picker" role="group" aria-label="Choose the source of the measurements">
+<button data-setcheck="reserve">2,327 unused requests</button>
+<button data-setcheck="explore">2,048 earlier requests</button>
+</div>
+<div class="panes" aria-live="polite">
+<div><div class="kicker" id="ridge-stage"></div><h3 id="ridge-change"></h3><p id="ridge-message"></p><p class="small" id="ridge-detail"></p></div>
+<div><div class="small caps">Accuracy against the same classifier</div><div id="ridge-bars" class="chart"></div><p class="small" id="ridge-cost"></p></div>
+</div>
+<p class="small legend-note">The two samples share training history and use separate messages for evaluation. The earlier results inspired the new test. The quarter and full rules both get one bit per prediction, so when they guess differently they can learn from different mistakes.</p>
+</section>
+<section id="trials">
+<div class="wrap block">
+<div class="kicker"><span>05</span> Other tests</div><div class="split"><h2>Who writes the next set of weights?</h2><p>These experiments separate producing a child model, improving the next child, remembering an old task and adapting to a real person.</p></div>
+<div class="evidence" id="trials-list"></div>
+<div class="panes">
+<div><div class="kicker">Paired comparison &nbsp; / &nbsp; UCI HAPT</div><h3>Did the phone benefit from seeing the same person before?</h3><p id="history-text"></p><p class="small">Every test uses the same four labeled readings from the current visit. We kept five historical visits fixed and swapped the sixth. Each of nine people contributed one paired average. Repeated histories shared the same 630 query windows.</p></div>
+<div><div class="small caps">Balanced accuracy</div><div id="history-bars" class="chart"></div></div>
+</div>
+</div>
+</section>
+<footer class="wrap" id="notes">
+<div><div class="kicker"><span>06</span> Interpretation</div>
+<h3>What the hive actually changes</h3>
+<p>The language experiments share a frozen Qwen backbone. Some tools apply a temporary change to a feed-forward layer. Others rewrite a small classifier. One combined classifier reproduced all 60,000 recorded decisions from the four heads across two update rules and two checkpoints. The same questions recur. The gain came from updating the weights, and the split made them individually callable.</p>
+<p>These experiments use a fixed learning rule or a controller trained in advance. They leave open whether a model can improve its own learning rule on arbitrary tasks.</p></div>
+<div><div class="kicker">Sources &amp; reproducibility</div>
+<ul><li><a href="https://arxiv.org/abs/2506.10943">SEAL</a> · <a href="https://arxiv.org/abs/2510.15416">Adaptive Minds</a> · <a href="https://arxiv.org/abs/2602.15902">Doc-to-LoRA</a></li>
+<li><a href="https://arxiv.org/abs/2611.28833">Self-WSP</a> · <a href="https://arxiv.org/abs/2611.29513">SELFWRITE</a> · <a href="https://arxiv.org/abs/2003.04807">Banking77</a></li>
+<li><a href="https://arxiv.org/pdf/1503.02531#page=6">Specialist ensembles</a> · <a href="https://arxiv.org/abs/2612.05200">SLED-LoRA</a> · <a href="https://lingjiaochen.com/papers/2024_FrugalGPT_TMLR.pdf#page=5">FrugalGPT</a></li>
+<li><a href="https://homes.cs.washington.edu/~sham/papers/ml/banditron.pdf">Partial feedback</a> · <a href="https://www.cs.cornell.edu/~shuochen/pubs/icdm09_chen.pdf#page=4">Beyond Banditron</a> · <a href="https://arxiv.org/abs/2403.18293">Negative memory</a></li>
+<li><a href="https://arxiv.org/html/2612.17348v1">Tool order</a> · <a href="https://proceedings.mlr.press/v139/zhao21c.html">Contextual calibration</a></li>
+<li><a href="https://aclanthology.org/D19-1131/">Larson et al., CLINC150</a> · <a href="https://archive.ics.uci.edu/dataset/341/smartphone+based+recognition+of+human+activities+and+postural+transitions">UCI HAPT</a></li>
+<li><a href="https://aclanthology.org/2023.acl-long.235/">MASSIVE</a> · <a href="https://www.mdpi.com/1424-8220/24/11/3624">Proto-Adapter</a></li>
+<li><a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct">Qwen2.5 0.5B Instruct</a> · <a href="https://threadreaderapp.com/thread/1933350025284702697.html">SEAL author discussion</a></li></ul>
+<p class="small">This HTML file works offline. The source package includes the protocols, evaluation code, literature notes and raw decision IDs. Recompute the language scores with the seven <code>audit_</code> scripts in <code>tools/</code>.</p>
+</div></footer>
+<div class="wrap end"><b>Weight Hive</b><span>Local research prototype &nbsp; / &nbsp; 2026</span></div>
+</main>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>%%ENGINE%%</script>
+<script>%%APP%%</script>
+</body>
+</html>

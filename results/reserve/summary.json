@@ -1,0 +1,32 @@
+{
+  "cases": 2327,
+  "scalar_index": 1,
+  "test": {
+    "frozen": {
+      "correct": 1670,
+      "fixed": 0,
+      "broken": 0,
+      "macro": 0.7414647808416402
+    },
+    "quarter": {
+      "correct": 1692,
+      "fixed": 54,
+      "broken": 32,
+      "macro": 0.7498526378217095
+    },
+    "full": {
+      "correct": 1630,
+      "fixed": 89,
+      "broken": 129,
+      "macro": 0.7249963944263236
+    },
+    "scalar": {
+      "correct": 1681,
+      "fixed": 13,
+      "broken": 2,
+      "macro": 0.745834231720083
+    }
+  },
+  "paired": 0.022982591907157044,
+  "passed": false
+}

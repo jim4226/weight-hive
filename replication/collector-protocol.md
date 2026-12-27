@@ -1,0 +1,5 @@
+# A shared history chosen by neither competitor
+
+This additional diagnostic follows the [locked replication](protocol.md). The original comparisons stay unchanged. The confirmed classifier and open retrieval policies select different observations in normal use. Sharing the classifier's own evidence could privilege it. Use a third source of evidence, the frozen classifier. This addition was fixed before recording any MASSIVE embeddings or observing its scores.
+
+For the same 15 training sequences let only the frozen classifier choose. Give its correctly predicted active examples, in order and at the original block boundaries, to an initially empty confirmed head and to all three initially empty retrieval rules. Keep the guard and the full prototype set. Evaluate once per draw after 384 training requests. Report the four active-label macro accuracies, per-menu macro scores and marginal storage, using the same definitions as the main comparison. Include frozen scores for orientation. This is a descriptive diagnostic and changes neither decision rule in the primary experiment.

@@ -1,0 +1,433 @@
+{
+  "summary": {
+    "scores": {
+      "frozen": {
+        "macro": 0.4853583303470803,
+        "per_menu": [
+          0.6150333881205864,
+          0.449259412688097,
+          0.3998868813434019
+        ],
+        "active": 0.47276887871853546,
+        "control": 0.449936628643853,
+        "clean": 0.47252244000732735,
+        "fixed": 0,
+        "broken": 0
+      },
+      "trust": {
+        "macro": 0.4922192999480034,
+        "per_menu": [
+          0.636279542774838,
+          0.4335353255830964,
+          0.4158467966627535
+        ],
+        "active": 0.46352402745995425,
+        "control": 0.4509505703422053,
+        "clean": 0.46336325334310313,
+        "fixed": 605,
+        "broken": 706
+      },
+      "confirmed": {
+        "macro": 0.5741801746021075,
+        "per_menu": [
+          0.6903804224664822,
+          0.5205316293117437,
+          0.5188909875196198
+        ],
+        "active": 0.5512128146453089,
+        "control": 0.45196451204055765,
+        "clean": 0.5510166697197288,
+        "fixed": 1200,
+        "broken": 343
+      },
+      "open": {
+        "macro": 0.5874968250740076,
+        "per_menu": [
+          0.6937464636810161,
+          0.5396439536834223,
+          0.5357406602705226
+        ],
+        "active": 0.6123569794050343,
+        "control": 0.449936628643853,
+        "clean": 0.6122000366367466,
+        "fixed": 2204,
+        "broken": 679
+      },
+      "blend": {
+        "macro": 0.5784865815115532,
+        "per_menu": [
+          0.6935100529484812,
+          0.522764778737284,
+          0.5263738798137021
+        ],
+        "active": 0.5735469107551487,
+        "control": 0.4550063371356147,
+        "clean": 0.5733650851804359,
+        "fixed": 1338,
+        "broken": 237
+      },
+      "top3": {
+        "macro": 0.5563279421073717,
+        "per_menu": [
+          0.6465957835930255,
+          0.510929081779754,
+          0.5171007010421884
+        ],
+        "active": 0.5587185354691075,
+        "control": 0.45652724968314323,
+        "clean": 0.5585272027843927,
+        "fixed": 1245,
+        "broken": 306
+      },
+      "logged_open": {
+        "macro": 0.6070050096386801,
+        "per_menu": [
+          0.6990529634995662,
+          0.5519743868791478,
+          0.5757406756536311
+        ],
+        "active": 0.6151029748283753,
+        "control": 0.449936628643853,
+        "clean": 0.614947792636014,
+        "fixed": 2022,
+        "broken": 467
+      },
+      "logged_blend": {
+        "macro": 0.5872803190110859,
+        "per_menu": [
+          0.7011316782287698,
+          0.5314687500858731,
+          0.5363562386697203
+        ],
+        "active": 0.5735469107551487,
+        "control": 0.45475285171102664,
+        "clean": 0.5733650851804359,
+        "fixed": 1313,
+        "broken": 212
+      },
+      "logged_top3": {
+        "macro": 0.5720606763472268,
+        "per_menu": [
+          0.678606063704755,
+          0.5240137814668928,
+          0.5202212705798782
+        ],
+        "active": 0.5664988558352403,
+        "control": 0.4572877059569075,
+        "clean": 0.5663125114489833,
+        "fixed": 1265,
+        "broken": 241
+      }
+    },
+    "differences": {
+      "frozen": {
+        "delta": 0.08882184425502715,
+        "by_menu": [
+          0.07534703434589585,
+          0.07127221662364669,
+          0.11900410617621793
+        ],
+        "passed": true
+      },
+      "trust": {
+        "delta": 0.08196087465410407,
+        "by_menu": [
+          0.05410087969164423,
+          0.0869963037286473,
+          0.10304419085686634
+        ],
+        "passed": true
+      },
+      "open": {
+        "delta": -0.013316650471900116,
+        "by_menu": [
+          -0.003366041214533877,
+          -0.019112324371678646,
+          -0.016849672750902767
+        ],
+        "passed": false
+      },
+      "blend": {
+        "delta": -0.004306406909445726,
+        "by_menu": [
+          -0.0031296304819989906,
+          -0.002233149425540315,
+          -0.007482892294082277
+        ],
+        "passed": false
+      },
+      "top3": {
+        "delta": 0.017852232494735776,
+        "by_menu": [
+          0.04378463887345674,
+          0.009602547531989636,
+          0.001790286477431402
+        ],
+        "passed": false
+      },
+      "logged_open": {
+        "delta": -0.03282483503657263,
+        "by_menu": [
+          -0.008672541033084014,
+          -0.03144275756740411,
+          -0.056849688134011256
+        ],
+        "passed": false
+      },
+      "logged_blend": {
+        "delta": -0.013100144408978442,
+        "by_menu": [
+          -0.010751255762287526,
+          -0.01093712077412945,
+          -0.017465251150100447
+        ],
+        "passed": false
+      },
+      "logged_top3": {
+        "delta": 0.0021194982548806696,
+        "by_menu": [
+          0.011774358761727277,
+          -0.003482152155149132,
+          -0.001330283060258397
+        ],
+        "passed": false
+      }
+    },
+    "feedback": true,
+    "retrieval": false,
+    "active_classes": 47,
+    "unique_active": 2185,
+    "unique_control": 789,
+    "excluded_records": 7
+  },
+  "menus": [
+    {
+      "menu": 1,
+      "labels": [
+        "iot_hue_lightdim",
+        "audio_volume_up",
+        "iot_hue_lightoff",
+        "transport_taxi",
+        "iot_hue_lighton",
+        "calendar_remove",
+        "takeaway_order",
+        "general_joke",
+        "recommendation_movies",
+        "iot_hue_lightup",
+        "cooking_query",
+        "iot_cleaning",
+        "play_radio",
+        "audio_volume_down",
+        "play_podcasts",
+        "iot_coffee",
+        "lists_createoradd",
+        "email_sendemail",
+        "iot_wemo_off",
+        "recommendation_events"
+      ],
+      "source": "c70f75c6a543a26e249ec383df67733ad9b1066f6c0406c2e04a3f03356e407e",
+      "model": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "torch": "2.5.1+cu121",
+      "device": "cuda",
+      "batch": 24,
+      "generator": {
+        "seed": 407,
+        "count": 120,
+        "empty_fallbacks": 0,
+        "tokens_in": 7692,
+        "tokens_out": 2522,
+        "seconds": 64.8962
+      },
+      "packages": {
+        "numpy": "2.4.6",
+        "transformers": "4.51.3",
+        "tokenizers": "0.21.4",
+        "torch": "2.5.1+cu121"
+      },
+      "encoding_sources": {
+        "hive/intent_data.py": "dbbb1cd41d603f6630c62ae9209d87760eba78397e52090359389a8ca7462dd8",
+        "hive/extract.py": "e92246783dd3dce44b66c1857c8c7c341e4ac7f22c56f0ba8963b2e77d0b1e56",
+        "hive/synthesize.py": "02327ad8687842c4c7e8157ea5f991ec9e23dcf6b8997e39b045574f01d7bdea",
+        "hive/online.py": "cce0bf31968b2bbe110e393993cca283c0af991d3d15e5090b397e9576152af4",
+        "hive/online_data.py": "6dcec332e183525303f6da45db4d0a29025654eb9080def5329424b7f7a6fe0d",
+        "hive/fastweights.py": "38b6d90c1b41371b493551de77e484eda82d69bf72613208f21c3661340be2bf",
+        "replication/data.py": "c703c2ef6b0becf534891a324693f6713ddf17ade1b84c114737f700e9f769a8",
+        "replication/record.py": "61f8c836bba84215844fb108eca2b0dcb1966ce8f63a7dd6eb2fc12b71ab4712"
+      },
+      "passes": [
+        {
+          "tag": "anchors",
+          "rows": 140,
+          "tokens": 27720,
+          "seconds": 18.375
+        },
+        {
+          "tag": "train",
+          "rows": 1275,
+          "tokens": 239089,
+          "seconds": 160.344
+        },
+        {
+          "tag": "test",
+          "rows": 680,
+          "tokens": 127806,
+          "seconds": 92.094
+        }
+      ],
+      "digest": "05c72f4d0ab31e80861ac9aae15d32b384de539f908bc3df4dc514575d4bb74d",
+      "peak_mib": 2326.7
+    },
+    {
+      "menu": 2,
+      "labels": [
+        "social_query",
+        "cooking_recipe",
+        "iot_hue_lightchange",
+        "transport_ticket",
+        "weather_query",
+        "music_likeness",
+        "qa_factoid",
+        "alarm_query",
+        "calendar_query",
+        "iot_wemo_on",
+        "play_audiobook",
+        "social_post",
+        "alarm_set",
+        "email_querycontact",
+        "calendar_set",
+        "datetime_query",
+        "lists_query",
+        "music_dislikeness",
+        "datetime_convert",
+        "news_query"
+      ],
+      "source": "c70f75c6a543a26e249ec383df67733ad9b1066f6c0406c2e04a3f03356e407e",
+      "model": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "torch": "2.5.1+cu121",
+      "device": "cuda",
+      "batch": 24,
+      "generator": {
+        "seed": 407,
+        "count": 120,
+        "empty_fallbacks": 0,
+        "tokens_in": 7632,
+        "tokens_out": 2403,
+        "seconds": 63.7804
+      },
+      "packages": {
+        "numpy": "2.4.6",
+        "transformers": "4.51.3",
+        "tokenizers": "0.21.4",
+        "torch": "2.5.1+cu121"
+      },
+      "encoding_sources": {
+        "hive/intent_data.py": "dbbb1cd41d603f6630c62ae9209d87760eba78397e52090359389a8ca7462dd8",
+        "hive/extract.py": "e92246783dd3dce44b66c1857c8c7c341e4ac7f22c56f0ba8963b2e77d0b1e56",
+        "hive/synthesize.py": "02327ad8687842c4c7e8157ea5f991ec9e23dcf6b8997e39b045574f01d7bdea",
+        "hive/online.py": "cce0bf31968b2bbe110e393993cca283c0af991d3d15e5090b397e9576152af4",
+        "hive/online_data.py": "6dcec332e183525303f6da45db4d0a29025654eb9080def5329424b7f7a6fe0d",
+        "hive/fastweights.py": "38b6d90c1b41371b493551de77e484eda82d69bf72613208f21c3661340be2bf",
+        "replication/data.py": "c703c2ef6b0becf534891a324693f6713ddf17ade1b84c114737f700e9f769a8",
+        "replication/record.py": "61f8c836bba84215844fb108eca2b0dcb1966ce8f63a7dd6eb2fc12b71ab4712"
+      },
+      "passes": [
+        {
+          "tag": "anchors",
+          "rows": 140,
+          "tokens": 26184,
+          "seconds": 18.016
+        },
+        {
+          "tag": "train",
+          "rows": 1621,
+          "tokens": 290284,
+          "seconds": 194.859
+        },
+        {
+          "tag": "test",
+          "rows": 1351,
+          "tokens": 241711,
+          "seconds": 161.891
+        }
+      ],
+      "digest": "022ed494b2b63f8fc426ea9c317a7fded80dc790c425eef80c52d1b50d666ea6",
+      "peak_mib": 2326.7
+    },
+    {
+      "menu": 3,
+      "labels": [
+        "lists_remove",
+        "recommendation_locations",
+        "audio_volume_mute",
+        "general_quirky",
+        "alarm_remove",
+        "takeaway_query",
+        "qa_definition",
+        "qa_currency",
+        "general_greet",
+        "transport_traffic",
+        "play_game",
+        "email_addcontact",
+        "audio_volume_other",
+        "qa_stock",
+        "music_settings",
+        "qa_maths",
+        "play_music",
+        "music_query",
+        "email_query",
+        "transport_query"
+      ],
+      "source": "c70f75c6a543a26e249ec383df67733ad9b1066f6c0406c2e04a3f03356e407e",
+      "model": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "torch": "2.5.1+cu121",
+      "device": "cuda",
+      "batch": 24,
+      "generator": {
+        "seed": 407,
+        "count": 120,
+        "empty_fallbacks": 0,
+        "tokens_in": 7578,
+        "tokens_out": 2496,
+        "seconds": 55.2147
+      },
+      "packages": {
+        "numpy": "2.4.6",
+        "transformers": "4.51.3",
+        "tokenizers": "0.21.4",
+        "torch": "2.5.1+cu121"
+      },
+      "encoding_sources": {
+        "hive/intent_data.py": "dbbb1cd41d603f6630c62ae9209d87760eba78397e52090359389a8ca7462dd8",
+        "hive/extract.py": "e92246783dd3dce44b66c1857c8c7c341e4ac7f22c56f0ba8963b2e77d0b1e56",
+        "hive/synthesize.py": "02327ad8687842c4c7e8157ea5f991ec9e23dcf6b8997e39b045574f01d7bdea",
+        "hive/online.py": "cce0bf31968b2bbe110e393993cca283c0af991d3d15e5090b397e9576152af4",
+        "hive/online_data.py": "6dcec332e183525303f6da45db4d0a29025654eb9080def5329424b7f7a6fe0d",
+        "hive/fastweights.py": "38b6d90c1b41371b493551de77e484eda82d69bf72613208f21c3661340be2bf",
+        "replication/data.py": "c703c2ef6b0becf534891a324693f6713ddf17ade1b84c114737f700e9f769a8",
+        "replication/record.py": "61f8c836bba84215844fb108eca2b0dcb1966ce8f63a7dd6eb2fc12b71ab4712"
+      },
+      "passes": [
+        {
+          "tag": "anchors",
+          "rows": 140,
+          "tokens": 25016,
+          "seconds": 20.438
+        },
+        {
+          "tag": "train",
+          "rows": 1343,
+          "tokens": 226735,
+          "seconds": 160.75
+        },
+        {
+          "tag": "test",
+          "rows": 943,
+          "tokens": 159160,
+          "seconds": 102.797
+        }
+      ],
+      "digest": "2e4da70a88590ae37a44339a84ef8784d23e5fd5cc7e721ba44e135eaa51fdb2",
+      "peak_mib": 2326.7
+    }
+  ]
+}

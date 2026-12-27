@@ -1,0 +1,190 @@
+{
+  "summary": {
+    "96": {
+      "accuracy": {
+        "frozen": 0.4125,
+        "trust": 0.441875,
+        "confirmed": 0.53,
+        "shuffled": 0.389375,
+        "labels": 0.668125,
+        "mlp": 0.43875
+      },
+      "control_accuracy": {
+        "frozen": 0.775,
+        "trust": 0.7325,
+        "confirmed": 0.75,
+        "shuffled": 0.745,
+        "labels": 0.74,
+        "mlp": 0.75
+      },
+      "contrasts": {
+        "frozen": {
+          "difference": 0.11750000000000005,
+          "intent_interval": [
+            0.053125000000000006,
+            0.195
+          ],
+          "wins": 5,
+          "draws": 5,
+          "win": false,
+          "control_change_vs_frozen": -0.025000000000000022
+        },
+        "trust": {
+          "difference": 0.08812500000000001,
+          "intent_interval": [
+            0.036875000000000005,
+            0.141875
+          ],
+          "wins": 5,
+          "draws": 5,
+          "win": false,
+          "control_change_vs_frozen": -0.025000000000000022
+        },
+        "shuffled": {
+          "difference": 0.140625,
+          "intent_interval": [
+            0.06937500000000002,
+            0.21687500000000004
+          ],
+          "wins": 4,
+          "draws": 5,
+          "win": false,
+          "control_change_vs_frozen": -0.025000000000000022
+        },
+        "labels": {
+          "difference": -0.13812499999999994,
+          "intent_interval": [
+            -0.22250000000000003,
+            -0.05750000000000002
+          ],
+          "wins": 0,
+          "draws": 5,
+          "win": false,
+          "control_change_vs_frozen": -0.025000000000000022
+        },
+        "mlp": {
+          "difference": 0.09124999999999994,
+          "intent_interval": [
+            0.04375,
+            0.14062500000000003
+          ],
+          "wins": 5,
+          "draws": 5,
+          "win": false,
+          "control_change_vs_frozen": -0.025000000000000022
+        }
+      },
+      "criterion": false
+    },
+    "384": {
+      "accuracy": {
+        "frozen": 0.4125,
+        "trust": 0.478125,
+        "confirmed": 0.589375,
+        "shuffled": 0.441875,
+        "labels": 0.70125,
+        "mlp": 0.46
+      },
+      "control_accuracy": {
+        "frozen": 0.775,
+        "trust": 0.73,
+        "confirmed": 0.7375,
+        "shuffled": 0.74,
+        "labels": 0.7425,
+        "mlp": 0.75
+      },
+      "contrasts": {
+        "frozen": {
+          "difference": 0.176875,
+          "intent_interval": [
+            0.10250000000000001,
+            0.259375
+          ],
+          "wins": 5,
+          "draws": 5,
+          "win": false,
+          "control_change_vs_frozen": -0.03749999999999998
+        },
+        "trust": {
+          "difference": 0.11124999999999996,
+          "intent_interval": [
+            0.063109375,
+            0.16437500000000002
+          ],
+          "wins": 5,
+          "draws": 5,
+          "win": false,
+          "control_change_vs_frozen": -0.03749999999999998
+        },
+        "shuffled": {
+          "difference": 0.14749999999999996,
+          "intent_interval": [
+            0.08000000000000002,
+            0.22
+          ],
+          "wins": 5,
+          "draws": 5,
+          "win": false,
+          "control_change_vs_frozen": -0.03749999999999998
+        },
+        "labels": {
+          "difference": -0.11187500000000006,
+          "intent_interval": [
+            -0.191890625,
+            -0.04562500000000001
+          ],
+          "wins": 0,
+          "draws": 5,
+          "win": false,
+          "control_change_vs_frozen": -0.03749999999999998
+        },
+        "mlp": {
+          "difference": 0.12937500000000002,
+          "intent_interval": [
+            0.04500000000000001,
+            0.2156406249999998
+          ],
+          "wins": 5,
+          "draws": 5,
+          "win": false,
+          "control_change_vs_frozen": -0.03749999999999998
+        }
+      },
+      "criterion": false
+    }
+  },
+  "reset_equal": true,
+  "run": {
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "labels": [
+      "reminder",
+      "reminder_update",
+      "meeting_schedule",
+      "schedule_meeting",
+      "tire_change",
+      "tire_pressure",
+      "oil_change_how",
+      "oil_change_when",
+      "recipe",
+      "ingredients_list",
+      "ingredient_substitution",
+      "cook_time",
+      "distance",
+      "directions",
+      "current_location",
+      "share_location",
+      "change_speed",
+      "change_accent",
+      "change_volume",
+      "change_language"
+    ],
+    "device": "cuda",
+    "rows": 400,
+    "tokens": 66241,
+    "seconds": 7.8705,
+    "sha256": "9652180e48dd8d86b66183dec08d5eca9ccd1756c7d0767204eb01dc5706d5a6"
+  },
+  "prototype_bytes": 71680,
+  "center_bytes": 3584,
+  "max_pending_bytes": 114944
+}

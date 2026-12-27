@@ -1,0 +1,90 @@
+{
+  "cases": 1024,
+  "covered": 375,
+  "raw_agreement": 22,
+  "cal_agreement": 12,
+  "passed": false,
+  "methods": {
+    "caller": {
+      "correct": 580,
+      "calls": 0,
+      "fixed": 0,
+      "broken": 0,
+      "contains": 0,
+      "repairable": 0,
+      "outside": 0
+    },
+    "raw0": {
+      "correct": 23,
+      "calls": 1024,
+      "fixed": 5,
+      "broken": 562,
+      "contains": 34,
+      "repairable": 9,
+      "outside": 649
+    },
+    "raw1": {
+      "correct": 401,
+      "calls": 368,
+      "fixed": 4,
+      "broken": 183,
+      "contains": 18,
+      "repairable": 5,
+      "outside": 208
+    },
+    "cal0": {
+      "correct": 26,
+      "calls": 1024,
+      "fixed": 12,
+      "broken": 566,
+      "contains": 41,
+      "repairable": 20,
+      "outside": 649
+    },
+    "cal1": {
+      "correct": 18,
+      "calls": 1024,
+      "fixed": 6,
+      "broken": 568,
+      "contains": 28,
+      "repairable": 11,
+      "outside": 649
+    },
+    "average": {
+      "correct": 30,
+      "calls": 1024,
+      "fixed": 10,
+      "broken": 560,
+      "contains": 48,
+      "repairable": 20,
+      "outside": 649
+    },
+    "agree": {
+      "correct": 575,
+      "calls": 12,
+      "fixed": 0,
+      "broken": 5,
+      "contains": 4,
+      "repairable": 0,
+      "outside": 6
+    },
+    "checked": {
+      "correct": 580,
+      "calls": 2,
+      "fixed": 0,
+      "broken": 0,
+      "contains": 2,
+      "repairable": 0,
+      "outside": 0
+    },
+    "unedited": {
+      "correct": 575,
+      "calls": 12,
+      "fixed": 0,
+      "broken": 5,
+      "contains": 4,
+      "repairable": 0,
+      "outside": 6
+    }
+  }
+}

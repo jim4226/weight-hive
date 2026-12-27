@@ -1,0 +1,608 @@
+{
+  "protocol": "fair-protocol.md",
+  "seed_order": [
+    211,
+    257,
+    307,
+    359,
+    401,
+    457
+  ],
+  "steps_per_fit": 250,
+  "training_visits_per_fit": 144000,
+  "test_worlds_per_seed": 64,
+  "primary_repeat": {
+    "bank_minus_trained_single": {
+      "paired_pp": [
+        4.73633,
+        5.07507,
+        5.26428,
+        4.22058,
+        4.51812,
+        5.25054
+      ],
+      "mean_pp": 4.84415,
+      "wins": 6,
+      "minimum_pp": 2.0,
+      "passed": true
+    },
+    "bank_minus_hand_bank": {
+      "paired_pp": [
+        -0.53711,
+        -0.94604,
+        0.30365,
+        -1.29547,
+        -0.48981,
+        -0.91401
+      ],
+      "mean_pp": -0.64646,
+      "wins": 1,
+      "minimum_pp": 1.0,
+      "passed": false
+    }
+  },
+  "descriptive_repeat": {
+    "bank_minus_resettable_single": {
+      "paired_pp": [
+        3.04718,
+        3.23029,
+        3.65143,
+        2.87934,
+        3.18145,
+        3.50647
+      ],
+      "mean_pp": 3.24936,
+      "wins": 6
+    },
+    "bank_minus_ridge": {
+      "paired_pp": [
+        0.43487,
+        0.84992,
+        1.24817,
+        0.17853,
+        0.75073,
+        0.92163
+      ],
+      "mean_pp": 0.73064,
+      "wins": 6
+    },
+    "trained_minus_shared_single": {
+      "paired_pp": [
+        0.29449,
+        0.21973,
+        0.27771,
+        0.66529,
+        0.31891,
+        0.81788
+      ],
+      "mean_pp": 0.43234,
+      "wins": 6
+    }
+  },
+  "means": {
+    "trained_single": {
+      "first": 78.29895,
+      "repeat": 77.73896,
+      "shift_new": 76.95719,
+      "shift_repeat": 77.78015,
+      "return": 77.05485,
+      "overall": 77.74048,
+      "probe_before": 78.92253,
+      "probe_after": 77.88289,
+      "forget_pp": 1.03964
+    },
+    "resettable_single": {
+      "first": 79.36198,
+      "repeat": 79.33375,
+      "shift_new": 78.6967,
+      "shift_repeat": 79.43421,
+      "return": 79.65495,
+      "overall": 79.39321,
+      "probe_before": 79.74854,
+      "probe_after": 79.43725,
+      "forget_pp": 0.31128
+    },
+    "shared_single": {
+      "first": 77.70894,
+      "repeat": 77.30662,
+      "shift_new": 75.97656,
+      "shift_repeat": 77.2939,
+      "return": 76.49943,
+      "overall": 77.24945,
+      "probe_before": 78.66822,
+      "probe_after": 77.14844,
+      "forget_pp": 1.51978
+    },
+    "bank": {
+      "first": 79.12089,
+      "repeat": 82.58311,
+      "shift_new": 77.06096,
+      "shift_repeat": 81.72099,
+      "return": 80.97534,
+      "overall": 82.0636,
+      "probe_before": 84.7168,
+      "probe_after": 81.56738,
+      "forget_pp": 3.14942
+    },
+    "hand_bank": {
+      "first": 79.06494,
+      "repeat": 83.22957,
+      "shift_new": 76.87581,
+      "shift_repeat": 81.75252,
+      "return": 81.47786,
+      "overall": 82.88991,
+      "probe_before": 86.08398,
+      "probe_after": 82.1106,
+      "forget_pp": 3.97339
+    },
+    "ridge": {
+      "first": 82.07702,
+      "repeat": 81.85247,
+      "shift_new": 81.1381,
+      "shift_repeat": 82.26725,
+      "return": 82.3995,
+      "overall": 81.93064,
+      "probe_before": 81.61214,
+      "probe_after": 81.61214,
+      "forget_pp": 0.0
+    }
+  },
+  "by_seed": {
+    "211": {
+      "ridge": 10.0,
+      "hand_fixed": [
+        9,
+        1.0,
+        3.0
+      ],
+      "scores": {
+        "trained_single": {
+          "first": 77.32544,
+          "repeat": 77.38647,
+          "shift_new": 76.74561,
+          "shift_repeat": 77.89307,
+          "return": 77.01416,
+          "overall": 77.48352,
+          "probe_before": 78.01514,
+          "probe_after": 76.41602,
+          "forget_pp": 1.59912
+        },
+        "resettable_single": {
+          "first": 78.24097,
+          "repeat": 79.07562,
+          "shift_new": 77.44141,
+          "shift_repeat": 78.71704,
+          "return": 79.99268,
+          "overall": 79.06982,
+          "probe_before": 79.1748,
+          "probe_after": 79.1748,
+          "forget_pp": 0.0
+        },
+        "shared_single": {
+          "first": 76.87988,
+          "repeat": 77.09198,
+          "shift_new": 76.09863,
+          "shift_repeat": 77.33154,
+          "return": 76.45264,
+          "overall": 77.12647,
+          "probe_before": 78.38135,
+          "probe_after": 75.54932,
+          "forget_pp": 2.83203
+        },
+        "bank": {
+          "first": 78.36304,
+          "repeat": 82.1228,
+          "shift_new": 75.90332,
+          "shift_repeat": 80.7312,
+          "return": 81.46973,
+          "overall": 81.61865,
+          "probe_before": 84.05762,
+          "probe_after": 80.87158,
+          "forget_pp": 3.18604
+        },
+        "hand_bank": {
+          "first": 78.10669,
+          "repeat": 82.65991,
+          "shift_new": 75.80566,
+          "shift_repeat": 80.88379,
+          "return": 80.56641,
+          "overall": 82.38403,
+          "probe_before": 84.25293,
+          "probe_after": 81.04248,
+          "forget_pp": 3.21045
+        },
+        "ridge": {
+          "first": 81.13403,
+          "repeat": 81.68793,
+          "shift_new": 80.0415,
+          "shift_repeat": 82.10449,
+          "return": 82.42188,
+          "overall": 81.75171,
+          "probe_before": 81.89697,
+          "probe_after": 81.89697,
+          "forget_pp": 0.0
+        }
+      }
+    },
+    "257": {
+      "ridge": 10.0,
+      "hand_fixed": [
+        9,
+        1.0,
+        3.0
+      ],
+      "scores": {
+        "trained_single": {
+          "first": 79.07104,
+          "repeat": 77.50092,
+          "shift_new": 76.89209,
+          "shift_repeat": 78.6377,
+          "return": 78.62549,
+          "overall": 77.88879,
+          "probe_before": 78.72314,
+          "probe_after": 78.21045,
+          "forget_pp": 0.5127
+        },
+        "resettable_single": {
+          "first": 79.75464,
+          "repeat": 79.3457,
+          "shift_new": 78.61328,
+          "shift_repeat": 79.90723,
+          "return": 80.83496,
+          "overall": 79.58252,
+          "probe_before": 79.45557,
+          "probe_after": 79.22363,
+          "forget_pp": 0.23193
+        },
+        "shared_single": {
+          "first": 78.91846,
+          "repeat": 77.28119,
+          "shift_new": 75.92773,
+          "shift_repeat": 78.52783,
+          "return": 78.14941,
+          "overall": 77.63855,
+          "probe_before": 78.6377,
+          "probe_after": 77.67334,
+          "forget_pp": 0.96436
+        },
+        "bank": {
+          "first": 79.60205,
+          "repeat": 82.57599,
+          "shift_new": 77.4292,
+          "shift_repeat": 82.54395,
+          "return": 81.54297,
+          "overall": 82.21558,
+          "probe_before": 84.43604,
+          "probe_after": 81.90918,
+          "forget_pp": 2.52686
+        },
+        "hand_bank": {
+          "first": 79.45557,
+          "repeat": 83.52203,
+          "shift_new": 76.84326,
+          "shift_repeat": 82.72095,
+          "return": 83.39844,
+          "overall": 83.33069,
+          "probe_before": 87.04834,
+          "probe_after": 83.19092,
+          "forget_pp": 3.85742
+        },
+        "ridge": {
+          "first": 82.61108,
+          "repeat": 81.72607,
+          "shift_new": 81.06689,
+          "shift_repeat": 82.76367,
+          "return": 82.77588,
+          "overall": 81.99402,
+          "probe_before": 81.31104,
+          "probe_after": 81.31104,
+          "forget_pp": 0.0
+        }
+      }
+    },
+    "307": {
+      "ridge": 1.0,
+      "hand_fixed": [
+        9,
+        1.0,
+        6.0
+      ],
+      "scores": {
+        "trained_single": {
+          "first": 76.83105,
+          "repeat": 77.62909,
+          "shift_new": 77.13623,
+          "shift_repeat": 76.19629,
+          "return": 76.64795,
+          "overall": 77.31323,
+          "probe_before": 80.15137,
+          "probe_after": 79.15039,
+          "forget_pp": 1.00098
+        },
+        "resettable_single": {
+          "first": 78.10669,
+          "repeat": 79.24194,
+          "shift_new": 78.93066,
+          "shift_repeat": 78.53394,
+          "return": 79.10156,
+          "overall": 79.06555,
+          "probe_before": 80.43213,
+          "probe_after": 80.26123,
+          "forget_pp": 0.1709
+        },
+        "shared_single": {
+          "first": 76.47095,
+          "repeat": 77.35138,
+          "shift_new": 76.35498,
+          "shift_repeat": 75.5188,
+          "return": 75.85449,
+          "overall": 76.92261,
+          "probe_before": 80.60303,
+          "probe_after": 79.02832,
+          "forget_pp": 1.57471
+        },
+        "bank": {
+          "first": 77.74658,
+          "repeat": 82.89337,
+          "shift_new": 77.27051,
+          "shift_repeat": 81.31104,
+          "return": 80.23682,
+          "overall": 81.99097,
+          "probe_before": 85.69336,
+          "probe_after": 81.28662,
+          "forget_pp": 4.40674
+        },
+        "hand_bank": {
+          "first": 77.70386,
+          "repeat": 82.58972,
+          "shift_new": 78.02734,
+          "shift_repeat": 81.35376,
+          "return": 80.28564,
+          "overall": 82.23633,
+          "probe_before": 85.55908,
+          "probe_after": 82.20215,
+          "forget_pp": 3.35693
+        },
+        "ridge": {
+          "first": 81.70776,
+          "repeat": 81.6452,
+          "shift_new": 83.22754,
+          "shift_repeat": 82.04346,
+          "return": 81.84814,
+          "overall": 81.70593,
+          "probe_before": 81.40869,
+          "probe_after": 81.40869,
+          "forget_pp": 0.0
+        }
+      }
+    },
+    "359": {
+      "ridge": 1.0,
+      "hand_fixed": [
+        9,
+        1.0,
+        3.0
+      ],
+      "scores": {
+        "trained_single": {
+          "first": 79.18091,
+          "repeat": 78.15247,
+          "shift_new": 77.7832,
+          "shift_repeat": 78.06396,
+          "return": 78.13721,
+          "overall": 78.13233,
+          "probe_before": 79.12598,
+          "probe_after": 77.9541,
+          "forget_pp": 1.17188
+        },
+        "resettable_single": {
+          "first": 80.15137,
+          "repeat": 79.49371,
+          "shift_new": 79.37012,
+          "shift_repeat": 79.63867,
+          "return": 79.88281,
+          "overall": 79.63012,
+          "probe_before": 80.33447,
+          "probe_after": 80.17578,
+          "forget_pp": 0.15869
+        },
+        "shared_single": {
+          "first": 78.4668,
+          "repeat": 77.48718,
+          "shift_new": 76.37939,
+          "shift_repeat": 77.09961,
+          "return": 77.6001,
+          "overall": 77.41577,
+          "probe_before": 78.27148,
+          "probe_after": 76.64795,
+          "forget_pp": 1.62354
+        },
+        "bank": {
+          "first": 80.10864,
+          "repeat": 82.37305,
+          "shift_new": 77.84424,
+          "shift_repeat": 81.12793,
+          "return": 81.7627,
+          "overall": 82.10449,
+          "probe_before": 84.60693,
+          "probe_after": 81.604,
+          "forget_pp": 3.00293
+        },
+        "hand_bank": {
+          "first": 80.22461,
+          "repeat": 83.66852,
+          "shift_new": 78.24707,
+          "shift_repeat": 81.68945,
+          "return": 82.56836,
+          "overall": 83.51929,
+          "probe_before": 86.49902,
+          "probe_after": 82.50732,
+          "forget_pp": 3.9917
+        },
+        "ridge": {
+          "first": 82.50122,
+          "repeat": 82.19452,
+          "shift_new": 80.92041,
+          "shift_repeat": 81.41479,
+          "return": 83.31299,
+          "overall": 82.19239,
+          "probe_before": 81.82373,
+          "probe_after": 81.82373,
+          "forget_pp": 0.0
+        }
+      }
+    },
+    "401": {
+      "ridge": 10.0,
+      "hand_fixed": [
+        9,
+        1.0,
+        3.0
+      ],
+      "scores": {
+        "trained_single": {
+          "first": 78.72925,
+          "repeat": 77.85645,
+          "shift_new": 76.15967,
+          "shift_repeat": 78.1311,
+          "return": 75.85449,
+          "overall": 77.78625,
+          "probe_before": 79.1748,
+          "probe_after": 78.9917,
+          "forget_pp": 0.18311
+        },
+        "resettable_single": {
+          "first": 79.44946,
+          "repeat": 79.19312,
+          "shift_new": 78.8208,
+          "shift_repeat": 80.36499,
+          "return": 78.49121,
+          "overall": 79.40063,
+          "probe_before": 79.98047,
+          "probe_after": 79.40674,
+          "forget_pp": 0.57373
+        },
+        "shared_single": {
+          "first": 77.70386,
+          "repeat": 77.53754,
+          "shift_new": 75.68359,
+          "shift_repeat": 77.99683,
+          "return": 75.43945,
+          "overall": 77.40113,
+          "probe_before": 78.25928,
+          "probe_after": 78.61328,
+          "forget_pp": -0.354
+        },
+        "bank": {
+          "first": 79.01611,
+          "repeat": 82.37457,
+          "shift_new": 77.01416,
+          "shift_repeat": 83.1543,
+          "return": 80.28564,
+          "overall": 82.06482,
+          "probe_before": 85.30273,
+          "probe_after": 81.67725,
+          "forget_pp": 3.62549
+        },
+        "hand_bank": {
+          "first": 78.9978,
+          "repeat": 82.86438,
+          "shift_new": 75.83008,
+          "shift_repeat": 82.62939,
+          "return": 80.54199,
+          "overall": 82.48108,
+          "probe_before": 86.26709,
+          "probe_after": 81.38428,
+          "forget_pp": 4.88281
+        },
+        "ridge": {
+          "first": 81.87866,
+          "repeat": 81.62384,
+          "shift_new": 81.28662,
+          "shift_repeat": 82.85522,
+          "return": 81.46973,
+          "overall": 81.83166,
+          "probe_before": 81.65283,
+          "probe_after": 81.65283,
+          "forget_pp": 0.0
+        }
+      }
+    },
+    "457": {
+      "ridge": 10.0,
+      "hand_fixed": [
+        9,
+        1.0,
+        3.0
+      ],
+      "scores": {
+        "trained_single": {
+          "first": 78.65601,
+          "repeat": 77.90833,
+          "shift_new": 77.02637,
+          "shift_repeat": 77.75879,
+          "return": 76.0498,
+          "overall": 77.83874,
+          "probe_before": 78.34473,
+          "probe_after": 76.57471,
+          "forget_pp": 1.77002
+        },
+        "resettable_single": {
+          "first": 80.46875,
+          "repeat": 79.6524,
+          "shift_new": 79.00391,
+          "shift_repeat": 79.44336,
+          "return": 79.62646,
+          "overall": 79.6106,
+          "probe_before": 79.11377,
+          "probe_after": 78.38135,
+          "forget_pp": 0.73242
+        },
+        "shared_single": {
+          "first": 77.81372,
+          "repeat": 77.09045,
+          "shift_new": 75.41504,
+          "shift_repeat": 77.28882,
+          "return": 75.50049,
+          "overall": 76.99219,
+          "probe_before": 77.85645,
+          "probe_after": 75.37842,
+          "forget_pp": 2.47803
+        },
+        "bank": {
+          "first": 79.88892,
+          "repeat": 83.15887,
+          "shift_new": 76.9043,
+          "shift_repeat": 81.45752,
+          "return": 80.5542,
+          "overall": 82.38708,
+          "probe_before": 84.2041,
+          "probe_after": 82.05566,
+          "forget_pp": 2.14844
+        },
+        "hand_bank": {
+          "first": 79.90112,
+          "repeat": 84.07288,
+          "shift_new": 76.50146,
+          "shift_repeat": 81.23779,
+          "return": 81.50635,
+          "overall": 83.38806,
+          "probe_before": 86.87744,
+          "probe_after": 82.33643,
+          "forget_pp": 4.54102
+        },
+        "ridge": {
+          "first": 82.62939,
+          "repeat": 82.23724,
+          "shift_new": 80.28564,
+          "shift_repeat": 82.42188,
+          "return": 82.56836,
+          "overall": 82.10815,
+          "probe_before": 81.57959,
+          "probe_after": 81.57959,
+          "forget_pp": 0.0
+        }
+      }
+    }
+  }
+}

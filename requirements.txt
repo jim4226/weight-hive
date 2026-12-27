@@ -1,0 +1,7 @@
+# Recorded core versions for Python 3.11. Install PyTorch for your platform first.
+numpy==2.4.6
+torch==2.5.1
+safetensors==0.8.0
+transformers==4.51.3
+tokenizers==0.21.4
+huggingface-hub==0.36.2
