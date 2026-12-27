@@ -1,0 +1,295 @@
+{
+  "inputs": {
+    "files": {
+      "blind/source.md": "afa57b3026413537a0457e95fa7c7ddaa9651a1bb8cceab6e315c51896789629",
+      "blind/design.md": "932b0b67b1b1422b3a5c76027ffe17e20dfc1cef0677613447e95d9e1ff14404",
+      "blind/source.py": "7388743f1493166aaca3c6fe40b393cf172f838bf3e7da1ebbef091a29c78117",
+      "blind/signals.py": "724d7e448036254881a9340b9f7658cf5e1c50c4ad263a36dfcb59e4dab5d111",
+      "blind/engine.py": "ff0a79f8689444f46ae35accfb337156c4e285d0c18afe4c501567a63647675f",
+      "blind/gate.py": "cf677f05734da00aef834f1d9c3dda0743343a2209ccdccb52ec5debebbdc304",
+      "blind/calibrate.py": "45077a1ac17b8eefe2affc7127302c4bcb3e4a2c25cba898a54cbee57cb97f33",
+      "blind/study.py": "a9c5466f71b01680bd35169b0130fdc7b86e287b4cad84b6db813e4b07d26bb1",
+      "blind/outcome.py": "d6d67de14baa942ba366e3279988e507f1dbb9c4decf740ee5985628ba6e9eb8",
+      "blind/live.py": "83420ccdb2564a321159001a008b12aa1bd97949da4e0ff1179569ca8fc76d67",
+      "blind/timing.md": "dd4d3eb5d6e03523e9a64719e3a18b29b4574ed19cec39f65ee0594aeebdb79f"
+    },
+    "enrollment": 256,
+    "visible": 32,
+    "targets": 96,
+    "step": 0.01,
+    "order": 510416,
+    "prior": "211852a5a033bc595cf3ee470b9e0ccdedcbb67d22e08ebc1db51978ea0eaf34",
+    "prior_fit": "817e9011a24d4ee13c38b73e32c843a3fa7d187dfe0ab355cd424a9bd013142f",
+    "evaluation": "e58ab49eeca163b061c601946496924387bbf882a7a5410b5c6744160e58611d",
+    "seed": 510414,
+    "draws": 10000
+  },
+  "calibration": {
+    "pairs": 32,
+    "rows": 128,
+    "scores": {
+      "leave": 2.998491812143064,
+      "w0.001": 2.995834485543458,
+      "w0.003": 2.9918568921638906,
+      "w0.01": 2.991494271652604,
+      "w0.03": 3.0943157166973356,
+      "text": 2.8497897577893387,
+      "cache": 2.958258620796126,
+      "adaptive": 2.9259107242737663,
+      "combined": 2.9240444001710406
+    },
+    "tuned": "w0.01",
+    "decisions": {
+      "weights": {
+        "chosen": "activation",
+        "fixed": "write",
+        "cv": {
+          "leave": {
+            "gain": 0.0,
+            "calls": 0
+          },
+          "write": {
+            "gain": 0.006997540490460528,
+            "calls": 128
+          },
+          "lexical": {
+            "gain": 0.007158482307052504,
+            "calls": 111
+          },
+          "activation": {
+            "gain": 0.008435655823562095,
+            "calls": 95
+          },
+          "probe": {
+            "gain": 0.005244016912799708,
+            "calls": 107
+          },
+          "ridge": {
+            "gain": 0.006997540490460528,
+            "calls": 128
+          },
+          "full": {
+            "gain": 0.006997540490460528,
+            "calls": 128
+          }
+        },
+        "grid": {
+          "ridge": [
+            {
+              "penalty": 1.0,
+              "gain": 0.006591833684400269,
+              "calls": 106
+            },
+            {
+              "penalty": 10.0,
+              "gain": 0.006061850897956413,
+              "calls": 109
+            },
+            {
+              "penalty": 100.0,
+              "gain": 0.0065747014177010375,
+              "calls": 119
+            },
+            {
+              "penalty": 1000.0,
+              "gain": 0.006997540490460528,
+              "calls": 128
+            }
+          ],
+          "full": [
+            {
+              "penalty": 1.0,
+              "gain": 0.00682236911238388,
+              "calls": 101
+            },
+            {
+              "penalty": 10.0,
+              "gain": 0.006684525524142339,
+              "calls": 107
+            },
+            {
+              "penalty": 100.0,
+              "gain": 0.006186232421092024,
+              "calls": 116
+            },
+            {
+              "penalty": 1000.0,
+              "gain": 0.006997540490460528,
+              "calls": 128
+            }
+          ]
+        },
+        "penalties": {
+          "ridge": 1000.0,
+          "full": 1000.0
+        },
+        "diagnostics": {
+          "rows": 128,
+          "groups": 32,
+          "fold_rows": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "refit": {
+            "leave": {
+              "gain": 0.0,
+              "calls": 0
+            },
+            "write": {
+              "gain": 0.006997540490460528,
+              "calls": 128
+            },
+            "lexical": {
+              "gain": 0.007412930383946586,
+              "calls": 112
+            },
+            "activation": {
+              "gain": 0.008625854610891713,
+              "calls": 97
+            },
+            "probe": {
+              "gain": 0.0070633826852324316,
+              "calls": 127
+            },
+            "ridge": {
+              "gain": 0.006997540490460528,
+              "calls": 128
+            },
+            "full": {
+              "gain": 0.006997540490460528,
+              "calls": 128
+            }
+          }
+        }
+      },
+      "text": {
+        "chosen": "probe",
+        "fixed": "write",
+        "cv": {
+          "leave": {
+            "gain": 0.0,
+            "calls": 0
+          },
+          "write": {
+            "gain": 0.14870205435372533,
+            "calls": 128
+          },
+          "lexical": {
+            "gain": 0.1477237569758105,
+            "calls": 112
+          },
+          "activation": {
+            "gain": 0.16124420992774224,
+            "calls": 92
+          },
+          "probe": {
+            "gain": 0.1917257109732649,
+            "calls": 69
+          },
+          "ridge": {
+            "gain": 0.16507135277923696,
+            "calls": 102
+          },
+          "full": {
+            "gain": 0.17919384311909262,
+            "calls": 82
+          }
+        },
+        "grid": {
+          "ridge": [
+            {
+              "penalty": 1.0,
+              "gain": 0.16507135277923696,
+              "calls": 102
+            },
+            {
+              "penalty": 10.0,
+              "gain": 0.1628170419593817,
+              "calls": 101
+            },
+            {
+              "penalty": 100.0,
+              "gain": 0.156117109168081,
+              "calls": 112
+            },
+            {
+              "penalty": 1000.0,
+              "gain": 0.14870205435372533,
+              "calls": 128
+            }
+          ],
+          "full": [
+            {
+              "penalty": 1.0,
+              "gain": 0.17919384311909262,
+              "calls": 82
+            },
+            {
+              "penalty": 10.0,
+              "gain": 0.17702424787172388,
+              "calls": 84
+            },
+            {
+              "penalty": 100.0,
+              "gain": 0.16521816811175755,
+              "calls": 106
+            },
+            {
+              "penalty": 1000.0,
+              "gain": 0.14870205435372533,
+              "calls": 128
+            }
+          ]
+        },
+        "penalties": {
+          "ridge": 1.0,
+          "full": 1.0
+        },
+        "diagnostics": {
+          "rows": 128,
+          "groups": 32,
+          "fold_rows": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "refit": {
+            "leave": {
+              "gain": 0.0,
+              "calls": 0
+            },
+            "write": {
+              "gain": 0.14870205435372533,
+              "calls": 128
+            },
+            "lexical": {
+              "gain": 0.15348395046404792,
+              "calls": 113
+            },
+            "activation": {
+              "gain": 0.16879925702507387,
+              "calls": 95
+            },
+            "probe": {
+              "gain": 0.1938525455880729,
+              "calls": 69
+            },
+            "ridge": {
+              "gain": 0.164753879256777,
+              "calls": 100
+            },
+            "full": {
+              "gain": 0.18523962408290445,
+              "calls": 82
+            }
+          }
+        }
+      }
+    }
+  },
+  "model_sha": "819436c9041600f3d411abacae1f5dd03b9592078c101e71589c5a7413951ed2",
+  "old_lock": "817e9011a24d4ee13c38b73e32c843a3fa7d187dfe0ab355cd424a9bd013142f"
+}

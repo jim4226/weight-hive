@@ -11,7 +11,7 @@ The assistant receives four independent requests, two later blocks from A and tw
 ## How a model can check its own edit
 
 * The simplest question is whether the tokens or their hidden vectors resemble the enrolled text. Try a lexical and a representation threshold separately.
-* A more expensive check asks whether applying that very change would have improved Qwen's own predictions **on the visible part of the request**. Score tokens 2 through 32 twice and take the average drop in negative log likelihood. This check spends 31 additional predictions to decide. It is not a free specialist skip.
+* A more expensive check asks whether applying that very change would have improved Qwen's own predictions **on the visible part of the request**. Score tokens 2 through 32 twice and take the average drop in negative log likelihood. This spends 62 readout positions per request in addition to the 96 scored positions. If the unchanged model has already scored the prefix, only 31 extra readouts are necessary. We pay for both sides of the preview in timing.
 * Compare regression on the five similarity features with a second regression that also sees this preview. Fit all rules on development pairs only. The regression target is the change in predictive loss on the continuation. A classifier of topic identity could be very accurate and still fail at predicting useful edits.
 * Fit a threshold and choose a candidate family by fourfold grouped validation. The simple rules include both constant endpoints. A rule that degenerates to always using or always skipping the edit is a possible outcome. Fit the final choice again on development. Publish a fingerprint before making predictions on new articles.
 
