@@ -149,7 +149,7 @@ def main():
     cli.add_argument(
         "--verify",
         action="store_true",
-        help="Check all seven score archives and the report before the trace",
+        help="Check the recorded scores and rebuild the report in memory before the trace",
     )
     args = cli.parse_args()
     if args.verify:

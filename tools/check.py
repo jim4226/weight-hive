@@ -25,7 +25,7 @@ ENV = dict(
 
 
 def run(*args, folder=".", exe=sys.executable):
-    print("→", folder, " ".join(args), flush=True)
+    print("->", folder, " ".join(args), flush=True)
     subprocess.run([exe, *args], cwd=ROOT / folder, env=ENV, check=True)
 
 
