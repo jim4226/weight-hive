@@ -1,0 +1,149 @@
+{
+  "basis": {
+    "lock": "3a7f7f8adc87fcb52f689ebc47084a80007442570e6a7bb195efc14031bc395b",
+    "code": "f453fcb4110017d8de14bb1d8ef49bef4497c9b755736eb627b7b752544ef336",
+    "state": "1de462be3928dc73f7765500799f2da9060af03f58c4928812b40dc813e01687"
+  },
+  "primary": "wide_all",
+  "rows": 1139,
+  "projection_norm": 37.328082582301214,
+  "tuning": {
+    "penalties": [
+      0.001,
+      0.005,
+      0.01,
+      0.05,
+      0.2,
+      1.0,
+      5.0
+    ],
+    "correct": {
+      "narrow_late": [
+        977,
+        981,
+        981,
+        973,
+        962,
+        946,
+        939
+      ],
+      "narrow_all": [
+        969,
+        976,
+        977,
+        979,
+        963,
+        945,
+        939
+      ],
+      "wide_late": [
+        972,
+        985,
+        994,
+        992,
+        972,
+        955,
+        941
+      ],
+      "wide_all": [
+        980,
+        994,
+        1000,
+        995,
+        976,
+        953,
+        940
+      ],
+      "pool_z": [
+        979,
+        998,
+        1004,
+        990,
+        961,
+        906,
+        791
+      ],
+      "pool_xz": [
+        985,
+        993,
+        1001,
+        994,
+        969,
+        922,
+        816
+      ]
+    },
+    "controls": {
+      "initial": 930,
+      "write": 973
+    },
+    "chosen": {
+      "narrow_late": {
+        "penalty": 0.01,
+        "correct": 981
+      },
+      "narrow_all": {
+        "penalty": 0.05,
+        "correct": 979
+      },
+      "wide_late": {
+        "penalty": 0.01,
+        "correct": 994
+      },
+      "wide_all": {
+        "penalty": 0.01,
+        "correct": 1000
+      },
+      "pool_z": {
+        "penalty": 0.01,
+        "correct": 1004
+      },
+      "pool_xz": {
+        "penalty": 0.01,
+        "correct": 1001
+      }
+    }
+  },
+  "physical": {
+    "write": {
+      "sha256": "e2ba41aa13a448ac93994f52c81f3db447cadeb8c62a69ae094b6296f10450aa",
+      "norm": 3.7751262990762093,
+      "relative_norm": 0.10113367839756529,
+      "rank": 13,
+      "max_score_error": 1.8041124150158794e-15,
+      "different": 0
+    },
+    "narrow_late": {
+      "sha256": "2daa2f075c405c743ce03015155e60fbb267fcb836dfeaf46ae885cea1752369",
+      "norm": 8.359544703080022,
+      "relative_norm": 0.22394787315016357,
+      "rank": 13,
+      "max_score_error": 2.3037127760972e-15,
+      "different": 0
+    },
+    "narrow_all": {
+      "sha256": "d7f0754de6c582c87fe09e930fb44e7c49848f31f83cfe4ff1c3a166053cbbbd",
+      "norm": 4.67568129916264,
+      "relative_norm": 0.1252590804484443,
+      "rank": 13,
+      "max_score_error": 1.5543122344752192e-15,
+      "different": 0
+    },
+    "wide_late": {
+      "sha256": "52f0187fe0de874ac1b0573717b127bba35514ea24294493f81c10e1a032bb25",
+      "norm": 15.188544931040392,
+      "relative_norm": 0.4068932524876568,
+      "rank": 13,
+      "max_score_error": 7.771561172376096e-15,
+      "different": 0
+    },
+    "wide_all": {
+      "sha256": "a2321be8be85762ed555b7f27cc80107628805a0758064bec700a7dcda4edd55",
+      "norm": 20.177753814779884,
+      "relative_norm": 0.5405515745495857,
+      "rank": 13,
+      "max_score_error": 8.215650382226158e-15,
+      "different": 0
+    }
+  }
+}
