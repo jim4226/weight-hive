@@ -14,7 +14,7 @@ The [first bound](certify.py) uses the largest v, even if it occurs on a class t
 
 Set `u = exp(−g)`. Maximize the mean over that box of ratios. With the other ratios held fixed, changing one ratio makes the mean move monotonically or leaves it constant. A maximum exists with each ratio either 0 or u. For any fixed number s of nonzero ratios, choose the s largest v values among the other classes. Write their sum as S(s), including S(0) = 0. An upper bound on the gain is
 
-    H[j,k](g) = max over s of (v_j + u S(s)) / (1 + u s).
+    H(j, k, g) = max over s of (v_j + u S(s)) / (1 + u s).
 
 The box is a relaxation. Actual ratios are positive and at least one equals u. Allowing them all to vanish keeps the bound conservative. At g = 0 a maximizing vertex is uniform on a subset that contains j. This special case is related to the probability polytopes studied by [Montúfar and Rauh](https://arxiv.org/abs/1503.00572). The extra ratio constraint lets us use how far ahead j is.
 

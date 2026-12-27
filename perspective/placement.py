@@ -137,7 +137,7 @@ def summary(rows, choice, *, inference=False, draws=outcomes.DRAWS):
             ]
         )
         delta = np.column_stack(cluster_diffs)
-        # All primary programs lie between -7/8 and +7/8 gain per row.
+        # The shared policy can gain or lose a full point on a row.
         # Scale by two so even the difference of two programs is admitted.
         bounds = outcomes.clustered(delta, 2 * sizes * rows.scale, draws=draws) * 2
         names = [a + "_minus_" + b for a, b in COMPARISONS] + ["matching", "unrelated"]

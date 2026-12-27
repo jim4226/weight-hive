@@ -68,6 +68,8 @@ def main():
         run("-I", "-S", "tools/audit_vote.py")
         run("-I", "-S", "tools/audit_enumeration.py")
         run("-I", "-S", "tools/audit_retention.py")
+        run("-I", "-S", "tools/audit_refinement.py")
+        run("-I", "-S", "tools/audit_curvature.py")
         run("-I", "-S", "web/decision.py", "--check")
         run("-I", "-S", "web/placement.py", "--check")
         run("stream/verify.py")

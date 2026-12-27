@@ -10,7 +10,8 @@ Open [the interactive decision report](when-to-call.html) from a local copy. It 
 * [Four languages](../scope/README.md) compares a shared correction, local calls and an answer table.
 * [A fresh evaluation](../forwarding/README.md) measures how often the specialist can be skipped. It includes actual classifier timings.
 * [Three decisions for each of 14 speech updates](../forwarding/speech.md) lets the same Qwen model choose where to install weights. [The placement census](../forwarding/enumeration.md) checks how much placement alone could improve the predictions.
-* [Interference](../forwarding/retention_results.md) compares edits that protect old services with edits that may change their responses.
+* [Improving the proposed correction](../forwarding/refinement_results.md) compares a wider update with a fresh classifier. The [one-message demo](../forwarding/example.md) compares the same choices locally.
+* [Interference](../forwarding/retention_results.md) compares edits that protect old services with edits that may change their responses. [Sensitivity weighting](../forwarding/curvature_results.md) also tests changes in next-token probabilities.
 
 Run `python -I -S web/decision.py` to rebuild the page or add `--check` to verify it byte for byte.
 
@@ -40,6 +41,8 @@ python -I -S tools/audit_speech.py
 python -I -S tools/audit_vote.py
 python -I -S tools/audit_enumeration.py
 python -I -S tools/audit_retention.py
+python -I -S tools/audit_refinement.py
+python -I -S tools/audit_curvature.py
 python -I -S web/decision.py --check
 python -I -S web/placement.py --check
 python -I -S web/build.py --check

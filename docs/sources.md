@@ -29,6 +29,14 @@ Gaurav Arora, Chirag Jain, Manas Chaturvedi and Krupal Modi. [HINT3, Raising the
 
 Daniela Gerz et al. [Multilingual and Cross-Lingual Intent Detection from Spoken Data](https://aclanthology.org/2021.emnlp-main.591/). EMNLP 2021. The [split notes](../forwarding/minds.md) detail filtering, recording-group assignment and the difference between the dataset card and the license inside the source ZIP. We follow the embedded [CC BY-NC-SA 4.0 notice](https://creativecommons.org/licenses/by-nc-sa/4.0/) for this noncommercial experiment. We read only transcripts and publish aggregate measurements. No audio, requests or trained heads are distributed.
 
+## GoEmotions
+
+Dorottya Demszky and colleagues. [GoEmotions](https://aclanthology.org/2020.acl-main.372/). ACL 2020. We used the [individual annotations](../perspective/source.md) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), filtered single responses, removed duplicates and made new splits. Only aggregate scores and tests are published. The experiment predicts the choices of known anonymous raters. It does not assess the writer or reader.
+
+## WikiText-2
+
+Stephen Merity, Caiming Xiong, James Bradbury and Richard Socher. [Pointer Sentinel Mixture Models](https://arxiv.org/abs/1609.07843). The [raw validation split](https://huggingface.co/datasets/Salesforce/wikitext) is based on English Wikipedia under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). We [sampled token prefixes](../forwarding/prose.md) to estimate unintended changes. The repository contains aggregate counts and scores.
+
 ## UCI HAPT
 
 Jorge-L. Reyes-Ortiz, Davide Anguita, Luca Oneto and Xavier Parra. [Smartphone-Based Recognition of Human Activities and Postural Transitions](https://doi.org/10.24432/C54G7M). UCI Machine Learning Repository, 2015, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
