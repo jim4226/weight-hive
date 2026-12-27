@@ -1,0 +1,11 @@
+# A follow-up on voting order
+
+Before encoding the speech test, the validation log showed a problem. The three majority votes resulted in **leave** for all fourteen updates. A model that always emits the same digit will pick three different placement names after rotation. The original tie rule would discard each change even if the model strongly preferred one digit. We will publish that original result regardless of what follows.
+
+This additional diagnostic is specified after inspecting validation behavior. It does not change the original goals or the other policies. Use the same proposals, practice cases, order, model, prompt wording, options and digits. Use **all six orders** of the three options. Record three raw digit scores per order, subtract each row's mean, put the columns back into action order, and average the six rows. Pick the highest average. A constant digit effect cancels because each action occupies each position exactly twice. This cannot remove a preference for one action's wording. Install any previously selected shared changes before each new choice.
+
+Run one more control. Keep the same scoring, but for each row also present a matched question with all three counts replaced by the unchanged count. Subtract this row's matched scores before combining. This asks whether a prediction depends on the numerical evidence. Exact ties in either variant prefer no change, then shared. Both variants get more forward passes than the original method. Neither gets more labeled data. Neither uses an external judge. Record each policy's decisions and scores before encoding the test.
+
+Compare the two variants against the original majority vote, the deterministic validation-count rule and applying every correction globally. These are descriptive comparisons, not a new primary target. Replay the original, both variants and the deterministic rule in the live model on the same test messages. The original vote may yield no applied changes. If so, log an unchanged baseline rather than claiming a physical edit.
+
+The position test draws on the motivation of [Pezeshkpour and Hruschka on option order](https://aclanthology.org/2024.findings-naacl.130/) and [Zhao et al. on calibration](https://proceedings.mlr.press/v139/zhao21c.html). It is a local implementation for this setting.
