@@ -33,7 +33,13 @@ These commands use only Python's standard library. [Bring your own validation co
 
 The bigger improvement came from keeping the evidence. A short-context model with adaptive memory got **1,228 more tokens right** than the unchanged model after a reset. Adding a small weight update gained **71 more**. Keeping the earlier text in the original model’s context gained **3,980** over the reset. Preserving the text won on loss in every group against the combined alternative.
 
-[Explore all 14 approaches offline](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-read.html) · [Reproduce the experiment](articles/reproduce.md) · [Test when the article ID is hidden](blind/design.md)
+[Explore all 14 approaches offline](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-read.html) · [Reproduce the experiment](articles/reproduce.md) · [Testing without an article ID](blind/README.md)
+
+### What if the model doesn’t know whose text it is?
+
+A [blind test](blind/README.md) gave Qwen 32 tokens to decide whether to use one correction. Over 308 requests, calling beat applying the same change to everyone by 0.00209 nats per token (95% interval 0.00044 to 0.00378). The difference in top choices was just **nine answers**, with an interval spanning zero. Previewing the earlier text was more useful when it was available, at a higher runtime cost.
+
+![Change in correct next tokens on 154 returning and 154 unfamiliar requests](docs/anonymous.svg)
 
 ## What if we install all the updates?
 

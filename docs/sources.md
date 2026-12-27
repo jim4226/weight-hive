@@ -35,7 +35,7 @@ Dorottya Demszky and colleagues. [GoEmotions](https://aclanthology.org/2020.acl-
 
 ## WikiText-2
 
-Stephen Merity, Caiming Xiong, James Bradbury and Richard Socher. [Pointer Sentinel Mixture Models](https://arxiv.org/abs/1609.07843). The [raw validation split](https://huggingface.co/datasets/Salesforce/wikitext) is based on English Wikipedia under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). We [sampled token prefixes](../forwarding/prose.md) to estimate unintended changes. The repository contains aggregate counts and scores.
+Stephen Merity, Caiming Xiong, James Bradbury and Richard Socher. [Pointer Sentinel Mixture Models](https://arxiv.org/abs/1609.07843). We used [raw Wikipedia text](https://huggingface.co/datasets/Salesforce/wikitext) for the [validation-split stress test](../forwarding/prose.md) and a [separate set of ordinary passages](../forwarding/context_results.md). The [article experiments](../articles/source.md) draw from the raw training split. The [pairing check](../blind/source.md) excludes all earlier evaluation articles. The repository contains aggregate results. The dataset card lists [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and GFDL in its metadata and also links to [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) in its licensing section. Review the [pinned card](https://huggingface.co/datasets/Salesforce/wikitext/blob/b08601e04326c79dfdd32d625aee71d232d685c3/README.md) before reusing source text.
 
 ## UCI HAPT
 

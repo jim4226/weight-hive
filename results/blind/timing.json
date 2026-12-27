@@ -1,0 +1,178 @@
+{
+  "lock": "cd5f55fc26c3d3291031f69788a126f28a54ba602be03b1afb0b797a84384852",
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "benchmark": {
+    "device": "cuda",
+    "torch": "2.5.1+cu121",
+    "seed": 510416,
+    "pairs": 4,
+    "rounds": 3,
+    "warmups_per_method_per_pair": 1,
+    "requests": 16,
+    "targets": 1536,
+    "setup": [
+      {
+        "store_text_ns": 433200,
+        "enroll_ns": 247128700,
+        "bytes": {
+          "delta": 4423680,
+          "text": 2048,
+          "memory": 689664,
+          "features": 69648,
+          "dense": 17432576
+        },
+        "install_ns": 1009300,
+        "changed_weights": 4357980,
+        "restore_ns": 352200,
+        "restored": true
+      },
+      {
+        "store_text_ns": 370200,
+        "enroll_ns": 47340600,
+        "bytes": {
+          "delta": 4423680,
+          "text": 2048,
+          "memory": 689664,
+          "features": 70528,
+          "dense": 17432576
+        },
+        "install_ns": 906800,
+        "changed_weights": 4357974,
+        "restore_ns": 269700,
+        "restored": true
+      },
+      {
+        "store_text_ns": 372700,
+        "enroll_ns": 47040200,
+        "bytes": {
+          "delta": 4423680,
+          "text": 2048,
+          "memory": 689664,
+          "features": 70144,
+          "dense": 17432576
+        },
+        "install_ns": 914600,
+        "changed_weights": 4357996,
+        "restore_ns": 312000,
+        "restored": true
+      },
+      {
+        "store_text_ns": 406100,
+        "enroll_ns": 47099300,
+        "bytes": {
+          "delta": 4423680,
+          "text": 2048,
+          "memory": 689664,
+          "features": 70768,
+          "dense": 17432576
+        },
+        "install_ns": 1633400,
+        "changed_weights": 4357983,
+        "restore_ns": 271800,
+        "restored": true
+      }
+    ],
+    "methods": {
+      "leave": {
+        "round_ns": [
+          434469700,
+          401151100,
+          383550400
+        ],
+        "peak_extra_bytes": 116942848,
+        "calls": 0,
+        "probes": 0,
+        "correct": 701,
+        "nll_sum": 4390.689375271104,
+        "p50_ns": 23962250.0
+      },
+      "write": {
+        "round_ns": [
+          464979100,
+          418585300,
+          385947100
+        ],
+        "peak_extra_bytes": 116942848,
+        "calls": 0,
+        "probes": 0,
+        "correct": 704,
+        "nll_sum": 4380.833903291368,
+        "p50_ns": 24157500.0
+      },
+      "factorized": {
+        "round_ns": [
+          485013900,
+          399280800,
+          388678900
+        ],
+        "peak_extra_bytes": 119302656,
+        "calls": 16,
+        "probes": 0,
+        "correct": 704,
+        "nll_sum": 4380.833862619813,
+        "p50_ns": 24183500.0
+      },
+      "blind": {
+        "round_ns": [
+          652510000,
+          675397700,
+          652821700
+        ],
+        "peak_extra_bytes": 122557952,
+        "calls": 9,
+        "probes": 0,
+        "correct": 702,
+        "nll_sum": 4379.23521276443,
+        "p50_ns": 41127800.0
+      },
+      "text": {
+        "round_ns": [
+          838757500,
+          845302400,
+          856466100
+        ],
+        "peak_extra_bytes": 117932544,
+        "calls": 16,
+        "probes": 0,
+        "correct": 747,
+        "nll_sum": 4006.9489877250635,
+        "p50_ns": 52757450.0
+      },
+      "blind_text": {
+        "round_ns": [
+          1428635100,
+          1404801800,
+          1404244400
+        ],
+        "peak_extra_bytes": 127276544,
+        "calls": 8,
+        "probes": 16,
+        "correct": 760,
+        "nll_sum": 3938.0251032239503,
+        "p50_ns": 88041700.0
+      }
+    },
+    "checks": {
+      "blind": {
+        "decision_disagreements": 0,
+        "winner_disagreements": 0,
+        "max_abs_loss": 0.00025177001953125
+      },
+      "blind_text": {
+        "decision_disagreements": 0,
+        "winner_disagreements": 0,
+        "max_abs_loss": 0.00025177001953125
+      },
+      "repeats": {
+        "decision_disagreements": 0,
+        "winner_disagreements": 0,
+        "max_abs_loss": 0.0
+      },
+      "write": {
+        "winner_disagreements": 0,
+        "max_abs_loss": 9.5367431640625e-06
+      }
+    }
+  }
+}

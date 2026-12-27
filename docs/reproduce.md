@@ -4,6 +4,7 @@ Start from the repository root. Use a fresh checkout for model reruns. The commi
 
 ## Most recent studies
 
+* [Anonymous requests](../blind/reproduce.md) removes the article ID and checks the cost of the actual chosen path.
 * [Interrupted reading](../articles/reproduce.md) covers the calibration, causal comparison, physical weight check and interval replay.
 * [Choosing where to put a correction](decide.md) includes a no-install calculator and [the interactive source](../web/write.py) for [the new report](when-to-write.html).
 * [Repeating the reader study](../perspective/reproduce.md) covers personalization, testing identical updates in two locations and timing the decision.

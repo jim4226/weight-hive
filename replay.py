@@ -174,6 +174,14 @@ def scores():
         f"    {words['tuned_mixed']['nats']:.4f} adaptive memory + edit"
         f"    {words['retain']['nats']:.4f} full text (lower is better)"
     )
+    blind = read("blind")
+    line = blind["methods"]
+    print(
+        f"Anonymous, nats    {line['write']['overall']['nats']:.4f} shared"
+        f"    {line['chosen']['overall']['nats']:.4f} blind call"
+        f"    {line['text_gate']['overall']['nats']:.4f} text preview"
+        f"    ({blind['requests']} anonymous requests)"
+    )
     for corpus, study in read("capacity").items():
         head, packed = (study["scores"][k]["macro"] for k in ("head", "packed"))
         print(
@@ -224,6 +232,8 @@ def main():
             "speed",
             "context",
             "articles",
+            "blind",
+            "blind_timing",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True

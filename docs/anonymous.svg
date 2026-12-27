@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 436" role="img" aria-labelledby="title desc">
+<title id="title">How many extra next tokens did Qwen get right?</title>
+<desc id="desc">Choosing whether to call the specialist lost one correct prediction on returning text and gained ten on unfamiliar text compared with sharing. Previewing the text helped more.</desc>
+<rect width="1060" height="436" fill="#f8f7f1" rx="18"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#14332d">
+<text x="34" y="51" font-size="31" font-weight="600">What did each decision change?</text>
+<text x="34" y="86" fill="#465d57" font-size="20">Extra correct next tokens against a fresh start. Each column covers 14,784 predictions.</text>
+<path d="M34 147H1026 M34 262H1026 M34 379H1026" stroke="#c2cec3"/>
+<g font-size="18" font-weight="600"><text x="34" y="130">Action</text><text x="270" y="130">Returning text</text><text x="619" y="130">Unfamiliar text</text><text x="1025" y="130" text-anchor="end">Total</text></g>
+<path d="M271 147V379 M786 147V379" stroke="#6e857c"/>
+<text x="34" y="184" font-size="21">Always write</text>
+<rect x="271.00" y="168" width="26.30" height="20" rx="2" fill="#00614b"/>
+<text x="308.30" y="185" font-size="20" text-anchor="start" fill="#00614b">+100</text>
+<rect x="767.76" y="168" width="18.24" height="20" rx="2" fill="#984018"/>
+<text x="756.76" y="185" font-size="20" text-anchor="end" fill="#984018">−24</text>
+<text x="1025" y="185" text-anchor="end" font-size="23" font-weight="600">+76</text>
+<text x="34" y="241" font-size="21">Select the edit</text>
+<rect x="271.00" y="225" width="26.04" height="20" rx="2" fill="#00614b"/>
+<text x="308.04" y="242" font-size="20" text-anchor="start" fill="#00614b">+99</text>
+<rect x="775.36" y="225" width="10.64" height="20" rx="2" fill="#984018"/>
+<text x="764.36" y="242" font-size="20" text-anchor="end" fill="#984018">−14</text>
+<text x="1025" y="242" text-anchor="end" font-size="23" font-weight="600">+85</text>
+<text x="34" y="298" font-size="21">Always use text</text>
+<rect x="271.00" y="282" width="225.39" height="20" rx="2" fill="#00614b"/>
+<text x="507.39" y="299" font-size="20" text-anchor="start" fill="#00614b">+857</text>
+<rect x="687.20" y="282" width="98.80" height="20" rx="2" fill="#984018"/>
+<text x="676.20" y="299" font-size="20" text-anchor="end" fill="#984018">−130</text>
+<text x="1025" y="299" text-anchor="end" font-size="23" font-weight="600">+727</text>
+<text x="34" y="355" font-size="21">Preview the text</text>
+<rect x="271.00" y="339" width="214.87" height="20" rx="2" fill="#00614b"/>
+<text x="496.87" y="356" font-size="20" text-anchor="start" fill="#00614b">+817</text>
+<rect x="786.00" y="339" width="9.12" height="20" rx="2" fill="#00614b"/>
+<text x="806.12" y="356" font-size="20" text-anchor="start" fill="#00614b">+12</text>
+<text x="1025" y="356" text-anchor="end" font-size="23" font-weight="600">+829</text>
+<text x="34" y="412" font-size="17" fill="#465d57">Each column has its own scale. Positive values are gains. The primary test used log loss.</text>
+</g>
+</svg>

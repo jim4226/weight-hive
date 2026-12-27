@@ -22,7 +22,7 @@ count, real, close = old.count, old.real, old.close
 RESULTS = ROOT / "results" / "blind"
 ARCHIVE = {
     "lock.json": "cd5f55fc26c3d3291031f69788a126f28a54ba602be03b1afb0b797a84384852",
-    "summary.json": None,
+    "summary.json": "e879b6196045faef1bf19160cd36ae61551f42b545b7caf91a7a0eeed681da70",
 }
 CODE = (
     "source.md design.md source.py signals.py engine.py gate.py calibrate.py study.py "
