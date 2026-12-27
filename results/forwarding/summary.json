@@ -1,0 +1,120 @@
+{
+  "lock": "f4ed78f96ba9419540dd6a4759e202b92f109f02892db1a9a93e2d72d92aa5bc",
+  "decisions": "ab59eed69b6971e25b956d4a20aff0a7662bc3831cc1e57d7b347cbe5d5e057c",
+  "rows": 2448,
+  "families": 612,
+  "draws": 10000,
+  "seed": 27801,
+  "calls": {
+    "call": 994,
+    "previous_call": 272,
+    "matched_call": 994,
+    "lookup": 7
+  },
+  "correct": {
+    "selective": 1706,
+    "shared": 1690,
+    "always": 1706,
+    "folded": 1706,
+    "previous": 1703,
+    "weight_only": 1707,
+    "random": 1702,
+    "plain": 1705,
+    "no_table": 1706
+  },
+  "comparisons": {
+    "selective_minus_shared": {
+      "fixed": 50,
+      "broken": 34,
+      "net": 16,
+      "change": 0.006535947712418301,
+      "low": -0.0004084967320261438,
+      "high": 0.013480392156862746,
+      "disagree": 141,
+      "families_changed": 124
+    },
+    "selective_minus_always": {
+      "fixed": 0,
+      "broken": 0,
+      "net": 0,
+      "change": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "disagree": 0,
+      "families_changed": 0
+    },
+    "selective_minus_folded": {
+      "fixed": 0,
+      "broken": 0,
+      "net": 0,
+      "change": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "disagree": 0,
+      "families_changed": 0
+    },
+    "selective_minus_previous": {
+      "fixed": 22,
+      "broken": 19,
+      "net": 3,
+      "change": 0.0012254901960784314,
+      "low": -0.003676470588235294,
+      "high": 0.006127450980392157,
+      "disagree": 75,
+      "families_changed": 72
+    },
+    "selective_minus_weight_only": {
+      "fixed": 12,
+      "broken": 13,
+      "net": -1,
+      "change": -0.0004084967320261438,
+      "low": -0.004084967320261438,
+      "high": 0.0032679738562091504,
+      "disagree": 36,
+      "families_changed": 35
+    },
+    "selective_minus_random": {
+      "fixed": 25,
+      "broken": 21,
+      "net": 4,
+      "change": 0.0016339869281045752,
+      "low": -0.003676470588235294,
+      "high": 0.006944444444444444,
+      "disagree": 77,
+      "families_changed": 68
+    },
+    "selective_minus_plain": {
+      "fixed": 44,
+      "broken": 43,
+      "net": 1,
+      "change": 0.0004084967320261438,
+      "low": -0.006944444444444444,
+      "high": 0.008169934640522876,
+      "disagree": 159,
+      "families_changed": 141
+    },
+    "selective_minus_no_table": {
+      "fixed": 1,
+      "broken": 1,
+      "net": 0,
+      "change": 0.0,
+      "low": -0.0012254901960784314,
+      "high": 0.0012254901960784314,
+      "disagree": 7,
+      "families_changed": 7
+    },
+    "folded_minus_always": {
+      "fixed": 0,
+      "broken": 0,
+      "net": 0,
+      "change": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "disagree": 0,
+      "families_changed": 0
+    }
+  },
+  "max_fold_error": 2.1316282072803006e-14,
+  "economy_goal": true,
+  "accuracy_goal": false
+}
