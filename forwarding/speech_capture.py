@@ -1,8 +1,8 @@
 """Encode original-language transcripts in the offline study, never audio."""
 
 import argparse
-from pathlib import Path
 import time
+from pathlib import Path
 
 from direct.run import Machine, atomic_npz
 from hive.intent_data import REVISION, digest
