@@ -1,0 +1,301 @@
+{
+  "inputs": {
+    "lock": "3a7f7f8adc87fcb52f689ebc47084a80007442570e6a7bb195efc14031bc395b",
+    "record": "13a845bfa0819342cd46be92e5c40b7761a0e002563c47651cebfdb8a636fab3",
+    "old_lock": "4542b55c5c8f41b1ca0b5de7968d40063b515b854e510a8035177cb74c8507ea",
+    "choice": "61bb5bda54e559cfd6debbbd7245daa7404acd9ecbf22c172b6eb035292a3e16",
+    "scores": "08eb9926aae2c1b3cd7dad28bdbfab3d7ec8b2fa69d1ede271b2372574dcdb8d"
+  },
+  "tokens": 151665,
+  "calibration": 512,
+  "prompts": 1024,
+  "families": 256,
+  "draws": 10000,
+  "seed": 42421,
+  "policies": {
+    "write": {
+      "free": {
+        "relative_norm": 0.10113367839756532,
+        "old": {
+          "rows": 7004,
+          "pooled": {
+            "before": 4960,
+            "after": 4957,
+            "changed": 48,
+            "fixed": 12,
+            "broken": 15
+          },
+          "routed": {
+            "before": 4980,
+            "after": 4976,
+            "changed": 63,
+            "fixed": 15,
+            "broken": 19
+          },
+          "call_changes": 97,
+          "lookup_changes": 1,
+          "pooled_score_shift": 0.7773462956690338,
+          "shared_score_shift": 0.7466894705578149
+        },
+        "speech_changed": 0,
+        "max_score_shift": 1.3461454173580023e-15,
+        "top_changes": 10,
+        "mean_kl": 0.00010287389750320209,
+        "max_kl": 0.0015456012936410773
+      },
+      "protected": {
+        "relative_norm": 0.13733260672534695,
+        "old": {
+          "rows": 7004,
+          "pooled": {
+            "before": 4960,
+            "after": 4960,
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          },
+          "routed": {
+            "before": 4980,
+            "after": 4980,
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          },
+          "call_changes": 0,
+          "lookup_changes": 0,
+          "pooled_score_shift": 1.4210854715202004e-14,
+          "shared_score_shift": 1.4210854715202004e-14
+        },
+        "speech_changed": 0,
+        "max_score_shift": 1.5543122344752192e-15,
+        "top_changes": 13,
+        "mean_kl": 0.00023172388433562782,
+        "max_kl": 0.0028601796497682574
+      },
+      "weighted": {
+        "relative_norm": 0.1421784064593865,
+        "old": {
+          "rows": 7004,
+          "pooled": {
+            "before": 4960,
+            "after": 4960,
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          },
+          "routed": {
+            "before": 4980,
+            "after": 4980,
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          },
+          "call_changes": 0,
+          "lookup_changes": 0,
+          "pooled_score_shift": 1.4210854715202004e-14,
+          "shared_score_shift": 1.4210854715202004e-14
+        },
+        "speech_changed": 0,
+        "max_score_shift": 1.9984014443252818e-15,
+        "top_changes": 0,
+        "mean_kl": 2.2962713937419757e-05,
+        "max_kl": 0.0002830631011713561
+      }
+    },
+    "wide_all": {
+      "free": {
+        "relative_norm": 0.5405515745495855,
+        "old": {
+          "rows": 7004,
+          "pooled": {
+            "before": 4960,
+            "after": 4961,
+            "changed": 120,
+            "fixed": 34,
+            "broken": 33
+          },
+          "routed": {
+            "before": 4980,
+            "after": 4984,
+            "changed": 107,
+            "fixed": 28,
+            "broken": 24
+          },
+          "call_changes": 203,
+          "lookup_changes": 1,
+          "pooled_score_shift": 2.1878400842902748,
+          "shared_score_shift": 2.1030465920039205
+        },
+        "speech_changed": 0,
+        "max_score_shift": 2.275957200481571e-15,
+        "top_changes": 13,
+        "mean_kl": 0.0004333211748674684,
+        "max_kl": 0.008175260301467924
+      },
+      "protected": {
+        "relative_norm": 0.7349014209012833,
+        "old": {
+          "rows": 7004,
+          "pooled": {
+            "before": 4960,
+            "after": 4960,
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          },
+          "routed": {
+            "before": 4980,
+            "after": 4980,
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          },
+          "call_changes": 0,
+          "lookup_changes": 0,
+          "pooled_score_shift": 1.4210854715202004e-14,
+          "shared_score_shift": 1.4210854715202004e-14
+        },
+        "speech_changed": 0,
+        "max_score_shift": 4.191091917959966e-15,
+        "top_changes": 28,
+        "mean_kl": 0.000997174344161225,
+        "max_kl": 0.018094342781990708
+      },
+      "weighted": {
+        "relative_norm": 0.7609697272368262,
+        "old": {
+          "rows": 7004,
+          "pooled": {
+            "before": 4960,
+            "after": 4960,
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          },
+          "routed": {
+            "before": 4980,
+            "after": 4980,
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          },
+          "call_changes": 0,
+          "lookup_changes": 0,
+          "pooled_score_shift": 1.4876988529977098e-14,
+          "shared_score_shift": 1.4210854715202004e-14
+        },
+        "speech_changed": 0,
+        "max_score_shift": 4.496403249731884e-15,
+        "top_changes": 0,
+        "mean_kl": 0.00010503175499407756,
+        "max_kl": 0.0025446652597733155
+      }
+    },
+    "wide_late": {
+      "free": {
+        "relative_norm": 0.406893252487657,
+        "old": {
+          "rows": 7004,
+          "pooled": {
+            "before": 4960,
+            "after": 4962,
+            "changed": 100,
+            "fixed": 32,
+            "broken": 30
+          },
+          "routed": {
+            "before": 4980,
+            "after": 4975,
+            "changed": 85,
+            "fixed": 19,
+            "broken": 24
+          },
+          "call_changes": 183,
+          "lookup_changes": 2,
+          "pooled_score_shift": 1.5298140476764335,
+          "shared_score_shift": 1.472014139770887
+        },
+        "speech_changed": 0,
+        "max_score_shift": 2.220446049250313e-15,
+        "top_changes": 14,
+        "mean_kl": 0.0003238123503414408,
+        "max_kl": 0.005173701517352025
+      },
+      "protected": {
+        "relative_norm": 0.5530059281449744,
+        "old": {
+          "rows": 7004,
+          "pooled": {
+            "before": 4960,
+            "after": 4960,
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          },
+          "routed": {
+            "before": 4980,
+            "after": 4980,
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          },
+          "call_changes": 0,
+          "lookup_changes": 0,
+          "pooled_score_shift": 1.4210854715202004e-14,
+          "shared_score_shift": 2.1316282072803006e-14
+        },
+        "speech_changed": 0,
+        "max_score_shift": 3.649858193455202e-15,
+        "top_changes": 26,
+        "mean_kl": 0.0007445959805520864,
+        "max_kl": 0.010558080082281693
+      },
+      "weighted": {
+        "relative_norm": 0.5725705564448813,
+        "old": {
+          "rows": 7004,
+          "pooled": {
+            "before": 4960,
+            "after": 4960,
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          },
+          "routed": {
+            "before": 4980,
+            "after": 4980,
+            "changed": 0,
+            "fixed": 0,
+            "broken": 0
+          },
+          "call_changes": 0,
+          "lookup_changes": 0,
+          "pooled_score_shift": 1.4210854715202004e-14,
+          "shared_score_shift": 1.4210854715202004e-14
+        },
+        "speech_changed": 0,
+        "max_score_shift": 3.3306690738754696e-15,
+        "top_changes": 0,
+        "mean_kl": 7.449462492539578e-05,
+        "max_kl": 0.0014917467171849073
+      }
+    }
+  },
+  "intervals": {
+    "write": {
+      "change": -0.00020876117039820804,
+      "low": -0.00022924328658022113,
+      "high": -0.00018921216240256009
+    },
+    "wide_all": {
+      "change": -0.0008921425891671476,
+      "low": -0.0009823184532263525,
+      "high": -0.0008105472363526982
+    },
+    "wide_late": {
+      "change": -0.0006701013556266906,
+      "low": -0.0007390883695640951,
+      "high": -0.0006090178495193827
+    }
+  }
+}
