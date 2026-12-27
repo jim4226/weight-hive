@@ -1,0 +1,23 @@
+{
+  "code": "d3ee40c5b8ad125e0d3286d08a73a662b121980968053418c28263d48abf95b8",
+  "calibration": "13f2d5e2c9cb3066a6ffa7a911b561e88ff972ac867d644d4ab1d65ed80840a5",
+  "prior": "4542b55c5c8f41b1ca0b5de7968d40063b515b854e510a8035177cb74c8507ea",
+  "data": "5cf0005def5158974f06cf4f516c864c5ad071747a57be5934d4b36fb69be80e",
+  "rows": 2448,
+  "families": 612,
+  "old": {
+    "quantile": 0.1,
+    "threshold": 0.38985660812324724,
+    "mix": 0.125,
+    "correct": 1116,
+    "calls": 160,
+    "exceptions": 0
+  },
+  "mix": 0.25,
+  "boundary": {
+    "rows": 7004,
+    "changes": 399,
+    "threshold": 1.8468124957365948,
+    "calls": 2638
+  }
+}
