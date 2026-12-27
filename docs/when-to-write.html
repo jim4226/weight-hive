@@ -1,0 +1,1537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Weight Hive · Who should get the edit?</title>
+<style>:root {
+  --ink: #132e29;
+  --soft: #465d57;
+  --rule: #ccd4c9;
+  --sheet: #fffefa;
+  --pine: #00614b;
+  --rust: #9c411a;
+  --mint: #d9ebe1;
+  --paper: #f6f5ef;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    17px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+b,
+strong,
+button,
+output,
+table {
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h2,
+p,
+ul,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+.stamp strong {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.03;
+  font-weight: 400;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(48px, 6.3vw, 85px);
+  max-width: 15ch;
+}
+h2 {
+  font-size: clamp(31px, 3.05vw, 45px);
+  line-height: 1.13;
+}
+a {
+  color: var(--pine);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--rust);
+}
+:focus-visible {
+  outline: 3px solid #9b4800;
+  outline-offset: 4px;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bar,
+main {
+  width: min(1120px, 91.5%);
+  margin: auto;
+}
+.bar,
+.logo,
+nav,
+.panelhead,
+.select,
+.buttons,
+.charthead,
+.item,
+.ends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.bar {
+  padding: 21px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+.logo {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  gap: 11px;
+}
+.logo svg {
+  color: var(--pine);
+}
+nav {
+  gap: clamp(18px, 3vw, 44px);
+}
+nav a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+.hero,
+.duo,
+.strip,
+.traffic {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(32px, 7vw, 90px);
+  align-items: center;
+}
+.hero {
+  padding: clamp(44px, 5.8vw, 80px) 0;
+}
+.eyebrow,
+.charthead,
+.select,
+.label,
+.tally div > span {
+  font-weight: 650;
+  line-height: 1.48;
+  font-size: 14px;
+}
+.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--pine);
+  margin-bottom: 14px;
+}
+.dek {
+  font-size: clamp(18px, 1.5vw, 21px);
+  max-width: 57ch;
+  margin-top: 23px;
+  line-height: 1.53;
+  color: var(--soft);
+}
+.stamp {
+  border-left: 1px solid #98aa9e;
+  padding: 7px 0 7px clamp(26px, 4vw, 60px);
+  display: grid;
+  gap: 6px;
+}
+.stamp .eyebrow {
+  margin: 0;
+}
+.stamp strong {
+  font-size: clamp(52px, 6vw, 81px);
+  color: var(--pine);
+}
+.stamp span:not(.eyebrow) {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.stamp p {
+  font-size: 16px;
+  color: var(--soft);
+  margin-top: 9px;
+  max-width: 38ch;
+}
+section {
+  scroll-margin-top: 20px;
+}
+.card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: clamp(21px, 3.8vw, 48px);
+}
+.panelhead {
+  align-items: end;
+}
+.panelhead + .intro,
+.panelhead + p {
+  margin: 15px 0 27px;
+  max-width: 74ch;
+  color: var(--soft);
+}
+.select {
+  flex: none;
+  gap: 9px;
+  color: var(--soft);
+  flex-wrap: wrap;
+}
+select,
+button,
+input {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+select,
+button {
+  border: 1px solid #869f94;
+  border-radius: 7px;
+  background: transparent;
+  padding: 9px 14px;
+  min-height: 42px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25;
+}
+select {
+  max-width: 100%;
+  padding-right: 10px;
+}
+button[aria-pressed="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: white;
+}
+button:hover:not([aria-pressed="true"]) {
+  background: var(--mint);
+}
+.tally {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 22px 0;
+  margin-bottom: 28px;
+}
+.tally > div {
+  padding: 0 14px 0 clamp(22px, 3vw, 42px);
+  display: grid;
+  gap: 4px;
+  border-left: 1px solid var(--rule);
+}
+.tally > div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.tally > div:last-child {
+  padding-right: 0;
+}
+.tally b {
+  font-size: clamp(29px, 3.1vw, 43px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.tally small {
+  color: var(--soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#fixed,
+#accuracy {
+  color: var(--pine);
+}
+#broken,
+#mode {
+  color: var(--rust);
+}
+#mode {
+  text-align: right;
+}
+#curve {
+  display: block;
+  width: 100%;
+  height: 213px;
+  margin-top: 5px;
+}
+#drawing text {
+  font:
+    13px "Segoe UI",
+    Arial,
+    sans-serif;
+  fill: var(--soft);
+}
+.slider {
+  display: block;
+  margin: -18px 5px 6px 21px;
+}
+input[type="range"] {
+  margin: 0;
+  width: 100%;
+  height: 35px;
+  accent-color: var(--pine);
+  display: block;
+}
+.buttons {
+  margin: 0 0 20px;
+}
+.small,
+caption,
+summary,
+details,
+footer.bar {
+  font-size: 15px;
+  color: var(--soft);
+}
+details {
+  border-top: 1px solid var(--rule);
+  margin-top: 21px;
+  padding-top: 15px;
+}
+summary {
+  color: var(--pine);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+}
+.duo {
+  grid-template-columns: 1.03fr 1fr;
+  align-items: start;
+  margin: 60px 0;
+}
+.duo h2 + p,
+.notes h2 + p,
+.duo p + .small,
+.strip p + p {
+  margin-top: 15px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 16px;
+}
+caption {
+  text-align: left;
+  padding: 2px 0 10px;
+}
+th,
+td {
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 8px;
+  font-weight: 400;
+}
+thead th {
+  font-weight: 650;
+  font-size: 14px;
+  color: var(--soft);
+}
+th:first-child {
+  text-align: left;
+}
+.marked > * {
+  background: var(--mint);
+  color: #13352f;
+  font-weight: 600;
+}
+table + .small {
+  margin-top: 15px;
+}
+.strip {
+  grid-template-columns: 0.73fr 1.3fr;
+  padding: clamp(22px, 4vw, 48px);
+  color: #fffefa;
+  background: var(--ink);
+  align-items: start;
+  border-radius: 15px;
+  margin: 0 auto 36px;
+}
+.strip .eyebrow {
+  color: #b6e8cf;
+}
+.traffic {
+  grid-template-columns: 0.85fr 1.2fr;
+  align-items: start;
+  padding: 25px 0 28px;
+  border-block: 1px solid var(--rule);
+  margin-bottom: 20px;
+}
+#share {
+  display: block;
+  color: var(--pine);
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+.ends {
+  color: var(--soft);
+  font-size: 14px;
+}
+.item {
+  font-size: 16px;
+  line-height: 1.4;
+  position: relative;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+}
+.item:last-child {
+  margin-bottom: 0;
+}
+.item:after,
+.item i {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 8px;
+  background: #e7ece5;
+  width: 100%;
+  border-radius: 2px;
+}
+.item i {
+  background: #536964;
+  z-index: 1;
+}
+#specialist + i {
+  background: var(--pine);
+}
+#shared + i {
+  background: var(--rust);
+}
+#switch {
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+.notes {
+  max-width: 83ch;
+  padding: 50px 0;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 17px;
+}
+li {
+  margin-top: 9px;
+}
+footer.bar {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 920px) {
+  .hero,
+  .duo {
+    gap: 34px;
+  }
+  .hero {
+    grid-template-columns: 1.32fr 1fr;
+  }
+  .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+  .panelhead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .duo table {
+    font-size: 15px;
+  }
+  .select {
+    flex: none;
+  }
+  .tally > div {
+    padding: 0 8px 0 15px;
+  }
+}
+@media (max-width: 720px) {
+  .hero,
+  .duo,
+  .strip,
+  .traffic {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .bar {
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  nav {
+    gap: 19px;
+  }
+  .hero {
+    padding: 39px 0;
+  }
+  .stamp {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 20px 0 0;
+    grid-template-columns: auto 1fr;
+    gap: 8px 20px;
+    align-items: center;
+  }
+  .stamp .eyebrow,
+  .stamp p {
+    grid-column: 1/-1;
+    max-width: none;
+    margin: 0;
+  }
+  .stamp span:not(.eyebrow) {
+    max-width: 20ch;
+  }
+  .tally {
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 0;
+    padding: 17px 0;
+  }
+  .tally > div:nth-child(odd) {
+    padding-left: 0;
+    border: 0;
+  }
+  .charthead {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .charthead strong {
+    min-width: 100%;
+    text-align: left !important;
+  }
+  .buttons button,
+  .ends button {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 7px 10px;
+  }
+  .buttons {
+    gap: 5px;
+  }
+  .duo {
+    margin: 40px 0;
+  }
+  th,
+  td {
+    padding: 9px 5px;
+  }
+  table,
+  #steps,
+  .duo table {
+    font-size: 15px;
+  }
+  #steps th,
+  #steps td {
+    font-size: 13px;
+    padding: 9px 2px;
+  }
+  .traffic {
+    align-items: start;
+  }
+}
+@media (max-width: 450px) {
+  body {
+    font-size: 16px;
+  }
+  .bar,
+  main {
+    width: 93%;
+  }
+  .bar {
+    padding: 15px 0;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  nav {
+    width: 100%;
+  }
+  .hero {
+    padding: 30px 4px;
+  }
+  .card {
+    padding: 18px 14px;
+  }
+  .buttons button {
+    font-size: 13px;
+    padding: 8px 7px;
+  }
+  .tally small {
+    font-size: 13px;
+  }
+  .tally > div {
+    padding: 0 2px 0 12px;
+  }
+  .tally b {
+    font-size: 27px;
+  }
+  .stamp {
+    column-gap: 14px;
+  }
+  .stamp strong {
+    font-size: 46px;
+  }
+  .stamp span:not(.eyebrow) {
+    font-size: 15px;
+  }
+  .tablewrap {
+    overflow-x: auto;
+  }
+  #steps th,
+  #steps td {
+    font-size: 12px;
+  }
+  .label,
+  .select {
+    font-size: 15px;
+  }
+  h1 {
+    font-size: 45px;
+  }
+}
+@media print {
+  body {
+    background: white;
+    font-size: 12pt;
+  }
+  .bar,
+  main {
+    width: 100%;
+  }
+  .hero,
+  .duo {
+    padding: 15px 0;
+    margin: 0;
+  }
+  .strip {
+    color: var(--ink);
+    background: white;
+    border: 1px solid var(--rule);
+  }
+  .strip .eyebrow {
+    color: var(--pine);
+  }
+  section,
+  .card,
+  .tally {
+    break-inside: avoid;
+  }
+  button,
+  nav,
+  input,
+  .skip,
+  summary {
+    display: none !important;
+  }
+  .card {
+    padding: 16px;
+  }
+  h1 {
+    font-size: 33pt;
+  }
+  h2 {
+    font-size: 22pt;
+  }
+}
+
+.strip.light {
+  color: var(--ink);
+  background: var(--mint);
+}
+.strip.light .eyebrow {
+  color: var(--pine);
+}
+@media (max-width: 1080px) {
+  .panelhead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (min-width: 1081px) {
+  .panelhead > .select {
+    max-width: 46%;
+    justify-content: end;
+  }
+}
+@media (max-width: 540px) {
+  .select {
+    width: 100%;
+  }
+  .select select {
+    min-width: 65%;
+  }
+}
+
+#speech {
+  margin-top: 36px;
+}
+.situation,
+.speechresults {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: start;
+  gap: 35px;
+}
+.situation {
+  padding: 27px;
+  background: var(--paper);
+  border-radius: 11px;
+  margin: 27px 0;
+}
+h3 {
+  margin: 0 0 13px;
+  font:
+    400 31px/1.12 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.speechresults {
+  margin: 20px 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 27px;
+}
+#voteTable {
+  font-variant-numeric: tabular-nums;
+}
+#speech details[open] p {
+  margin-top: 12px;
+  max-width: 80ch;
+}
+#memory {
+  padding-bottom: 42px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0;
+}
+@media (max-width: 800px) {
+  .situation,
+  .speechresults {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .situation {
+    padding: 15px;
+  }
+  h3 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 450px) {
+  nav {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .situation {
+    padding: 13px;
+  }
+  .situation th,
+  .situation td {
+    font-size: 13px;
+  }
+  .situation td {
+    padding: 8px 3px;
+  }
+}
+
+.hero {
+  padding: clamp(32px, 4.2vw, 58px) 0;
+}
+h1 {
+  font-size: clamp(46px, 5.9vw, 80px);
+}
+#scenario .panelhead {
+  align-items: center;
+  flex-direction: row;
+}
+#context {
+  max-width: 92ch;
+  font-size: 17px;
+  color: var(--soft);
+}
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 26px;
+  background: var(--paper);
+}
+.tabs button {
+  font-size: 15px;
+  padding: 9px 17px;
+  color: var(--soft);
+  background: none;
+  border: none;
+  line-height: 1.25;
+}
+.tabs button:hover {
+  color: var(--pine);
+  text-decoration: underline;
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--pine);
+  color: white;
+  border-radius: 24px;
+}
+.plotgrid,
+.historybox {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(24px, 4vw, 58px);
+  align-items: center;
+}
+.chartarea {
+  min-width: 0;
+}
+.charthead {
+  align-items: baseline;
+  line-height: 1.25;
+  margin: 0;
+}
+.charthead span:first-child {
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.charthead span:last-child,
+.axis,
+.key {
+  font-size: 14px;
+  color: var(--soft);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.axis {
+  text-align: center;
+}
+.key {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 8px 0 4px;
+}
+#map {
+  display: block;
+  width: 100%;
+  height: 211px;
+  margin: 5px 0 0;
+  overflow: visible;
+  touch-action: pan-y;
+}
+.key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+}
+.key span:before {
+  display: inline-block;
+  content: "";
+  width: 20px;
+  vertical-align: middle;
+  border-top: 3px solid;
+}
+.green {
+  color: var(--pine);
+}
+.orange {
+  color: var(--rust);
+}
+.gray {
+  color: var(--soft);
+}
+.key .orange:before {
+  border-top-style: dashed;
+}
+.key .gray:before {
+  border-top-width: 1px;
+}
+.settings {
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+.setting + .setting {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--rule);
+}
+.value {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 16px;
+  line-height: 1.32;
+  font-weight: 650;
+}
+.setting output {
+  display: inline;
+  color: var(--pine);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1;
+}
+.setting input {
+  width: 100%;
+  margin: 8px 0 0;
+  accent-color: var(--pine);
+}
+.setting .small {
+  font-size: 14px;
+  margin-top: 1px;
+  line-height: 1.35;
+}
+#reset {
+  font-size: 14px;
+  margin-top: 14px;
+  padding: 6px 14px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 28px 0 19px;
+}
+.choices > div {
+  min-width: 0;
+  border-radius: 10px;
+  padding: 14px 18px 15px;
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+.choices h3 {
+  font:
+    650 16px/1.3 "Segoe UI",
+    sans-serif;
+  letter-spacing: 0;
+  margin: 0;
+}
+.choices b {
+  font-size: clamp(24px, 2.4vw, 36px);
+  letter-spacing: -0.04em;
+  line-height: 1.4;
+}
+.choices small {
+  font-size: 14px;
+  color: var(--soft);
+  display: block;
+  line-height: 1.4;
+}
+.choices .best {
+  background: var(--mint);
+  border-color: var(--pine);
+  color: var(--pine);
+}
+.headline {
+  font-size: 20px;
+  font-weight: 650;
+}
+#switch {
+  margin: 5px 0 10px;
+  font-size: 16px;
+  max-width: none;
+  font-weight: 400;
+  color: var(--ink);
+}
+#scenario > details,
+#history > details {
+  padding: 15px 0 0;
+  margin: 20px 0 0;
+  border-top: 1px solid var(--rule);
+}
+details p,
+details .tablewrap {
+  margin: 12px 0 0;
+}
+details p {
+  max-width: 82ch;
+}
+.historybox {
+  background: var(--paper);
+  padding: 24px;
+  gap: 40px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  grid-template-columns: 0.9fr 1.1fr;
+}
+.historybox .item i {
+  background: var(--pine);
+}
+.historybox .item:first-child i {
+  background: #63706c;
+}
+.historybox .item:nth-child(3) i {
+  background: var(--rust);
+}
+.historybox h3 {
+  margin-bottom: 10px;
+}
+#historyBody {
+  font-size: 16px;
+}
+.bars {
+  min-width: 0;
+}
+.tablewrap td {
+  white-space: nowrap;
+}
+#transfer {
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 48px;
+}
+#speed p.small,
+.scorebox p.small,
+#transfer p.small {
+  margin-top: 14px;
+}
+footer.bar {
+  padding-bottom: 28px;
+}
+@media (max-width: 880px) {
+  .plotgrid {
+    grid-template-columns: minmax(245px, 0.85fr) minmax(0, 1fr);
+    gap: 21px;
+  }
+  .settings {
+    padding: 17px;
+  }
+  .historybox {
+    gap: 26px;
+  }
+  #scenario .panelhead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .charthead span:last-child {
+    font-size: 12px;
+  }
+  .charthead {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .historybox .item {
+    font-size: 14px;
+  }
+}
+@media (max-width: 740px) {
+  .plotgrid,
+  .historybox {
+    grid-template-columns: 1fr;
+  }
+  .settings {
+    padding: 15px;
+  }
+  .choices {
+    gap: 6px;
+    margin-top: 19px;
+  }
+  .choices > div {
+    padding: 11px 9px;
+  }
+  .choices b {
+    font-size: 23px;
+  }
+  .choices small {
+    font-size: 13px;
+  }
+  .plotgrid {
+    gap: 27px;
+  }
+  .tablewrap th,
+  .tablewrap td {
+    font-size: 14px;
+  }
+  .tabs button {
+    font-size: 14px;
+    padding: 9px 15px;
+  }
+  #map {
+    height: 188px;
+  }
+  .historybox {
+    padding: 17px;
+  }
+  #context {
+    font-size: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .choices > div {
+    padding: 9px 5px;
+  }
+  .choices b {
+    font-size: clamp(16px, 4.7vw, 22px);
+  }
+  .choices h3 {
+    font-size: 14px;
+  }
+  .choices small {
+    font-size: 12px;
+  }
+  .key {
+    gap: 14px;
+  }
+  .axis,
+  .key {
+    font-size: 13px;
+  }
+  .tablewrap td,
+  .tablewrap th {
+    font-size: 13px;
+    padding: 9px 3px;
+  }
+  .tabs button {
+    padding: 8px 12px;
+  }
+  nav {
+    width: 100%;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .historybox .item {
+    gap: 5px;
+  }
+  .setting .small {
+    font-size: 13px;
+  }
+}
+@media print {
+  .settings,
+  #reset,
+  .tabs,
+  nav {
+    display: none;
+  }
+  .plotgrid {
+    grid-template-columns: 1fr;
+  }
+  .stamp strong {
+    font-size: 36pt;
+  }
+  h1 {
+    font-size: 36pt;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#scenario">Skip to experiment</a>
+<header class="bar">
+  <div class="logo"><svg aria-hidden="true" viewBox="0 0 40 36" width="36" height="33"><path fill="currentColor" d="M10 0l8 4.6v9.2l-8 4.6-8-4.6V4.6zm20 0 8 4.6v9.2l-8 4.6-8-4.6V4.6z"/><path fill="var(--rust)" d="M20 17l8 4.6v9.2l-8 4.6-8-4.6v-9.2z"/></svg> Weight Hive</div>
+  <nav aria-label="Report sections"><a href="#scenario">Decision</a><a href="#history">History</a><a href="#speed">Cost</a><a href="#transfer">Drift</a><a href="https://github.com/jim4226/weight-hive">GitHub ↗</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div><p class="eyebrow">Experiment 03 &nbsp; / &nbsp; One Qwen model &nbsp; · &nbsp; Two tasks</p>
+     <h1>Who should get the edit?</h1>
+     <p class="dek">One group corrects the model. Do you change the default, call a specialist for that group, or leave the model alone?</p>
+    </div>
+    <aside class="stamp" aria-label="Study scale">
+      <span class="eyebrow">Matched comparisons</span>
+      <strong>81</strong><span>individual weight changes</span>
+      <p>Apply the same change first to the people it came from, then to everybody else.</p>
+    </aside>
+  </div>
+  <noscript><p>Enable JavaScript to recompute the tradeoff. The measured comparisons below remain available offline.</p></noscript>
+  <section id="scenario" class="card">
+    <div class="panelhead"><h2>Try a different mix</h2>
+       <div class="tabs" role="group" aria-label="Choose study"><button id="readers" aria-pressed="true">Reader judgments</button><button id="banking" aria-pressed="false">Banking</button></div>
+    </div>
+    <p id="context"></p>
+    <div class="plotgrid">
+      <div class="settings">
+       <div class="setting">
+        <div class="value"><label for="match">Requests for this group</label><output id="share" for="match">50%</output></div>
+        <input type="range" id="match" min="0" max="100" step="1" value="50">
+        <p class="small" id="group"></p>
+       </div>
+       <div class="setting">
+        <div class="value"><label for="coverage">Context available</label><output id="known" for="coverage">75%</output></div>
+        <input type="range" id="coverage" min="0" max="100" step="1" value="75">
+        <p class="small">When the group is unknown, a local tool stays off.</p>
+       </div>
+       <button id="reset">Reset to the study mix</button>
+      </div>
+      <div class="chartarea">
+        <div class="charthead"><span>Change in accuracy</span><span>percentage points</span></div>
+        <svg id="map" role="img" aria-label="Expected gain over leaving the model alone"></svg>
+        <div class="axis">Share of requests for the group</div>
+        <div class="key" aria-hidden="true"><span class="green">Write</span><span class="orange">Call</span><span class="gray">Leave</span></div>
+      </div>
+    </div>
+    <div class="choices" aria-live="polite" aria-atomic="true">
+      <div id="writeChoice"><h3>Write</h3><b id="writePct">—</b><small id="writePp">Every request</small></div>
+      <div id="callChoice"><h3>Call</h3><b id="callPct">—</b><small id="callPp">Relevant requests</small></div>
+      <div id="leaveChoice"><h3>Leave</h3><b id="leavePct">—</b><small>Unchanged</small></div>
+    </div>
+    <p class="headline" id="recommend"></p>
+    <p id="switch"></p>
+    <p class="small">The percentages are expected accuracies from reweighting held-out decisions. The sliders vary hypothetical conditions. Missing context is random. The calculation charges no extra cost for a call.</p>
+    <details><summary>What does the comparison measure?</summary>
+     <p>A weight change has two measured effects. On matching requests it changes accuracy by A. On requests from the other groups it changes accuracy by B. For a matching fraction q and correct context available a fraction c of the time, writing gains qA + (1 − q)B. Calling gains qcA. Leaving the model alone gains zero.</p>
+     <p>For each request, we average over the other groups equally when the request does not match the owner. This isolates one potential update at a time. Multiple shared writes can interact. The slider shows point estimates. Even a small apparent lead may be noise.</p>
+     <p id="dataNote"></p>
+    </details>
+  </section>
+  <section class="duo scorebox">
+    <div>
+      <p class="eyebrow">Validation to test</p>
+      <h2>Can the system pick in advance?</h2>
+      <p>At the study mix, half the requests match and context is available 75% of the time. A simple rule chose one action for all updates. A second rule chose separately for each one. Both used validation scores before we compared the choices on test examples.</p>
+    </div>
+    <div class="tablewrap">
+      <table><caption>Expected accuracy at the fixed study mix</caption><thead><tr><th>Study</th><th>One rule</th><th>Per edit</th></tr></thead><tbody><tr><th scope="row">Readers</th><td>Call · 45.09%</td><td>45.02%</td></tr><tr><th scope="row">Banking</th><td>Write · 86.34%</td><td>86.25%</td></tr></tbody></table>
+      <p class="small">Paired 95% intervals for choosing per edit, in points. Readers −0.12 to −0.02. Banking −0.22 to +0.03.</p>
+    </div>
+  </section>
+  <section class="card" id="history">
+    <div class="panelhead">
+      <div><p class="eyebrow">02 &nbsp; / &nbsp; GoEmotions</p><h2>How much history helps?</h2></div>
+      <label class="select">Examples per reader<select id="cap"><option>4</option><option>16</option><option>64</option><option>256</option><option value="full" selected>All available</option></select></label>
+    </div>
+    <p>Two people can read the same comment and choose different labels. We tried to predict which label a returning reader would pick. This experiment makes all readers’ tools available at once, with the right identity on every request.</p>
+    <div class="historybox">
+      <div><p class="eyebrow">Correct judgments</p><h3 id="historyTitle">Full history</h3><p id="historyBody" aria-live="polite"></p></div>
+      <div class="bars" id="comparison"><div class="item"><span>No reader ID</span><b id="blindRate">43.40%</b><i id="blindFill" style="width:43.403%"></i></div><div class="item"><span>Offsets only</span><b id="tableRate">47.91%</b><i id="tableFill" style="width:47.909%"></i></div><div class="item"><span>Enabled specialists</span><b id="enabledRate">48.63%</b><i id="enabledFill" style="width:48.633%"></i></div><div class="item"><span>All specialists</span><b id="allRate">48.70%</b><i id="allFill" style="width:48.698%"></i></div></div>
+    </div>
+    <p class="small">Only personal training is capped. Shared training and validation always have their full sets. Each cap takes a prefix in a fixed shuffled order. This is a retrospective sample of single-label choices by known readers. It says nothing about the author's true feelings.</p>
+    <details><summary>Compare all history lengths</summary>
+      <div class="tablewrap"><table><caption>Test accuracy after adjusting for each reader’s usual choices</caption><thead><tr><th>Cap</th><th>Offsets</th><th>Enabled</th><th>All tools</th></tr></thead><tbody><tr><th scope="row">4</th><td>44.51%</td><td>44.86%</td><td>44.67%</td></tr><tr><th scope="row">16</th><td>45.48%</td><td>45.73%</td><td>45.48%</td></tr><tr><th scope="row">64</th><td>46.74%</td><td>46.87%</td><td>46.77%</td></tr><tr><th scope="row">256</th><td>47.65%</td><td>47.90%</td><td>47.93%</td></tr><tr class="marked"><th scope="row">All</th><td>47.91%</td><td>48.63%</td><td>48.70%</td></tr></tbody></table></div>
+      <p>Offsets are 28 numbers that adjust the starting scores for each person. A specialist also uses the model’s probabilities for this particular text. We enabled it for a reader only if it lowered validation log loss without losing more than half a percentage point in accuracy.</p>
+    </details>
+  </section>
+  <section class="duo" id="speed">
+    <div><p class="eyebrow">03 &nbsp; / &nbsp; A local call</p><h2>How many calls can we skip?</h2><p>Of 28,433 eligible requests, a check using just one threshold per leading label sent 17,432 to a specialist. Using both new checks together skipped 45.3% of eligible calls. Every shortcut preserved all 32,710 predictions, including errors.</p>
+      <p class="small">Among rules giving identical answers, both checks had the lowest median, 39.0% below running the enabled tools unconditionally.</p>
+    </div>
+    <div class="tablewrap"><table><caption>One CPU thread · Median cost per decision</caption><thead><tr><th>Rule</th><th>Calls</th><th>ns</th></tr></thead><tbody><tr><th scope="row">No reader ID</th><td>0</td><td>15.8</td></tr><tr><th scope="row">Offsets only</th><td>0</td><td>23.5</td></tr><tr><th scope="row">All enabled</th><td>28,433</td><td>934.4</td></tr><tr><th scope="row">First bound</th><td>22,695</td><td>790.2</td></tr><tr><th scope="row">Tighter bound</th><td>20,658</td><td>769.0</td></tr><tr><th scope="row">Leader</th><td>16,625</td><td>597.6</td></tr><tr><th scope="row">One threshold</th><td>17,432</td><td>618.4</td></tr><tr class="marked"><th scope="row">Both checks</th><td>15,563</td><td>569.8</td></tr></tbody></table>
+       <p class="small">Times start with 28 shared scores in memory and exclude Qwen itself. Each pass covers the entire test set. The first two rows can give different answers.</p>
+    </div>
+  </section>
+  <section class="strip"><div><p class="eyebrow">Inside the model</p><h2>What improved banking accuracy?</h2></div><div><p>On 2,658 banking requests, updating shared weights improved accuracy from 84.91% to 88.04%. Letting the update use all 4,864 inputs to the last projection reached 88.75% in a follow-up on those same requests.</p><p>The top exploratory variant got 2,372 right (89.24%). A conventional classifier trained afresh got 2,371 right (89.20%). One answer separates them.</p></div></section>
+  <section id="transfer" class="duo">
+    <div><p class="eyebrow">04 &nbsp; / &nbsp; Interference</p><h2>What else changed?</h2>
+    <p>One wider banking edit changed 120 answers from an older classifier. We could preserve its answers, but that still left the language model free to change. A second constraint steered changes away from directions where output probabilities were particularly sensitive.</p><p class="small">The same banking predictions were preserved. A banking-only tool would keep the old model intact on unrelated tasks if the service were known.</p></div>
+    <div class="tablewrap"><table><caption>Next-token choices changed from original Qwen</caption><thead><tr><th>Shared edit</th><th>Assistant</th><th>Prose</th></tr></thead><tbody><tr><th scope="row">Ordinary</th><td>13</td><td>81</td></tr><tr><th scope="row">Protect old heads</th><td>28</td><td>109</td></tr><tr class="marked"><th scope="row">Also limit drift</th><td>0</td><td>118</td></tr></tbody></table><p class="small">Assistant covers 1,024 prompts. Prose covers 512 WikiText passages. An unchanged first choice can still hide probability shifts. Lower drift measures similarity to the original, not better writing.</p></div>
+  </section>
+  <section class="notes">
+    <h2>Read the experiments</h2>
+    <p>One local Qwen2.5-0.5B-Instruct. Numerical updates use historical labels. No larger teacher. The calculations on this page run offline. These experiments test limited edits inside a classifier. They do not establish general self-improvement.</p>
+    <ul>
+      <li><a href="https://github.com/jim4226/weight-hive/tree/main/perspective">Reader study and controls ↗</a></li>
+      <li><a href="https://github.com/jim4226/weight-hive/blob/main/perspective/placement.md">How we compared identical updates ↗</a></li>
+      <li><a href="https://github.com/jim4226/weight-hive/blob/main/perspective/margins.md">Why the shortcut works ↗</a></li>
+      <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/refinement_results.md">The wider correction ↗</a></li>
+      <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/prose_results.md">WikiText check ↗</a></li>
+      <li><a href="https://github.com/jim4226/weight-hive/blob/main/docs/reproduce.md">Reproduce and audit ↗</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="bar"><span>Weight Hive &nbsp; / &nbsp; Jaron Mohammed</span><span>Self-contained · Works offline</span></footer>
+<script id="evidence" type="application/json">{"sources":{"readers":{"rows":32710,"base":0.4340262916539285,"match":0.044909813512687254,"other":-0.04832550512770629,"ownCI":[0.04087925003185161,0.04902385543804718],"otherCI":[-0.05100488504206895,-0.04558316769749529]},"banking":{"rows":2658,"base":0.8491346877351392,"match":0.028216704288939052,"other":0.0003762227238525207,"ownCI":[0.020300561154860095,0.03646650826954562],"otherCI":[-0.0015344083842390203,0.002315216762169358]}},"people":67,"history":{"4":{"count":268,"enabled":24,"rates":{"blind":0.4340262916539285,"table":0.4451238153469887,"all":0.4466523998777132,"enabled":0.44857841638642615},"fixed":223,"broken":110,"low":0.002378320697540469,"high":0.004551487591044059},"16":{"count":1072,"enabled":24,"rates":{"blind":0.4340262916539285,"table":0.45481504127178235,"all":0.45475389789055337,"enabled":0.4572913482115561},"fixed":226,"broken":145,"low":0.0013442461686239107,"high":0.003618718976635039},"64":{"count":4272,"enabled":27,"rates":{"blind":0.4340262916539285,"table":0.4674411494955671,"all":0.46765515132986857,"enabled":0.46872516050137575},"fixed":253,"broken":211,"low":-3.053952688196368e-05,"high":0.0025677296068109963},"256":{"count":14978,"enabled":36,"rates":{"blind":0.4340262916539285,"table":0.4764597982268419,"all":0.4793335371446041,"enabled":0.4789666768572302},"fixed":405,"broken":323,"low":0.000856607078483396,"high":0.004140472427998962},"full":{"count":40559,"enabled":52,"rates":{"blind":0.4340262916539285,"table":0.47908896361968817,"all":0.48697645979822685,"enabled":0.4863344542953225},"fixed":803,"broken":566,"low":0.0049897182778246545,"high":0.009507894359637484}}}</script>
+<script>"use strict";
+(function () {
+  // Accuracy units are fractions throughout. Conversion happens at display.
+  function placements(a, b, q, c) {
+    if (
+      ![a, b, q, c].every(Number.isFinite) ||
+      Math.abs(a) > 1 ||
+      Math.abs(b) > 1 ||
+      q < 0 ||
+      q > 1 ||
+      c < 0 ||
+      c > 1
+    )
+      throw new RangeError("Invalid effects or traffic mix");
+    const write = q * a + (1 - q) * b,
+      call = q * c * a,
+      leave = 0;
+    const high = Math.max(write, call, leave);
+    const winners = Object.entries({ write, call, leave })
+      .filter(([, v]) => Math.abs(v - high) < 1e-12)
+      .map(([k]) => k);
+    const threshold = a > 0 && b < 0 ? -b / ((1 - c) * a - b) : null;
+    return { write, call, leave, winners, threshold };
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { placements };
+    return;
+  }
+  const ev = JSON.parse(document.getElementById("evidence").textContent);
+  const el = (id) => document.getElementById(id);
+  const set = (id, s) => (el(id).textContent = s);
+  const pct = (x, p = 2) => (100 * x).toFixed(p) + "%";
+  const pp = (x, p = 2) =>
+    (Math.abs(100 * x) < 0.5 * 10 ** -p ? "" : x > 0 ? "+" : "−") +
+    (100 * Math.abs(x)).toFixed(p);
+  const num = (x) => x.toLocaleString("en-US");
+  const entries = {
+    write: "Writing",
+    call: "Calling",
+    leave: "Leaving the model alone",
+  };
+  let source = "readers";
+
+  function chart(d, q, c, t) {
+    const target = el("map"),
+      w = Math.max(190, Math.round(target.clientWidth)),
+      h = target.clientHeight;
+    const small = w < 370;
+    const a = d.match * 100,
+      b = d.other * 100;
+    const upper = Math.max(0, a, b),
+      lower = Math.min(0, a, b);
+    const spread = Math.max(0.01, upper - lower);
+    const limit = Math.pow(10, Math.floor(Math.log10(spread / 4)));
+    const step =
+      limit * [1, 2, 2.5, 5, 10].find((i) => limit * i >= spread / 4);
+    const minTick = Math.floor(lower / step);
+    const maxTick = Math.max(minTick + 1, Math.ceil(upper / step));
+    const precision =
+      step >= 1 && Number.isInteger(step)
+        ? 0
+        : step >= 0.1 && Number.isInteger(step * 10)
+          ? 1
+          : 2;
+    const left = small ? 43 : 52,
+      right = w - 15;
+    const y = (n) =>
+      11 + ((h - 44) * (maxTick * step - n)) / ((maxTick - minTick) * step);
+    const x = (n) => left + (right - left) * n;
+    const raw = [];
+    const path = (a, b, c, d, stroke, dash, width = 1) =>
+      raw.push(
+        '<line x1="' +
+          a +
+          '" y1="' +
+          b +
+          '" x2="' +
+          c +
+          '" y2="' +
+          d +
+          '" stroke="' +
+          stroke +
+          '" stroke-width="' +
+          width +
+          '" stroke-dasharray="' +
+          dash +
+          '"/>',
+      );
+    const label = (x, y, text, anchor) =>
+      raw.push(
+        '<text x="' +
+          x +
+          '" y="' +
+          y +
+          '" text-anchor="' +
+          anchor +
+          '" fill="#465d57" font-size="' +
+          (small ? 11 : 13) +
+          '">' +
+          text +
+          "</text>",
+      );
+    for (let i = minTick; i <= maxTick; i++) {
+      const v = i * step;
+      path(
+        left,
+        y(v),
+        right,
+        y(v),
+        i === 0 ? "#657872" : "#d9ded8",
+        "none",
+        i === 0 ? 1.5 : 1,
+      );
+      label(left - 8, y(v) + 4, v === 0 ? "0" : pp(v / 100, precision), "end");
+    }
+    for (const value of small ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1]) {
+      label(x(value), h - 8, pct(value, 0), "middle");
+    }
+    path(left, y(b), right, y(a), "#00614b", "none", 3);
+    path(left, y(0), right, y(c * a), "#9c411a", "7 4", 3);
+    path(x(q), 7, x(q), h - 28, "#344c47", "3 3", 1.3);
+    for (const item of [
+      ["write", "#00614b", 6],
+      ["call", "#9c411a", 4],
+    ]) {
+      raw.push(
+        '<circle cx="' +
+          x(q) +
+          '" cy="' +
+          y(t[item[0]] * 100) +
+          '" r="' +
+          item[2] +
+          '" stroke="white" stroke-width="1.5" fill="' +
+          item[1] +
+          '"/>',
+      );
+    }
+    target.setAttribute("viewBox", "0 0 " + w + " " + h);
+    target.setAttribute(
+      "aria-label",
+      "At " +
+        pct(q, 0) +
+        " matching requests and " +
+        pct(c, 0) +
+        " context coverage, writing changes accuracy by " +
+        pp(t.write) +
+        " and calling by " +
+        pp(t.call) +
+        " percentage points. The horizontal line is no change.",
+    );
+    target.innerHTML = raw.join("");
+  }
+  function report() {
+    const d = ev.sources[source],
+      q = Number(el("match").value) / 100,
+      c = Number(el("coverage").value) / 100;
+    const t = placements(d.match, d.other, q, c);
+    const isReader = source === "readers";
+    set(
+      "context",
+      isReader
+        ? "One reader’s feedback can teach a 28-label classifier which choices that person favors. Should other readers inherit the change?"
+        : "A correction learned from one language variety can change the interpretation of a banking request in any of 14 varieties. How often should it apply?",
+    );
+    set(
+      "group",
+      isReader
+        ? "The original reader is the intended user."
+        : "The request matches the update’s language variety.",
+    );
+    set("share", pct(q, 0));
+    set("known", pct(c, 0));
+    for (const k of Object.keys(entries)) {
+      set(k + "Pct", pct(d.base + t[k]));
+      el(k + "Choice").classList.toggle("best", t.winners.includes(k));
+    }
+    set("writePp", pp(t.write) + " pp");
+    set("callPp", pp(t.call) + " pp");
+    const winners = t.winners.map((k) => entries[k]);
+    const verdict =
+      winners.length === 1
+        ? winners[0] + " gives the highest estimate."
+        : winners.length === 3
+          ? "All three estimates tie."
+          : winners[0] + " and " + winners[1].toLowerCase() + " tie.";
+    set(
+      "recommend",
+      verdict + " Local calls would run on " + pct(q * c, 2) + " of requests.",
+    );
+    let change =
+      "The measured effect was " +
+      pp(d.match) +
+      " points within the group and " +
+      pp(d.other) +
+      " points elsewhere.";
+    if (t.threshold !== null) {
+      change +=
+        c === 1
+          ? " With full context, calling avoids the loss elsewhere and ties writing if every request matches."
+          : " At this coverage, writing overtakes calling above " +
+            pct(t.threshold, 1) +
+            " matching traffic.";
+    } else if (d.match >= 0 && d.other >= 0) {
+      change +=
+        " The measured update helps on average in both settings, so sharing cannot score lower in this calculation.";
+    }
+    set("switch", change);
+    set(
+      "dataNote",
+      num(d.rows) +
+        (isReader
+          ? " judgments across 67 known readers. The edit is a rank-one implementation of a personal preference."
+          : " banking requests across 14 language varieties. This reuses the earlier speech benchmark.") +
+        " The paired 95% intervals are " +
+        pp(d.ownCI[0]) +
+        " to " +
+        pp(d.ownCI[1]) +
+        " points for a matching update and " +
+        pp(d.otherCI[0]) +
+        " to " +
+        pp(d.otherCI[1]) +
+        " points for the others.",
+    );
+    chart(d, q, c, t);
+  }
+  function history() {
+    const k = el("cap").value;
+    const stats = ev.history[k];
+    set("historyTitle", num(stats.count) + " training judgments");
+    set(
+      "historyBody",
+      stats.enabled +
+        " of " +
+        ev.people +
+        " readers qualified for the extra correction. Compared with offsets alone, it fixed " +
+        num(stats.fixed) +
+        " errors and introduced " +
+        num(stats.broken) +
+        " new ones. The paired 95% interval for the change runs from " +
+        pp(stats.low) +
+        " to " +
+        pp(stats.high) +
+        " points.",
+    );
+    for (const [key, value] of Object.entries(stats.rates)) {
+      set(key + "Rate", pct(value));
+      el(key + "Fill").style.width = pct(value, 4);
+    }
+  }
+  for (const key of ["banking", "readers"]) {
+    el(key).onclick = () => {
+      source = key;
+      for (const id of ["banking", "readers"])
+        el(id).setAttribute("aria-pressed", String(id === key));
+      report();
+    };
+  }
+  el("match").oninput = report;
+  el("coverage").oninput = report;
+  el("cap").onchange = history;
+  el("reset").onclick = () => {
+    el("match").value = 50;
+    el("coverage").value = 75;
+    report();
+  };
+  window.addEventListener("resize", report);
+  report();
+  history();
+})();
+</script>
+</body>
+</html>

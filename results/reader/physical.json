@@ -1,0 +1,15 @@
+{
+  "lock": "18182c088c2ce64e1f2b8c455086f57c4d72a9e6a0e5ff85d9b1a6cb2a4e4f8f",
+  "torch": "2.5.1+cu121",
+  "device": "cuda",
+  "selected": true,
+  "comments": 512,
+  "judgments": 1629,
+  "changed": 917503,
+  "relative_norm": 0.04319681599736214,
+  "restored": true,
+  "max_centered_logit_difference": 7.285673609362961e-06,
+  "top_changed": 0,
+  "routed_changed": 0,
+  "calls_changed": 0
+}

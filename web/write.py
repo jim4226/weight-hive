@@ -1,0 +1,211 @@
+"""Build the offline placement calculator using only published aggregates."""
+
+import argparse
+from html import escape
+import json
+from pathlib import Path
+import re
+
+WEB = Path(__file__).resolve().parent
+ROOT = WEB.parent
+DEST = ROOT / "docs" / "when-to-write.html"
+
+
+def read(name):
+    return json.loads((ROOT / "results" / name).with_suffix(".json").read_bytes())
+
+
+def row(name, *values, flag=False):
+    cells = "".join("<td>" + escape(str(x)) + "</td>" for x in values)
+    return (
+        ('<tr class="marked">' if flag else "<tr>")
+        + '<th scope="row">'
+        + escape(name)
+        + "</th>"
+        + cells
+        + "</tr>"
+    )
+
+
+def placements():
+    stats = read("reader/placement")
+    plans = read("reader/placement_lock")["validation"]
+    sources = {}
+    rows, notes = [], []
+    for key, label in (("readers", "Readers"), ("banking", "Banking")):
+        d = stats[key]
+        primary = d["programs"]
+        a, b = (d["intervals"][n] for n in ("matching", "unrelated"))
+        sources[key] = dict(
+            rows=d["rows"],
+            base=d["initial"] / d["rows"],
+            match=a["gain"],
+            other=b["gain"],
+            ownCI=[a["low"], a["high"]],
+            otherCI=[b["low"], b["high"]],
+        )
+        for name, rate in (("call", 0.375 * a["gain"]), ("write", 0.5 * (a["gain"] + b["gain"]))):
+            actual = primary[name]["accuracy"] - sources[key]["base"]
+            if abs(actual - rate) > 1e-12:
+                raise ValueError("Assignment weights changed")
+        decision = plans[key]["actions"]["single"]
+        if primary[decision] != primary["single"]:
+            raise ValueError("Wrong validation decision")
+        rows.append(
+            row(
+                label,
+                f"{decision.title()} · {primary['single']['accuracy']:.2%}",
+                f"{primary['choose']['accuracy']:.2%}",
+            )
+        )
+        pair = d["intervals"]["choose_minus_single"]
+        notes.append(f"{label} {100 * pair['low']:+.2f} to {100 * pair['high']:+.2f}")
+    notes = "Paired 95% intervals for choosing per edit, in points. " + ". ".join(notes) + "."
+    return sources, dict(
+        PATCHES=str(sum(stats[k]["groups"] for k in sources)),
+        PICKS="".join(rows),
+        UNCERTAINTY=notes.replace("-", "−"),
+    )
+
+
+def personal():
+    d = read("reader/summary")
+    plans = read("reader/lock")["history"]["prefixes"]
+    hist = d["history"]
+    n = d["rows"]
+    if n != hist["rows"]:
+        raise ValueError("Mismatched history")
+    keys = ("4", "16", "64", "256", "full")
+    labels = dict(
+        blind="No reader ID",
+        table="Offsets only",
+        enabled="Enabled specialists",
+        all="All specialists",
+    )
+    case, caprows = {}, []
+    for key in keys:
+        meta = plans[key]
+        h = hist["prefixes"][key]
+        rates = {
+            namer: rec["correct"] / n
+            for namer, rec in dict(blind=hist["blind"], **h["methods"]).items()
+        }
+        interval = h["comparisons"]["enabled_minus_table"]
+        case[key] = dict(
+            count=meta["feedback_rows"],
+            enabled=meta["enabled_readers"],
+            rates=rates,
+            **{p: interval[p] for p in ("fixed", "broken", "low", "high")},
+        )
+        caprows.append(
+            row(
+                "All" if key == "full" else key,
+                *(f"{rates[k]:.2%}" for k in ("table", "enabled", "all")),
+                flag=key == "full",
+            )
+        )
+    bars = ""
+    for key, name in labels.items():
+        value = case["full"]["rates"][key]
+        bars += f'<div class="item"><span>{name}</span><b id="{key}Rate">{value:.2%}</b><i id="{key}Fill" style="width:{value:.3%}"></i></div>'
+    return dict(people=d["readers"], history=case), dict(BARS=bars, CAPS="".join(caprows))
+
+
+def runtime():
+    d = read("reader/timing")
+    m = d["median_ns_per_row"]
+    calls = d["calls"]
+    labels = dict(
+        blind="No reader ID",
+        table="Offsets only",
+        enabled="All enabled",
+        plain="First bound",
+        tight="Tighter bound",
+        leader="Leader",
+        gap="One threshold",
+        cascade="Both checks",
+    )
+    marked = min(list(labels)[2:], key=m.get)
+    costs = [
+        row(label, f"{calls[key]:,}", f"{m[key]:.1f}", flag=key == marked)
+        for key, label in labels.items()
+    ]
+    base = calls["enabled"]
+    savings = f"Of {base:,} eligible requests, a check using just one threshold per leading label sent {calls['gap']:,} to a specialist. "
+    savings += (
+        f"Using both new checks together skipped {1 - calls['cascade'] / base:.1%} of eligible calls. Every shortcut preserved all {d['rows']:,} predictions, including errors."
+        if base
+        else "No readers were eligible."
+    )
+    speed = 1 - m[marked] / m["enabled"]
+    cost = (
+        f"Among rules giving identical answers, {labels[marked].lower()} had the lowest median, {speed:.1%} below running the enabled tools unconditionally."
+        if speed
+        else "Always calling the enabled tools had the lowest median among the equivalent methods."
+    )
+    return dict(SPEED="".join(costs), SAVINGS=savings, COSTNOTE=cost)
+
+
+def interference():
+    r = read("speech/refinement")
+    n = r["rows"]
+    k = r["correct"]
+    c = read("speech/curvature")
+    m = c["policies"]["wide_all"]
+    p = read("speech/prose")
+    wide = f"On {n:,} banking requests, updating shared weights improved accuracy from {k['initial'] / n:.2%} to {k['write'] / n:.2%}. Letting the update use all 4,864 inputs to the last projection reached {k['wide_all'] / n:.2%} in a follow-up on those same requests."
+    refit = f"The top exploratory variant got {k['wide_late']:,} right ({k['wide_late'] / n:.2%}). A conventional classifier trained afresh got {k['pool_xz']:,} right ({k['pool_xz'] / n:.2%}). One answer separates them."
+    policies = p["methods"]
+    drift = "".join(
+        row(name, m[key]["top_changes"], policies[key]["top_changes"], flag=key == "weighted")
+        for key, name in (
+            ("free", "Ordinary"),
+            ("protected", "Protect old heads"),
+            ("weighted", "Also limit drift"),
+        )
+    )
+    note = f"One wider banking edit changed {m['free']['old']['pooled']['changed']} answers from an older classifier. We could preserve its answers, but that still left the language model free to change. A second constraint steered changes away from directions where output probabilities were particularly sensitive."
+    outside = f"Assistant covers {c['prompts']:,} prompts. Prose covers {p['rows']} WikiText passages. An unchanged first choice can still hide probability shifts. Lower drift measures similarity to the original, not better writing."
+    return dict(WIDE=wide, REFIT=refit, DRIFT=drift, OUTSIDE=note, PROSE=outside)
+
+
+def render():
+    sources, choices = placements()
+    people, counts = personal()
+
+    def load(name):
+        return (WEB / name).read_text(encoding="utf8")
+
+    values = dict(
+        DATA=json.dumps(
+            dict(sources=sources, **people), separators=(",", ":"), allow_nan=False
+        ).replace("<", "\\u003c"),
+        CSS=load("decision.css") + "\n" + load("write.css"),
+        JS=load("write.js"),
+        **choices,
+        **counts,
+        **runtime(),
+        **interference(),
+    )
+    page = load("write.html")
+    for key, data in values.items():
+        token = "@@" + key + "@@"
+        if page.count(token) != 1:
+            raise ValueError(f"Wrong number of {key} tokens")
+        page = page.replace(token, data)
+    if re.search(r"@@\w+@@", page):
+        raise ValueError("A field was left unfilled")
+    return page.encode("utf8")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--check", action="store_true")
+    cmd = cli.parse_args()
+    output = render()
+    if cmd.check:
+        if DEST.read_bytes() != output:
+            raise SystemExit("Rebuild with python -I -S web/write.py")
+    else:
+        DEST.write_bytes(output)
+    print(DEST.name, len(output), "bytes")
