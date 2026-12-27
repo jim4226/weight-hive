@@ -1,0 +1,132 @@
+{
+  "lock": "18182c088c2ce64e1f2b8c455086f57c4d72a9e6a0e5ff85d9b1a6cb2a4e4f8f",
+  "source": {
+    "placement.md": "fa6384c6070d677b5852f7483f4dd01db898754503182ee116be5486f5114104",
+    "placement.py": "21cc670f4d10ea1759cf2e7a7e32d627424226e461206daa62f43a71cf92c1d7",
+    "speech_adapter.py": "b9706652b582c2fb7a41b593a63efcb8bbbb7577b291ed3ad99852eefde8fa4e"
+  },
+  "shape": {
+    "lift_error": 6.19147590340065e-15,
+    "scale_min": 0.9552226191659746,
+    "scale_max": 1.026529203812852,
+    "scale_mean": 0.9998160069599482,
+    "negative": 0,
+    "features": "29d44f9ffcc0476fbbf84ed54e7a32bd431cef1f7bce12dc569b7a4bd4a5f8e1"
+  },
+  "validation": {
+    "banking": {
+      "actions": {
+        "counts": {
+          "leave": 3,
+          "call": 1,
+          "write": 10
+        },
+        "single": "write",
+        "assignments": "4e855f96ea8806adf464c29d5bf19f9bf0e0ab406436c6890264509afccda801"
+      },
+      "scores": {
+        "rows": 1139,
+        "groups": 14,
+        "clusters": 1132,
+        "initial": 930,
+        "own": {
+          "fixed": 50,
+          "broken": 10
+        },
+        "others": {
+          "fixed": 80,
+          "broken": 68
+        },
+        "programs": {
+          "leave": {
+            "net_scaled": 0,
+            "active": 0,
+            "accuracy": 0.8165057067603161,
+            "call_rate": 0.0
+          },
+          "call": {
+            "net_scaled": 1560,
+            "active": 1139,
+            "accuracy": 0.8296751536435469,
+            "call_rate": 0.375
+          },
+          "write": {
+            "net_scaled": 2128,
+            "active": 0,
+            "accuracy": 0.8344701830215439,
+            "call_rate": 0.0
+          },
+          "single": {
+            "net_scaled": 2128,
+            "active": 0,
+            "accuracy": 0.8344701830215439,
+            "call_rate": 0.0
+          },
+          "choose": {
+            "net_scaled": 2147,
+            "active": 89,
+            "accuracy": 0.8346305801310191,
+            "call_rate": 0.029302019315188763
+          }
+        }
+      }
+    },
+    "readers": {
+      "actions": {
+        "counts": {
+          "leave": 11,
+          "call": 54,
+          "write": 2
+        },
+        "single": "call",
+        "assignments": "2a5cdd68dabb5eb4b50d2688978379e5abf49dc9ea3aab8a31cce35c4c1bfadf"
+      },
+      "scores": {
+        "rows": 16396,
+        "groups": 67,
+        "clusters": 5097,
+        "initial": 7196,
+        "own": {
+          "fixed": 1380,
+          "broken": 721
+        },
+        "others": {
+          "fixed": 52768,
+          "broken": 104974
+        },
+        "programs": {
+          "leave": {
+            "net_scaled": 0,
+            "active": 0,
+            "accuracy": 0.438887533544767,
+            "call_rate": 0.0
+          },
+          "call": {
+            "net_scaled": 130482,
+            "active": 16396,
+            "accuracy": 0.45395980727006585,
+            "call_rate": 0.375
+          },
+          "write": {
+            "net_scaled": -34848,
+            "active": 0,
+            "accuracy": 0.43486216150280554,
+            "call_rate": 0.0
+          },
+          "single": {
+            "net_scaled": 130482,
+            "active": 16396,
+            "accuracy": 0.45395980727006585,
+            "call_rate": 0.375
+          },
+          "choose": {
+            "net_scaled": 135424,
+            "active": 13255,
+            "accuracy": 0.4545306689732159,
+            "call_rate": 0.303160831910222
+          }
+        }
+      }
+    }
+  }
+}
