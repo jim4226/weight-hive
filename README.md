@@ -9,11 +9,11 @@ We tried this locally with Qwen2.5-0.5B-Instruct. The model proposed changes to 
 * **A smaller classifier got feedback.** On CLINC150 with a known menu of 20 options per request, confirmation improved accuracy from 56.92% to 67.88%. One combined matrix made exactly the same choices as the separate classifiers.
 * **We tested a stronger baseline.** With all 76 banking labels in play, a small update after errors improved the fixed ridge classifier from 71.77% to 72.71% on 2,327 unused requests. The full update fell to 70.05%. The smaller change gained 22 answers, two short of our target. [See the final check](rejection/stronger.md).
 
-[Interactive report](docs/lab.html) · [Follow a specialist](oncall/README.md) · [Qwen chooses a specialist](choice/README.md) · [Learning from mistakes](rejection/README.md) · [Methods and results](docs/results.md) · [Research notes](docs/research.md) · [Reproduce](docs/reproduce.md)
+[Eight-page research brief](docs/research-brief.pdf) · [Offline dashboard](docs/lab.html) · [Follow a specialist](oncall/README.md) · [Qwen chooses a specialist](choice/README.md) · [Learning from mistakes](rejection/README.md) · [Methods and results](docs/results.md) · [Research notes](docs/research.md) · [Reproduce](docs/reproduce.md)
 
 ## Try it without a model
 
-Open `docs/lab.html` from a downloaded copy. Change the number of specialists in the simulated experiment, browse every Qwen pair and compare how much feedback the classifier got. The simulation runs in your browser. The Qwen sections show measured results from the saved experiments. The file works offline.
+[Download the dashboard](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/lab.html) and open the saved HTML file in your browser. You can also open `docs/lab.html` from a local copy. Change the number of specialists in the simulated experiment, browse every Qwen pair and compare how much feedback the classifier got. The simulation runs in your browser. The Qwen sections show measured results from the saved experiments. The file works offline.
 
 Python 3.11 alone can check the archived scores and replay the specialist that distinguished asking for a refund from waiting for one.
 
@@ -67,3 +67,9 @@ For full verification, install the [documented dependencies](docs/reproduce.md#p
 ## The design decision
 
 Keep the first answer available. Collect reliable feedback. Give a candidate specialist the same evidence and storage as a simple alternative and check them on future requests. Count good answers it ruins. In the menu experiment, every top-up specialist Qwen needed was missing. A useful next tool should cover a mistake the current set cannot repair.
+
+## About the public record
+
+The first public commit is a snapshot of the original experiments. Short commit IDs in the initial reports refer to local development history. The included protocols, decisions and checks let readers recompute the reported scores. They cannot independently certify the chronology of the earlier experiments. Subsequent protocols and results are recorded in this repository.
+
+See [sources and licenses](docs/sources.md) for the four datasets, model checkpoint and derived tables. The local model, original messages and training caches are separate downloads.
