@@ -1,0 +1,1140 @@
+{
+  "lock": "4542b55c5c8f41b1ca0b5de7968d40063b515b854e510a8035177cb74c8507ea",
+  "hold": "5300b85f739ad591a98127783eff3dba3194c2fca8abaf253bee92adf096ba50",
+  "tasks": {
+    "native": {
+      "cases": 7004,
+      "families": 1751,
+      "draws": 10000,
+      "seed": 25477,
+      "methods": {
+        "start": {
+          "correct": 4099,
+          "fixed": 0,
+          "broken": 0,
+          "wrong_to_wrong": 0,
+          "changed": 0,
+          "by_language": {
+            "en-US": 1193,
+            "es-ES": 959,
+            "de-DE": 922,
+            "fr-FR": 1025
+          }
+        },
+        "map_only": {
+          "correct": 4103,
+          "fixed": 6,
+          "broken": 2,
+          "wrong_to_wrong": 12,
+          "changed": 20,
+          "by_language": {
+            "en-US": 1193,
+            "es-ES": 959,
+            "de-DE": 926,
+            "fr-FR": 1025
+          }
+        },
+        "semantic": {
+          "correct": 4944,
+          "fixed": 1258,
+          "broken": 413,
+          "wrong_to_wrong": 960,
+          "changed": 2631,
+          "by_language": {
+            "en-US": 1380,
+            "es-ES": 1193,
+            "de-DE": 1133,
+            "fr-FR": 1238
+          }
+        },
+        "permanent": {
+          "correct": 4944,
+          "fixed": 1258,
+          "broken": 413,
+          "wrong_to_wrong": 960,
+          "changed": 2631,
+          "by_language": {
+            "en-US": 1380,
+            "es-ES": 1193,
+            "de-DE": 1133,
+            "fr-FR": 1238
+          }
+        },
+        "always_map": {
+          "correct": 4949,
+          "fixed": 1265,
+          "broken": 415,
+          "wrong_to_wrong": 964,
+          "changed": 2644,
+          "by_language": {
+            "en-US": 1380,
+            "es-ES": 1193,
+            "de-DE": 1138,
+            "fr-FR": 1238
+          }
+        },
+        "reuse": {
+          "correct": 4949,
+          "fixed": 1265,
+          "broken": 415,
+          "wrong_to_wrong": 964,
+          "changed": 2644,
+          "by_language": {
+            "en-US": 1380,
+            "es-ES": 1193,
+            "de-DE": 1138,
+            "fr-FR": 1238
+          }
+        },
+        "adaptive": {
+          "correct": 4980,
+          "fixed": 1274,
+          "broken": 393,
+          "wrong_to_wrong": 946,
+          "changed": 2613,
+          "by_language": {
+            "en-US": 1387,
+            "es-ES": 1207,
+            "de-DE": 1142,
+            "fr-FR": 1244
+          }
+        },
+        "adaptive_permanent": {
+          "correct": 4975,
+          "fixed": 1267,
+          "broken": 391,
+          "wrong_to_wrong": 942,
+          "changed": 2600,
+          "by_language": {
+            "en-US": 1387,
+            "es-ES": 1207,
+            "de-DE": 1137,
+            "fr-FR": 1244
+          }
+        },
+        "semantic_after": {
+          "correct": 4975,
+          "fixed": 1267,
+          "broken": 391,
+          "wrong_to_wrong": 942,
+          "changed": 2600,
+          "by_language": {
+            "en-US": 1387,
+            "es-ES": 1207,
+            "de-DE": 1137,
+            "fr-FR": 1244
+          }
+        },
+        "wrong_region": {
+          "correct": 4966,
+          "fixed": 1261,
+          "broken": 394,
+          "wrong_to_wrong": 948,
+          "changed": 2603,
+          "by_language": {
+            "en-US": 1387,
+            "es-ES": 1198,
+            "de-DE": 1137,
+            "fr-FR": 1244
+          }
+        },
+        "always_blend": {
+          "correct": 5003,
+          "fixed": 1282,
+          "broken": 378,
+          "wrong_to_wrong": 925,
+          "changed": 2585,
+          "by_language": {
+            "en-US": 1396,
+            "es-ES": 1206,
+            "de-DE": 1147,
+            "fr-FR": 1254
+          }
+        },
+        "always_same": {
+          "correct": 4981,
+          "fixed": 1273,
+          "broken": 391,
+          "wrong_to_wrong": 946,
+          "changed": 2610,
+          "by_language": {
+            "en-US": 1386,
+            "es-ES": 1208,
+            "de-DE": 1143,
+            "fr-FR": 1244
+          }
+        },
+        "matched_calls": {
+          "correct": 4956,
+          "fixed": 1269,
+          "broken": 412,
+          "wrong_to_wrong": 959,
+          "changed": 2640,
+          "by_language": {
+            "en-US": 1381,
+            "es-ES": 1195,
+            "de-DE": 1141,
+            "fr-FR": 1239
+          }
+        },
+        "specialist": {
+          "correct": 4735,
+          "fixed": 1146,
+          "broken": 510,
+          "wrong_to_wrong": 1042,
+          "changed": 2698,
+          "by_language": {
+            "en-US": 1381,
+            "es-ES": 1113,
+            "de-DE": 1085,
+            "fr-FR": 1156
+          }
+        },
+        "linear_pooled": {
+          "correct": 4960,
+          "fixed": 1276,
+          "broken": 415,
+          "wrong_to_wrong": 953,
+          "changed": 2644,
+          "by_language": {
+            "en-US": 1378,
+            "es-ES": 1199,
+            "de-DE": 1145,
+            "fr-FR": 1238
+          }
+        },
+        "pooled": {
+          "correct": 4781,
+          "fixed": 938,
+          "broken": 256,
+          "wrong_to_wrong": 788,
+          "changed": 1982,
+          "by_language": {
+            "en-US": 1320,
+            "es-ES": 1162,
+            "de-DE": 1095,
+            "fr-FR": 1204
+          }
+        },
+        "concat": {
+          "correct": 4885,
+          "fixed": 1042,
+          "broken": 256,
+          "wrong_to_wrong": 788,
+          "changed": 2086,
+          "by_language": {
+            "en-US": 1347,
+            "es-ES": 1196,
+            "de-DE": 1120,
+            "fr-FR": 1222
+          }
+        },
+        "local": {
+          "correct": 4842,
+          "fixed": 1110,
+          "broken": 367,
+          "wrong_to_wrong": 887,
+          "changed": 2364,
+          "by_language": {
+            "en-US": 1336,
+            "es-ES": 1182,
+            "de-DE": 1132,
+            "fr-FR": 1192
+          }
+        },
+        "pooled_recent": {
+          "correct": 4688,
+          "fixed": 987,
+          "broken": 398,
+          "wrong_to_wrong": 941,
+          "changed": 2326,
+          "by_language": {
+            "en-US": 1295,
+            "es-ES": 1137,
+            "de-DE": 1072,
+            "fr-FR": 1184
+          }
+        },
+        "local_recent": {
+          "correct": 4710,
+          "fixed": 1123,
+          "broken": 512,
+          "wrong_to_wrong": 1003,
+          "changed": 2638,
+          "by_language": {
+            "en-US": 1310,
+            "es-ES": 1135,
+            "de-DE": 1101,
+            "fr-FR": 1164
+          }
+        },
+        "nearest": {
+          "correct": 3141,
+          "fixed": 670,
+          "broken": 1628,
+          "wrong_to_wrong": 1686,
+          "changed": 3984,
+          "by_language": {
+            "en-US": 1036,
+            "es-ES": 687,
+            "de-DE": 702,
+            "fr-FR": 716
+          }
+        },
+        "edit_base": {
+          "correct": 4081,
+          "fixed": 155,
+          "broken": 173,
+          "wrong_to_wrong": 373,
+          "changed": 701,
+          "by_language": {
+            "en-US": 1174,
+            "es-ES": 964,
+            "de-DE": 913,
+            "fr-FR": 1030
+          }
+        },
+        "edit_merge": {
+          "correct": 4596,
+          "fixed": 666,
+          "broken": 169,
+          "wrong_to_wrong": 601,
+          "changed": 1436,
+          "by_language": {
+            "en-US": 1296,
+            "es-ES": 1107,
+            "de-DE": 1041,
+            "fr-FR": 1152
+          }
+        },
+        "edit_call": {
+          "correct": 4639,
+          "fixed": 727,
+          "broken": 187,
+          "wrong_to_wrong": 615,
+          "changed": 1529,
+          "by_language": {
+            "en-US": 1293,
+            "es-ES": 1130,
+            "de-DE": 1064,
+            "fr-FR": 1152
+          }
+        },
+        "edit_merge_unit": {
+          "correct": 4686,
+          "fixed": 948,
+          "broken": 361,
+          "wrong_to_wrong": 931,
+          "changed": 2240,
+          "by_language": {
+            "en-US": 1309,
+            "es-ES": 1149,
+            "de-DE": 1059,
+            "fr-FR": 1169
+          }
+        },
+        "edit_call_unit": {
+          "correct": 4688,
+          "fixed": 850,
+          "broken": 261,
+          "wrong_to_wrong": 748,
+          "changed": 1859,
+          "by_language": {
+            "en-US": 1314,
+            "es-ES": 1142,
+            "de-DE": 1079,
+            "fr-FR": 1153
+          }
+        },
+        "edit_blend": {
+          "correct": 4646,
+          "fixed": 715,
+          "broken": 168,
+          "wrong_to_wrong": 583,
+          "changed": 1466,
+          "by_language": {
+            "en-US": 1294,
+            "es-ES": 1132,
+            "de-DE": 1063,
+            "fr-FR": 1157
+          }
+        },
+        "edit_learned": {
+          "correct": 4652,
+          "fixed": 713,
+          "broken": 160,
+          "wrong_to_wrong": 599,
+          "changed": 1472,
+          "by_language": {
+            "en-US": 1295,
+            "es-ES": 1138,
+            "de-DE": 1054,
+            "fr-FR": 1165
+          }
+        },
+        "edit_all_calls": {
+          "correct": 4653,
+          "fixed": 719,
+          "broken": 165,
+          "wrong_to_wrong": 606,
+          "changed": 1490,
+          "by_language": {
+            "en-US": 1298,
+            "es-ES": 1140,
+            "de-DE": 1054,
+            "fr-FR": 1161
+          }
+        },
+        "edit_no_tools": {
+          "correct": 4392,
+          "fixed": 450,
+          "broken": 157,
+          "wrong_to_wrong": 571,
+          "changed": 1178,
+          "by_language": {
+            "en-US": 1249,
+            "es-ES": 1055,
+            "de-DE": 981,
+            "fr-FR": 1107
+          }
+        },
+        "edit_shuffled": {
+          "correct": 4610,
+          "fixed": 672,
+          "broken": 161,
+          "wrong_to_wrong": 604,
+          "changed": 1437,
+          "by_language": {
+            "en-US": 1286,
+            "es-ES": 1119,
+            "de-DE": 1049,
+            "fr-FR": 1156
+          }
+        }
+      },
+      "comparisons": {
+        "adaptive_minus_reuse": {
+          "net": 31,
+          "fixed": 67,
+          "broken": 36,
+          "change": 0.00442604226156482,
+          "low": 0.0015705311250713877,
+          "high": 0.007281553398058253
+        },
+        "adaptive_minus_start": {
+          "net": 881,
+          "fixed": 1274,
+          "broken": 393,
+          "change": 0.1257852655625357,
+          "low": 0.11136493432324386,
+          "high": 0.13992004568817817
+        },
+        "adaptive_minus_permanent": {
+          "net": 36,
+          "fixed": 74,
+          "broken": 38,
+          "change": 0.005139920045688178,
+          "low": 0.002141633352370074,
+          "high": 0.008138206739006282
+        },
+        "adaptive_minus_always_same": {
+          "net": -1,
+          "fixed": 8,
+          "broken": 9,
+          "change": -0.00014277555682467162,
+          "low": -0.0012849800114220445,
+          "high": 0.0009994288977727014
+        },
+        "adaptive_minus_always_blend": {
+          "net": -23,
+          "fixed": 47,
+          "broken": 70,
+          "change": -0.0032838378069674472,
+          "low": -0.006424900057110223,
+          "high": -0.00028555111364934324
+        },
+        "adaptive_minus_specialist": {
+          "net": 245,
+          "fixed": 559,
+          "broken": 314,
+          "change": 0.034980011422044544,
+          "low": 0.026552684180468307,
+          "high": 0.04354654483152484
+        },
+        "adaptive_minus_matched_calls": {
+          "net": 24,
+          "fixed": 60,
+          "broken": 36,
+          "change": 0.0034266133637921186,
+          "low": 0.0007138777841233581,
+          "high": 0.006282124500285551
+        },
+        "adaptive_minus_linear_pooled": {
+          "net": 20,
+          "fixed": 86,
+          "broken": 66,
+          "change": 0.0028555111364934323,
+          "low": -0.0005711022272986865,
+          "high": 0.006424900057110223
+        },
+        "adaptive_minus_pooled": {
+          "net": 199,
+          "fixed": 699,
+          "broken": 500,
+          "change": 0.028412335808109652,
+          "low": 0.01656196459166191,
+          "high": 0.040119931467732725
+        },
+        "adaptive_minus_adaptive_permanent": {
+          "net": 5,
+          "fixed": 7,
+          "broken": 2,
+          "change": 0.0007138777841233581,
+          "low": -0.00014277555682467162,
+          "high": 0.0015705311250713877
+        },
+        "reuse_minus_map_only": {
+          "net": 846,
+          "fixed": 1260,
+          "broken": 414,
+          "change": 0.12078812107367219,
+          "low": 0.10622501427755568,
+          "high": 0.1349229011993147
+        },
+        "reuse_minus_permanent": {
+          "net": 5,
+          "fixed": 7,
+          "broken": 2,
+          "change": 0.0007138777841233581,
+          "low": -0.00014277555682467162,
+          "high": 0.0015705311250713877
+        },
+        "edit_learned_minus_edit_base": {
+          "net": 571,
+          "fixed": 711,
+          "broken": 140,
+          "change": 0.0815248429468875,
+          "low": 0.07267275842375785,
+          "high": 0.09023415191319246
+        },
+        "edit_learned_minus_edit_merge": {
+          "net": 56,
+          "fixed": 127,
+          "broken": 71,
+          "change": 0.00799543118218161,
+          "low": 0.003997715591090805,
+          "high": 0.012135922330097087
+        },
+        "edit_learned_minus_edit_call": {
+          "net": 13,
+          "fixed": 142,
+          "broken": 129,
+          "change": 0.0018560822387207311,
+          "low": -0.002712735579668761,
+          "high": 0.006424900057110223
+        },
+        "edit_learned_minus_edit_blend": {
+          "net": 6,
+          "fixed": 95,
+          "broken": 89,
+          "change": 0.0008566533409480297,
+          "low": -0.002998286693318104,
+          "high": 0.004711593375214164
+        },
+        "edit_learned_minus_edit_shuffled": {
+          "net": 42,
+          "fixed": 101,
+          "broken": 59,
+          "change": 0.005996573386636208,
+          "low": 0.0024271844660194173,
+          "high": 0.009565962307252998
+        },
+        "edit_learned_minus_edit_no_tools": {
+          "net": 260,
+          "fixed": 348,
+          "broken": 88,
+          "change": 0.03712164477441462,
+          "low": 0.03083952027412907,
+          "high": 0.04354654483152484
+        }
+      },
+      "calls": {
+        "ask": 696,
+        "random_call": 696,
+        "exception": 22,
+        "lookup": 23,
+        "bank_call": 3527
+      },
+      "accuracy_goal": false,
+      "economy_goal": false,
+      "sha256": "13f2d5e2c9cb3066a6ffa7a911b561e88ff972ac867d644d4ab1d65ed80840a5"
+    },
+    "conflict": {
+      "cases": 7004,
+      "families": 1751,
+      "draws": 10000,
+      "seed": 25477,
+      "methods": {
+        "start": {
+          "correct": 945,
+          "fixed": 0,
+          "broken": 0,
+          "wrong_to_wrong": 0,
+          "changed": 0,
+          "by_language": {
+            "en-US": 701,
+            "es-ES": 87,
+            "de-DE": 62,
+            "fr-FR": 95
+          }
+        },
+        "map_only": {
+          "correct": 4103,
+          "fixed": 3210,
+          "broken": 52,
+          "wrong_to_wrong": 2382,
+          "changed": 5644,
+          "by_language": {
+            "en-US": 1193,
+            "es-ES": 959,
+            "de-DE": 926,
+            "fr-FR": 1025
+          }
+        },
+        "semantic": {
+          "correct": 1364,
+          "fixed": 548,
+          "broken": 129,
+          "wrong_to_wrong": 1954,
+          "changed": 2631,
+          "by_language": {
+            "en-US": 856,
+            "es-ES": 170,
+            "de-DE": 155,
+            "fr-FR": 183
+          }
+        },
+        "permanent": {
+          "correct": 3269,
+          "fixed": 2455,
+          "broken": 131,
+          "wrong_to_wrong": 1886,
+          "changed": 4472,
+          "by_language": {
+            "en-US": 1380,
+            "es-ES": 624,
+            "de-DE": 608,
+            "fr-FR": 657
+          }
+        },
+        "always_map": {
+          "correct": 4949,
+          "fixed": 4120,
+          "broken": 116,
+          "wrong_to_wrong": 1800,
+          "changed": 6036,
+          "by_language": {
+            "en-US": 1380,
+            "es-ES": 1193,
+            "de-DE": 1138,
+            "fr-FR": 1238
+          }
+        },
+        "reuse": {
+          "correct": 4949,
+          "fixed": 4120,
+          "broken": 116,
+          "wrong_to_wrong": 1800,
+          "changed": 6036,
+          "by_language": {
+            "en-US": 1380,
+            "es-ES": 1193,
+            "de-DE": 1138,
+            "fr-FR": 1238
+          }
+        },
+        "adaptive": {
+          "correct": 4980,
+          "fixed": 4146,
+          "broken": 111,
+          "wrong_to_wrong": 1777,
+          "changed": 6034,
+          "by_language": {
+            "en-US": 1387,
+            "es-ES": 1207,
+            "de-DE": 1142,
+            "fr-FR": 1244
+          }
+        },
+        "adaptive_permanent": {
+          "correct": 3287,
+          "fixed": 2468,
+          "broken": 126,
+          "wrong_to_wrong": 1869,
+          "changed": 4463,
+          "by_language": {
+            "en-US": 1387,
+            "es-ES": 634,
+            "de-DE": 609,
+            "fr-FR": 657
+          }
+        },
+        "semantic_after": {
+          "correct": 1373,
+          "fixed": 551,
+          "broken": 123,
+          "wrong_to_wrong": 1926,
+          "changed": 2600,
+          "by_language": {
+            "en-US": 864,
+            "es-ES": 169,
+            "de-DE": 156,
+            "fr-FR": 184
+          }
+        },
+        "wrong_region": {
+          "correct": 2634,
+          "fixed": 2344,
+          "broken": 655,
+          "wrong_to_wrong": 3075,
+          "changed": 6074,
+          "by_language": {
+            "en-US": 739,
+            "es-ES": 626,
+            "de-DE": 612,
+            "fr-FR": 657
+          }
+        },
+        "always_blend": {
+          "correct": 5003,
+          "fixed": 4164,
+          "broken": 106,
+          "wrong_to_wrong": 1755,
+          "changed": 6025,
+          "by_language": {
+            "en-US": 1396,
+            "es-ES": 1206,
+            "de-DE": 1147,
+            "fr-FR": 1254
+          }
+        },
+        "always_same": {
+          "correct": 4981,
+          "fixed": 4148,
+          "broken": 112,
+          "wrong_to_wrong": 1773,
+          "changed": 6033,
+          "by_language": {
+            "en-US": 1386,
+            "es-ES": 1208,
+            "de-DE": 1143,
+            "fr-FR": 1244
+          }
+        },
+        "matched_calls": {
+          "correct": 4956,
+          "fixed": 4127,
+          "broken": 116,
+          "wrong_to_wrong": 1793,
+          "changed": 6036,
+          "by_language": {
+            "en-US": 1381,
+            "es-ES": 1195,
+            "de-DE": 1141,
+            "fr-FR": 1239
+          }
+        },
+        "specialist": {
+          "correct": 4735,
+          "fixed": 3911,
+          "broken": 121,
+          "wrong_to_wrong": 1999,
+          "changed": 6031,
+          "by_language": {
+            "en-US": 1381,
+            "es-ES": 1113,
+            "de-DE": 1085,
+            "fr-FR": 1156
+          }
+        },
+        "linear_pooled": {
+          "correct": 3824,
+          "fixed": 3028,
+          "broken": 149,
+          "wrong_to_wrong": 2092,
+          "changed": 5269,
+          "by_language": {
+            "en-US": 1220,
+            "es-ES": 863,
+            "de-DE": 841,
+            "fr-FR": 900
+          }
+        },
+        "pooled": {
+          "correct": 4130,
+          "fixed": 3302,
+          "broken": 117,
+          "wrong_to_wrong": 2134,
+          "changed": 5553,
+          "by_language": {
+            "en-US": 1292,
+            "es-ES": 952,
+            "de-DE": 916,
+            "fr-FR": 970
+          }
+        },
+        "concat": {
+          "correct": 4360,
+          "fixed": 3513,
+          "broken": 98,
+          "wrong_to_wrong": 1986,
+          "changed": 5597,
+          "by_language": {
+            "en-US": 1323,
+            "es-ES": 1037,
+            "de-DE": 987,
+            "fr-FR": 1013
+          }
+        },
+        "local": {
+          "correct": 4526,
+          "fixed": 3682,
+          "broken": 101,
+          "wrong_to_wrong": 1960,
+          "changed": 5743,
+          "by_language": {
+            "en-US": 1297,
+            "es-ES": 1070,
+            "de-DE": 1050,
+            "fr-FR": 1109
+          }
+        },
+        "pooled_recent": {
+          "correct": 4298,
+          "fixed": 3559,
+          "broken": 206,
+          "wrong_to_wrong": 2302,
+          "changed": 6067,
+          "by_language": {
+            "en-US": 1233,
+            "es-ES": 1025,
+            "de-DE": 990,
+            "fr-FR": 1050
+          }
+        },
+        "local_recent": {
+          "correct": 4710,
+          "fixed": 3922,
+          "broken": 157,
+          "wrong_to_wrong": 1991,
+          "changed": 6070,
+          "by_language": {
+            "en-US": 1310,
+            "es-ES": 1135,
+            "de-DE": 1101,
+            "fr-FR": 1164
+          }
+        },
+        "nearest": {
+          "correct": 2602,
+          "fixed": 2001,
+          "broken": 344,
+          "wrong_to_wrong": 3254,
+          "changed": 5599,
+          "by_language": {
+            "en-US": 941,
+            "es-ES": 560,
+            "de-DE": 549,
+            "fr-FR": 552
+          }
+        },
+        "edit_base": {
+          "correct": 934,
+          "fixed": 54,
+          "broken": 65,
+          "wrong_to_wrong": 582,
+          "changed": 701,
+          "by_language": {
+            "en-US": 683,
+            "es-ES": 89,
+            "de-DE": 69,
+            "fr-FR": 93
+          }
+        },
+        "edit_merge": {
+          "correct": 4295,
+          "fixed": 3519,
+          "broken": 169,
+          "wrong_to_wrong": 2256,
+          "changed": 5944,
+          "by_language": {
+            "en-US": 1253,
+            "es-ES": 1038,
+            "de-DE": 958,
+            "fr-FR": 1046
+          }
+        },
+        "edit_call": {
+          "correct": 4151,
+          "fixed": 3372,
+          "broken": 166,
+          "wrong_to_wrong": 2350,
+          "changed": 5888,
+          "by_language": {
+            "en-US": 1272,
+            "es-ES": 965,
+            "de-DE": 921,
+            "fr-FR": 993
+          }
+        },
+        "edit_merge_unit": {
+          "correct": 4295,
+          "fixed": 3519,
+          "broken": 169,
+          "wrong_to_wrong": 2256,
+          "changed": 5944,
+          "by_language": {
+            "en-US": 1253,
+            "es-ES": 1038,
+            "de-DE": 958,
+            "fr-FR": 1046
+          }
+        },
+        "edit_call_unit": {
+          "correct": 3907,
+          "fixed": 3047,
+          "broken": 85,
+          "wrong_to_wrong": 2066,
+          "changed": 5198,
+          "by_language": {
+            "en-US": 1254,
+            "es-ES": 914,
+            "de-DE": 836,
+            "fr-FR": 903
+          }
+        },
+        "edit_blend": {
+          "correct": 4367,
+          "fixed": 3579,
+          "broken": 157,
+          "wrong_to_wrong": 2217,
+          "changed": 5953,
+          "by_language": {
+            "en-US": 1276,
+            "es-ES": 1044,
+            "de-DE": 987,
+            "fr-FR": 1060
+          }
+        },
+        "edit_learned": {
+          "correct": 4331,
+          "fixed": 3542,
+          "broken": 156,
+          "wrong_to_wrong": 2214,
+          "changed": 5912,
+          "by_language": {
+            "en-US": 1266,
+            "es-ES": 1046,
+            "de-DE": 964,
+            "fr-FR": 1055
+          }
+        },
+        "edit_all_calls": {
+          "correct": 4331,
+          "fixed": 3542,
+          "broken": 156,
+          "wrong_to_wrong": 2214,
+          "changed": 5912,
+          "by_language": {
+            "en-US": 1266,
+            "es-ES": 1046,
+            "de-DE": 964,
+            "fr-FR": 1055
+          }
+        },
+        "edit_no_tools": {
+          "correct": 3528,
+          "fixed": 2727,
+          "broken": 144,
+          "wrong_to_wrong": 1947,
+          "changed": 4818,
+          "by_language": {
+            "en-US": 1251,
+            "es-ES": 715,
+            "de-DE": 758,
+            "fr-FR": 804
+          }
+        },
+        "edit_shuffled": {
+          "correct": 4292,
+          "fixed": 3512,
+          "broken": 165,
+          "wrong_to_wrong": 2257,
+          "changed": 5934,
+          "by_language": {
+            "en-US": 1252,
+            "es-ES": 1044,
+            "de-DE": 949,
+            "fr-FR": 1047
+          }
+        }
+      },
+      "comparisons": {
+        "adaptive_minus_reuse": {
+          "net": 31,
+          "fixed": 67,
+          "broken": 36,
+          "change": 0.00442604226156482,
+          "low": 0.0015705311250713877,
+          "high": 0.007281553398058253
+        },
+        "adaptive_minus_start": {
+          "net": 4035,
+          "fixed": 4146,
+          "broken": 111,
+          "change": 0.57609937178755,
+          "low": 0.5595338378069674,
+          "high": 0.5929468874928612
+        },
+        "adaptive_minus_permanent": {
+          "net": 1711,
+          "fixed": 1748,
+          "broken": 37,
+          "change": 0.24428897772701313,
+          "low": 0.22944031981724727,
+          "high": 0.2594231867504283
+        },
+        "adaptive_minus_always_same": {
+          "net": -1,
+          "fixed": 8,
+          "broken": 9,
+          "change": -0.00014277555682467162,
+          "low": -0.0012849800114220445,
+          "high": 0.0009994288977727014
+        },
+        "adaptive_minus_always_blend": {
+          "net": -23,
+          "fixed": 47,
+          "broken": 70,
+          "change": -0.0032838378069674472,
+          "low": -0.006424900057110223,
+          "high": -0.00028555111364934324
+        },
+        "adaptive_minus_specialist": {
+          "net": 245,
+          "fixed": 559,
+          "broken": 314,
+          "change": 0.034980011422044544,
+          "low": 0.026552684180468307,
+          "high": 0.04354654483152484
+        },
+        "adaptive_minus_matched_calls": {
+          "net": 24,
+          "fixed": 60,
+          "broken": 36,
+          "change": 0.0034266133637921186,
+          "low": 0.0007138777841233581,
+          "high": 0.006282124500285551
+        },
+        "adaptive_minus_linear_pooled": {
+          "net": 1156,
+          "fixed": 1424,
+          "broken": 268,
+          "change": 0.1650485436893204,
+          "low": 0.15248429468874927,
+          "high": 0.17789834380354083
+        },
+        "adaptive_minus_pooled": {
+          "net": 850,
+          "fixed": 1260,
+          "broken": 410,
+          "change": 0.12135922330097088,
+          "low": 0.10750999428897773,
+          "high": 0.13549400342661336
+        },
+        "adaptive_minus_adaptive_permanent": {
+          "net": 1693,
+          "fixed": 1708,
+          "broken": 15,
+          "change": 0.24171901770416904,
+          "low": 0.2268703597944032,
+          "high": 0.2565676756139349
+        },
+        "reuse_minus_map_only": {
+          "net": 846,
+          "fixed": 1260,
+          "broken": 414,
+          "change": 0.12078812107367219,
+          "low": 0.10622501427755568,
+          "high": 0.1349229011993147
+        },
+        "reuse_minus_permanent": {
+          "net": 1680,
+          "fixed": 1696,
+          "broken": 16,
+          "change": 0.23986293546544832,
+          "low": 0.22501427755568246,
+          "high": 0.25471159337521415
+        },
+        "edit_learned_minus_edit_base": {
+          "net": 3397,
+          "fixed": 3551,
+          "broken": 154,
+          "change": 0.48500856653340946,
+          "low": 0.4668760708166762,
+          "high": 0.5032838378069674
+        },
+        "edit_learned_minus_edit_merge": {
+          "net": 36,
+          "fixed": 144,
+          "broken": 108,
+          "change": 0.005139920045688178,
+          "low": 0.0007138777841233581,
+          "high": 0.009565962307252998
+        },
+        "edit_learned_minus_edit_call": {
+          "net": 180,
+          "fixed": 563,
+          "broken": 383,
+          "change": 0.02569960022844089,
+          "low": 0.016419189034837234,
+          "high": 0.03526556253569389
+        },
+        "edit_learned_minus_edit_blend": {
+          "net": -36,
+          "fixed": 202,
+          "broken": 238,
+          "change": -0.005139920045688178,
+          "low": -0.010993717875499714,
+          "high": 0.0005711022272986865
+        },
+        "edit_learned_minus_edit_shuffled": {
+          "net": 39,
+          "fixed": 131,
+          "broken": 92,
+          "change": 0.005568246716162193,
+          "low": 0.0014277555682467161,
+          "high": 0.009708737864077669
+        },
+        "edit_learned_minus_edit_no_tools": {
+          "net": 803,
+          "fixed": 882,
+          "broken": 79,
+          "change": 0.11464877213021131,
+          "low": 0.10494003426613364,
+          "high": 0.12464306110793832
+        }
+      },
+      "calls": {
+        "ask": 696,
+        "random_call": 696,
+        "exception": 2609,
+        "lookup": 2599,
+        "bank_call": 7004
+      },
+      "accuracy_goal": false,
+      "economy_goal": false,
+      "sha256": "0879fe34a6b68ed6341bf14b0c608ce0ff56bf06c7b7f4462a11b028910a2b31"
+    }
+  }
+}
