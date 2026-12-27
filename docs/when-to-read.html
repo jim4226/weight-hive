@@ -1,0 +1,1464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Weight Hive · Four stories, one model</title>
+<style>:root {
+  --ink: #132e29;
+  --soft: #465d57;
+  --rule: #ccd4c9;
+  --sheet: #fffefa;
+  --pine: #00614b;
+  --rust: #9c411a;
+  --mint: #d9ebe1;
+  --paper: #f6f5ef;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    17px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+b,
+strong,
+button,
+output,
+table {
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h2,
+p,
+ul,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+.stamp strong {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.03;
+  font-weight: 400;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(48px, 6.3vw, 85px);
+  max-width: 15ch;
+}
+h2 {
+  font-size: clamp(31px, 3.05vw, 45px);
+  line-height: 1.13;
+}
+a {
+  color: var(--pine);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--rust);
+}
+:focus-visible {
+  outline: 3px solid #9b4800;
+  outline-offset: 4px;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bar,
+main {
+  width: min(1120px, 91.5%);
+  margin: auto;
+}
+.bar,
+.logo,
+nav,
+.panelhead,
+.select,
+.buttons,
+.charthead,
+.item,
+.ends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.bar {
+  padding: 21px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+.logo {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  gap: 11px;
+}
+.logo svg {
+  color: var(--pine);
+}
+nav {
+  gap: clamp(18px, 3vw, 44px);
+}
+nav a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+.hero,
+.duo,
+.strip,
+.traffic {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(32px, 7vw, 90px);
+  align-items: center;
+}
+.hero {
+  padding: clamp(44px, 5.8vw, 80px) 0;
+}
+.eyebrow,
+.charthead,
+.select,
+.label,
+.tally div > span {
+  font-weight: 650;
+  line-height: 1.48;
+  font-size: 14px;
+}
+.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--pine);
+  margin-bottom: 14px;
+}
+.dek {
+  font-size: clamp(18px, 1.5vw, 21px);
+  max-width: 57ch;
+  margin-top: 23px;
+  line-height: 1.53;
+  color: var(--soft);
+}
+.stamp {
+  border-left: 1px solid #98aa9e;
+  padding: 7px 0 7px clamp(26px, 4vw, 60px);
+  display: grid;
+  gap: 6px;
+}
+.stamp .eyebrow {
+  margin: 0;
+}
+.stamp strong {
+  font-size: clamp(52px, 6vw, 81px);
+  color: var(--pine);
+}
+.stamp span:not(.eyebrow) {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.stamp p {
+  font-size: 16px;
+  color: var(--soft);
+  margin-top: 9px;
+  max-width: 38ch;
+}
+section {
+  scroll-margin-top: 20px;
+}
+.card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: clamp(21px, 3.8vw, 48px);
+}
+.panelhead {
+  align-items: end;
+}
+.panelhead + .intro,
+.panelhead + p {
+  margin: 15px 0 27px;
+  max-width: 74ch;
+  color: var(--soft);
+}
+.select {
+  flex: none;
+  gap: 9px;
+  color: var(--soft);
+  flex-wrap: wrap;
+}
+select,
+button,
+input {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+select,
+button {
+  border: 1px solid #869f94;
+  border-radius: 7px;
+  background: transparent;
+  padding: 9px 14px;
+  min-height: 42px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25;
+}
+select {
+  max-width: 100%;
+  padding-right: 10px;
+}
+button[aria-pressed="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: white;
+}
+button:hover:not([aria-pressed="true"]) {
+  background: var(--mint);
+}
+.tally {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 22px 0;
+  margin-bottom: 28px;
+}
+.tally > div {
+  padding: 0 14px 0 clamp(22px, 3vw, 42px);
+  display: grid;
+  gap: 4px;
+  border-left: 1px solid var(--rule);
+}
+.tally > div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.tally > div:last-child {
+  padding-right: 0;
+}
+.tally b {
+  font-size: clamp(29px, 3.1vw, 43px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.tally small {
+  color: var(--soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#fixed,
+#accuracy {
+  color: var(--pine);
+}
+#broken,
+#mode {
+  color: var(--rust);
+}
+#mode {
+  text-align: right;
+}
+#curve {
+  display: block;
+  width: 100%;
+  height: 213px;
+  margin-top: 5px;
+}
+#drawing text {
+  font:
+    13px "Segoe UI",
+    Arial,
+    sans-serif;
+  fill: var(--soft);
+}
+.slider {
+  display: block;
+  margin: -18px 5px 6px 21px;
+}
+input[type="range"] {
+  margin: 0;
+  width: 100%;
+  height: 35px;
+  accent-color: var(--pine);
+  display: block;
+}
+.buttons {
+  margin: 0 0 20px;
+}
+.small,
+caption,
+summary,
+details,
+footer.bar {
+  font-size: 15px;
+  color: var(--soft);
+}
+details {
+  border-top: 1px solid var(--rule);
+  margin-top: 21px;
+  padding-top: 15px;
+}
+summary {
+  color: var(--pine);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+}
+.duo {
+  grid-template-columns: 1.03fr 1fr;
+  align-items: start;
+  margin: 60px 0;
+}
+.duo h2 + p,
+.notes h2 + p,
+.duo p + .small,
+.strip p + p {
+  margin-top: 15px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 16px;
+}
+caption {
+  text-align: left;
+  padding: 2px 0 10px;
+}
+th,
+td {
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 8px;
+  font-weight: 400;
+}
+thead th {
+  font-weight: 650;
+  font-size: 14px;
+  color: var(--soft);
+}
+th:first-child {
+  text-align: left;
+}
+.marked > * {
+  background: var(--mint);
+  color: #13352f;
+  font-weight: 600;
+}
+table + .small {
+  margin-top: 15px;
+}
+.strip {
+  grid-template-columns: 0.73fr 1.3fr;
+  padding: clamp(22px, 4vw, 48px);
+  color: #fffefa;
+  background: var(--ink);
+  align-items: start;
+  border-radius: 15px;
+  margin: 0 auto 36px;
+}
+.strip .eyebrow {
+  color: #b6e8cf;
+}
+.traffic {
+  grid-template-columns: 0.85fr 1.2fr;
+  align-items: start;
+  padding: 25px 0 28px;
+  border-block: 1px solid var(--rule);
+  margin-bottom: 20px;
+}
+#share {
+  display: block;
+  color: var(--pine);
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+.ends {
+  color: var(--soft);
+  font-size: 14px;
+}
+.item {
+  font-size: 16px;
+  line-height: 1.4;
+  position: relative;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+}
+.item:last-child {
+  margin-bottom: 0;
+}
+.item:after,
+.item i {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 8px;
+  background: #e7ece5;
+  width: 100%;
+  border-radius: 2px;
+}
+.item i {
+  background: #536964;
+  z-index: 1;
+}
+#specialist + i {
+  background: var(--pine);
+}
+#shared + i {
+  background: var(--rust);
+}
+#switch {
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+.notes {
+  max-width: 83ch;
+  padding: 50px 0;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 17px;
+}
+li {
+  margin-top: 9px;
+}
+footer.bar {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 920px) {
+  .hero,
+  .duo {
+    gap: 34px;
+  }
+  .hero {
+    grid-template-columns: 1.32fr 1fr;
+  }
+  .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+  .panelhead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .duo table {
+    font-size: 15px;
+  }
+  .select {
+    flex: none;
+  }
+  .tally > div {
+    padding: 0 8px 0 15px;
+  }
+}
+@media (max-width: 720px) {
+  .hero,
+  .duo,
+  .strip,
+  .traffic {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .bar {
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  nav {
+    gap: 19px;
+  }
+  .hero {
+    padding: 39px 0;
+  }
+  .stamp {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 20px 0 0;
+    grid-template-columns: auto 1fr;
+    gap: 8px 20px;
+    align-items: center;
+  }
+  .stamp .eyebrow,
+  .stamp p {
+    grid-column: 1/-1;
+    max-width: none;
+    margin: 0;
+  }
+  .stamp span:not(.eyebrow) {
+    max-width: 20ch;
+  }
+  .tally {
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 0;
+    padding: 17px 0;
+  }
+  .tally > div:nth-child(odd) {
+    padding-left: 0;
+    border: 0;
+  }
+  .charthead {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .charthead strong {
+    min-width: 100%;
+    text-align: left !important;
+  }
+  .buttons button,
+  .ends button {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 7px 10px;
+  }
+  .buttons {
+    gap: 5px;
+  }
+  .duo {
+    margin: 40px 0;
+  }
+  th,
+  td {
+    padding: 9px 5px;
+  }
+  table,
+  #steps,
+  .duo table {
+    font-size: 15px;
+  }
+  #steps th,
+  #steps td {
+    font-size: 13px;
+    padding: 9px 2px;
+  }
+  .traffic {
+    align-items: start;
+  }
+}
+@media (max-width: 450px) {
+  body {
+    font-size: 16px;
+  }
+  .bar,
+  main {
+    width: 93%;
+  }
+  .bar {
+    padding: 15px 0;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  nav {
+    width: 100%;
+  }
+  .hero {
+    padding: 30px 4px;
+  }
+  .card {
+    padding: 18px 14px;
+  }
+  .buttons button {
+    font-size: 13px;
+    padding: 8px 7px;
+  }
+  .tally small {
+    font-size: 13px;
+  }
+  .tally > div {
+    padding: 0 2px 0 12px;
+  }
+  .tally b {
+    font-size: 27px;
+  }
+  .stamp {
+    column-gap: 14px;
+  }
+  .stamp strong {
+    font-size: 46px;
+  }
+  .stamp span:not(.eyebrow) {
+    font-size: 15px;
+  }
+  .tablewrap {
+    overflow-x: auto;
+  }
+  #steps th,
+  #steps td {
+    font-size: 12px;
+  }
+  .label,
+  .select {
+    font-size: 15px;
+  }
+  h1 {
+    font-size: 45px;
+  }
+}
+@media print {
+  body {
+    background: white;
+    font-size: 12pt;
+  }
+  .bar,
+  main {
+    width: 100%;
+  }
+  .hero,
+  .duo {
+    padding: 15px 0;
+    margin: 0;
+  }
+  .strip {
+    color: var(--ink);
+    background: white;
+    border: 1px solid var(--rule);
+  }
+  .strip .eyebrow {
+    color: var(--pine);
+  }
+  section,
+  .card,
+  .tally {
+    break-inside: avoid;
+  }
+  button,
+  nav,
+  input,
+  .skip,
+  summary {
+    display: none !important;
+  }
+  .card {
+    padding: 16px;
+  }
+  h1 {
+    font-size: 33pt;
+  }
+  h2 {
+    font-size: 22pt;
+  }
+}
+
+.strip.light {
+  color: var(--ink);
+  background: var(--mint);
+}
+.strip.light .eyebrow {
+  color: var(--pine);
+}
+@media (max-width: 1080px) {
+  .panelhead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (min-width: 1081px) {
+  .panelhead > .select {
+    max-width: 46%;
+    justify-content: end;
+  }
+}
+@media (max-width: 540px) {
+  .select {
+    width: 100%;
+  }
+  .select select {
+    min-width: 65%;
+  }
+}
+
+#speech {
+  margin-top: 36px;
+}
+.situation,
+.speechresults {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: start;
+  gap: 35px;
+}
+.situation {
+  padding: 27px;
+  background: var(--paper);
+  border-radius: 11px;
+  margin: 27px 0;
+}
+h3 {
+  margin: 0 0 13px;
+  font:
+    400 31px/1.12 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.speechresults {
+  margin: 20px 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 27px;
+}
+#voteTable {
+  font-variant-numeric: tabular-nums;
+}
+#speech details[open] p {
+  margin-top: 12px;
+  max-width: 80ch;
+}
+#memory {
+  padding-bottom: 42px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0;
+}
+@media (max-width: 800px) {
+  .situation,
+  .speechresults {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .situation {
+    padding: 15px;
+  }
+  h3 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 450px) {
+  nav {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .situation {
+    padding: 13px;
+  }
+  .situation th,
+  .situation td {
+    font-size: 13px;
+  }
+  .situation td {
+    padding: 8px 3px;
+  }
+}
+
+.hero {
+  padding: clamp(36px, 4.1vw, 61px) 0;
+  grid-template-columns: 1.45fr 1fr;
+}
+h1 {
+  font-size: clamp(47px, 6.2vw, 82px);
+}
+#compare .select {
+  max-width: 55%;
+}
+#pair {
+  width: clamp(220px, 38vw, 440px);
+  max-width: 100%;
+  text-overflow: ellipsis;
+  padding: 10px 24px 10px 12px;
+  font-size: 16px;
+}
+#compare p.intro {
+  max-width: 91ch;
+}
+.summary,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.summary {
+  padding: 20px 0;
+  border-top: 1px solid var(--rule);
+  margin-top: 17px;
+}
+.controls {
+  background: var(--paper);
+  border-radius: 40px;
+  padding: 4px;
+  gap: 3px;
+  flex-shrink: 0;
+  border: 1px solid var(--rule);
+}
+.controls button {
+  font-size: 15px;
+  line-height: 1.35;
+  padding: 8px 18px;
+  background: none;
+  border: 0;
+  border-radius: 40px;
+}
+.controls button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--pine);
+}
+.controls button:hover {
+  text-decoration: underline;
+}
+#finding {
+  font-weight: 630;
+  text-align: right;
+}
+.pairbox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.83fr);
+  align-items: start;
+  gap: clamp(23px, 5vw, 73px);
+}
+.pairbox .result {
+  padding: 22px 21px;
+  background: var(--paper);
+  border: 1px solid #e0e4d9;
+  border-radius: 15px;
+}
+.stat {
+  display: grid;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 620;
+}
+.stat b {
+  font:
+    400 clamp(43px, 4vw, 56px) / 1.25 Georgia,
+    serif;
+  color: var(--pine);
+  letter-spacing: -0.046em;
+  font-variant-numeric: tabular-nums;
+}
+.stat b.negative {
+  color: var(--rust);
+}
+.bounds,
+#frequency {
+  font-size: 16px;
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#frequency {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+#bars {
+  align-self: center;
+  min-width: 0;
+}
+#caption {
+  font-weight: 600;
+  font-size: 15px;
+}
+.plot {
+  height: 155px;
+  margin: 20px 0 18px 52px;
+  position: relative;
+}
+.plot span {
+  position: absolute;
+  right: calc(100% + 9px);
+  font-size: 12px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-50%);
+}
+.top {
+  top: 0;
+}
+.mid {
+  top: 50%;
+}
+.bottom {
+  top: 100%;
+}
+#columns {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  border-top: 1px solid #e0e4d9;
+  border-bottom: 1px solid #e0e4d9;
+  background: linear-gradient(
+    transparent calc(50% - 0.5px),
+    #9faea5 calc(50% - 0.5px),
+    #9faea5 calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+  cursor: crosshair;
+}
+#columns div {
+  position: relative;
+  flex: 1;
+}
+#columns div.here {
+  outline: 1px solid #66796e;
+  background: #193f3415;
+}
+#columns i {
+  background: var(--pine);
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  bottom: 50%;
+}
+#columns .loss i {
+  top: 50%;
+  bottom: auto;
+  background: var(--rust);
+}
+#bars label,
+#inspect {
+  font-size: 15px;
+  font-weight: 600;
+}
+#bars input {
+  display: block;
+  accent-color: var(--pine);
+  width: 100%;
+  margin: 1px 0 2px;
+  height: 27px;
+}
+#inspect {
+  color: var(--soft);
+  font-weight: 460;
+}
+#scores {
+  padding: clamp(44px, 5vw, 80px) 1px;
+}
+.footnote {
+  margin-top: 20px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  font-size: 15px;
+  color: var(--soft);
+  max-width: 96ch;
+}
+#scores .footnote {
+  border-top: 0;
+  margin-top: 0;
+}
+.tableframe {
+  overflow: auto;
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--sheet);
+}
+#scores table {
+  min-width: 765px;
+  margin: 0;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+#scores th,
+#scores td {
+  padding: 12px 13px;
+  text-align: right;
+  white-space: nowrap;
+}
+#scores th:first-child {
+  text-align: left;
+}
+#scores thead th {
+  background: var(--ink);
+  color: white;
+  font-weight: 570;
+}
+#scores tbody tr {
+  border-top: 1px solid var(--rule);
+}
+#scores tr.first {
+  background: var(--mint);
+}
+#scores tr.second {
+  background: #f8e4d4;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  padding: 26px 0 32px;
+}
+.timeline b {
+  display: block;
+  color: var(--pine);
+  font-family: monospace;
+  border-top: 1px solid var(--rule);
+  padding: 14px 0 19px;
+}
+.timeline p {
+  font-size: 16px;
+}
+#method details {
+  border-top: 1px solid var(--rule);
+  padding: 14px 0;
+  margin: 0;
+}
+#method summary {
+  font-weight: 620;
+  cursor: pointer;
+}
+#method details p {
+  margin-top: 12px;
+  max-width: 84ch;
+  color: var(--soft);
+}
+.notes p {
+  margin-top: 15px;
+}
+@media (max-width: 1080px) {
+  #compare .select {
+    max-width: 100%;
+  }
+  #pair {
+    width: 415px;
+  }
+  .pairbox {
+    grid-template-columns: 1fr 1.5fr;
+    gap: 26px;
+  }
+  .timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 790px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .pairbox {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summary {
+    align-items: start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  #finding {
+    text-align: left;
+  }
+  .pairbox .result {
+    padding: 18px;
+  }
+  .plot {
+    height: 126px;
+  }
+  .hero .stamp {
+    max-width: 100%;
+  }
+  #compare .select {
+    width: min(100%, 420px);
+  }
+  #pair {
+    width: 100%;
+  }
+}
+@media (max-width: 500px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .timeline b {
+    padding: 10px 0;
+  }
+  .controls button {
+    padding: 8px 12px;
+  }
+  .footnote {
+    font-size: 14px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .stat b {
+    font-size: 45px;
+  }
+  .bar {
+    flex-wrap: wrap;
+  }
+  #scores table {
+    font-size: 15px;
+    min-width: 716px;
+  }
+  .hero .stamp {
+    gap: 7px 13px;
+  }
+  .stamp strong {
+    font-size: 45px;
+  }
+  .plot {
+    height: 112px;
+    margin-left: 44px;
+  }
+  .plot span {
+    font-size: 11px;
+  }
+  .hero {
+    padding: 32px 0;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  #pair {
+    font-size: 15px;
+  }
+}
+@media print {
+  .card {
+    padding: 18px;
+  }
+  .controls,
+  #bars input,
+  #bars label,
+  #inspect,
+  .select {
+    display: none;
+  }
+  .summary {
+    display: block;
+  }
+  .tableframe {
+    overflow: visible;
+  }
+  #scores table {
+    min-width: 0;
+    font-size: 11px;
+  }
+  #scores td,
+  #scores th {
+    padding: 6px;
+  }
+  #scores thead th {
+    color: var(--ink);
+  }
+  .timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+  #columns {
+    print-color-adjust: exact;
+  }
+  #scores {
+    break-before: page;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to comparison</a>
+<header class="bar">
+<div class="logo"><svg aria-hidden="true" viewBox="0 0 40 36" width="36" height="33"><path fill="currentColor" d="M10 0l8 4.6v9.2l-8 4.6-8-4.6V4.6zm20 0 8 4.6v9.2l-8 4.6-8-4.6V4.6z"/><path fill="var(--rust)" d="M20 17l8 4.6v9.2l-8 4.6-8-4.6V21.6z"/></svg> Weight Hive</div>
+<nav aria-label="Report sections"><a href="#compare">Compare</a><a href="#scores">Scores</a><a href="#method">Design</a><a href="https://github.com/jim4226/weight-hive">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="hero">
+<div><p class="eyebrow">Experiment 04 &nbsp; / &nbsp; Interrupted reading</p>
+<h1>Four stories,<br>one model.</h1>
+<p class="dek">Qwen reads four articles in turns. When the earlier text disappears, should it change its weights for all four, call a specialist for each story or look up what it read?</p></div>
+<div class="stamp">
+<span class="eyebrow">Specialist vs shared update</span>
+<strong>0.54%</strong>
+<span>lower next-token perplexity</span>
+<p>The specialist saved 0.00544 nats per prediction. Its paired 95% interval ran from +0.00264 to +0.00809. A smaller perplexity means more probability went to the observed text.</p>
+</div>
+</div>
+
+<section class="card" id="compare" aria-labelledby="comparison">
+<div class="panelhead"><div><p class="eyebrow">01 &nbsp; / &nbsp; Paired results</p><h2 id="comparison">Where did it help?</h2></div>
+<label class="select" for="pair">Compare
+<select id="pair"><option value="local_over_shared">Article specialist vs Shared update</option><option value="local_over_leave">Article specialist vs No change</option><option value="local_over_neighbor">Article specialist vs Wrong specialist</option><option value="local_over_shared_loud">Article specialist vs Larger shared update</option><option value="shared_over_leave">Shared update vs No change</option><option value="race_over_local">Choose per round vs Article specialist</option><option value="signal_over_local">Choose per token vs Article specialist</option><option value="signal_over_race">Choose per token vs Choose per round</option><option value="memory_over_leave">Memory vs No change</option><option value="memory_over_local">Memory vs Article specialist</option><option value="mixed_over_memory">Memory + edit vs Memory</option><option value="mixed_over_local">Memory + edit vs Article specialist</option><option value="tuned_memory_over_memory">Adaptive memory vs Memory</option><option value="tuned_mixed_over_tuned_memory">Adaptive memory + edit vs Adaptive memory</option><option value="tuned_mixed_over_mixed">Adaptive memory + edit vs Memory + edit</option><option value="retain_over_leave">Full text vs No change</option><option value="retain_over_tuned_mixed">Full text vs Adaptive memory + edit</option><option value="retain_edit_over_retain">Full text + edit vs Full text</option><option value="retain_memory_over_retain">Full text + memory vs Full text</option></select></label></div>
+<p class="intro">Each bar represents four articles and 768 predictions. Above zero favors the first method. Below zero favors the second. Switch measures to see whether the most likely answer changed.</p>
+<noscript>The specialist got 32,035 tokens right and sharing got 31,930. The <a href="#scores">full table</a> works without JavaScript.</noscript>
+<div id="live" hidden>
+<div class="summary">
+<div class="controls" role="group" aria-label="Prediction measure">
+<button type="button" id="nats" aria-pressed="true">Log loss</button>
+<button type="button" id="accuracy" aria-pressed="false">Top choice</button>
+</div>
+<div id="finding" role="status"></div>
+</div>
+<div class="pairbox">
+<div class="result">
+<div class="stat"><span id="advantage"></span><b id="value"></b><span id="unit"></span></div>
+<p class="bounds" id="bounds"></p><p id="frequency"></p>
+</div>
+<figure id="bars">
+<figcaption id="caption"></figcaption>
+<div class="plot"><span class="top" id="upper"></span><span class="mid">0</span><span class="bottom" id="lower"></span>
+<div id="columns" aria-hidden="true"></div></div>
+<label for="group">Inspect group <output id="which" for="group"></output></label>
+<input id="group" type="range" min="1" max="96" step="1" value="1" aria-describedby="inspect">
+<p id="inspect" role="status"></p>
+</figure>
+</div>
+<p class="footnote" id="reading"></p>
+</div>
+</section>
+
+<section id="scores" aria-labelledby="standings">
+<div class="panelhead"><div><p class="eyebrow">02 &nbsp; / &nbsp; 73,728 predictions</p><h2 id="standings">The same words, fourteen ways</h2></div></div>
+<p>Log loss and perplexity reward assigning more probability to what came next. Top choice counts exact matches. Repairs and mistakes compare each method with starting a new block with unchanged weights.</p>
+<div class="tableframe" tabindex="0" role="region" aria-label="All methods. Scroll horizontally on a small screen.">
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Nats ↓</th><th scope="col">Perplexity ↓</th><th scope="col">Top choice ↑</th><th scope="col">Correct</th><th scope="col">Repaired</th><th scope="col">Spoiled</th></tr></thead>
+<tbody><tr id="row-leave"><th scope="row">No change</th><td>2.9625</td><td>19.35</td><td>42.86%</td><td>31,600</td><td>0</td><td>0</td></tr><tr id="row-local"><th scope="row">Article specialist</th><td>2.9459</td><td>19.03</td><td>43.45%</td><td>32,035</td><td>1,658</td><td>1,223</td></tr><tr id="row-shared"><th scope="row">Shared update</th><td>2.9513</td><td>19.13</td><td>43.31%</td><td>31,930</td><td>1,215</td><td>885</td></tr><tr id="row-shared_loud"><th scope="row">Larger shared update</th><td>3.0493</td><td>21.10</td><td>42.68%</td><td>31,470</td><td>2,648</td><td>2,778</td></tr><tr id="row-neighbor"><th scope="row">Wrong specialist</th><td>2.9764</td><td>19.62</td><td>42.84%</td><td>31,584</td><td>1,187</td><td>1,203</td></tr><tr id="row-race"><th scope="row">Choose per round</th><td>2.9469</td><td>19.05</td><td>43.39%</td><td>31,988</td><td>1,430</td><td>1,042</td></tr><tr id="row-signal"><th scope="row">Choose per token</th><td>2.9378</td><td>18.87</td><td>43.56%</td><td>32,116</td><td>1,252</td><td>736</td></tr><tr id="row-memory"><th scope="row">Memory</th><td>2.8380</td><td>17.08</td><td>43.84%</td><td>32,323</td><td>1,093</td><td>370</td></tr><tr id="row-mixed"><th scope="row">Memory + edit</th><td>2.8336</td><td>17.01</td><td>44.02%</td><td>32,453</td><td>1,486</td><td>633</td></tr><tr id="row-tuned_memory"><th scope="row">Adaptive memory</th><td>2.8079</td><td>16.57</td><td>44.53%</td><td>32,828</td><td>2,052</td><td>824</td></tr><tr id="row-tuned_mixed"><th scope="row">Adaptive memory + edit</th><td>2.8057</td><td>16.54</td><td>44.62%</td><td>32,899</td><td>2,391</td><td>1,092</td></tr><tr id="row-retain"><th scope="row">Full text</th><td>2.5295</td><td>12.55</td><td>48.26%</td><td>35,580</td><td>6,369</td><td>2,389</td></tr><tr id="row-retain_edit"><th scope="row">Full text + edit</th><td>2.5279</td><td>12.53</td><td>48.34%</td><td>35,641</td><td>6,473</td><td>2,432</td></tr><tr id="row-retain_memory"><th scope="row">Full text + memory</th><td>2.5232</td><td>12.47</td><td>48.29%</td><td>35,601</td><td>6,384</td><td>2,383</td></tr></tbody>
+</table>
+</div>
+<p class="footnote">The highlighted rows follow the comparison above. All three full-text controls can look back through the entire 512-token sample. The other methods see at most 128 tokens directly.</p>
+</section>
+<section class="card" id="method" aria-labelledby="setup">
+<p class="eyebrow">03 &nbsp; / &nbsp; Study design</p>
+<h2 id="setup">When can the model learn?</h2>
+<div class="timeline">
+<div><b>01</b><h3>Read</h3><p>As each actual token arrives, it supplies feedback on the last prediction. Each story yields 96 examples in the first block.</p></div>
+<div><b>02</b><h3>Check</h3><p>Try keeping the original weights, adding a correction just for this story or sharing all four. Save the losses from block two.</p></div>
+<div><b>03</b><h3>Predict</h3><p>Using the first two blocks as history, score the third. Only then can block three teach the model what to change.</p></div>
+<div><b>04</b><h3>Repeat</h3><p>Score the fourth block. Clear the four corrections and start over with another group. No history passes between groups.</p></div>
+</div>
+<details>
+<summary>What did each policy see?</summary>
+<p><b>Edits.</b> A specialist is a change to the last feed-forward projection built from that story’s prediction errors. The shared update sums the four changes at a smaller strength. A second shared version matches the local strength. A wrong specialist uses the next story’s correction.</p>
+<p><b>Selectors.</b> The group rule chose unchanged, specialist and shared on 17, 127, 48 occasions respectively, out of 192. A fitted rule used the same options 25,158, 32,595, 15,975 times, respectively. It can choose again for every token using signals available before the answer.</p>
+<p><b>Memory.</b> Look for similar earlier contexts in this story and vote for the tokens that followed. The fixed mixture gives those votes 10% of the probability. The adaptive mixture fits the weight from 14 features and assigned an average of 12.1%. Each has a version that also updates the model.</p>
+<p><b>Full text.</b> Keep all the earlier blocks. Check whether adding a specialist or a small memory still helps. The full-text memory uses 1% of the probability.</p>
+</details>
+<details>
+<summary>How much state does one story need?</summary>
+<p>Before the fourth block, 384 earlier token IDs take <b>1.5 KiB</b> as 32-bit integers. Replaying those tokens costs computation. A simple memory with 288 vectors of 896 float32 values and one 32-bit ID per entry takes <b>about 1 MiB</b>. Storing the two float32 factors of the specialist at 288 positions takes <b>6.33 MiB</b>.</p>
+<p>These are raw payload calculations. They omit model weights, attention state, temporary buffers, lookup work and storage overhead. No speed comparison follows from the scores.</p>
+</details>
+<details>
+<summary>How far do these results travel?</summary>
+<p>We chose settings on 64 development articles and tested on 384 different articles from the raw training partition of WikiText-2. We cannot exclude overlap with Qwen’s pretraining. This measures next-token probabilities with the earlier true text supplied. It does not test long answers, indefinite learning or general reasoning.</p>
+<p>One comparison was primary, the article specialist against sharing. The other intervals are descriptive. We resampled groups together 10,000 times. A bar’s height measures the group difference. The scale changes with each comparison.</p>
+</details>
+</section>
+<div class="notes"><h2>Check the experiment</h2><p>Qwen2.5-0.5B-Instruct · This file works offline. Only aggregate results are embedded.</p>
+<p><a href="https://github.com/jim4226/weight-hive/blob/5e359d095c7818f2bdaddaf21f36c349b2e8b831/articles/protocol.md">Frozen procedure ↗</a> &nbsp; <a href="https://github.com/jim4226/weight-hive/tree/main/results/articles">Group totals ↗</a> &nbsp; <a href="https://github.com/jim4226/weight-hive/tree/main/articles">Reproduce ↗</a></p></div>
+</main>
+<footer class="bar">Weight Hive · Interrupted reading<a href="#compare">Back to comparison ↑</a></footer>
+<script type="application/json" id="evidence">{"labels":{"leave":"No change","local":"Article specialist","shared":"Shared update","shared_loud":"Larger shared update","neighbor":"Wrong specialist","race":"Choose per round","signal":"Choose per token","memory":"Memory","mixed":"Memory + edit","tuned_memory":"Adaptive memory","tuned_mixed":"Adaptive memory + edit","retain":"Full text","retain_edit":"Full text + edit","retain_memory":"Full text + memory"},"methods":{"leave":{"nats":2.9624958068170595,"correct":31600,"accuracy":0.4286024305555556,"repaired":0,"broken":0},"local":{"nats":2.9458996317248967,"correct":32035,"accuracy":0.4345024956597222,"repaired":1658,"broken":1223},"shared":{"nats":2.9513386062125564,"correct":31930,"accuracy":0.4330783420138889,"repaired":1215,"broken":885},"race":{"nats":2.9468896668237647,"correct":31988,"accuracy":0.4338650173611111,"repaired":1430,"broken":1042},"signal":{"nats":2.9378235521952907,"correct":32116,"accuracy":0.4356011284722222,"repaired":1252,"broken":736},"shared_loud":{"nats":3.0493153349559243,"correct":31470,"accuracy":0.4268391927083333,"repaired":2648,"broken":2778},"neighbor":{"nats":2.976430896015793,"correct":31584,"accuracy":0.4283854166666667,"repaired":1187,"broken":1203},"memory":{"nats":2.8379738688680085,"correct":32323,"accuracy":0.4384087456597222,"repaired":1093,"broken":370},"tuned_memory":{"nats":2.8078674325879716,"correct":32828,"accuracy":0.4452582465277778,"repaired":2052,"broken":824},"mixed":{"nats":2.833620733894507,"correct":32453,"accuracy":0.4401719835069444,"repaired":1486,"broken":633},"tuned_mixed":{"nats":2.805728168489029,"correct":32899,"accuracy":0.4462212456597222,"repaired":2391,"broken":1092},"retain":{"nats":2.529451971428165,"correct":35580,"accuracy":0.4825846354166667,"repaired":6369,"broken":2389},"retain_edit":{"nats":2.527918947621428,"correct":35641,"accuracy":0.4834120008680556,"repaired":6473,"broken":2432},"retain_memory":{"nats":2.523201772483633,"correct":35601,"accuracy":0.4828694661458333,"repaired":6384,"broken":2383}},"pairs":{"local_over_shared":{"nats":{"gain":0.0054389744876615536,"low":0.002638536837795491,"high":0.008093070923211654},"accuracy":{"gain":0.0014241536458333328,"low":0.0002305772569444739,"high":0.0025770399305554705},"groups_lower":71,"groups_higher":25},"local_over_leave":{"nats":{"gain":0.01659617509216274,"low":0.0125712761362614,"high":0.02045078341203701},"accuracy":{"gain":0.005900065104166668,"low":0.004503038194444309,"high":0.007269965277777624},"groups_lower":81,"groups_higher":15},"local_over_neighbor":{"nats":{"gain":0.030531264290897888,"low":0.026972758440351595,"high":0.034250659943448655},"accuracy":{"gain":0.0061170789930555525,"low":0.004557291666666572,"high":0.007676866319444364},"groups_lower":93,"groups_higher":3},"local_over_shared_loud":{"nats":{"gain":0.10341570323103128,"low":0.09333612436374847,"high":0.11411363096777578},"accuracy":{"gain":0.0076633029513888855,"low":0.005791219075520715,"high":0.009548950195312643},"groups_lower":96,"groups_higher":0},"shared_over_leave":{"nats":{"gain":0.011157200604501186,"low":0.009068437480811853,"high":0.013174734856767999},"accuracy":{"gain":0.004475911458333336,"low":0.0033094618055555802,"high":0.005655924479166631},"groups_lower":85,"groups_higher":11},"race_over_local":{"nats":{"gain":-0.000990035098870523,"low":-0.0027809204309851123,"high":0.0011588972202790978},"accuracy":{"gain":-0.0006374782986111124,"low":-0.0014784071180555802,"high":0.00018988715277779011},"groups_lower":11,"groups_higher":34},"signal_over_local":{"nats":{"gain":0.008076079529603314,"low":0.006209025399132528,"high":0.010023085372362716},"accuracy":{"gain":0.001098632812499999,"low":0.00014919704861127148,"high":0.002048068576389006},"groups_lower":74,"groups_higher":22},"signal_over_race":{"nats":{"gain":0.009066114628473837,"low":0.00699802252857804,"high":0.011112579225244645},"accuracy":{"gain":0.0017361111111111112,"low":0.0007052951388891157,"high":0.0027533637152777914},"groups_lower":76,"groups_higher":20},"memory_over_leave":{"nats":{"gain":0.1245219379490478,"low":0.11331820174602822,"high":0.1360021535703118},"accuracy":{"gain":0.00980631510416667,"low":0.008748372395833315,"high":0.010877821180555526},"groups_lower":95,"groups_higher":1},"memory_over_local":{"nats":{"gain":0.10792576285688514,"low":0.09837203371597528,"high":0.1177102278834808},"accuracy":{"gain":0.003906250000000001,"low":0.002522447374131715,"high":0.005276150173611105},"groups_lower":95,"groups_higher":1},"mixed_over_memory":{"nats":{"gain":0.0043531349735032214,"low":0.0037153903587264893,"high":0.0049616258224648435},"accuracy":{"gain":0.001763237847222222,"low":0.0010036892361109926,"high":0.002509223090277679},"groups_lower":88,"groups_higher":8},"mixed_over_local":{"nats":{"gain":0.1122788978303882,"low":0.10260638281878486,"high":0.12214775546635483},"accuracy":{"gain":0.005669487847222221,"low":0.004462348090277846,"high":0.0068495008680556375},"groups_lower":95,"groups_higher":1},"tuned_memory_over_memory":{"nats":{"gain":0.03010643628003967,"low":0.027519406432171867,"high":0.032836405035603186},"accuracy":{"gain":0.006849500868055557,"low":0.005425347222222265,"high":0.008273654513889008},"groups_lower":96,"groups_higher":0},"tuned_mixed_over_tuned_memory":{"nats":{"gain":0.0021392640989399323,"low":0.001547901801695606,"high":0.002701395983574584},"accuracy":{"gain":0.0009629991319444441,"low":0.0002034505208335355,"high":0.0016954210069444753},"groups_lower":73,"groups_higher":23},"tuned_mixed_over_mixed":{"nats":{"gain":0.02789256540547638,"low":0.025383426163688393,"high":0.030520755760622253},"accuracy":{"gain":0.006049262152777776,"low":0.004720052083333315,"high":0.007392035590277958},"groups_lower":96,"groups_higher":0},"retain_over_leave":{"nats":{"gain":0.43304383538889235,"low":0.4122660800529745,"high":0.45452155592993243},"accuracy":{"gain":0.053982204861111105,"low":0.050428602430555636,"high":0.057712131076388895},"groups_lower":96,"groups_higher":0},"retain_over_tuned_mixed":{"nats":{"gain":0.276276197060865,"low":0.26411408402862463,"high":0.28918172845392304},"accuracy":{"gain":0.03636338975694444,"low":0.033664279513888895,"high":0.03922526041666674},"groups_lower":96,"groups_higher":0},"retain_edit_over_retain":{"nats":{"gain":0.001533023806735941,"low":0.0008951051503151341,"high":0.0021484505536343177},"accuracy":{"gain":0.0008273654513888933,"low":-2.712673611099392e-05,"high":0.0016682942708333716},"groups_lower":68,"groups_higher":28},"retain_memory_over_retain":{"nats":{"gain":0.0062501989445330475,"low":0.005068780417383611,"high":0.007519566024601687},"accuracy":{"gain":0.00028483072916666896,"low":6.781684027795665e-05,"high":0.0005018446180557468},"groups_lower":88,"groups_higher":8}},"rows":[{"leave":[2342.368289936945,318],"local":[2335.6120681447082,329],"shared":[2333.2182686010783,323],"shared_loud":[2364.4586077419754,325],"neighbor":[2356.5809083759086,315],"race":[2335.6120681447082,329],"signal":[2328.661938483099,329],"memory":[2228.8677892391634,327],"mixed":[2227.217310660458,329],"tuned_memory":[2210.7869981155454,334],"tuned_mixed":[2211.988147407074,335],"retain":[1931.923453503925,377],"retain_edit":[1935.902604831606,377],"retain_memory":[1929.3411257008268,380]},{"leave":[2182.822445251746,357],"local":[2150.778090740976,369],"shared":[2169.52893748333,362],"shared_loud":[2234.6848853564607,367],"neighbor":[2192.3278034347604,359],"race":[2150.778090740976,369],"signal":[2153.4934686045817,370],"memory":[2071.4779669706404,370],"mixed":[2063.126409199517,376],"tuned_memory":[2030.5241898921622,379],"tuned_mixed":[2025.3651410794073,378],"retain":[1701.8872812452028,426],"retain_edit":[1696.981788723504,428],"retain_memory":[1701.3512161588353,426]},{"leave":[2191.1379541282076,333],"local":[2167.9316607003893,334],"shared":[2184.118134925644,332],"shared_loud":[2243.7570528253855,329],"neighbor":[2203.7460080710734,333],"race":[2170.9930136059484,334],"signal":[2165.617992778076,336],"memory":[2099.126692657045,335],"mixed":[2094.5077170548802,336],"tuned_memory":[2078.721318024344,348],"tuned_mixed":[2075.7115994489013,347],"retain":[1860.9044617510372,390],"retain_edit":[1856.7974066645693,390],"retain_memory":[1857.8349062629427,390]},{"leave":[2553.571537369986,305],"local":[2533.781537197414,300],"shared":[2541.2811867821383,306],"shared_loud":[2599.1774831817947,306],"neighbor":[2559.4900889208693,302],"race":[2533.781537197414,300],"signal":[2530.683384791788,305],"memory":[2450.3458321290573,307],"mixed":[2444.8116400021418,308],"tuned_memory":[2421.2838743682496,320],"tuned_mixed":[2417.488447157118,321],"retain":[2169.1578490708343,361],"retain_edit":[2168.795805407324,359],"retain_memory":[2162.273511939223,361]},{"leave":[2214.6873404175158,330],"local":[2209.988447628055,329],"shared":[2210.4065674471294,330],"shared_loud":[2275.8686394079023,324],"neighbor":[2220.5493850025205,335],"race":[2214.6873404175158,330],"signal":[2207.092531406238,330],"memory":[2221.1124955531104,335],"mixed":[2218.550897069392,339],"tuned_memory":[2205.96779435731,332],"tuned_mixed":[2204.599219889389,334],"retain":[2027.1933558835235,354],"retain_edit":[2026.4788919975945,358],"retain_memory":[2028.6037256324353,356]},{"leave":[2321.30873692935,311],"local":[2292.8837859379455,319],"shared":[2314.439840993131,319],"shared_loud":[2404.802260424367,323],"neighbor":[2333.865795248188,320],"race":[2296.9995249261774,321],"signal":[2291.898380805971,318],"memory":[2190.751054632918,317],"mixed":[2184.4415939547216,323],"tuned_memory":[2173.295785212268,332],"tuned_mixed":[2170.4735872125134,330],"retain":[1940.2243664566377,366],"retain_edit":[1942.3156301036252,365],"retain_memory":[1932.048775971816,366]},{"leave":[2067.8136124845587,349],"local":[2045.7134982257157,363],"shared":[2051.762225929868,363],"shared_loud":[2084.5815324323303,357],"neighbor":[2070.4329495392994,361],"race":[2045.7134982257157,363],"signal":[2049.359289133423,363],"memory":[1966.2179059480713,361],"mixed":[1961.9976340017636,364],"tuned_memory":[1948.3955477690615,359],"tuned_mixed":[1945.7187539791316,365],"retain":[1720.2725029118828,403],"retain_edit":[1717.9637009046414,400],"retain_memory":[1714.8170892272487,402]},{"leave":[2301.301502632472,331],"local":[2287.5039815239197,338],"shared":[2292.4762327675417,339],"shared_loud":[2416.1891467619434,333],"neighbor":[2308.289989233941,336],"race":[2292.4762327675417,339],"signal":[2282.18586796851,337],"memory":[2219.9006585364177,341],"mixed":[2216.0042902717305,341],"tuned_memory":[2200.0493078660643,341],"tuned_mixed":[2197.9200406909376,344],"retain":[1979.0019471108462,378],"retain_edit":[1978.688141895298,380],"retain_memory":[1975.0794725633195,379]},{"leave":[2285.9161376137054,348],"local":[2277.1666755345923,350],"shared":[2284.081820483596,347],"shared_loud":[2428.336181453723,330],"neighbor":[2325.1392757725116,342],"race":[2277.1666755345923,350],"signal":[2264.4450966667573,354],"memory":[2134.893178727031,361],"mixed":[2129.8086349600335,363],"tuned_memory":[2102.578771976331,364],"tuned_mixed":[2099.428142801002,369],"retain":[1862.3004890614648,383],"retain_edit":[1856.2830372975732,388],"retain_memory":[1858.481152627542,384]},{"leave":[2012.02484780759,373],"local":[2003.1083387443437,387],"shared":[2006.156256658658,384],"shared_loud":[2083.5424454421163,378],"neighbor":[2023.4878907539278,372],"race":[2012.02484780759,373],"signal":[1989.2824838992838,386],"memory":[1876.2161921097795,382],"mixed":[1873.9197433521156,386],"tuned_memory":[1835.730063691526,395],"tuned_mixed":[1835.972552125913,400],"retain":[1607.408124502661,440],"retain_edit":[1608.2231215084485,442],"retain_memory":[1606.1361916840751,440]},{"leave":[2480.1162455043523,297],"local":[2461.3227253085497,303],"shared":[2470.357392539503,302],"shared_loud":[2506.712616591508,300],"neighbor":[2490.7488108735415,300],"race":[2461.3227253085497,303],"signal":[2452.213490847833,304],"memory":[2304.5873188114665,307],"mixed":[2303.139716461096,311],"tuned_memory":[2276.5932044561623,322],"tuned_mixed":[2276.6589624384897,321],"retain":[2041.6799398386793,357],"retain_edit":[2041.485020293825,363],"retain_memory":[2037.0769301454152,360]},{"leave":[2388.6731068817026,301],"local":[2364.5389657268315,310],"shared":[2373.1657419843978,310],"shared_loud":[2397.01460082662,308],"neighbor":[2379.9402359559463,306],"race":[2364.5389657268315,310],"signal":[2361.779328329787,306],"memory":[2276.4115423243593,311],"mixed":[2272.636723203586,313],"tuned_memory":[2241.2524248533005,322],"tuned_mixed":[2239.6806969779086,328],"retain":[2058.1044706125103,345],"retain_edit":[2056.4084412343727,343],"retain_memory":[2056.136108900326,344]},{"leave":[2223.8637929928373,334],"local":[2249.193778280678,338],"shared":[2222.005508682021,333],"shared_loud":[2437.28031139789,305],"neighbor":[2252.8906163769425,323],"race":[2257.1518940461974,328],"signal":[2220.3525224225305,338],"memory":[2189.632316117379,340],"mixed":[2191.7479832389995,342],"tuned_memory":[2170.8621867101456,344],"tuned_mixed":[2173.6315812715916,345],"retain":[1997.738678698166,364],"retain_edit":[2001.9595245250384,364],"retain_memory":[1990.2340922226729,364]},{"leave":[2153.2316661257864,330],"local":[2149.478027635141,339],"shared":[2147.84030844667,335],"shared_loud":[2202.701255825724,340],"neighbor":[2154.3689488236196,335],"race":[2154.4453299723427,334],"signal":[2142.0775004871393,340],"memory":[2092.986676814571,334],"mixed":[2092.3524101282387,337],"tuned_memory":[2082.277959908507,336],"tuned_mixed":[2083.362727005552,342],"retain":[1934.4569296444388,356],"retain_edit":[1935.2488815058823,361],"retain_memory":[1934.2376820075544,357]},{"leave":[2339.5050184830325,334],"local":[2325.522621125052,342],"shared":[2327.387045408439,346],"shared_loud":[2364.694667174236,336],"neighbor":[2335.581134054395,332],"race":[2327.387045408439,346],"signal":[2316.3556410137644,342],"memory":[2218.0380634889375,341],"mixed":[2213.620114616686,345],"tuned_memory":[2192.1333722599293,353],"tuned_mixed":[2189.7861119609333,353],"retain":[1916.847516863234,378],"retain_edit":[1916.8885261734995,377],"retain_memory":[1915.7628599842485,378]},{"leave":[2431.644934525102,310],"local":[2451.597941140277,319],"shared":[2437.6662712387188,317],"shared_loud":[2619.1366640524056,310],"neighbor":[2468.388646434796,311],"race":[2451.597941140277,319],"signal":[2426.7854446968995,319],"memory":[2283.564452430143,323],"mixed":[2283.8300640527223,325],"tuned_memory":[2258.729370458361,335],"tuned_mixed":[2262.0402485186837,336],"retain":[1961.387826394588,371],"retain_edit":[1963.9958272918666,369],"retain_memory":[1940.716044138055,372]},{"leave":[2178.4838724773836,341],"local":[2163.4603969538557,348],"shared":[2168.3933124852083,351],"shared_loud":[2262.61714718609,338],"neighbor":[2179.588747264008,346],"race":[2163.4603969538557,348],"signal":[2161.743126899706,345],"memory":[2141.855849745434,346],"mixed":[2137.6694570740547,351],"tuned_memory":[2130.032127162399,348],"tuned_mixed":[2127.176351573419,351],"retain":[1922.0144264097034,374],"retain_edit":[1918.5279134820557,377],"retain_memory":[1921.8907691588693,373]},{"leave":[1876.8137471762384,359],"local":[1861.292988704592,355],"shared":[1871.5969138497458,354],"shared_loud":[1940.4430075204505,361],"neighbor":[1890.7043755265622,362],"race":[1874.9250607155773,356],"signal":[1856.9807389645066,363],"memory":[1831.010874640573,367],"mixed":[1829.7513992857719,361],"tuned_memory":[1810.806145043104,368],"tuned_mixed":[1811.2679017730195,360],"retain":[1637.5045071688,382],"retain_edit":[1636.8542259955666,383],"retain_memory":[1639.5277444553521,382]},{"leave":[2319.001162339584,321],"local":[2276.211131992168,330],"shared":[2296.896934999735,328],"shared_loud":[2340.0358086167726,336],"neighbor":[2327.0964491994528,327],"race":[2276.211131992168,330],"signal":[2269.247212938353,328],"memory":[2181.3597504909053,328],"mixed":[2174.5602949133813,332],"tuned_memory":[2152.353848914965,335],"tuned_mixed":[2148.3877457876742,337],"retain":[1977.5561850855156,373],"retain_edit":[1970.8661346886383,374],"retain_memory":[1970.954180927129,373]},{"leave":[2148.208663034533,349],"local":[2124.91697507569,356],"shared":[2130.8554528307523,357],"shared_loud":[2176.5999342750006,360],"neighbor":[2144.4815297655477,345],"race":[2124.91697507569,356],"signal":[2126.1124848931413,356],"memory":[2124.3484025971534,358],"mixed":[2117.6543976374664,359],"tuned_memory":[2109.550545144369,357],"tuned_mixed":[2103.8956864200536,358],"retain":[1890.7999467461414,391],"retain_edit":[1886.1249099323377,393],"retain_memory":[1888.1227801457474,391]},{"leave":[2271.4597901685265,333],"local":[2252.4173060979374,339],"shared":[2260.146042605127,332],"shared_loud":[2290.2995466715965,329],"neighbor":[2276.3814050209985,333],"race":[2252.4173060979374,339],"signal":[2246.2039812357616,340],"memory":[2175.0421503703437,341],"mixed":[2170.2602918082384,338],"tuned_memory":[2135.034096900569,349],"tuned_mixed":[2131.8661354176975,345],"retain":[1933.1094239697231,364],"retain_edit":[1928.367799448586,365],"retain_memory":[1925.5021792697316,364]},{"leave":[2312.843625931302,315],"local":[2303.2975309989743,324],"shared":[2310.3897410946665,320],"shared_loud":[2381.0215208005848,320],"neighbor":[2330.5593682794424,319],"race":[2304.6979586018824,322],"signal":[2301.9856238389184,322],"memory":[2257.740385567101,315],"mixed":[2254.427073743511,318],"tuned_memory":[2244.5110804648557,318],"tuned_mixed":[2242.048788662927,321],"retain":[2073.075916828515,337],"retain_edit":[2068.730030113984,336],"retain_memory":[2067.713750190813,337]},{"leave":[1811.344863686245,393],"local":[1801.1642752748648,388],"shared":[1799.7613034090173,401],"shared_loud":[1883.0656332784192,393],"neighbor":[1814.6758228386461,394],"race":[1802.1721367293685,397],"signal":[1795.9805436699826,393],"memory":[1770.2930076197595,394],"mixed":[1765.3667124969743,395],"tuned_memory":[1759.0968719004204,391],"tuned_mixed":[1754.8612871440037,394],"retain":[1616.1536331923926,411],"retain_edit":[1611.8963225945263,414],"retain_memory":[1602.623195830151,411]},{"leave":[2398.723258577229,314],"local":[2392.398063445493,317],"shared":[2392.8823724126414,314],"shared_loud":[2468.946281487857,313],"neighbor":[2432.2428711839893,302],"race":[2403.1392560548993,316],"signal":[2387.407716365502,311],"memory":[2286.569764861504,321],"mixed":[2286.257998011447,325],"tuned_memory":[2264.5547162333055,326],"tuned_mixed":[2265.70184210465,323],"retain":[2085.048080522727,342],"retain_edit":[2084.734161283879,344],"retain_memory":[2074.2406593036417,342]},{"leave":[2230.754652974996,330],"local":[2206.830953289231,332],"shared":[2213.3820675821626,334],"shared_loud":[2243.585622907767,326],"neighbor":[2229.2080642857472,338],"race":[2206.830953289231,332],"signal":[2203.056389758036,334],"memory":[2145.9306316098773,338],"mixed":[2141.134684800275,343],"tuned_memory":[2121.3386563624877,340],"tuned_mixed":[2119.034082769455,342],"retain":[1936.8506332517409,362],"retain_edit":[1937.365695024695,365],"retain_memory":[1925.1206374667902,362]},{"leave":[2409.8248566034017,299],"local":[2388.9146792171814,310],"shared":[2399.654284399143,311],"shared_loud":[2445.0201678876983,300],"neighbor":[2423.836370771447,300],"race":[2388.9146792171814,310],"signal":[2393.0412308743253,307],"memory":[2300.650439875079,307],"mixed":[2295.1606727563867,312],"tuned_memory":[2275.443692178647,311],"tuned_mixed":[2271.3264247088923,316],"retain":[2040.4401786004291,353],"retain_edit":[2037.9939197569083,358],"retain_memory":[2041.7428268503072,353]},{"leave":[2384.924082472018,305],"local":[2357.795836484176,316],"shared":[2368.0265770526457,311],"shared_loud":[2418.5829611001777,311],"neighbor":[2384.243413859105,311],"race":[2357.795836484176,316],"signal":[2354.225663698511,313],"memory":[2261.1703613613117,316],"mixed":[2256.6107441932554,316],"tuned_memory":[2243.3833515221986,326],"tuned_mixed":[2241.1437788886124,325],"retain":[2018.3577941352341,360],"retain_edit":[2017.6657612126291,361],"retain_memory":[2013.8403560212769,360]},{"leave":[2383.146044505469,312],"local":[2354.8408029399816,322],"shared":[2373.664761970649,312],"shared_loud":[2427.4425476897186,311],"neighbor":[2389.781821696459,309],"race":[2354.8408029399816,322],"signal":[2361.523681470426,322],"memory":[2269.5701963735337,317],"mixed":[2263.57749947818,322],"tuned_memory":[2243.1672553728004,329],"tuned_mixed":[2238.7845502272144,332],"retain":[1932.584706941052,373],"retain_edit":[1930.4057611301469,374],"retain_memory":[1929.7428658336564,373]},{"leave":[2294.2035012390406,338],"local":[2285.0520590599663,335],"shared":[2280.4594866123844,340],"shared_loud":[2344.656439693301,326],"neighbor":[2297.5701361675674,327],"race":[2285.0520590599663,335],"signal":[2270.2718030276883,347],"memory":[2171.813298516326,347],"mixed":[2169.919651406311,349],"tuned_memory":[2146.2791655146184,349],"tuned_mixed":[2146.5095111434707,346],"retain":[1938.9888937585056,380],"retain_edit":[1938.726954349455,376],"retain_memory":[1930.7630684637797,381]},{"leave":[2074.9791170800017,354],"local":[2041.0454807049973,360],"shared":[2056.5036792327664,359],"shared_loud":[2099.0542522476608,355],"neighbor":[2080.189918149408,355],"race":[2041.0454807049973,360],"signal":[2043.1028327988097,359],"memory":[1919.9817890922254,374],"mixed":[1912.2413884921293,375],"tuned_memory":[1888.7443314873876,381],"tuned_mixed":[1882.829909578145,383],"retain":[1650.4980266489965,408],"retain_edit":[1645.3822854192367,409],"retain_memory":[1647.6527763979461,408]},{"leave":[2234.539132762213,333],"local":[2222.5651295133066,344],"shared":[2226.6361369585793,335],"shared_loud":[2295.9860776441424,332],"neighbor":[2228.9596355716367,336],"race":[2230.5786131938585,336],"signal":[2218.8098946481987,340],"memory":[2196.208649629088,341],"mixed":[2192.2370369332234,345],"tuned_memory":[2188.0694179669536,340],"tuned_mixed":[2184.8103973317893,342],"retain":[1982.1762389953892,349],"retain_edit":[1980.4298242256186,354],"retain_memory":[1981.3694392897064,349]},{"leave":[2204.6537312069268,351],"local":[2201.0756321727713,343],"shared":[2198.9485042301985,348],"shared_loud":[2248.5280025671573,336],"neighbor":[2227.8990033955124,339],"race":[2202.257985429258,347],"signal":[2191.7492468421297,347],"memory":[2100.101441191048,355],"mixed":[2097.9898728166977,353],"tuned_memory":[2079.416929597832,361],"tuned_mixed":[2079.0647517982893,355],"retain":[1909.9867614560171,389],"retain_edit":[1909.5968654816352,382],"retain_memory":[1900.4668065568253,389]},{"leave":[2346.063287008845,313],"local":[2338.2965340940355,319],"shared":[2344.6482797994977,312],"shared_loud":[2447.4492051350007,315],"neighbor":[2373.9265557767358,307],"race":[2343.5196977325395,323],"signal":[2330.2244907736313,314],"memory":[2295.5853749258667,318],"mixed":[2290.5811782003093,318],"tuned_memory":[2269.5557447076485,323],"tuned_mixed":[2265.3712844410334,323],"retain":[2101.3865500624815,345],"retain_edit":[2097.4734721270797,352],"retain_memory":[2097.4994297348976,345]},{"leave":[2254.25235260308,330],"local":[2246.7335552350232,327],"shared":[2244.906956136625,327],"shared_loud":[2292.4590527644878,327],"neighbor":[2253.4705348866664,333],"race":[2246.6520842313203,324],"signal":[2241.2570452479686,329],"memory":[2193.306247845935,335],"mixed":[2190.891827114052,333],"tuned_memory":[2173.6696370682885,341],"tuned_mixed":[2172.123459907275,344],"retain":[2047.7203635515848,355],"retain_edit":[2046.3836033909006,352],"retain_memory":[2046.5885285456554,356]},{"leave":[2170.7318170372746,343],"local":[2175.4844010210672,335],"shared":[2179.163035391015,342],"shared_loud":[2345.643117401093,330],"neighbor":[2197.0498961178237,344],"race":[2170.7318170372746,343],"signal":[2159.442279698327,345],"memory":[2092.3791833356627,349],"mixed":[2088.56193144423,345],"tuned_memory":[2084.3538602941467,349],"tuned_mixed":[2081.870432692329,344],"retain":[1916.5282916902797,374],"retain_edit":[1913.5136523447,369],"retain_memory":[1896.7851760499675,375]},{"leave":[2202.6529851295927,341],"local":[2154.470871492682,350],"shared":[2183.5324161190656,351],"shared_loud":[2215.212580702286,356],"neighbor":[2208.25164396927,343],"race":[2154.470871492682,350],"signal":[2155.9288070592593,349],"memory":[2019.0910025409273,354],"mixed":[2013.0911879998748,354],"tuned_memory":[1979.8421343383786,367],"tuned_mixed":[1976.3989409238561,368],"retain":[1743.344954283515,407],"retain_edit":[1739.5535728375835,407],"retain_memory":[1743.4332400168705,407]},{"leave":[2131.17645774447,341],"local":[2113.0197554995393,343],"shared":[2117.822743645258,346],"shared_loud":[2158.7563248098304,346],"neighbor":[2129.1654870653874,345],"race":[2113.0197554995393,343],"signal":[2113.3202865252388,349],"memory":[2047.9572866645753,349],"mixed":[2043.0392569496837,350],"tuned_memory":[2029.7100644095358,359],"tuned_mixed":[2026.323980367877,359],"retain":[1869.8511842105945,374],"retain_edit":[1866.6344368997525,371],"retain_memory":[1866.5721291512637,374]},{"leave":[2567.3902433666517,299],"local":[2559.6890750877938,292],"shared":[2557.1291877282492,292],"shared_loud":[2639.0131189615568,283],"neighbor":[2567.674023107509,293],"race":[2557.1291877282492,292],"signal":[2547.3795415288187,294],"memory":[2483.154632786028,302],"mixed":[2481.461878213435,300],"tuned_memory":[2476.3328137115213,307],"tuned_mixed":[2475.9948970386276,302],"retain":[2234.2868971461576,328],"retain_edit":[2234.1084931851983,323],"retain_memory":[2233.6233806872974,327]},{"leave":[2101.9408623395684,362],"local":[2107.7525567328594,360],"shared":[2098.9393734485784,364],"shared_loud":[2247.954991658701,350],"neighbor":[2132.8027942663903,359],"race":[2107.7525567328594,360],"signal":[2089.4020035100802,367],"memory":[1992.824756673867,368],"mixed":[1990.0989586761714,370],"tuned_memory":[1965.9203868777363,377],"tuned_mixed":[1965.5313126796705,377],"retain":[1720.077800595016,412],"retain_edit":[1720.8454206000097,413],"retain_memory":[1711.5256665629624,413]},{"leave":[2166.6728360074485,346],"local":[2146.0779473982966,349],"shared":[2149.4433404721713,349],"shared_loud":[2205.51624505535,338],"neighbor":[2171.1297231506906,347],"race":[2146.0779473982966,349],"signal":[2149.647419947505,354],"memory":[2051.747019782606,351],"mixed":[2046.4415423920964,355],"tuned_memory":[2037.9221058919104,366],"tuned_mixed":[2034.0319752783357,367],"retain":[1864.2169895508487,379],"retain_edit":[1861.0104783713105,382],"retain_memory":[1848.884622082936,381]},{"leave":[2405.517736677197,300],"local":[2385.123965581188,302],"shared":[2383.375478123693,301],"shared_loud":[2422.965289969714,302],"neighbor":[2405.8606339047838,302],"race":[2394.5161148247716,300],"signal":[2376.757917427836,305],"memory":[2257.791359265483,305],"mixed":[2252.7703552821804,306],"tuned_memory":[2205.693075848835,316],"tuned_mixed":[2203.9324938095347,317],"retain":[2011.0784153691275,348],"retain_edit":[2011.9624993428915,350],"retain_memory":[2008.670198371246,349]},{"leave":[2349.7504756293492,316],"local":[2338.9097079779167,328],"shared":[2335.42425815796,326],"shared_loud":[2380.782092142954,317],"neighbor":[2348.981996132963,318],"race":[2338.9097079779167,328],"signal":[2326.449617433973,326],"memory":[2247.2402413355694,326],"mixed":[2246.4810581439815,332],"tuned_memory":[2213.5955422793063,328],"tuned_mixed":[2214.321900947926,334],"retain":[2003.808093325606,360],"retain_edit":[2004.9037833011607,361],"retain_memory":[1999.04419443996,359]},{"leave":[2368.563874567357,314],"local":[2367.964589022701,319],"shared":[2373.079826722569,314],"shared_loud":[2498.5186702717842,309],"neighbor":[2385.4910845421837,320],"race":[2373.079826722569,314],"signal":[2357.8577929868698,312],"memory":[2310.9339926581497,317],"mixed":[2309.0737231334315,318],"tuned_memory":[2299.359448087732,319],"tuned_mixed":[2297.9315155507065,319],"retain":[2152.69819348726,342],"retain_edit":[2150.820143153287,341],"retain_memory":[2151.583700701576,342]},{"leave":[2190.2639372212434,347],"local":[2190.6045607487395,348],"shared":[2194.433572696362,347],"shared_loud":[2295.6127542654194,331],"neighbor":[2198.779495027673,350],"race":[2195.2249982868307,350],"signal":[2184.6025001857925,354],"memory":[2127.181883004647,350],"mixed":[2126.183698286061,353],"tuned_memory":[2111.5728330409493,354],"tuned_mixed":[2112.295251392274,351],"retain":[1898.7197983566584,384],"retain_edit":[1898.8015114043956,389],"retain_memory":[1898.5996339473504,383]},{"leave":[2035.6838744205197,354],"local":[2016.3203367844344,356],"shared":[2013.1154535040696,357],"shared_loud":[2103.0424063713726,350],"neighbor":[2054.519700143781,355],"race":[2016.3203367844344,356],"signal":[2009.7179974135288,359],"memory":[1932.172153513838,360],"mixed":[1925.5773127501507,363],"tuned_memory":[1907.6985039899841,366],"tuned_mixed":[1903.3635259058512,366],"retain":[1695.274074058354,408],"retain_edit":[1692.9927182157044,405],"retain_memory":[1690.1289803542218,409]},{"leave":[2383.048899957983,301],"local":[2377.9202680590165,313],"shared":[2377.4226440597313,314],"shared_loud":[2439.8531772427505,314],"neighbor":[2386.1601322419338,308],"race":[2377.9202680590165,313],"signal":[2371.1651993334563,317],"memory":[2292.8680318124607,315],"mixed":[2293.1911715404103,315],"tuned_memory":[2272.1411198167743,316],"tuned_mixed":[2273.694011070439,315],"retain":[2085.9221061293865,334],"retain_edit":[2085.2976843624238,335],"retain_memory":[2077.721953962673,334]},{"leave":[2268.1410186861976,324],"local":[2254.470829235139,330],"shared":[2263.9784616168618,330],"shared_loud":[2339.7186693894164,317],"neighbor":[2277.599711616276,320],"race":[2267.433837798766,327],"signal":[2250.216935927263,333],"memory":[2123.628750052423,336],"mixed":[2121.495309485211,332],"tuned_memory":[2103.4895236330062,338],"tuned_mixed":[2103.2976243021417,337],"retain":[1907.4559760145712,350],"retain_edit":[1906.0395355655019,348],"retain_memory":[1899.997349113185,350]},{"leave":[2241.3430368186237,339],"local":[2237.1976979685933,341],"shared":[2237.046878205627,341],"shared_loud":[2317.26632837587,342],"neighbor":[2241.0422893935174,343],"race":[2237.046878205627,341],"signal":[2229.15134435489,340],"memory":[2194.496631413713,343],"mixed":[2192.4565406423917,343],"tuned_memory":[2172.498691266732,347],"tuned_mixed":[2172.2156837176226,346],"retain":[2005.1374785161752,363],"retain_edit":[2005.780607425797,368],"retain_memory":[1999.849208605785,363]},{"leave":[2233.2139649187884,322],"local":[2233.993867808218,318],"shared":[2227.8526172150014,324],"shared_loud":[2306.6632108669874,311],"neighbor":[2236.3145640655275,317],"race":[2233.993867808218,318],"signal":[2224.637268993036,321],"memory":[2162.7739702250046,326],"mixed":[2161.1847266449777,326],"tuned_memory":[2147.5269462482966,325],"tuned_mixed":[2147.925286903325,323],"retain":[1919.7239793549452,360],"retain_edit":[1924.0290548448502,361],"retain_memory":[1918.0985551376268,360]},{"leave":[2120.916456031089,327],"local":[2135.5103844344194,332],"shared":[2120.6394689741574,337],"shared_loud":[2227.3697865108425,340],"neighbor":[2132.314350325687,336],"race":[2125.818401896089,331],"signal":[2115.3111125474825,332],"memory":[2055.3488230886487,324],"mixed":[2059.039183581018,334],"tuned_memory":[2035.3099081145529,333],"tuned_mixed":[2040.469146991751,337],"retain":[1791.0673478750323,367],"retain_edit":[1793.9104591123541,370],"retain_memory":[1791.5056607249676,367]},{"leave":[2422.0952741574074,304],"local":[2407.5153739975613,304],"shared":[2425.278867746865,299],"shared_loud":[2541.6748039736976,296],"neighbor":[2435.3555204697295,303],"race":[2407.5153739975613,304],"signal":[2401.277355184364,306],"memory":[2319.4713471569494,310],"mixed":[2316.5627141484365,309],"tuned_memory":[2290.8323070042843,320],"tuned_mixed":[2289.3115462495134,319],"retain":[1959.1253972513696,358],"retain_edit":[1960.069712536846,359],"retain_memory":[1956.0356427099941,358]},{"leave":[2324.7227633676957,327],"local":[2308.357915753397,336],"shared":[2315.751718996122,332],"shared_loud":[2391.4342296160594,325],"neighbor":[2346.333164652504,325],"race":[2312.0912829679946,333],"signal":[2308.7184496083355,336],"memory":[2225.8108915620055,337],"mixed":[2221.898081572935,338],"tuned_memory":[2215.2156138300606,335],"tuned_mixed":[2213.424597282172,340],"retain":[1993.036598183673,361],"retain_edit":[1992.1493106992148,360],"retain_memory":[1990.665471654043,360]},{"leave":[2439.0939984751494,336],"local":[2415.6887807374915,342],"shared":[2431.5898020206387,335],"shared_loud":[2522.899012055671,342],"neighbor":[2441.9930778763937,336],"race":[2415.6887807374915,342],"signal":[2417.910756386813,339],"memory":[2290.888219135115,347],"mixed":[2286.6679325332634,348],"tuned_memory":[2252.0343366309653,360],"tuned_mixed":[2250.276181896544,361],"retain":[2003.6331895570547,377],"retain_edit":[2000.8023773433451,384],"retain_memory":[1996.3380505322139,379]},{"leave":[2146.630668460691,343],"local":[2143.9922382948234,342],"shared":[2140.879298260941,348],"shared_loud":[2249.5149246158753,337],"neighbor":[2157.964234812581,338],"race":[2143.860595067981,348],"signal":[2128.2529229165025,345],"memory":[2083.0426791482278,349],"mixed":[2081.6501092738044,347],"tuned_memory":[2060.809719036495,350],"tuned_mixed":[2060.405264554952,351],"retain":[1852.384630381683,381],"retain_edit":[1852.0930876747793,385],"retain_memory":[1841.650295510414,381]},{"leave":[2329.5585884168104,326],"local":[2314.9238397894223,328],"shared":[2319.180051956522,330],"shared_loud":[2389.2143303887165,331],"neighbor":[2334.4889853987115,331],"race":[2316.484923990476,330],"signal":[2307.193506414951,331],"memory":[2252.578704396276,331],"mixed":[2249.8158609168468,333],"tuned_memory":[2226.195972298876,335],"tuned_mixed":[2225.6491876770933,334],"retain":[2016.1008056087448,355],"retain_edit":[2014.592998666085,358],"retain_memory":[2009.7893582454203,355]},{"leave":[2180.5402907430034,341],"local":[2153.1885216161827,342],"shared":[2163.569773289897,342],"shared_loud":[2193.7022828162208,335],"neighbor":[2182.3863791300137,341],"race":[2163.569773289897,342],"signal":[2155.7352620961537,346],"memory":[2083.5366270097456,343],"mixed":[2077.500930572395,342],"tuned_memory":[2050.990707910213,353],"tuned_mixed":[2046.5475342704724,352],"retain":[1865.040159170907,384],"retain_edit":[1861.4991943351233,383],"retain_memory":[1864.7030957840375,384]},{"leave":[2257.6063858072885,328],"local":[2238.2123522884613,340],"shared":[2240.1238728371536,336],"shared_loud":[2282.9822933781393,341],"neighbor":[2266.4669128850146,335],"race":[2238.2123522884613,340],"signal":[2228.3727661003795,339],"memory":[2150.8608089551426,340],"mixed":[2146.892126101066,342],"tuned_memory":[2127.721710673845,345],"tuned_mixed":[2124.9711771411635,348],"retain":[1834.4125807526107,392],"retain_edit":[1829.170490694216,397],"retain_memory":[1824.701022920359,393]},{"leave":[2344.2182744293314,324],"local":[2295.724382039418,340],"shared":[2321.434890902805,335],"shared_loud":[2342.294614634683,333],"neighbor":[2348.637603006857,324],"race":[2315.4618782884027,333],"signal":[2298.44425998543,340],"memory":[2131.845849767841,342],"mixed":[2123.506954270988,346],"tuned_memory":[2100.1012915440774,348],"tuned_mixed":[2095.2421008135466,354],"retain":[1901.4213227631699,379],"retain_edit":[1897.7624907414793,380],"retain_memory":[1892.5113560268055,379]},{"leave":[2391.4667965444387,322],"local":[2358.965784604414,325],"shared":[2374.3249607495236,327],"shared_loud":[2414.8592986942904,326],"neighbor":[2396.4120411838812,317],"race":[2358.965784604414,325],"signal":[2362.93106241872,326],"memory":[2257.2267782527406,329],"mixed":[2249.6207431683833,332],"tuned_memory":[2219.49562649132,344],"tuned_mixed":[2213.666781140485,344],"retain":[1958.7076484950812,378],"retain_edit":[1954.548124147972,377],"retain_memory":[1956.6114792151182,378]},{"leave":[2563.910581609758,286],"local":[2543.7143972419,290],"shared":[2551.6098738527508,286],"shared_loud":[2595.2698903688433,278],"neighbor":[2574.6314979840536,284],"race":[2543.7143972419,290],"signal":[2539.3467281680787,292],"memory":[2390.7933580392764,295],"mixed":[2388.728995622957,300],"tuned_memory":[2352.460312749501,308],"tuned_mixed":[2352.122536110526,311],"retain":[2123.858286538016,337],"retain_edit":[2123.719998698951,338],"retain_memory":[2113.3075278521806,337]},{"leave":[2359.5278643469064,301],"local":[2346.9741817781205,308],"shared":[2350.1152863185453,308],"shared_loud":[2414.20051962,306],"neighbor":[2372.845330853612,298],"race":[2350.1152863185453,308],"signal":[2342.387824959398,308],"memory":[2265.5274856737983,309],"mixed":[2263.289058941943,312],"tuned_memory":[2252.941119215677,313],"tuned_mixed":[2251.988004972792,313],"retain":[2035.023020327866,339],"retain_edit":[2035.3217991165293,337],"retain_memory":[2023.4101718423244,339]},{"leave":[2148.6524467470663,353],"local":[2144.714775348506,357],"shared":[2148.098215719747,348],"shared_loud":[2232.9885873266508,340],"neighbor":[2175.6570883398344,344],"race":[2150.075041066155,350],"signal":[2133.4648158466425,355],"memory":[2032.9252449068845,365],"mixed":[2030.980130720593,363],"tuned_memory":[2018.3838466382924,368],"tuned_mixed":[2018.533554949458,367],"retain":[1714.8257371356303,402],"retain_edit":[1712.9227543732122,405],"retain_memory":[1700.341173587537,403]},{"leave":[2166.1180452064,340],"local":[2157.208492545742,349],"shared":[2158.96555367329,347],"shared_loud":[2215.4503724285432,342],"neighbor":[2174.68550688864,336],"race":[2160.1965363349154,348],"signal":[2152.002024291258,348],"memory":[2101.7905857460064,341],"mixed":[2098.478955630862,344],"tuned_memory":[2092.031885045809,345],"tuned_mixed":[2090.5397305798338,348],"retain":[1887.760411239885,373],"retain_edit":[1884.8560436142816,376],"retain_memory":[1877.1851490999932,374]},{"leave":[2268.8209397739556,327],"local":[2285.6514670177494,334],"shared":[2258.648314198261,327],"shared_loud":[2351.954325981782,325],"neighbor":[2280.1728208385903,319],"race":[2267.277541668809,332],"signal":[2260.936071563876,333],"memory":[2227.266132436088,336],"mixed":[2226.7895848535454,337],"tuned_memory":[2207.8412445014706,336],"tuned_mixed":[2209.0056563000594,337],"retain":[2008.6001716331884,373],"retain_edit":[2008.3358130325505,376],"retain_memory":[2003.9172536089145,374]},{"leave":[2244.4898601675377,330],"local":[2251.5045648512896,341],"shared":[2256.684314579252,335],"shared_loud":[2428.0177477618704,328],"neighbor":[2266.3980469239686,328],"race":[2251.5045648512896,341],"signal":[2243.431596434355,334],"memory":[2204.6558822513452,334],"mixed":[2203.9774301894313,335],"tuned_memory":[2191.2325848981145,329],"tuned_mixed":[2191.9911007928067,334],"retain":[2010.0574457963667,353],"retain_edit":[2009.9676410973734,352],"retain_memory":[2011.498021389594,352]},{"leave":[2458.887218729593,304],"local":[2443.6483759146395,313],"shared":[2440.164076282994,306],"shared_loud":[2472.152153805342,311],"neighbor":[2455.272088380316,310],"race":[2440.164076282994,306],"signal":[2440.892497516412,310],"memory":[2362.9894281923034,310],"mixed":[2359.797495427765,311],"tuned_memory":[2337.5048377664443,312],"tuned_mixed":[2335.0955772270777,312],"retain":[2086.7667400629725,351],"retain_edit":[2085.740295527976,353],"retain_memory":[2084.4157005724096,352]},{"leave":[2332.0829276109816,331],"local":[2303.024991413924,336],"shared":[2319.093091478371,329],"shared_loud":[2405.848276563749,326],"neighbor":[2354.7883480553446,331],"race":[2303.024991413924,336],"signal":[2303.1211166573703,336],"memory":[2183.9273639707344,344],"mixed":[2177.618735080576,342],"tuned_memory":[2159.763844976025,343],"tuned_mixed":[2156.5694667977486,342],"retain":[1915.6556963489693,377],"retain_edit":[1916.4572311628426,378],"retain_memory":[1907.489048206833,379]},{"leave":[2452.171466771175,308],"local":[2453.2093616089332,312],"shared":[2455.6524580534133,313],"shared_loud":[2572.466619070219,296],"neighbor":[2459.48267928122,313],"race":[2456.8425435531353,310],"signal":[2447.036591197022,312],"memory":[2359.494941706987,312],"mixed":[2359.7635886144444,315],"tuned_memory":[2347.5697356644423,315],"tuned_mixed":[2348.405856162345,317],"retain":[2128.5858135101735,342],"retain_edit":[2131.560737488313,342],"retain_memory":[2117.242079233072,342]},{"leave":[2192.4014029292885,335],"local":[2153.93906185816,335],"shared":[2170.8602136576083,334],"shared_loud":[2192.483944431733,332],"neighbor":[2186.521385027765,333],"race":[2153.93906185816,335],"signal":[2153.688245054138,339],"memory":[2081.7400429118125,342],"mixed":[2075.85092629954,345],"tuned_memory":[2032.1030587353353,362],"tuned_mixed":[2028.8425935502603,362],"retain":[1868.3827598852367,368],"retain_edit":[1863.5424285938934,375],"retain_memory":[1867.628628091456,369]},{"leave":[2127.220596132349,352],"local":[2134.052451070569,353],"shared":[2128.514687219471,350],"shared_loud":[2245.085806143303,337],"neighbor":[2135.198227184843,354],"race":[2137.660577378716,348],"signal":[2116.2719848942943,356],"memory":[2084.431132299759,358],"mixed":[2085.734733251527,354],"tuned_memory":[2069.4315668185727,361],"tuned_mixed":[2072.7237917143975,356],"retain":[1914.0657078438235,378],"retain_edit":[1918.441483891802,379],"retain_memory":[1912.4465535120494,378]},{"leave":[2155.054478718732,346],"local":[2151.4962709131664,345],"shared":[2155.483789586973,348],"shared_loud":[2230.437596117138,348],"neighbor":[2167.649580737594,343],"race":[2151.4962709131664,345],"signal":[2146.608704730608,350],"memory":[2129.135904064944,352],"mixed":[2127.761780735166,356],"tuned_memory":[2110.467397299066,354],"tuned_mixed":[2110.1655418555047,355],"retain":[1919.8649166142059,375],"retain_edit":[1921.0581168174194,376],"retain_memory":[1922.2010435496982,375]},{"leave":[1899.7952416371227,372],"local":[1891.8001858067514,371],"shared":[1892.082433778045,379],"shared_loud":[1956.4999757102148,378],"neighbor":[1908.1179200632141,376],"race":[1892.082433778045,379],"signal":[1877.303238570359,376],"memory":[1824.578007337409,381],"mixed":[1821.36218914793,379],"tuned_memory":[1806.3080617663559,380],"tuned_mixed":[1804.184781792957,378],"retain":[1550.577779769741,424],"retain_edit":[1547.0562896509864,426],"retain_memory":[1549.8509018995396,424]},{"leave":[2086.5967172310775,350],"local":[2065.4565238017967,364],"shared":[2076.868947752082,354],"shared_loud":[2110.9402264475666,363],"neighbor":[2090.5896747717015,354],"race":[2065.4565238017967,364],"signal":[2064.559334097212,358],"memory":[2011.6129692131028,357],"mixed":[2007.22022139506,359],"tuned_memory":[1987.8662595104877,366],"tuned_mixed":[1985.1097262469514,368],"retain":[1783.901166557247,399],"retain_edit":[1780.735402706865,402],"retain_memory":[1779.266498552326,400]},{"leave":[2612.004666977613,300],"local":[2571.278497456165,295],"shared":[2598.0745591781815,299],"shared_loud":[2662.1128644059763,292],"neighbor":[2647.2503575329465,290],"race":[2571.278497456165,295],"signal":[2568.3849920709254,302],"memory":[2428.938127676957,310],"mixed":[2421.1094216250876,308],"tuned_memory":[2373.4622253450093,323],"tuned_mixed":[2369.3025272080304,322],"retain":[2130.598252013873,360],"retain_edit":[2130.347585986152,357],"retain_memory":[2130.3736896849377,360]},{"leave":[2218.5638772962593,350],"local":[2203.3438698030764,354],"shared":[2208.5114517187394,352],"shared_loud":[2296.733685725842,343],"neighbor":[2223.9352679676067,354],"race":[2203.3438698030764,354],"signal":[2199.429339665785,356],"memory":[2169.231014328459,357],"mixed":[2163.6128768735884,356],"tuned_memory":[2143.5413775380475,358],"tuned_mixed":[2139.6359304015728,357],"retain":[1915.469939036691,381],"retain_edit":[1912.4232874660775,384],"retain_memory":[1915.1335096794471,381]},{"leave":[2352.659531366313,334],"local":[2340.3904277504844,341],"shared":[2348.8409566430637,333],"shared_loud":[2442.9943328677837,331],"neighbor":[2367.028145646298,329],"race":[2340.3904277504844,341],"signal":[2329.9442159701284,339],"memory":[2230.006680375971,346],"mixed":[2226.708044588562,344],"tuned_memory":[2205.6502665742382,349],"tuned_mixed":[2204.3535764016683,347],"retain":[1920.8477156074441,389],"retain_edit":[1921.5400983815089,381],"retain_memory":[1919.372440058634,388]},{"leave":[2172.943158843096,359],"local":[2167.8277115477613,356],"shared":[2171.5402291272694,361],"shared_loud":[2313.920209447216,339],"neighbor":[2195.4605294407447,356],"race":[2167.8277115477613,356],"signal":[2159.1200648796803,361],"memory":[2106.503933953396,365],"mixed":[2104.2109966475205,363],"tuned_memory":[2089.340164128567,360],"tuned_mixed":[2088.211438439538,361],"retain":[1936.1733960257934,374],"retain_edit":[1931.3403554217566,375],"retain_memory":[1933.0831887818626,375]},{"leave":[2560.0738078724935,304],"local":[2563.462734405308,310],"shared":[2554.962369523888,313],"shared_loud":[2621.67930710413,315],"neighbor":[2575.424090528164,304],"race":[2563.462734405308,310],"signal":[2552.96911917529,308],"memory":[2482.188412485073,312],"mixed":[2481.9575252255636,316],"tuned_memory":[2455.1619259200247,317],"tuned_mixed":[2456.6557570730124,320],"retain":[2085.928972505946,382],"retain_edit":[2087.0724395632897,377],"retain_memory":[2081.201425201567,383]},{"leave":[2466.146430818364,298],"local":[2452.0151998462716,297],"shared":[2453.6867358003365,298],"shared_loud":[2501.3244458671625,283],"neighbor":[2467.9859400566347,297],"race":[2452.0151998462716,297],"signal":[2453.415839863257,300],"memory":[2407.1246047080167,299],"mixed":[2404.0789807078468,296],"tuned_memory":[2391.567826440373,298],"tuned_mixed":[2389.363336689565,298],"retain":[2212.689301824743,320],"retain_edit":[2210.786094010531,319],"retain_memory":[2207.9535294211028,320]},{"leave":[2116.36449353036,324],"local":[2094.1312373557994,333],"shared":[2097.680161490269,329],"shared_loud":[2138.8777854362543,333],"neighbor":[2112.8972382825305,331],"race":[2094.1312373557994,333],"signal":[2088.4258938197054,338],"memory":[2009.2528643869314,332],"mixed":[2005.2068202390951,334],"tuned_memory":[1979.7142090709742,342],"tuned_mixed":[1976.8843974021706,346],"retain":[1775.685169448625,361],"retain_edit":[1774.658156340618,367],"retain_memory":[1775.6628298818116,361]},{"leave":[2368.376723321695,309],"local":[2344.2385512197034,312],"shared":[2353.0566518455125,316],"shared_loud":[2370.821121837503,311],"neighbor":[2367.072170095018,311],"race":[2344.2385512197034,312],"signal":[2345.425189021076,312],"memory":[2249.763221015366,315],"mixed":[2245.4663426881275,321],"tuned_memory":[2220.03369442445,321],"tuned_mixed":[2217.363761978812,324],"retain":[2050.827977252724,346],"retain_edit":[2047.9675550901047,347],"retain_memory":[2038.0854617379553,346]},{"leave":[2113.398280442678,333],"local":[2112.989054766971,335],"shared":[2113.260355006889,331],"shared_loud":[2204.472354798745,332],"neighbor":[2127.4066747091783,329],"race":[2112.989054766971,335],"signal":[2100.3374798182485,338],"memory":[2059.9133047055266,341],"mixed":[2057.78675172004,337],"tuned_memory":[2042.800966511188,340],"tuned_mixed":[2041.9289886963566,337],"retain":[1894.141350775244,367],"retain_edit":[1893.9557402128958,363],"retain_memory":[1893.3353877506565,367]},{"leave":[2689.538476015994,276],"local":[2669.589857417581,280],"shared":[2674.273932483804,277],"shared_loud":[2722.971807417358,264],"neighbor":[2696.184078944105,263],"race":[2680.5244294070144,276],"signal":[2669.6106261990935,279],"memory":[2520.355778885695,284],"mixed":[2517.149165337505,283],"tuned_memory":[2501.669738226735,289],"tuned_mixed":[2499.6720063822645,287],"retain":[2148.011818896226,342],"retain_edit":[2149.645052952572,344],"retain_memory":[2143.9172166941225,342]},{"leave":[2250.3731491967337,329],"local":[2300.3511653137525,335],"shared":[2266.7629356276775,330],"shared_loud":[2563.615710988668,311],"neighbor":[2336.0906972719604,323],"race":[2250.3731491967337,329],"signal":[2274.4764338186033,332],"memory":[2233.445966899399,330],"mixed":[2235.5227105788776,335],"tuned_memory":[2216.723169859293,330],"tuned_mixed":[2219.024446827494,336],"retain":[1995.628078147478,353],"retain_edit":[1998.0517453361317,356],"retain_memory":[1992.2196908721714,353]},{"leave":[2429.067775408206,312],"local":[2402.0137811749228,319],"shared":[2410.8645569453693,319],"shared_loud":[2444.5987561963557,309],"neighbor":[2435.2921983355373,317],"race":[2402.0137811749228,319],"signal":[2394.9049245382994,319],"memory":[2239.494446624622,332],"mixed":[2235.100412012594,333],"tuned_memory":[2201.5498570377313,333],"tuned_mixed":[2199.23867877893,335],"retain":[1985.6030191390382,370],"retain_edit":[1982.314341849662,370],"retain_memory":[1975.2065605072248,370]},{"leave":[2314.35233336949,319],"local":[2288.960704381585,326],"shared":[2299.059132143928,326],"shared_loud":[2329.039544074294,320],"neighbor":[2311.4693706243124,315],"race":[2288.960704381585,326],"signal":[2287.9032214999315,326],"memory":[2259.027487253832,328],"mixed":[2252.2168450551167,330],"tuned_memory":[2241.6507208330336,333],"tuned_mixed":[2235.6703398518653,334],"retain":[2057.70333885149,355],"retain_edit":[2054.895183542554,356],"retain_memory":[2054.3228341374333,355]},{"leave":[2173.381754784117,334],"local":[2173.036303775916,335],"shared":[2178.8261929371365,335],"shared_loud":[2274.7782484352683,325],"neighbor":[2184.854923072242,329],"race":[2176.9036735672635,333],"signal":[2173.4141775468306,333],"memory":[2110.7226344776523,337],"mixed":[2109.665318368237,335],"tuned_memory":[2094.858971384068,339],"tuned_mixed":[2094.2452244420665,337],"retain":[1960.2419259078451,352],"retain_edit":[1959.534133110894,354],"retain_memory":[1950.8679467482807,353]},{"leave":[2217.194374397419,330],"local":[2205.4967468246177,334],"shared":[2214.7030543871224,327],"shared_loud":[2293.1817876342784,324],"neighbor":[2239.548328589568,325],"race":[2205.4967468246177,334],"signal":[2207.977929761946,330],"memory":[2128.7814017335036,338],"mixed":[2124.1456284811948,342],"tuned_memory":[2107.7771809102205,350],"tuned_mixed":[2104.5554404599775,354],"retain":[1937.6511522485816,377],"retain_edit":[1935.4105164091015,373],"retain_memory":[1936.3827350658826,377]},{"leave":[2350.9237476675917,319],"local":[2329.5653327424043,331],"shared":[2339.9223214586236,322],"shared_loud":[2371.8321152217086,327],"neighbor":[2355.080701273888,329],"race":[2329.5653327424043,331],"signal":[2330.6076937605576,325],"memory":[2243.6087811524467,334],"mixed":[2238.9022439658856,333],"tuned_memory":[2205.272535182795,343],"tuned_mixed":[2202.077226242077,344],"retain":[2045.3105400292916,364],"retain_edit":[2043.5560575956624,361],"retain_memory":[2040.7670891575249,363]},{"leave":[2143.0483651431496,353],"local":[2156.988020606428,356],"shared":[2131.5229342291714,361],"shared_loud":[2246.7038019824968,348],"neighbor":[2160.9410243688126,351],"race":[2131.5229342291714,361],"signal":[2133.1571557156785,359],"memory":[2075.595913981917,362],"mixed":[2075.753750753213,359],"tuned_memory":[2065.943032754435,364],"tuned_mixed":[2067.90902323518,367],"retain":[1870.6550772299342,401],"retain_edit":[1871.589910633842,401],"retain_memory":[1868.0164741794006,400]},{"leave":[2494.242811688262,306],"local":[2475.246258881897,303],"shared":[2484.826468183661,304],"shared_loud":[2531.892107207849,294],"neighbor":[2496.2301176323745,308],"race":[2475.246258881897,303],"signal":[2469.710747213897,308],"memory":[2396.7405526478237,317],"mixed":[2393.2612938316024,319],"tuned_memory":[2363.6542978779116,319],"tuned_mixed":[2361.574440220503,323],"retain":[2190.3027506332073,347],"retain_edit":[2187.3828795009194,347],"retain_memory":[2192.8841970706435,345]},{"leave":[2298.601474296913,345],"local":[2301.7420497640996,351],"shared":[2288.7426247921394,350],"shared_loud":[2382.842230942315,344],"neighbor":[2301.74126547997,343],"race":[2288.7426247921394,350],"signal":[2286.213764767381,354],"memory":[2222.857985918152,349],"mixed":[2221.854859039879,350],"tuned_memory":[2209.0271818210886,346],"tuned_mixed":[2209.329922007576,347],"retain":[1934.2507973425818,386],"retain_edit":[1934.3005467143666,381],"retain_memory":[1932.6067579691955,387]},{"leave":[2321.5638047737484,356],"local":[2301.526124178323,359],"shared":[2312.3811695860786,363],"shared_loud":[2419.0848283955775,354],"neighbor":[2351.57638421344,350],"race":[2307.3278106569796,360],"signal":[2294.5922473070677,366],"memory":[2159.764587541195,368],"mixed":[2155.296197734151,368],"tuned_memory":[2136.7083355950735,378],"tuned_mixed":[2134.258299179054,376],"retain":[1968.2363307329542,398],"retain_edit":[1971.3262693962915,387],"retain_memory":[1963.5632950529343,398]},{"leave":[2270.2888329649577,334],"local":[2255.0651436120143,346],"shared":[2267.666070936787,340],"shared_loud":[2375.484109936632,328],"neighbor":[2291.611708041164,335],"race":[2264.03992975659,343],"signal":[2251.4966401631036,343],"memory":[2229.537591445973,341],"mixed":[2224.9025028551323,340],"tuned_memory":[2211.2329192422344,339],"tuned_mixed":[2208.618245650253,338],"retain":[2028.3539442525434,363],"retain_edit":[2026.301895574661,365],"retain_memory":[2023.7168178522807,362]},{"leave":[2395.6770918655966,313],"local":[2390.054625666826,314],"shared":[2393.3822918501573,317],"shared_loud":[2451.127563515285,313],"neighbor":[2403.5349343335765,312],"race":[2390.054625666826,314],"signal":[2393.177822236001,313],"memory":[2332.914910085564,315],"mixed":[2331.768550517806,318],"tuned_memory":[2330.839161808027,319],"tuned_mixed":[2330.1922403080057,319],"retain":[2126.913756800499,333],"retain_edit":[2125.7755077416186,333],"retain_memory":[2126.2243261862604,333]},{"leave":[2237.227667467898,350],"local":[2214.0680693272443,356],"shared":[2222.7278059184664,350],"shared_loud":[2294.840139875282,358],"neighbor":[2251.850804683303,345],"race":[2216.879958730773,355],"signal":[2209.076127194621,356],"memory":[2047.9783465258627,362],"mixed":[2041.890052703006,365],"tuned_memory":[2013.810529043059,380],"tuned_mixed":[2010.2610391901098,380],"retain":[1764.4893184872508,416],"retain_edit":[1763.6829538059674,419],"retain_memory":[1751.0008248668316,416]}],"size":768}</script>
+<script>"use strict";
+function signed(x, decimals) {
+  const value = Math.abs(x).toFixed(decimals);
+  return (Number(value) === 0 ? "" : x < 0 ? "−" : "+") + value;
+}
+function summarize(d, key, metric) {
+  if (!Object.hasOwn(d.pairs, key) || !["nats", "accuracy"].includes(metric))
+    throw new Error("Unknown comparison");
+  const first = key.split("_over_")[0],
+    second = key.split("_over_")[1],
+    nats = metric === "nats";
+  const a = d.methods[first],
+    b = d.methods[second],
+    left = d.labels[first],
+    right = d.labels[second];
+  const idx = nats ? 0 : 1,
+    mul = nats ? -1 : 100;
+  const values = d.rows.map(
+    (row) => (mul * (row[first][idx] - row[second][idx])) / d.size,
+  );
+  const gain = values.reduce((s, x) => s + x, 0) / values.length,
+    wins = values.filter((x) => x > 0).length,
+    losses = values.filter((x) => x < 0).length;
+  const equal = d.rows.length - wins - losses;
+  const summary = d.pairs[key][metric],
+    m = nats ? 1 : 100;
+  if (Math.abs(summary.gain * m - gain) > 1e-8)
+    throw new Error("Aggregate mismatch");
+  const bound = Math.max(...values.map(Math.abs));
+  const labels = [left, right];
+  const g = summary.gain * m,
+    decimals = nats ? 5 : 2,
+    unit = nats ? "nats saved per token" : "percentage points gained";
+  const better = nats ? "lower log loss" : "higher top-choice accuracy";
+  const low = summary.low * m,
+    high = summary.high * m;
+  const finding =
+    low > 0
+      ? left + " had " + better + "."
+      : high < 0
+        ? right + " had " + better + "."
+        : "The interval includes zero. This comparison is inconclusive.";
+  const note = nats
+    ? "Average log loss was " +
+      a.nats.toFixed(5) +
+      " for " +
+      left.toLowerCase() +
+      " and " +
+      b.nats.toFixed(5) +
+      " for " +
+      right.toLowerCase() +
+      ". Lower is better."
+    : "Of " +
+      (d.rows.length * d.size).toLocaleString("en-US") +
+      " predictions, " +
+      left.toLowerCase() +
+      " got " +
+      a.correct.toLocaleString("en-US") +
+      " right and " +
+      right.toLowerCase() +
+      " got " +
+      b.correct.toLocaleString("en-US") +
+      " right.";
+  return {
+    values,
+    wins,
+    losses,
+    equal,
+    gain: g,
+    unit,
+    decimals,
+    bound,
+    low,
+    high,
+    labels,
+    keys: [first, second],
+    finding,
+    note,
+    caption: nats
+      ? "Nats saved per token in each group"
+      : "Accuracy gain in points in each group",
+  };
+}
+function readTest(d) {
+  const $ = (id) => document.getElementById(id),
+    text = (id, x) => ($(id).textContent = x);
+  let metric = "nats",
+    state;
+  const columns = d.rows.map(() => {
+    const col = document.createElement("div");
+    col.appendChild(document.createElement("i"));
+    $("columns").appendChild(col);
+    return col;
+  });
+  function inspect() {
+    const at = Number($("group").value) - 1,
+      delta = state.values[at],
+      [left, right] = state.labels;
+    columns.forEach((bar, j) => bar.classList.toggle("here", j === at));
+    text("which", at + 1 + " of " + d.rows.length);
+    const label = delta > 0 ? left : right;
+    const number =
+      metric === "nats"
+        ? Math.abs(delta).toFixed(5) + " nats per token"
+        : String(Math.round((Math.abs(delta) * d.size) / 100)) +
+          " correct predictions";
+    const msg =
+      delta === 0 ? "Both methods tied." : label + " led by " + number + ".";
+    text("inspect", "Group " + (at + 1) + " · " + msg);
+  }
+  function show() {
+    const key = $("pair").value;
+    state = summarize(d, key, metric);
+    const {
+      low,
+      high,
+      caption,
+      decimals,
+      values,
+      labels,
+      keys,
+      unit,
+      wins,
+      losses,
+      equal,
+      gain,
+      bound,
+      finding,
+      note,
+    } = state;
+    text("advantage", labels[0] + " vs " + labels[1].toLowerCase());
+    text("value", signed(gain, decimals));
+    $("value").classList.toggle("negative", gain < 0);
+    text("unit", unit);
+    text(
+      "bounds",
+      "Paired 95% interval from " +
+        signed(low, decimals) +
+        " to " +
+        signed(high, decimals) +
+        ".",
+    );
+    text(
+      "frequency",
+      labels[0] +
+        " won " +
+        wins +
+        " of " +
+        d.rows.length +
+        " groups, lost " +
+        losses +
+        " and tied " +
+        equal +
+        ".",
+    );
+    text("caption", caption);
+    text(
+      "reading",
+      note +
+        " " +
+        (key === "local_over_shared" && metric === "nats"
+          ? "This was the primary comparison."
+          : "This is a secondary measure. The intervals do not correct for multiple comparisons."),
+    );
+    const places = metric === "nats" ? 3 : 1;
+    text("upper", signed(bound, places));
+    text("lower", signed(-bound, places));
+    text("finding", finding);
+    columns.forEach((col, j) => {
+      const x = values[j];
+      const bar = col.firstChild;
+      col.classList.toggle("loss", x < 0);
+      bar.style.height = (bound ? (50 * Math.abs(x)) / bound : 0) + "%";
+      bar.style.minHeight = x === 0 ? "0" : "1px";
+      col.title = "Group " + (j + 1) + " · " + signed(x, decimals);
+    });
+    for (const m of ["accuracy", "nats"])
+      $(m).setAttribute("aria-pressed", String(m === metric));
+    for (const name of Object.keys(d.methods)) {
+      $("row-" + name).classList.toggle("first", name === keys[0]);
+      $("row-" + name).classList.toggle("second", name === keys[1]);
+    }
+    inspect();
+  }
+  $("group").max = d.rows.length;
+  $("group").addEventListener("input", inspect);
+  $("columns").addEventListener("click", (e) => {
+    const box = $("columns").getBoundingClientRect();
+    $("group").value =
+      1 + Math.floor((d.rows.length * (e.clientX - box.left)) / box.width);
+    inspect();
+  });
+  $("pair").addEventListener("change", show);
+  for (const m of ["accuracy", "nats"])
+    $(m).addEventListener("click", () => {
+      metric = m;
+      show();
+    });
+  show();
+  $("live").hidden = false;
+}
+if (typeof document !== "undefined")
+  readTest(JSON.parse(document.getElementById("evidence").textContent));
+if (typeof module !== "undefined") module.exports = { signed, summarize };
+</script>
+</body>
+</html>

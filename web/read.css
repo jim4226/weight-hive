@@ -1,0 +1,397 @@
+.hero {
+  padding: clamp(36px, 4.1vw, 61px) 0;
+  grid-template-columns: 1.45fr 1fr;
+}
+h1 {
+  font-size: clamp(47px, 6.2vw, 82px);
+}
+#compare .select {
+  max-width: 55%;
+}
+#pair {
+  width: clamp(220px, 38vw, 440px);
+  max-width: 100%;
+  text-overflow: ellipsis;
+  padding: 10px 24px 10px 12px;
+  font-size: 16px;
+}
+#compare p.intro {
+  max-width: 91ch;
+}
+.summary,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.summary {
+  padding: 20px 0;
+  border-top: 1px solid var(--rule);
+  margin-top: 17px;
+}
+.controls {
+  background: var(--paper);
+  border-radius: 40px;
+  padding: 4px;
+  gap: 3px;
+  flex-shrink: 0;
+  border: 1px solid var(--rule);
+}
+.controls button {
+  font-size: 15px;
+  line-height: 1.35;
+  padding: 8px 18px;
+  background: none;
+  border: 0;
+  border-radius: 40px;
+}
+.controls button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--pine);
+}
+.controls button:hover {
+  text-decoration: underline;
+}
+#finding {
+  font-weight: 630;
+  text-align: right;
+}
+.pairbox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.83fr);
+  align-items: start;
+  gap: clamp(23px, 5vw, 73px);
+}
+.pairbox .result {
+  padding: 22px 21px;
+  background: var(--paper);
+  border: 1px solid #e0e4d9;
+  border-radius: 15px;
+}
+.stat {
+  display: grid;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 620;
+}
+.stat b {
+  font:
+    400 clamp(43px, 4vw, 56px) / 1.25 Georgia,
+    serif;
+  color: var(--pine);
+  letter-spacing: -0.046em;
+  font-variant-numeric: tabular-nums;
+}
+.stat b.negative {
+  color: var(--rust);
+}
+.bounds,
+#frequency {
+  font-size: 16px;
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#frequency {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+#bars {
+  align-self: center;
+  min-width: 0;
+}
+#caption {
+  font-weight: 600;
+  font-size: 15px;
+}
+.plot {
+  height: 155px;
+  margin: 20px 0 18px 52px;
+  position: relative;
+}
+.plot span {
+  position: absolute;
+  right: calc(100% + 9px);
+  font-size: 12px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-50%);
+}
+.top {
+  top: 0;
+}
+.mid {
+  top: 50%;
+}
+.bottom {
+  top: 100%;
+}
+#columns {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  border-top: 1px solid #e0e4d9;
+  border-bottom: 1px solid #e0e4d9;
+  background: linear-gradient(
+    transparent calc(50% - 0.5px),
+    #9faea5 calc(50% - 0.5px),
+    #9faea5 calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+  cursor: crosshair;
+}
+#columns div {
+  position: relative;
+  flex: 1;
+}
+#columns div.here {
+  outline: 1px solid #66796e;
+  background: #193f3415;
+}
+#columns i {
+  background: var(--pine);
+  position: absolute;
+  left: 7%;
+  width: 86%;
+  bottom: 50%;
+}
+#columns .loss i {
+  top: 50%;
+  bottom: auto;
+  background: var(--rust);
+}
+#bars label,
+#inspect {
+  font-size: 15px;
+  font-weight: 600;
+}
+#bars input {
+  display: block;
+  accent-color: var(--pine);
+  width: 100%;
+  margin: 1px 0 2px;
+  height: 27px;
+}
+#inspect {
+  color: var(--soft);
+  font-weight: 460;
+}
+#scores {
+  padding: clamp(44px, 5vw, 80px) 1px;
+}
+.footnote {
+  margin-top: 20px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  font-size: 15px;
+  color: var(--soft);
+  max-width: 96ch;
+}
+#scores .footnote {
+  border-top: 0;
+  margin-top: 0;
+}
+.tableframe {
+  overflow: auto;
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--sheet);
+}
+#scores table {
+  min-width: 765px;
+  margin: 0;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+#scores th,
+#scores td {
+  padding: 12px 13px;
+  text-align: right;
+  white-space: nowrap;
+}
+#scores th:first-child {
+  text-align: left;
+}
+#scores thead th {
+  background: var(--ink);
+  color: white;
+  font-weight: 570;
+}
+#scores tbody tr {
+  border-top: 1px solid var(--rule);
+}
+#scores tr.first {
+  background: var(--mint);
+}
+#scores tr.second {
+  background: #f8e4d4;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  padding: 26px 0 32px;
+}
+.timeline b {
+  display: block;
+  color: var(--pine);
+  font-family: monospace;
+  border-top: 1px solid var(--rule);
+  padding: 14px 0 19px;
+}
+.timeline p {
+  font-size: 16px;
+}
+#method details {
+  border-top: 1px solid var(--rule);
+  padding: 14px 0;
+  margin: 0;
+}
+#method summary {
+  font-weight: 620;
+  cursor: pointer;
+}
+#method details p {
+  margin-top: 12px;
+  max-width: 84ch;
+  color: var(--soft);
+}
+.notes p {
+  margin-top: 15px;
+}
+@media (max-width: 1080px) {
+  #compare .select {
+    max-width: 100%;
+  }
+  #pair {
+    width: 415px;
+  }
+  .pairbox {
+    grid-template-columns: 1fr 1.5fr;
+    gap: 26px;
+  }
+  .timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 790px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .pairbox {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summary {
+    align-items: start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  #finding {
+    text-align: left;
+  }
+  .pairbox .result {
+    padding: 18px;
+  }
+  .plot {
+    height: 126px;
+  }
+  .hero .stamp {
+    max-width: 100%;
+  }
+  #compare .select {
+    width: min(100%, 420px);
+  }
+  #pair {
+    width: 100%;
+  }
+}
+@media (max-width: 500px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .timeline b {
+    padding: 10px 0;
+  }
+  .controls button {
+    padding: 8px 12px;
+  }
+  .footnote {
+    font-size: 14px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .stat b {
+    font-size: 45px;
+  }
+  .bar {
+    flex-wrap: wrap;
+  }
+  #scores table {
+    font-size: 15px;
+    min-width: 716px;
+  }
+  .hero .stamp {
+    gap: 7px 13px;
+  }
+  .stamp strong {
+    font-size: 45px;
+  }
+  .plot {
+    height: 112px;
+    margin-left: 44px;
+  }
+  .plot span {
+    font-size: 11px;
+  }
+  .hero {
+    padding: 32px 0;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  #pair {
+    font-size: 15px;
+  }
+}
+@media print {
+  .card {
+    padding: 18px;
+  }
+  .controls,
+  #bars input,
+  #bars label,
+  #inspect,
+  .select {
+    display: none;
+  }
+  .summary {
+    display: block;
+  }
+  .tableframe {
+    overflow: visible;
+  }
+  #scores table {
+    min-width: 0;
+    font-size: 11px;
+  }
+  #scores td,
+  #scores th {
+    padding: 6px;
+  }
+  #scores thead th {
+    color: var(--ink);
+  }
+  .timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+  #columns {
+    print-color-adjust: exact;
+  }
+  #scores {
+    break-before: page;
+  }
+}

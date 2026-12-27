@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Weight Hive · Four stories, one model</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to comparison</a>
+<header class="bar">
+<div class="logo"><svg aria-hidden="true" viewBox="0 0 40 36" width="36" height="33"><path fill="currentColor" d="M10 0l8 4.6v9.2l-8 4.6-8-4.6V4.6zm20 0 8 4.6v9.2l-8 4.6-8-4.6V4.6z"/><path fill="var(--rust)" d="M20 17l8 4.6v9.2l-8 4.6-8-4.6V21.6z"/></svg> Weight Hive</div>
+<nav aria-label="Report sections"><a href="#compare">Compare</a><a href="#scores">Scores</a><a href="#method">Design</a><a href="https://github.com/jim4226/weight-hive">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="hero">
+<div><p class="eyebrow">Experiment 04 &nbsp; / &nbsp; Interrupted reading</p>
+<h1>Four stories,<br>one model.</h1>
+<p class="dek">Qwen reads four articles in turns. When the earlier text disappears, should it change its weights for all four, call a specialist for each story or look up what it read?</p></div>
+<div class="stamp">
+<span class="eyebrow">Specialist vs shared update</span>
+<strong>@@RELATIVE@@</strong>
+<span>@@DIRECTION@@ next-token perplexity</span>
+<p>The specialist saved @@EFFECT@@ nats per prediction. Its paired 95% interval ran from @@BOUNDS@@. A smaller perplexity means more probability went to the observed text.</p>
+</div>
+</div>
+
+<section class="card" id="compare" aria-labelledby="comparison">
+<div class="panelhead"><div><p class="eyebrow">01 &nbsp; / &nbsp; Paired results</p><h2 id="comparison">Where did it help?</h2></div>
+<label class="select" for="pair">Compare
+<select id="pair">@@OPTIONS@@</select></label></div>
+<p class="intro">Each bar represents four articles and 768 predictions. Above zero favors the first method. Below zero favors the second. Switch measures to see whether the most likely answer changed.</p>
+<noscript>The specialist got @@LOCAL@@ tokens right and sharing got @@SHARED@@. The <a href="#scores">full table</a> works without JavaScript.</noscript>
+<div id="live" hidden>
+<div class="summary">
+<div class="controls" role="group" aria-label="Prediction measure">
+<button type="button" id="nats" aria-pressed="true">Log loss</button>
+<button type="button" id="accuracy" aria-pressed="false">Top choice</button>
+</div>
+<div id="finding" role="status"></div>
+</div>
+<div class="pairbox">
+<div class="result">
+<div class="stat"><span id="advantage"></span><b id="value"></b><span id="unit"></span></div>
+<p class="bounds" id="bounds"></p><p id="frequency"></p>
+</div>
+<figure id="bars">
+<figcaption id="caption"></figcaption>
+<div class="plot"><span class="top" id="upper"></span><span class="mid">0</span><span class="bottom" id="lower"></span>
+<div id="columns" aria-hidden="true"></div></div>
+<label for="group">Inspect group <output id="which" for="group"></output></label>
+<input id="group" type="range" min="1" max="96" step="1" value="1" aria-describedby="inspect">
+<p id="inspect" role="status"></p>
+</figure>
+</div>
+<p class="footnote" id="reading"></p>
+</div>
+</section>
+
+<section id="scores" aria-labelledby="standings">
+<div class="panelhead"><div><p class="eyebrow">02 &nbsp; / &nbsp; 73,728 predictions</p><h2 id="standings">The same words, fourteen ways</h2></div></div>
+<p>Log loss and perplexity reward assigning more probability to what came next. Top choice counts exact matches. Repairs and mistakes compare each method with starting a new block with unchanged weights.</p>
+<div class="tableframe" tabindex="0" role="region" aria-label="All methods. Scroll horizontally on a small screen.">
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Nats ↓</th><th scope="col">Perplexity ↓</th><th scope="col">Top choice ↑</th><th scope="col">Correct</th><th scope="col">Repaired</th><th scope="col">Spoiled</th></tr></thead>
+<tbody>@@ROWS@@</tbody>
+</table>
+</div>
+<p class="footnote">The highlighted rows follow the comparison above. All three full-text controls can look back through the entire 512-token sample. The other methods see at most 128 tokens directly.</p>
+</section>
+<section class="card" id="method" aria-labelledby="setup">
+<p class="eyebrow">03 &nbsp; / &nbsp; Study design</p>
+<h2 id="setup">When can the model learn?</h2>
+<div class="timeline">
+<div><b>01</b><h3>Read</h3><p>As each actual token arrives, it supplies feedback on the last prediction. Each story yields 96 examples in the first block.</p></div>
+<div><b>02</b><h3>Check</h3><p>Try keeping the original weights, adding a correction just for this story or sharing all four. Save the losses from block two.</p></div>
+<div><b>03</b><h3>Predict</h3><p>Using the first two blocks as history, score the third. Only then can block three teach the model what to change.</p></div>
+<div><b>04</b><h3>Repeat</h3><p>Score the fourth block. Clear the four corrections and start over with another group. No history passes between groups.</p></div>
+</div>
+<details>
+<summary>What did each policy see?</summary>
+<p><b>Edits.</b> A specialist is a change to the last feed-forward projection built from that story’s prediction errors. The shared update sums the four changes at a smaller strength. A second shared version matches the local strength. A wrong specialist uses the next story’s correction.</p>
+<p><b>Selectors.</b> The group rule chose unchanged, specialist and shared on @@ROUNDS@@ occasions respectively, out of 192. A fitted rule used the same options @@COUNTS@@ times, respectively. It can choose again for every token using signals available before the answer.</p>
+<p><b>Memory.</b> Look for similar earlier contexts in this story and vote for the tokens that followed. The fixed mixture gives those votes 10% of the probability. The adaptive mixture fits the weight from 14 features and assigned an average of @@MASS@@. Each has a version that also updates the model.</p>
+<p><b>Full text.</b> Keep all the earlier blocks. Check whether adding a specialist or a small memory still helps. The full-text memory uses 1% of the probability.</p>
+</details>
+<details>
+<summary>How much state does one story need?</summary>
+<p>Before the fourth block, 384 earlier token IDs take <b>1.5 KiB</b> as 32-bit integers. Replaying those tokens costs computation. A simple memory with 288 vectors of 896 float32 values and one 32-bit ID per entry takes <b>about 1 MiB</b>. Storing the two float32 factors of the specialist at 288 positions takes <b>6.33 MiB</b>.</p>
+<p>These are raw payload calculations. They omit model weights, attention state, temporary buffers, lookup work and storage overhead. No speed comparison follows from the scores.</p>
+</details>
+<details>
+<summary>How far do these results travel?</summary>
+<p>We chose settings on 64 development articles and tested on 384 different articles from the raw training partition of WikiText-2. We cannot exclude overlap with Qwen’s pretraining. This measures next-token probabilities with the earlier true text supplied. It does not test long answers, indefinite learning or general reasoning.</p>
+<p>One comparison was primary, the article specialist against sharing. The other intervals are descriptive. We resampled groups together 10,000 times. A bar’s height measures the group difference. The scale changes with each comparison.</p>
+</details>
+</section>
+<div class="notes"><h2>Check the experiment</h2><p>Qwen2.5-0.5B-Instruct · This file works offline. Only aggregate results are embedded.</p>
+<p><a href="https://github.com/jim4226/weight-hive/blob/5e359d095c7818f2bdaddaf21f36c349b2e8b831/articles/protocol.md">Frozen procedure ↗</a> &nbsp; <a href="https://github.com/jim4226/weight-hive/tree/main/results/articles">Group totals ↗</a> &nbsp; <a href="https://github.com/jim4226/weight-hive/tree/main/articles">Reproduce ↗</a></p></div>
+</main>
+<footer class="bar">Weight Hive · Interrupted reading<a href="#compare">Back to comparison ↑</a></footer>
+<script type="application/json" id="evidence">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

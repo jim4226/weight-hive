@@ -166,6 +166,14 @@ def scores():
         f"New text           {g['earlier']['top_changes']} top changes after sharing"
         f"    {g['combined']['top_changes']} for the guarded call on {guard['rows']:,} passages"
     )
+    interrupted = read("articles")
+    words = interrupted["methods"]
+    print(
+        f"Reading, nats      {words['shared']['nats']:.4f} shared"
+        f"    {words['local']['nats']:.4f} specialist"
+        f"    {words['tuned_mixed']['nats']:.4f} adaptive memory + edit"
+        f"    {words['retain']['nats']:.4f} full text (lower is better)"
+    )
     for corpus, study in read("capacity").items():
         head, packed = (study["scores"][k]["macro"] for k in ("head", "packed"))
         print(
@@ -215,6 +223,7 @@ def main():
             "timing",
             "speed",
             "context",
+            "articles",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True

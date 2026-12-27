@@ -77,6 +77,8 @@ def main():
         run("-I", "-S", "tools/audit_timing.py")
         run("-I", "-S", "tools/audit_speed.py")
         run("-I", "-S", "tools/audit_context.py")
+        run("-I", "-S", "tools/audit_articles.py")
+        run("-I", "-S", "web/read.py", "--check")
         run("-I", "-S", "web/write.py", "--check")
         run("-I", "-S", "web/decision.py", "--check")
         run("-I", "-S", "web/placement.py", "--check")
@@ -87,6 +89,7 @@ def main():
         run("web/engine.test.cjs", exe=node)
         if not opts.code_only:
             run("web/write.test.cjs", exe=node)
+            run("web/read.test.cjs", exe=node)
     else:
         print("Browser replay test skipped because Node is unavailable.")
     print("All requested checks passed.")

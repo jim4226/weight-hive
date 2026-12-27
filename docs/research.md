@@ -85,6 +85,10 @@ Search indexing also surfaced [Alex Krentsel's X replication discussion](https:/
 
 [Zhou and colleagues](https://arxiv.org/abs/2205.13218) count models and examples against the same budget in class-incremental image classification. [Yang and Seo](https://aclanthology.org/2021.naacl-main.468.pdf#page=4) compress an index in a question-answering system using eight-bit values. Our [equal-storage comparison](../capacity/README.md) uses normalized directions and separate per-class slots. A stored scale is unnecessary for cosine scoring. The test counts the counters and persistent vectors and reports temporary decoding costs separately.
 
+## Can a model learn directly from the words it reads?
+
+[Interrupted reading](../articles/design.md) compares a shared update, a matching small weight correction, a memory lookup and keeping the original text. [Research on dynamic evaluation and retrieval](../articles/research.md) motivates testing all four on the same targets. The [anonymous request](../blind/design.md) removes the article ID to test whether the correction helps when the choice of specialist is uncertain.
+
 ## Next test worth running
 
 Give the same assistant recurring work from several different workflows. Include requests outside the known labels and let it ask for clarification. For example, a message about canceling could concern a reservation, a card or a recurring payment. Record the cost of a second question and of acting on the wrong interpretation. Score the time saved on return visits alongside new mistakes. The difficult comparison is a shared model with the same corrections, time and memory.

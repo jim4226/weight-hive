@@ -1,0 +1,76 @@
+{
+  "lock": "817e9011a24d4ee13c38b73e32c843a3fa7d187dfe0ab355cd424a9bd013142f",
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "block": 2,
+  "strengths": {
+    "shared": 0.003,
+    "local": 0.01
+  },
+  "groups": [
+    {
+      "unchanged": {
+        "targets": 384,
+        "winner_disagreements": 0,
+        "max_abs_loss": 4.5299530029296875e-06,
+        "changed_weights": [
+          0
+        ],
+        "restored": true
+      },
+      "shared": {
+        "targets": 384,
+        "winner_disagreements": 0,
+        "max_abs_loss": 4.9591064453125e-05,
+        "changed_weights": [
+          4357912
+        ],
+        "restored": true
+      },
+      "local": {
+        "targets": 384,
+        "winner_disagreements": 0,
+        "max_abs_loss": 4.482269287109375e-05,
+        "changed_weights": [
+          4358005,
+          4357966,
+          4357938,
+          4357987
+        ],
+        "restored": true
+      }
+    },
+    {
+      "unchanged": {
+        "targets": 384,
+        "winner_disagreements": 0,
+        "max_abs_loss": 3.337860107421875e-06,
+        "changed_weights": [
+          0
+        ],
+        "restored": true
+      },
+      "shared": {
+        "targets": 384,
+        "winner_disagreements": 0,
+        "max_abs_loss": 5.1021575927734375e-05,
+        "changed_weights": [
+          4357857
+        ],
+        "restored": true
+      },
+      "local": {
+        "targets": 384,
+        "winner_disagreements": 0,
+        "max_abs_loss": 5.8650970458984375e-05,
+        "changed_weights": [
+          4357962,
+          4357941,
+          4357974,
+          4357959
+        ],
+        "restored": true
+      }
+    }
+  ]
+}

@@ -27,6 +27,14 @@ python -I -S decide.py --study banking --check
 
 These commands use only Python's standard library. [Bring your own validation counts](docs/decide.md) to compare a shared write with a specialist and doing nothing.
 
+## What if the feedback is just the next word?
+
+[Four stories, one model](articles/README.md) tests Qwen’s actual next-token probabilities on 384 held-out articles. After an interruption, calling a specialist for the right story beat writing four changes into the shared model by **105 correct predictions in 73,728**. Allowing a learned rule to choose a route per token gained 81 more.
+
+The bigger improvement came from keeping the evidence. A short-context model with adaptive memory got **1,228 more tokens right** than the unchanged model after a reset. Adding a small weight update gained **71 more**. Keeping the earlier text in the original model’s context gained **3,980** over the reset. Preserving the text won on loss in every group against the combined alternative.
+
+[Explore all 14 approaches offline](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-read.html) · [Reproduce the experiment](articles/reproduce.md) · [Test when the article ID is hidden](blind/design.md)
+
 ## What if we install all the updates?
 
 ![MInDS-14 held-out accuracy. Original vote 84.91%, adjusted vote 87.40%, local specialists 87.74%, validation count 87.81%, all shared 88.04%.](docs/placement.svg)
