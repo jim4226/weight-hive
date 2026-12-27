@@ -1,0 +1,13 @@
+{
+  "files": {
+    "blind/reuse.py": "d758e04c101b05c74cfec92b9e0c0c5645bc6c532fba77aaf67d6e0d11e69694",
+    "blind/reuse.md": "b89409c7346a216e69f720df59c176fa629779749f77fab68c48adc7d6dbe619",
+    "blind/speed.py": "1e1de74f122106f90fdad7014b4f4a1f872a77f22cc9fb8045030a837d10bdc6"
+  },
+  "old_lock": "cd5f55fc26c3d3291031f69788a126f28a54ba602be03b1afb0b797a84384852",
+  "timing": "048b90f623fce8a6db22f4a0c0d9a4121c4c7c18d2e61fb9b59a73b19c0de91a",
+  "local": "cd5f55fc26c3d3291031f69788a126f28a54ba602be03b1afb0b797a84384852",
+  "rounds": 3,
+  "pairs": 4,
+  "seed": 510416
+}
