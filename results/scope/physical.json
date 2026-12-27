@@ -1,0 +1,127 @@
+{
+  "lock": "4542b55c5c8f41b1ca0b5de7968d40063b515b854e510a8035177cb74c8507ea",
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "families": 64,
+  "patches": {
+    "fc0e8fda8404a6affce92fcf010ee9524243d8c15b081b3054f3df0f3c6be517": {
+      "changed_weights": 917504,
+      "relative_norm": 0.2152741700410843,
+      "restored": true,
+      "patch_sha256": "29148c9a6f6d8a840e8c35052a79c016f9b9b96b225f40375ea3586c57d86fd9"
+    }
+  },
+  "tasks": {
+    "native": {
+      "patch": "fc0e8fda8404a6affce92fcf010ee9524243d8c15b081b3054f3df0f3c6be517",
+      "hybrid": {
+        "cases": 7004,
+        "classifier_calls": 696,
+        "lookup_calls": 22,
+        "max_shared_score_error": 1.9620789746710443e-05,
+        "max_combined_score_error": 1.9620789746710443e-05,
+        "shared_mismatches": 0,
+        "call_mismatches": 0,
+        "lookup_mismatches": 0,
+        "semantic_mismatches": 0,
+        "action_mismatches": 0
+      },
+      "placement": {
+        "cases": 256,
+        "shared": {
+          "changed_weights": 917504,
+          "relative_norm": 0.4704172611236572,
+          "restored": true,
+          "patch_sha256": "0324dbcd3be2ab8788035520be9795fd3b85fafcfad1bdf185f72e18bae742b5"
+        },
+        "calls": 139,
+        "tools": {
+          "0": {
+            "changed_weights": 917504,
+            "relative_norm": 0.5690009593963623,
+            "restored": true,
+            "patch_sha256": "e670966b3ecb209820cdf089aead42161498265af188947179646183d13dec7a"
+          },
+          "1": {
+            "changed_weights": 917504,
+            "relative_norm": 0.5558843016624451,
+            "restored": true,
+            "patch_sha256": "7133c134cba392183e8395dd3e0c119e0552796d381294ea39053dd3aedf106a"
+          },
+          "2": {
+            "changed_weights": 917504,
+            "relative_norm": 0.5496727824211121,
+            "restored": true,
+            "patch_sha256": "5b877a4d914303ec47381414f425dc334d8a87495e765a4b161306d216339ed8"
+          },
+          "3": {
+            "changed_weights": 917504,
+            "relative_norm": 0.5496037602424622,
+            "restored": true,
+            "patch_sha256": "b25400a0f1b1069cb72d9bbff68b40480967d9a0d8e82abd18409747be69caed"
+          }
+        },
+        "max_score_error": 1.051858055778343e-05,
+        "call_mismatches": 0,
+        "archived_call_mismatches": 0,
+        "decision_mismatches": 0
+      }
+    },
+    "conflict": {
+      "patch": "fc0e8fda8404a6affce92fcf010ee9524243d8c15b081b3054f3df0f3c6be517",
+      "hybrid": {
+        "cases": 7004,
+        "classifier_calls": 696,
+        "lookup_calls": 2609,
+        "max_shared_score_error": 1.9620789746710443e-05,
+        "max_combined_score_error": 1.9620789746710443e-05,
+        "shared_mismatches": 0,
+        "call_mismatches": 0,
+        "lookup_mismatches": 0,
+        "semantic_mismatches": 0,
+        "action_mismatches": 0
+      },
+      "placement": {
+        "cases": 256,
+        "shared": {
+          "changed_weights": 917504,
+          "relative_norm": 1.45632004737854,
+          "restored": true,
+          "patch_sha256": "4a43cdbd9a251e27ed788732c54e0c09f799673cb5367193b52fba194070f53b"
+        },
+        "calls": 256,
+        "tools": {
+          "0": {
+            "changed_weights": 917504,
+            "relative_norm": 1.4828593730926514,
+            "restored": true,
+            "patch_sha256": "7d857a27b51461616afae292e3b9380ae94d919ec46c5ce03b4e54e56026b0af"
+          },
+          "1": {
+            "changed_weights": 917504,
+            "relative_norm": 1.508452296257019,
+            "restored": true,
+            "patch_sha256": "a4b969f8b48dd038578fa8a462e7e5c6d660e8cf4a7d0061eb7f09ee361d5857"
+          },
+          "2": {
+            "changed_weights": 917504,
+            "relative_norm": 1.4968212842941284,
+            "restored": true,
+            "patch_sha256": "a90ef403413b596179d22f032e97a45f4c4fb20ac6efe478f7faacffca8876fb"
+          },
+          "3": {
+            "changed_weights": 917504,
+            "relative_norm": 1.4979130029678345,
+            "restored": true,
+            "patch_sha256": "9c667f31f061ad688f0b5f8981b6a8e9a62fba1740f1e4787a39a8821d74ffbe"
+          }
+        },
+        "max_score_error": 1.414397216456531e-05,
+        "call_mismatches": 0,
+        "archived_call_mismatches": 0,
+        "decision_mismatches": 0
+      }
+    }
+  },
+  "original_restored": true
+}
