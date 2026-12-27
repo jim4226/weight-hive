@@ -1,0 +1,97 @@
+{
+  "locales": [
+    "en-US",
+    "es-ES",
+    "de-DE",
+    "fr-FR"
+  ],
+  "labels": [
+    "alarm_query",
+    "alarm_remove",
+    "alarm_set",
+    "audio_volume_down",
+    "audio_volume_mute",
+    "audio_volume_other",
+    "audio_volume_up",
+    "calendar_query",
+    "calendar_remove",
+    "calendar_set",
+    "cooking_query",
+    "cooking_recipe",
+    "datetime_convert",
+    "datetime_query",
+    "email_addcontact",
+    "email_query",
+    "email_querycontact",
+    "email_sendemail",
+    "general_greet",
+    "general_joke",
+    "general_quirky",
+    "iot_cleaning",
+    "iot_coffee",
+    "iot_hue_lightchange",
+    "iot_hue_lightdim",
+    "iot_hue_lightoff",
+    "iot_hue_lighton",
+    "iot_hue_lightup",
+    "iot_wemo_off",
+    "iot_wemo_on",
+    "lists_createoradd",
+    "lists_query",
+    "lists_remove",
+    "music_dislikeness",
+    "music_likeness",
+    "music_query",
+    "music_settings",
+    "news_query",
+    "play_audiobook",
+    "play_game",
+    "play_music",
+    "play_podcasts",
+    "play_radio",
+    "qa_currency",
+    "qa_definition",
+    "qa_factoid",
+    "qa_maths",
+    "qa_stock",
+    "recommendation_events",
+    "recommendation_locations",
+    "recommendation_movies",
+    "social_post",
+    "social_query",
+    "takeaway_order",
+    "takeaway_query",
+    "transport_query",
+    "transport_taxi",
+    "transport_ticket",
+    "transport_traffic",
+    "weather_query"
+  ],
+  "partitions": {
+    "base": {
+      "count": 2000,
+      "families": 2000,
+      "sha256": "e3e57ec275d39914a847258087917e5954fefc793a70c6ff564cd9f58c2e950a"
+    },
+    "write": {
+      "count": 3200,
+      "families": 3200,
+      "sha256": "80caf804e9829ba7f29f1ae26de09b47895a304fae8629f9d17c9c6a8aa7a992"
+    },
+    "guard": {
+      "count": 2200,
+      "families": 2200,
+      "sha256": "90141640e7a77fc359e16548b6b844ca105a9fcbd83ef288287dcb40368a2433"
+    },
+    "tune": {
+      "count": 1600,
+      "families": 1600,
+      "sha256": "ff281807ee96983c3f63a79193b9a58e4ec3fac5883d29adb95924d5e0be1e67"
+    },
+    "hold": {
+      "count": 7004,
+      "families": 1751,
+      "sha256": "c86f8f87c86e983eedd2f8907c93d0a1b51fa533974f2ddd0147c314800892b6"
+    }
+  }
+}
