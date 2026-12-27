@@ -1,0 +1,247 @@
+{
+  "inputs": {
+    "lock": "3a7f7f8adc87fcb52f689ebc47084a80007442570e6a7bb195efc14031bc395b",
+    "record": "13a845bfa0819342cd46be92e5c40b7761a0e002563c47651cebfdb8a636fab3",
+    "old_lock": "4542b55c5c8f41b1ca0b5de7968d40063b515b854e510a8035177cb74c8507ea"
+  },
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "seed": 73517,
+  "tests": {
+    "free": {
+      "shared": {
+        "changed_weights": 917504,
+        "relative_norm": 0.0709136575460434,
+        "restored": true,
+        "patch_sha256": "be6eec0141dbb2eeb4152aad407dfe2146407757e9b911adf064403d8b431493"
+      },
+      "old": {
+        "rows": 256,
+        "pooled": {
+          "before": 202,
+          "after": 203,
+          "changed": 1,
+          "fixed": 1,
+          "broken": 0
+        },
+        "routed": {
+          "before": 199,
+          "after": 198,
+          "changed": 2,
+          "fixed": 0,
+          "broken": 1
+        },
+        "call_changes": 0,
+        "lookup_changes": 0,
+        "pooled_score_shift": 0.25498070167478826,
+        "shared_score_shift": 0.24539102632766596
+      },
+      "new": {
+        "rows": 224,
+        "max_score_error": 1.1979801006201107e-06,
+        "before": 200,
+        "after": 200,
+        "changed": 0,
+        "fixed": 0,
+        "broken": 0
+      },
+      "speech_patches": {
+        "shared": {
+          "changed_weights": 917504,
+          "relative_norm": 0.0709136575460434,
+          "restored": true,
+          "patch_sha256": "be6eec0141dbb2eeb4152aad407dfe2146407757e9b911adf064403d8b431493"
+        },
+        "7": {
+          "changed_weights": 917504,
+          "relative_norm": 0.07982980459928513,
+          "restored": true,
+          "patch_sha256": "fc0f2b8bf8514e12f37d319233c9814b536d63fd9d99e1d03427248ef31f0f9e"
+        },
+        "11": {
+          "changed_weights": 917504,
+          "relative_norm": 0.07715608179569244,
+          "restored": true,
+          "patch_sha256": "4c7688f059eb5119a303cda1c576e352ed24c41ec40a0dd7d0ce5fe1a16cc0b4"
+        },
+        "13": {
+          "changed_weights": 917504,
+          "relative_norm": 0.07657694071531296,
+          "restored": true,
+          "patch_sha256": "db94cb0e605ba2375f5002358d42c55473efb7258897e37ad44cff5c47f84952"
+        }
+      },
+      "language": {
+        "rows": 256,
+        "valid_tokens": 151665,
+        "top_changed": 2,
+        "mean_kl_nats": 4.566048952868352e-05,
+        "max_kl_nats": 0.00027834813916640527
+      }
+    },
+    "pooled": {
+      "shared": {
+        "changed_weights": 917503,
+        "relative_norm": 0.07430297881364822,
+        "restored": true,
+        "patch_sha256": "1645b486250ad3a4b5ac02cb24096cf026c61398075110eae2d9ab3e12abc736"
+      },
+      "old": {
+        "rows": 256,
+        "pooled": {
+          "before": 202,
+          "after": 202,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        },
+        "routed": {
+          "before": 199,
+          "after": 199,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        },
+        "call_changes": 0,
+        "lookup_changes": 0,
+        "pooled_score_shift": 1.0946867591954401e-05,
+        "shared_score_shift": 0.02523851663307597
+      },
+      "new": {
+        "rows": 224,
+        "max_score_error": 1.0212289021510612e-06,
+        "before": 200,
+        "after": 200,
+        "changed": 0,
+        "fixed": 0,
+        "broken": 0
+      },
+      "speech_patches": {
+        "shared": {
+          "changed_weights": 917503,
+          "relative_norm": 0.07430297881364822,
+          "restored": true,
+          "patch_sha256": "1645b486250ad3a4b5ac02cb24096cf026c61398075110eae2d9ab3e12abc736"
+        },
+        "7": {
+          "changed_weights": 917504,
+          "relative_norm": 0.08363159745931625,
+          "restored": true,
+          "patch_sha256": "30bd56967ef3b76307eb89b5c571f01f96794ac4445012b259a177e4e5d9d992"
+        },
+        "11": {
+          "changed_weights": 917504,
+          "relative_norm": 0.08084508031606674,
+          "restored": true,
+          "patch_sha256": "973ec50f7e6b0876d9037f19364466f4c328094143300bbf7f7c69882d35e437"
+        },
+        "13": {
+          "changed_weights": 917504,
+          "relative_norm": 0.08024685829877853,
+          "restored": true,
+          "patch_sha256": "791d1801c1d3c11a16acd47b465a62431cb9214ce2dff0b02f7b70266fa7b1de"
+        }
+      },
+      "language": {
+        "rows": 256,
+        "valid_tokens": 151665,
+        "top_changed": 3,
+        "mean_kl_nats": 5.297517134088854e-05,
+        "max_kl_nats": 0.0003183825698686775
+      }
+    },
+    "registered": {
+      "shared": {
+        "changed_weights": 917504,
+        "relative_norm": 0.09625666588544846,
+        "restored": true,
+        "patch_sha256": "46c4fcf17ba4abe0d7fa440962a51ea85a10ace56e3850feb478030d156b350e"
+      },
+      "old": {
+        "rows": 256,
+        "pooled": {
+          "before": 202,
+          "after": 202,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        },
+        "routed": {
+          "before": 199,
+          "after": 199,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        },
+        "call_changes": 0,
+        "lookup_changes": 0,
+        "pooled_score_shift": 1.2691953162474734e-05,
+        "shared_score_shift": 1.2452249261996062e-05
+      },
+      "new": {
+        "rows": 224,
+        "max_score_error": 1.0960265129644764e-06,
+        "before": 200,
+        "after": 200,
+        "changed": 0,
+        "fixed": 0,
+        "broken": 0
+      },
+      "speech_patches": {
+        "shared": {
+          "changed_weights": 917504,
+          "relative_norm": 0.09625666588544846,
+          "restored": true,
+          "patch_sha256": "46c4fcf17ba4abe0d7fa440962a51ea85a10ace56e3850feb478030d156b350e"
+        },
+        "7": {
+          "changed_weights": 917504,
+          "relative_norm": 0.1082797572016716,
+          "restored": true,
+          "patch_sha256": "31f7ed2d296c9d75ad15b42601535951456d400a895148f58a7980b74a89e25f"
+        },
+        "11": {
+          "changed_weights": 917504,
+          "relative_norm": 0.10479941964149475,
+          "restored": true,
+          "patch_sha256": "c17a37c71ddd9a18ee7c91d696597ea0df8744cd6fcfc81427ad45adc0cf083a"
+        },
+        "13": {
+          "changed_weights": 917504,
+          "relative_norm": 0.10401631891727448,
+          "restored": true,
+          "patch_sha256": "95643baec5cc5252ef95ddd20138a61d502cd274ea7d717271f8afd20bcee06a"
+        }
+      },
+      "language": {
+        "rows": 256,
+        "valid_tokens": 151665,
+        "top_changed": 4,
+        "mean_kl_nats": 0.00010687700186168268,
+        "max_kl_nats": 0.0006317704808448399
+      }
+    }
+  },
+  "baseline_rebatch": {
+    "rows": 256,
+    "pooled": {
+      "before": 202,
+      "after": 202,
+      "changed": 0,
+      "fixed": 0,
+      "broken": 0
+    },
+    "routed": {
+      "before": 199,
+      "after": 199,
+      "changed": 0,
+      "fixed": 0,
+      "broken": 0
+    },
+    "call_changes": 0,
+    "lookup_changes": 0,
+    "pooled_score_shift": 0.0002560189244178446,
+    "shared_score_shift": 0.0002517641278094729
+  },
+  "original_restored": true
+}
