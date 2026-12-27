@@ -1,0 +1,335 @@
+{
+  "requests": 979,
+  "decisions": 2937,
+  "intents": 95,
+  "methods": {
+    "base": {
+      "equal_business": 0.46165165708408357,
+      "pooled": 0.491317671092952,
+      "equal_intent": 0.43077218971207437,
+      "target": 0.46165165708408357,
+      "other": 0.46165165708408357,
+      "correct": 1443,
+      "fixed": 0,
+      "broken": 0
+    },
+    "shared": {
+      "equal_business": 0.4521575530648332,
+      "pooled": 0.47054817841334695,
+      "equal_intent": 0.451248254218226,
+      "target": 0.5319702557491306,
+      "other": 0.4122512017226844,
+      "correct": 1382,
+      "fixed": 179,
+      "broken": 240
+    },
+    "ordinary": {
+      "equal_business": 0.43966330071374843,
+      "pooled": 0.45795028941096355,
+      "equal_intent": 0.4334865263846655,
+      "target": 0.551876550062078,
+      "other": 0.38355667603958365,
+      "correct": 1345,
+      "fixed": 184,
+      "broken": 282
+    },
+    "reweighted": {
+      "equal_business": 0.4521575530648332,
+      "pooled": 0.47054817841334695,
+      "equal_intent": 0.451248254218226,
+      "target": 0.5319702557491306,
+      "other": 0.4122512017226844,
+      "correct": 1382,
+      "fixed": 179,
+      "broken": 240
+    },
+    "nearest": {
+      "equal_business": 0.346896247221364,
+      "pooled": 0.3602315287708546,
+      "equal_intent": 0.3942018513819475,
+      "target": 0.42699759034851215,
+      "other": 0.30684557565778986,
+      "correct": 1058,
+      "fixed": 240,
+      "broken": 625
+    },
+    "gated_shared": {
+      "equal_business": 0.4667863608962173,
+      "pooled": 0.4943820224719101,
+      "equal_intent": 0.44332826782203016,
+      "target": 0.5036765384214116,
+      "other": 0.44834127213362013,
+      "correct": 1452,
+      "fixed": 67,
+      "broken": 58
+    },
+    "specialist": {
+      "equal_business": 0.4610869491803841,
+      "pooled": 0.48927477017364657,
+      "equal_intent": 0.44005007258843787,
+      "target": 0.5370935327543863,
+      "other": 0.4230836573933831,
+      "correct": 1437,
+      "fixed": 96,
+      "broken": 102
+    },
+    "policy": {
+      "equal_business": 0.4690110239123441,
+      "pooled": 0.494722505958461,
+      "equal_intent": 0.4522677197077416,
+      "target": 0.5332532869786567,
+      "other": 0.4368898923791878,
+      "correct": 1453,
+      "fixed": 130,
+      "broken": 120
+    }
+  },
+  "by_focus": {
+    "curekart": {
+      "target_requests": 434,
+      "calls": 400,
+      "call_rate": 0.40858018386108275,
+      "calls_on_other": 114,
+      "specialist_minus_shared": {
+        "target": 0.01152073732718894,
+        "other": -0.04141870495741428,
+        "tie_share": 0.7823789441291563
+      },
+      "base": {
+        "equal_business": 0.46165165708408357,
+        "target_correct": 284,
+        "correct": 481,
+        "fixed": 0,
+        "broken": 0
+      },
+      "shared": {
+        "equal_business": 0.4735058894391648,
+        "target_correct": 308,
+        "correct": 499,
+        "fixed": 74,
+        "broken": 56
+      },
+      "ordinary": {
+        "equal_business": 0.44815575949645226,
+        "target_correct": 312,
+        "correct": 481,
+        "fixed": 78,
+        "broken": 78
+      },
+      "reweighted": {
+        "equal_business": 0.4735058894391648,
+        "target_correct": 308,
+        "correct": 499,
+        "fixed": 74,
+        "broken": 56
+      },
+      "nearest": {
+        "equal_business": 0.35566196393808774,
+        "target_correct": 240,
+        "correct": 379,
+        "fixed": 89,
+        "broken": 191
+      },
+      "gated_shared": {
+        "equal_business": 0.4589933834385187,
+        "target_correct": 296,
+        "correct": 484,
+        "fixed": 30,
+        "broken": 27
+      },
+      "specialist": {
+        "equal_business": 0.44973366524328484,
+        "target_correct": 313,
+        "correct": 483,
+        "fixed": 40,
+        "broken": 38
+      },
+      "policy": {
+        "equal_business": 0.4735058894391648,
+        "target_correct": 308,
+        "correct": 499,
+        "fixed": 74,
+        "broken": 56
+      }
+    },
+    "powerplay11": {
+      "target_requests": 304,
+      "calls": 231,
+      "call_rate": 0.23595505617977527,
+      "calls_on_other": 39,
+      "specialist_minus_shared": {
+        "target": 0.03289473684210526,
+        "other": 0.027181291469873987,
+        "tie_share": null
+      },
+      "base": {
+        "equal_business": 0.46165165708408357,
+        "target_correct": 101,
+        "correct": 481,
+        "fixed": 0,
+        "broken": 0
+      },
+      "shared": {
+        "equal_business": 0.4457798432971735,
+        "target_correct": 113,
+        "correct": 452,
+        "fixed": 52,
+        "broken": 81
+      },
+      "ordinary": {
+        "equal_business": 0.4378738348011643,
+        "target_correct": 117,
+        "correct": 444,
+        "fixed": 48,
+        "broken": 85
+      },
+      "reweighted": {
+        "equal_business": 0.4457798432971735,
+        "target_correct": 113,
+        "correct": 452,
+        "fixed": 52,
+        "broken": 81
+      },
+      "nearest": {
+        "equal_business": 0.34710773050951566,
+        "target_correct": 104,
+        "correct": 349,
+        "fixed": 78,
+        "broken": 210
+      },
+      "gated_shared": {
+        "equal_business": 0.47279203899187133,
+        "target_correct": 112,
+        "correct": 490,
+        "fixed": 18,
+        "broken": 9
+      },
+      "specialist": {
+        "equal_business": 0.4748656165577912,
+        "target_correct": 123,
+        "correct": 492,
+        "fixed": 30,
+        "broken": 19
+      },
+      "policy": {
+        "equal_business": 0.4748656165577912,
+        "target_correct": 123,
+        "correct": 492,
+        "fixed": 30,
+        "broken": 19
+      }
+    },
+    "sofmattress": {
+      "target_requests": 241,
+      "calls": 200,
+      "call_rate": 0.20429009193054137,
+      "calls_on_other": 82,
+      "specialist_minus_shared": {
+        "target": -0.029045643153526972,
+        "other": 0.04673478049963618,
+        "tie_share": 0.6167131067191577
+      },
+      "base": {
+        "equal_business": 0.46165165708408357,
+        "target_correct": 96,
+        "correct": 481,
+        "fixed": 0,
+        "broken": 0
+      },
+      "shared": {
+        "equal_business": 0.4371869264581612,
+        "target_correct": 124,
+        "correct": 431,
+        "fixed": 53,
+        "broken": 103
+      },
+      "ordinary": {
+        "equal_business": 0.4329603078436286,
+        "target_correct": 133,
+        "correct": 420,
+        "fixed": 58,
+        "broken": 119
+      },
+      "reweighted": {
+        "equal_business": 0.4371869264581612,
+        "target_correct": 124,
+        "correct": 431,
+        "fixed": 53,
+        "broken": 103
+      },
+      "nearest": {
+        "equal_business": 0.3379190472164886,
+        "target_correct": 93,
+        "correct": 330,
+        "fixed": 73,
+        "broken": 224
+      },
+      "gated_shared": {
+        "equal_business": 0.46857366025826175,
+        "target_correct": 111,
+        "correct": 478,
+        "fixed": 19,
+        "broken": 22
+      },
+      "specialist": {
+        "equal_business": 0.4586615657400763,
+        "target_correct": 117,
+        "correct": 462,
+        "fixed": 26,
+        "broken": 45
+      },
+      "policy": {
+        "equal_business": 0.4586615657400763,
+        "target_correct": 117,
+        "correct": 462,
+        "fixed": 26,
+        "broken": 45
+      }
+    }
+  },
+  "specialist_vs_shared": {
+    "correct": 1437,
+    "fixed": 234,
+    "broken": 179
+  },
+  "comparisons": {
+    "specialist_minus_shared": {
+      "difference": 0.008929396115551,
+      "lower": -0.0072552242382603995,
+      "upper": 0.024770729681362194
+    },
+    "specialist_minus_ordinary": {
+      "difference": 0.021423648466635734,
+      "lower": 0.005649965091978594,
+      "upper": 0.03753599601416202
+    },
+    "specialist_minus_reweighted": {
+      "difference": 0.008929396115551,
+      "lower": -0.0072552242382603995,
+      "upper": 0.024770729681362194
+    },
+    "policy_minus_shared": {
+      "difference": 0.016853470847510963,
+      "lower": 0.004358048384413047,
+      "upper": 0.02915462571259943
+    },
+    "policy_minus_base": {
+      "difference": 0.007359366828260585,
+      "lower": -0.00402787499299715,
+      "upper": 0.019314661252974045
+    },
+    "policy_minus_nearest": {
+      "difference": 0.1221147766909801,
+      "lower": 0.09449234495493408,
+      "upper": 0.14985982662619604
+    },
+    "specialist_minus_gated_shared": {
+      "difference": -0.005699411715833107,
+      "lower": -0.01351303570128641,
+      "upper": 0.002083662683959707
+    }
+  },
+  "specialist_advantage": false,
+  "lock": "a532c6f6dc1c64d3ba305bc25bbc4fa4975a2294d2b9bea00e70d7ba5a16a4df",
+  "features": "ef98a4a4f8c19ebba0efd1045f33fef55306de54df6d1224bfef84909d738518"
+}
