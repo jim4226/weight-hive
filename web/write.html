@@ -83,7 +83,7 @@
       <div><p class="eyebrow">02 &nbsp; / &nbsp; GoEmotions</p><h2>How much history helps?</h2></div>
       <label class="select">Examples per reader<select id="cap"><option>4</option><option>16</option><option>64</option><option>256</option><option value="full" selected>All available</option></select></label>
     </div>
-    <p>Two people can read the same comment and choose different labels. We tried to predict which label a returning reader would pick. This experiment makes all readers’ tools available at once, with the right identity on every request.</p>
+    <p>Two people can read the same comment and choose different labels. We tried to predict which label a returning reader would pick. This experiment has the right reader key on every request. We can enable a different tool for each reader.</p>
     <div class="historybox">
       <div><p class="eyebrow">Correct judgments</p><h3 id="historyTitle">Full history</h3><p id="historyBody" aria-live="polite"></p></div>
       <div class="bars" id="comparison">@@BARS@@</div>
@@ -99,7 +99,7 @@
       <p class="small">@@COSTNOTE@@</p>
     </div>
     <div class="tablewrap"><table><caption>One CPU thread · Median cost per decision</caption><thead><tr><th>Rule</th><th>Calls</th><th>ns</th></tr></thead><tbody>@@SPEED@@</tbody></table>
-       <p class="small">Times start with 28 shared scores in memory and exclude Qwen itself. Each pass covers the entire test set. The first two rows can give different answers.</p>
+       <p class="small">Times start with 28 shared scores in memory and exclude Qwen itself. Each pass covers the entire test set. Offsets alone gave a different answer on 2,347 judgments.</p>
     </div>
   </section>
   <section class="strip"><div><p class="eyebrow">Inside the model</p><h2>What improved banking accuracy?</h2></div><div><p>@@WIDE@@</p><p>@@REFIT@@</p></div></section>
@@ -107,6 +107,13 @@
     <div><p class="eyebrow">04 &nbsp; / &nbsp; Interference</p><h2>What else changed?</h2>
     <p>@@OUTSIDE@@</p><p class="small">The same banking predictions were preserved. A banking-only tool would keep the old model intact on unrelated tasks if the service were known.</p></div>
     <div class="tablewrap"><table><caption>Next-token choices changed from original Qwen</caption><thead><tr><th>Shared edit</th><th>Assistant</th><th>Prose</th></tr></thead><tbody>@@DRIFT@@</tbody></table><p class="small">@@PROSE@@</p></div>
+  </section>
+  <section class="duo" id="guard">
+    <div><p class="eyebrow">05 &nbsp; / &nbsp; Unseen text</p><h2>Can a switch protect the rest?</h2>
+      <p>@@MEASURE@@</p><p class="small">@@SWITCH@@</p></div>
+    <div class="tablewrap"><table><caption>Banking accuracy and changes on other tasks</caption>
+      <thead><tr><th>Action</th><th>Banking</th><th>Prose</th><th>Readers</th></tr></thead><tbody>@@GUARD@@</tbody>
+    </table><p class="small">Banking repeats the same 2,658 requests. Prose and readers count changed answers in 1,024 passages and 32,710 judgments. A changed answer can be a repair or a new mistake.</p></div>
   </section>
   <section class="notes">
     <h2>Read the experiments</h2>
@@ -117,6 +124,8 @@
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/perspective/margins.md">Why the shortcut works ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/refinement_results.md">The wider correction ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/prose_results.md">WikiText check ↗</a></li>
+      <li><a href="https://github.com/jim4226/weight-hive/blob/main/perspective/runner_results.md">Skipping safe calls ↗</a></li>
+      <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/context_results.md">Testing the switch ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/docs/reproduce.md">Reproduce and audit ↗</a></li>
     </ul>
   </section>

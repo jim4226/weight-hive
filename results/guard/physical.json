@@ -1,0 +1,25 @@
+{
+  "lock": "58b8d14591d16340fc7cca6322a78e51fcb70f2e9a5e67438e630d61d7aca2da",
+  "features": "878a0529bdceea308d9a02dbbb4676a400ed577e4320aa9110f2e5bec89eef16",
+  "rows": 128,
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "changed_weights": 4358144,
+  "restored": true,
+  "original": {
+    "disagreements": 0,
+    "peak_loss_difference": 5.669575569022811e-06,
+    "hits": 53,
+    "mean_loss": 3.5227987010537642
+  },
+  "both": {
+    "disagreements": 0,
+    "peak_loss_difference": 9.447635060055859e-06,
+    "hits": 52,
+    "mean_loss": 3.5840290591281367
+  },
+  "top_changes": 13,
+  "mean_kl": 0.05974996065134268,
+  "peak_kl_difference": 2.0600748400489977e-06
+}

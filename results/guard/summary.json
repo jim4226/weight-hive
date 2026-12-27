@@ -1,0 +1,457 @@
+{
+  "lock": "58b8d14591d16340fc7cca6322a78e51fcb70f2e9a5e67438e630d61d7aca2da",
+  "sample": {
+    "rows": 1024,
+    "eligible": 1608,
+    "split": "test",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "device": "cuda",
+    "torch": "2.5.1+cu121",
+    "validation": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+    "test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+    "code": "8f2caf101c37f7569df82689ee339f9a222ecb135df379e03b8b2996c277da35",
+    "archive": "878a0529bdceea308d9a02dbbb4676a400ed577e4320aa9110f2e5bec89eef16",
+    "plan": "58b8d14591d16340fc7cca6322a78e51fcb70f2e9a5e67438e630d61d7aca2da"
+  },
+  "language": {
+    "rows": 1024,
+    "methods": {
+      "original": {
+        "hits": 466,
+        "top_changes": 0,
+        "mean_kl": 0.0,
+        "max_kl": 0.0,
+        "mean_loss": 2.8808691173931997,
+        "calls": 0
+      },
+      "earlier": {
+        "hits": 457,
+        "top_changes": 197,
+        "mean_kl": 0.1278151563138561,
+        "max_kl": 1.4099871818192145,
+        "mean_loss": 3.0175440660646666,
+        "calls": 0
+      },
+      "mixed": {
+        "hits": 449,
+        "top_changes": 154,
+        "mean_kl": 0.10020027048864118,
+        "max_kl": 1.8065151096229703,
+        "mean_loss": 2.9953812418022543,
+        "calls": 0
+      },
+      "both": {
+        "hits": 455,
+        "top_changes": 95,
+        "mean_kl": 0.05282360502040376,
+        "max_kl": 1.7495018556231852,
+        "mean_loss": 2.9345137020965666,
+        "calls": 0
+      },
+      "call": {
+        "hits": 465,
+        "top_changes": 11,
+        "mean_kl": 0.007871457553159664,
+        "max_kl": 1.101462979486929,
+        "mean_loss": 2.8938472236841966,
+        "calls": 41
+      },
+      "combined": {
+        "hits": 466,
+        "top_changes": 6,
+        "mean_kl": 0.0033049771776331493,
+        "max_kl": 0.7635348040434498,
+        "mean_loss": 2.886004937774241,
+        "calls": 41
+      },
+      "ideal": {
+        "hits": 466,
+        "top_changes": 0,
+        "mean_kl": 0.0,
+        "max_kl": 0.0,
+        "mean_loss": 2.8808691173931997,
+        "calls": 0
+      }
+    },
+    "intervals": {
+      "original_loss": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "original_divergence": {
+        "change": -0.1278151563138561,
+        "low": -0.13798531887080104,
+        "high": -0.11821508251304619
+      },
+      "earlier_loss": {
+        "change": 0.13667494867146662,
+        "low": 0.1051943462243747,
+        "high": 0.16900758972568208
+      },
+      "earlier_divergence": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "mixed_loss": {
+        "change": 0.1145121244090542,
+        "low": 0.08738262781673832,
+        "high": 0.14243568640573664
+      },
+      "mixed_divergence": {
+        "change": -0.02761488582521493,
+        "low": -0.03154449318818808,
+        "high": -0.023772135826709374
+      },
+      "both_loss": {
+        "change": 0.05364458470336678,
+        "low": 0.034997183056359085,
+        "high": 0.07314862880802835
+      },
+      "both_divergence": {
+        "change": -0.07499155129345235,
+        "low": -0.08182002599404534,
+        "high": -0.0685194531254427
+      },
+      "call_loss": {
+        "change": 0.012978106290996754,
+        "low": 0.004163613511316541,
+        "high": 0.023374223778662863
+      },
+      "call_divergence": {
+        "change": -0.11994369876069644,
+        "low": -0.1296597354934583,
+        "high": -0.11061970168333922
+      },
+      "combined_loss": {
+        "change": 0.005135820381041547,
+        "low": -0.00026404652149610095,
+        "high": 0.012616152930348871
+      },
+      "combined_divergence": {
+        "change": -0.12451017913622295,
+        "low": -0.13431497573779153,
+        "high": -0.1151333473783991
+      },
+      "ideal_loss": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "ideal_divergence": {
+        "change": -0.1278151563138561,
+        "low": -0.13798531887080104,
+        "high": -0.11821508251304619
+      }
+    }
+  },
+  "banking": {
+    "rows": 2658,
+    "groups": 2650,
+    "methods": {
+      "original": {
+        "correct": 2257,
+        "calls": 0,
+        "vs_earlier": {
+          "before": 2359,
+          "after": 2257,
+          "changed": 313,
+          "fixed": 61,
+          "broken": 163
+        }
+      },
+      "earlier": {
+        "correct": 2359,
+        "calls": 0,
+        "vs_earlier": {
+          "before": 2359,
+          "after": 2359,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        }
+      },
+      "mixed": {
+        "correct": 2359,
+        "calls": 0,
+        "vs_earlier": {
+          "before": 2359,
+          "after": 2359,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        }
+      },
+      "both": {
+        "correct": 2363,
+        "calls": 0,
+        "vs_earlier": {
+          "before": 2359,
+          "after": 2363,
+          "changed": 46,
+          "fixed": 20,
+          "broken": 16
+        }
+      },
+      "call": {
+        "correct": 2350,
+        "calls": 2585,
+        "vs_earlier": {
+          "before": 2359,
+          "after": 2350,
+          "changed": 14,
+          "fixed": 1,
+          "broken": 10
+        }
+      },
+      "combined": {
+        "correct": 2356,
+        "calls": 2585,
+        "vs_earlier": {
+          "before": 2359,
+          "after": 2356,
+          "changed": 58,
+          "fixed": 21,
+          "broken": 24
+        }
+      },
+      "ideal": {
+        "correct": 2359,
+        "calls": 2658,
+        "vs_earlier": {
+          "before": 2359,
+          "after": 2359,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        }
+      }
+    },
+    "intervals": {
+      "original": {
+        "change": -0.03837471783295711,
+        "low": -0.04930372600677456,
+        "high": -0.027422732788387943
+      },
+      "earlier": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "mixed": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "both": {
+        "change": 0.0015048908954100827,
+        "low": -0.0026385473003896097,
+        "high": 0.006017299736743136
+      },
+      "call": {
+        "change": -0.003386004514672686,
+        "low": -0.006019563581640331,
+        "high": -0.0011282437006393381
+      },
+      "combined": {
+        "change": -0.001128668171557562,
+        "low": -0.006019620220364283,
+        "high": 0.003762227238525207
+      },
+      "ideal": {
+        "change": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      }
+    }
+  },
+  "assistant": {
+    "rows": 7004,
+    "methods": {
+      "earlier": {
+        "calls": 0,
+        "pooled": 0,
+        "routed": 0,
+        "routing": 0,
+        "lookup": 0
+      },
+      "mixed": {
+        "calls": 0,
+        "pooled": 0,
+        "routed": 0,
+        "routing": 0,
+        "lookup": 0
+      },
+      "both": {
+        "calls": 0,
+        "pooled": 0,
+        "routed": 0,
+        "routing": 0,
+        "lookup": 0
+      },
+      "call": {
+        "calls": 81,
+        "pooled": 0,
+        "routed": 0,
+        "routing": 0,
+        "lookup": 0
+      },
+      "combined": {
+        "calls": 81,
+        "pooled": 0,
+        "routed": 0,
+        "routing": 0,
+        "lookup": 0
+      },
+      "ideal": {
+        "calls": 0,
+        "pooled": 0,
+        "routed": 0,
+        "routing": 0,
+        "lookup": 0
+      }
+    }
+  },
+  "reader": {
+    "lock": "18182c088c2ce64e1f2b8c455086f57c4d72a9e6a0e5ff85d9b1a6cb2a4e4f8f",
+    "reference": "ce96c10c0438a70f8639b0b58a3eca649c2e629d09de12cf2297c36d1d1858a0",
+    "features": "5d2bb4275fd49c2ea477746035e157acad8493eb65c36d2dcb0b36112fe0a8cb",
+    "comments": 10199,
+    "judgments": 32710,
+    "baseline": {
+      "blind": 14197,
+      "enabled": 15908
+    },
+    "methods": {
+      "earlier": {
+        "calls": 0,
+        "called_judgments": 0,
+        "blind": {
+          "correct": 13560,
+          "changed": 5717,
+          "fixed": 1205,
+          "broken": 1842
+        },
+        "enabled": {
+          "correct": 15046,
+          "changed": 6206,
+          "fixed": 1212,
+          "broken": 2074
+        }
+      },
+      "mixed": {
+        "calls": 0,
+        "called_judgments": 0,
+        "blind": {
+          "correct": 13527,
+          "changed": 5472,
+          "fixed": 1096,
+          "broken": 1766
+        },
+        "enabled": {
+          "correct": 15110,
+          "changed": 5775,
+          "fixed": 1127,
+          "broken": 1925
+        }
+      },
+      "both": {
+        "calls": 0,
+        "called_judgments": 0,
+        "blind": {
+          "correct": 13495,
+          "changed": 5592,
+          "fixed": 1120,
+          "broken": 1822
+        },
+        "enabled": {
+          "correct": 15046,
+          "changed": 5960,
+          "fixed": 1156,
+          "broken": 2018
+        }
+      },
+      "call": {
+        "calls": 0,
+        "called_judgments": 0,
+        "blind": {
+          "correct": 14197,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        },
+        "enabled": {
+          "correct": 15908,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        }
+      },
+      "combined": {
+        "calls": 0,
+        "called_judgments": 0,
+        "blind": {
+          "correct": 14197,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        },
+        "enabled": {
+          "correct": 15908,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        }
+      },
+      "ideal": {
+        "calls": 0,
+        "called_judgments": 0,
+        "blind": {
+          "correct": 14197,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        },
+        "enabled": {
+          "correct": 15908,
+          "changed": 0,
+          "fixed": 0,
+          "broken": 0
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "mixed": {
+      "drift": false,
+      "loss": false,
+      "bank": true,
+      "registered": true,
+      "passed": false
+    },
+    "both": {
+      "drift": false,
+      "loss": false,
+      "bank": true,
+      "registered": true,
+      "passed": false
+    },
+    "call": {
+      "drift": true,
+      "loss": false,
+      "bank": true,
+      "registered": true,
+      "passed": false
+    },
+    "combined": {
+      "drift": true,
+      "loss": true,
+      "bank": true,
+      "registered": true,
+      "passed": true
+    }
+  },
+  "draws": 10000,
+  "seed": 343921
+}

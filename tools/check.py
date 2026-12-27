@@ -71,6 +71,12 @@ def main():
         run("-I", "-S", "tools/audit_refinement.py")
         run("-I", "-S", "tools/audit_curvature.py")
         run("-I", "-S", "tools/audit_prose.py")
+        run("-I", "-S", "tools/audit_reader.py")
+        run("-I", "-S", "tools/audit_placement.py")
+        run("-I", "-S", "tools/audit_timing.py")
+        run("-I", "-S", "tools/audit_speed.py")
+        run("-I", "-S", "tools/audit_context.py")
+        run("-I", "-S", "web/write.py", "--check")
         run("-I", "-S", "web/decision.py", "--check")
         run("-I", "-S", "web/placement.py", "--check")
         run("stream/verify.py")
@@ -78,6 +84,8 @@ def main():
     node = shutil.which("node")
     if node:
         run("web/engine.test.cjs", exe=node)
+        if not opts.code_only:
+            run("web/write.test.cjs", exe=node)
     else:
         print("Browser replay test skipped because Node is unavailable.")
     print("All requested checks passed.")

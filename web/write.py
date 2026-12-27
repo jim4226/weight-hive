@@ -112,38 +112,29 @@ def personal():
 
 
 def runtime():
-    d = read("reader/timing")
-    m = d["median_ns_per_row"]
+    d = read("reader/speed")
+    costs = d["median_ns_per_row"]
     calls = d["calls"]
-    labels = dict(
-        blind="No reader ID",
-        table="Offsets only",
-        enabled="All enabled",
-        plain="First bound",
-        tight="Tighter bound",
-        leader="Leader",
-        gap="One threshold",
-        cascade="Both checks",
+    names = dict(
+        table="Offsets only", enabled="All enabled", cascade="Two checks", runner="Top three"
     )
-    marked = min(list(labels)[2:], key=m.get)
-    costs = [
-        row(label, f"{calls[key]:,}", f"{m[key]:.1f}", flag=key == marked)
-        for key, label in labels.items()
+    rows = [
+        row(label, f"{calls[key]:,}", f"{costs[key]:.1f}", flag=key == "runner")
+        for key, label in names.items()
     ]
-    base = calls["enabled"]
-    savings = f"Of {base:,} eligible requests, a check using just one threshold per leading label sent {calls['gap']:,} to a specialist. "
-    savings += (
-        f"Using both new checks together skipped {1 - calls['cascade'] / base:.1%} of eligible calls. Every shortcut preserved all {d['rows']:,} predictions, including errors."
-        if base
-        else "No readers were eligible."
+    saved = 1 - calls["runner"] / calls["enabled"]
+    time = 1 - costs["runner"] / costs["enabled"]
+    summary = (
+        f"We cut full specialist calls from {calls['enabled']:,} to {calls['runner']:,}. "
+        f"A check using the three leading labels skipped {saved:.1%} of calls. "
+        f"All {d['rows']:,} final answers stayed the same, errors included."
     )
-    speed = 1 - m[marked] / m["enabled"]
-    cost = (
-        f"Among rules giving identical answers, {labels[marked].lower()} had the lowest median, {speed:.1%} below running the enabled tools unconditionally."
-        if speed
-        else "Always calling the enabled tools had the lowest median among the equivalent methods."
+    note = (
+        f"The decision took {time:.1%} less time than running every enabled specialist. "
+        "The timer includes the partial matrix reads used to check each choice. "
+        "We developed this shortcut after seeing the first results and retested on the same judgments."
     )
-    return dict(SPEED="".join(costs), SAVINGS=savings, COSTNOTE=cost)
+    return dict(SPEED="".join(rows), SAVINGS=summary, COSTNOTE=note)
 
 
 def interference():
@@ -169,6 +160,43 @@ def interference():
     return dict(WIDE=wide, REFIT=refit, DRIFT=drift, OUTSIDE=note, PROSE=outside)
 
 
+def guard():
+    d = read("guard/summary")
+    lang, bank = d["language"], d["banking"]
+    old = lang["methods"]["earlier"]
+    both = lang["methods"]["combined"]
+    if not d["outcomes"]["combined"]["passed"] or d["outcomes"]["both"]["passed"]:
+        raise ValueError("Guard outcomes changed")
+    table = "".join(
+        row(
+            title,
+            f"{bank['methods'][k]['correct'] / bank['rows']:.2%}",
+            f"{lang['methods'][k]['top_changes']:,}",
+            f"{d['reader']['methods'][k]['enabled']['changed']:,}",
+            flag=k == "combined",
+        )
+        for k, title in [
+            ("earlier", "Share"),
+            ("both", "Constrain and share"),
+            ("call", "Call"),
+            ("combined", "Constrain and call"),
+            ("ideal", "Known service"),
+        ]
+    )
+    intro = (
+        f"The earlier banking edit changed {old['top_changes']} top predictions on "
+        f"{lang['rows']:,} fresh passages. We tried limiting the edit and teaching the model "
+        f"when to call it. Together they brought that count to {both['top_changes']}."
+    )
+    note = (
+        f"Average shift in the full token distribution fell by "
+        f"{1 - both['mean_kl'] / old['mean_kl']:.1%} under forward KL. "
+        f"The model still called the banking tool for {both['calls']} passages. "
+        "When the destination is known, use the service key."
+    )
+    return dict(GUARD=table, MEASURE=intro, SWITCH=note)
+
+
 def render():
     sources, choices = placements()
     people, counts = personal()
@@ -186,6 +214,7 @@ def render():
         **counts,
         **runtime(),
         **interference(),
+        **guard(),
     )
     page = load("write.html")
     for key, data in values.items():

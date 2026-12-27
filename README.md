@@ -4,11 +4,34 @@
 
 One small Qwen model. A shared weight change affects every future request. A specialist keeps the change separate and applies it only when called. A third option leaves the weights alone.
 
-[Download the interactive report](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-call.html) · [Check the numbers](docs/reproduce.md) · [Try a banking request](forwarding/example.md) · [Research notes](docs/research.md)
+[Download the decision explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-write.html) · [Test your own numbers](docs/decide.md) · [Check the numbers](docs/reproduce.md) · [Try a banking request](forwarding/example.md) · [Research notes](docs/research.md)
+
+## The short answer
+
+**Measure who benefits before sharing a correction.** Test how often it repairs a mistake and how often it spoils a good answer, both inside and outside the group that supplied it. We compared exactly the same weights in two places. In a scenario where half of requests match the edit and a specialist can identify three quarters of them, the best choice switched with the task.
+
+| Where the feedback came from | Leave alone | Call when relevant | Write for everyone |
+|---|---:|---:|---:|
+| Banking requests in 14 locales | 84.91% | 85.97% | **86.34%** |
+| 67 readers labeling comments | 43.40% | **45.09%** | 43.23% |
+
+These are **expected accuracies for one proposed edit**. Changing the traffic mix can flip the decision. A [rule selected on validation](perspective/placement_results.md) chose the better action for each task. Making a separate decision for every proposed edit did worse on both.
+
+* [**A shared model with personal tools**](perspective/README.md) went from 43.40% to 48.63% on 32,710 judgments. A lookup table supplied most of the gain. A full refit plus that table finished just two answers behind. A [faster check](perspective/runner_results.md) then skipped 68.7% of eligible specialist calls without changing a single top label.
+* [**One model serving several tasks**](forwarding/context_results.md) exposed a cost of sharing. A banking write changed 197 next-token choices on 1,024 unseen prose passages. A learned switch plus a constrained edit reduced that to six while retaining 99 of 102 net banking gains. A known banking-only service key avoided the changes entirely by construction.
+
+```sh
+python -I -S decide.py --study readers --check
+python -I -S decide.py --study banking --check
+```
+
+These commands use only Python's standard library. [Bring your own validation counts](docs/decide.md) to compare a shared write with a specialist and doing nothing.
+
+## What if we install all the updates?
 
 ![MInDS-14 held-out accuracy. Original vote 84.91%, adjusted vote 87.40%, local specialists 87.74%, validation count 87.81%, all shared 88.04%.](docs/placement.svg)
 
-## What earned a change?
+The next studies evaluate collections of updates together. Their scores answer a different question from the one-edit comparison above.
 
 * **Sharing corrections helped when the task was the same.** On [spoken banking requests](forwarding/speech.md), updating shared weights fixed 118 mistakes and broke 35 good answers. The net gain was 83 out of 2,658, or 3.12 percentage points. Only eight answers separated that approach from using one specialist per locale. The paired interval for that difference included zero.
 * **Changing the proposed edit helped more than changing its destination.** On the same banking test, [wider corrections](forwarding/refinement_results.md) reached 88.75% in our designated comparison and 89.24% in a second variant. A conventional retrained classifier reached 89.20%. One answer separates the latter two. This is follow-up work on the original test.
@@ -25,7 +48,7 @@ For the speech study, a numerical solver turns labeled errors into candidate cha
 python -I -S -O replay.py --verify --tool 11
 ```
 
-Python 3.11 and the standard library suffice. Open [the saved HTML file](docs/when-to-call.html) locally to adjust the call budget, switch languages, inspect every model vote or change the mix of customers. Save the raw file first if your browser displays the source. For the full tests and model reruns, see [reproduction instructions](docs/reproduce.md). Model weights, source messages and private activations stay out of Git.
+Python 3.11 and the standard library suffice. Open [the decision explorer](docs/when-to-write.html) for the matched studies or [the banking explorer](docs/when-to-call.html) locally to adjust the call budget, switch languages, inspect every model vote or change the mix of customers. Save the raw file first if your browser displays the source. For the full tests and model reruns, see [reproduction instructions](docs/reproduce.md). Model weights, source messages and private activations stay out of Git.
 
 ## Earlier experiments
 

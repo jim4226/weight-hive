@@ -148,6 +148,19 @@ def scores():
         f"    {rotation['correct']['centered'] / speech['rows']:.2%} adjusted"
         f"    {speech['correct']['write'] / speech['rows']:.2%} all shared"
     )
+    reader = read("reader")
+    m = reader["methods"]
+    print(
+        f"Reader judgments   {m['blind']['correct']/reader['rows']:.2%} shared"
+        f"    {m['table']['correct']/reader['rows']:.2%} plus offsets"
+        f"    {m['enabled']['correct']/reader['rows']:.2%} plus enabled specialists"
+    )
+    guard = read("guard")["language"]
+    g = guard["methods"]
+    print(
+        f"New text           {g['earlier']['top_changes']} top changes after sharing"
+        f"    {g['combined']['top_changes']} for the guarded call on {guard['rows']:,} passages"
+    )
     for corpus, study in read("capacity").items():
         head, packed = (study["scores"][k]["macro"] for k in ("head", "packed"))
         print(
@@ -191,6 +204,11 @@ def main():
             "refinement",
             "curvature",
             "prose",
+            "reader",
+            "placement",
+            "timing",
+            "speed",
+            "context",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True
@@ -203,6 +221,9 @@ def main():
         )
         subprocess.run(
             [sys.executable, "-I", "-S", "web/placement.py", "--check"], cwd=ROOT, check=True
+        )
+        subprocess.run(
+            [sys.executable, "-I", "-S", "web/write.py", "--check"], cwd=ROOT, check=True
         )
     b = scores()
     try:

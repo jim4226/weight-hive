@@ -53,4 +53,6 @@ Only data for fitting each person's adjustments were limited. The full validatio
 
 In the [timing experiment](timing.md) the two-part check reduced median local decision time from 934 to 570 nanoseconds, about 39%. Looking up offsets alone took 23 nanoseconds. All times exclude Qwen, initial classification and network traffic. We timed 16 passes per method on one core of an Intel Core i9-13905H running Windows with GCC 13.2. The raw timing file keeps Python's empty machine string. We checked the processor separately through the operating system.
 
+A [follow-up using the three leading labels](runner_results.md) reduced full calls to **8,905**, preserving all 32,710 labels. That analysis reused this test.
+
 [Compare the same change in two places](placement_results.md) · [Interactive results](../docs/when-to-write.html) · [Source](source.md) · [Training and controls](methods.md) · [Reproduce](reproduce.md) · [Measurements](../results/reader/)

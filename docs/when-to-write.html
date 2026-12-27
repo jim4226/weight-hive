@@ -1223,7 +1223,7 @@ footer.bar {
       <div><p class="eyebrow">02 &nbsp; / &nbsp; GoEmotions</p><h2>How much history helps?</h2></div>
       <label class="select">Examples per reader<select id="cap"><option>4</option><option>16</option><option>64</option><option>256</option><option value="full" selected>All available</option></select></label>
     </div>
-    <p>Two people can read the same comment and choose different labels. We tried to predict which label a returning reader would pick. This experiment makes all readers’ tools available at once, with the right identity on every request.</p>
+    <p>Two people can read the same comment and choose different labels. We tried to predict which label a returning reader would pick. This experiment has the right reader key on every request. We can enable a different tool for each reader.</p>
     <div class="historybox">
       <div><p class="eyebrow">Correct judgments</p><h3 id="historyTitle">Full history</h3><p id="historyBody" aria-live="polite"></p></div>
       <div class="bars" id="comparison"><div class="item"><span>No reader ID</span><b id="blindRate">43.40%</b><i id="blindFill" style="width:43.403%"></i></div><div class="item"><span>Offsets only</span><b id="tableRate">47.91%</b><i id="tableFill" style="width:47.909%"></i></div><div class="item"><span>Enabled specialists</span><b id="enabledRate">48.63%</b><i id="enabledFill" style="width:48.633%"></i></div><div class="item"><span>All specialists</span><b id="allRate">48.70%</b><i id="allFill" style="width:48.698%"></i></div></div>
@@ -1235,11 +1235,11 @@ footer.bar {
     </details>
   </section>
   <section class="duo" id="speed">
-    <div><p class="eyebrow">03 &nbsp; / &nbsp; A local call</p><h2>How many calls can we skip?</h2><p>Of 28,433 eligible requests, a check using just one threshold per leading label sent 17,432 to a specialist. Using both new checks together skipped 45.3% of eligible calls. Every shortcut preserved all 32,710 predictions, including errors.</p>
-      <p class="small">Among rules giving identical answers, both checks had the lowest median, 39.0% below running the enabled tools unconditionally.</p>
+    <div><p class="eyebrow">03 &nbsp; / &nbsp; A local call</p><h2>How many calls can we skip?</h2><p>We cut full specialist calls from 28,433 to 8,905. A check using the three leading labels skipped 68.7% of calls. All 32,710 final answers stayed the same, errors included.</p>
+      <p class="small">The decision took 52.0% less time than running every enabled specialist. The timer includes the partial matrix reads used to check each choice. We developed this shortcut after seeing the first results and retested on the same judgments.</p>
     </div>
-    <div class="tablewrap"><table><caption>One CPU thread · Median cost per decision</caption><thead><tr><th>Rule</th><th>Calls</th><th>ns</th></tr></thead><tbody><tr><th scope="row">No reader ID</th><td>0</td><td>15.8</td></tr><tr><th scope="row">Offsets only</th><td>0</td><td>23.5</td></tr><tr><th scope="row">All enabled</th><td>28,433</td><td>934.4</td></tr><tr><th scope="row">First bound</th><td>22,695</td><td>790.2</td></tr><tr><th scope="row">Tighter bound</th><td>20,658</td><td>769.0</td></tr><tr><th scope="row">Leader</th><td>16,625</td><td>597.6</td></tr><tr><th scope="row">One threshold</th><td>17,432</td><td>618.4</td></tr><tr class="marked"><th scope="row">Both checks</th><td>15,563</td><td>569.8</td></tr></tbody></table>
-       <p class="small">Times start with 28 shared scores in memory and exclude Qwen itself. Each pass covers the entire test set. The first two rows can give different answers.</p>
+    <div class="tablewrap"><table><caption>One CPU thread · Median cost per decision</caption><thead><tr><th>Rule</th><th>Calls</th><th>ns</th></tr></thead><tbody><tr><th scope="row">Offsets only</th><td>0</td><td>26.3</td></tr><tr><th scope="row">All enabled</th><td>28,433</td><td>1076.7</td></tr><tr><th scope="row">Two checks</th><td>15,563</td><td>652.3</td></tr><tr class="marked"><th scope="row">Top three</th><td>8,905</td><td>516.6</td></tr></tbody></table>
+       <p class="small">Times start with 28 shared scores in memory and exclude Qwen itself. Each pass covers the entire test set. Offsets alone gave a different answer on 2,347 judgments.</p>
     </div>
   </section>
   <section class="strip"><div><p class="eyebrow">Inside the model</p><h2>What improved banking accuracy?</h2></div><div><p>On 2,658 banking requests, updating shared weights improved accuracy from 84.91% to 88.04%. Letting the update use all 4,864 inputs to the last projection reached 88.75% in a follow-up on those same requests.</p><p>The top exploratory variant got 2,372 right (89.24%). A conventional classifier trained afresh got 2,371 right (89.20%). One answer separates them.</p></div></section>
@@ -1247,6 +1247,13 @@ footer.bar {
     <div><p class="eyebrow">04 &nbsp; / &nbsp; Interference</p><h2>What else changed?</h2>
     <p>One wider banking edit changed 120 answers from an older classifier. We could preserve its answers, but that still left the language model free to change. A second constraint steered changes away from directions where output probabilities were particularly sensitive.</p><p class="small">The same banking predictions were preserved. A banking-only tool would keep the old model intact on unrelated tasks if the service were known.</p></div>
     <div class="tablewrap"><table><caption>Next-token choices changed from original Qwen</caption><thead><tr><th>Shared edit</th><th>Assistant</th><th>Prose</th></tr></thead><tbody><tr><th scope="row">Ordinary</th><td>13</td><td>81</td></tr><tr><th scope="row">Protect old heads</th><td>28</td><td>109</td></tr><tr class="marked"><th scope="row">Also limit drift</th><td>0</td><td>118</td></tr></tbody></table><p class="small">Assistant covers 1,024 prompts. Prose covers 512 WikiText passages. An unchanged first choice can still hide probability shifts. Lower drift measures similarity to the original, not better writing.</p></div>
+  </section>
+  <section class="duo" id="guard">
+    <div><p class="eyebrow">05 &nbsp; / &nbsp; Unseen text</p><h2>Can a switch protect the rest?</h2>
+      <p>The earlier banking edit changed 197 top predictions on 1,024 fresh passages. We tried limiting the edit and teaching the model when to call it. Together they brought that count to 6.</p><p class="small">Average shift in the full token distribution fell by 97.4% under forward KL. The model still called the banking tool for 41 passages. When the destination is known, use the service key.</p></div>
+    <div class="tablewrap"><table><caption>Banking accuracy and changes on other tasks</caption>
+      <thead><tr><th>Action</th><th>Banking</th><th>Prose</th><th>Readers</th></tr></thead><tbody><tr><th scope="row">Share</th><td>88.75%</td><td>197</td><td>6,206</td></tr><tr><th scope="row">Constrain and share</th><td>88.90%</td><td>95</td><td>5,960</td></tr><tr><th scope="row">Call</th><td>88.41%</td><td>11</td><td>0</td></tr><tr class="marked"><th scope="row">Constrain and call</th><td>88.64%</td><td>6</td><td>0</td></tr><tr><th scope="row">Known service</th><td>88.75%</td><td>0</td><td>0</td></tr></tbody>
+    </table><p class="small">Banking repeats the same 2,658 requests. Prose and readers count changed answers in 1,024 passages and 32,710 judgments. A changed answer can be a repair or a new mistake.</p></div>
   </section>
   <section class="notes">
     <h2>Read the experiments</h2>
@@ -1257,6 +1264,8 @@ footer.bar {
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/perspective/margins.md">Why the shortcut works ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/refinement_results.md">The wider correction ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/prose_results.md">WikiText check ↗</a></li>
+      <li><a href="https://github.com/jim4226/weight-hive/blob/main/perspective/runner_results.md">Skipping safe calls ↗</a></li>
+      <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/context_results.md">Testing the switch ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/docs/reproduce.md">Reproduce and audit ↗</a></li>
     </ul>
   </section>

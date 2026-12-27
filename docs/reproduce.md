@@ -2,6 +2,13 @@
 
 Start from the repository root. Use a fresh checkout for model reruns. The committed `results/` directory is the evidence for the original experiments. Write new results under `runs/`. Several commands refuse an existing destination so that two runs cannot be silently mixed.
 
+## Most recent studies
+
+* [Choosing where to put a correction](../docs/decide.md) includes a no-install calculator and [the interactive source](../web/write.py) for [the new report](when-to-write.html).
+* [Repeating the reader study](../perspective/reproduce.md) covers personalization, testing identical updates in two locations and timing the decision.
+* [Cutting calls with the top three scores](../perspective/runner_results.md) includes a second native timing comparison.
+* [Testing a banking edit outside banking](../forwarding/context_results.md) covers both the calibration and the separate text sample.
+
 ## The edit-or-call series
 
 Open [the interactive decision report](when-to-call.html) from a local copy. It works without a network. Its controls recompute scores from archived decisions. See the individual guides to repeat each run on the original sources.
