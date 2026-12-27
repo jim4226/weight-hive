@@ -35,6 +35,8 @@ The comparisons with the shared model, the table and the local-only system all c
 
 Each interval draws whole comments 10,000 times. It keeps the same people and training histories. A reader could appear in every split, but the same text could not. We kept comments with multiple eligible judgments, and ratings with only one label. These results cannot estimate performance for a new reader, the usual multilabel GoEmotions task or an average member of the public.
 
+[Giving the refitted classifier its own specialists](refit_results.md) raised the score to 49.70% with selected tools and 49.80% with all tools. This follow-up reuses the same test judgments.
+
 ## How much feedback is needed?
 
 | Personal observations per reader, capped | Offsets only | Enabled specialists | All specialists |

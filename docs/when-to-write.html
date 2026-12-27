@@ -1228,6 +1228,7 @@ footer.bar {
       <div><p class="eyebrow">Correct judgments</p><h3 id="historyTitle">Full history</h3><p id="historyBody" aria-live="polite"></p></div>
       <div class="bars" id="comparison"><div class="item"><span>No reader ID</span><b id="blindRate">43.40%</b><i id="blindFill" style="width:43.403%"></i></div><div class="item"><span>Offsets only</span><b id="tableRate">47.91%</b><i id="tableFill" style="width:47.909%"></i></div><div class="item"><span>Enabled specialists</span><b id="enabledRate">48.63%</b><i id="enabledFill" style="width:48.633%"></i></div><div class="item"><span>All specialists</span><b id="allRate">48.70%</b><i id="allFill" style="width:48.698%"></i></div></div>
     </div>
+    <p>We also retrained the shared classifier and gave it the same choice. On a second pass over those judgments it scored 48.71% with offsets, 49.70% with selected tools, 49.80% with all 67. This follow-up reuses the test set.</p>
     <p class="small">Only personal training is capped. Shared training and validation always have their full sets. Each cap takes a prefix in a fixed shuffled order. This is a retrospective sample of single-label choices by known readers. It says nothing about the author's true feelings.</p>
     <details><summary>Compare all history lengths</summary>
       <div class="tablewrap"><table><caption>Test accuracy after adjusting for each reader’s usual choices</caption><thead><tr><th>Cap</th><th>Offsets</th><th>Enabled</th><th>All tools</th></tr></thead><tbody><tr><th scope="row">4</th><td>44.51%</td><td>44.86%</td><td>44.67%</td></tr><tr><th scope="row">16</th><td>45.48%</td><td>45.73%</td><td>45.48%</td></tr><tr><th scope="row">64</th><td>46.74%</td><td>46.87%</td><td>46.77%</td></tr><tr><th scope="row">256</th><td>47.65%</td><td>47.90%</td><td>47.93%</td></tr><tr class="marked"><th scope="row">All</th><td>47.91%</td><td>48.63%</td><td>48.70%</td></tr></tbody></table></div>
@@ -1264,6 +1265,7 @@ footer.bar {
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/perspective/margins.md">Why the shortcut works ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/refinement_results.md">The wider correction ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/prose_results.md">WikiText check ↗</a></li>
+      <li><a href="https://github.com/jim4226/weight-hive/blob/main/perspective/refit_results.md">Stronger refit controls ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/perspective/runner_results.md">Skipping safe calls ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/context_results.md">Testing the switch ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/docs/reproduce.md">Reproduce and audit ↗</a></li>

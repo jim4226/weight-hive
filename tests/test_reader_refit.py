@@ -39,6 +39,21 @@ class RefitTest(unittest.TestCase):
         expected = a + np.stack((bank[1, 0], bank[0, 1], bank[1, 2]))
         np.testing.assert_array_equal(models.lookup(a, readers, bank), expected)
 
+    def test_hard_bank_matches_separate_offset_fits_by_winning_label(self):
+        history = judgments(36)
+        a = self.rng.normal(size=(len(history), 3))
+        a[:, 2] -= 100
+        matrix = models.hard_fit(a, history, 2.0, 3)
+        for reader in range(3):
+            for leader in range(3):
+                use = (history.reader == reader) & (a.argmax(1) == leader)
+                if not use.any():
+                    np.testing.assert_array_equal(matrix[reader, leader], np.zeros(3))
+                    continue
+                y = np.eye(3)[history.y[use]]
+                offset = model.logistic(np.ones((len(y), 1)), y, 2.0, a[use])
+                np.testing.assert_allclose(matrix[reader, leader], offset[0], atol=2e-6)
+
     def test_end_to_end_same_offsets_and_independent_permissions(self):
         data = judgments(40)
         target = judgments(17)

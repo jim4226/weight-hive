@@ -72,6 +72,7 @@ def main():
         run("-I", "-S", "tools/audit_curvature.py")
         run("-I", "-S", "tools/audit_prose.py")
         run("-I", "-S", "tools/audit_reader.py")
+        run("-I", "-S", "tools/audit_reader_refit.py")
         run("-I", "-S", "tools/audit_placement.py")
         run("-I", "-S", "tools/audit_timing.py")
         run("-I", "-S", "tools/audit_speed.py")

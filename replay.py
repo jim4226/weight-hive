@@ -155,6 +155,11 @@ def scores():
         f"    {m['table']['correct']/reader['rows']:.2%} plus offsets"
         f"    {m['enabled']['correct']/reader['rows']:.2%} plus enabled specialists"
     )
+    extra = read("refit_reader")
+    print(
+        f"Reused judgments   {extra['methods']['table']['accuracy']:.2%} refit with offsets"
+        f"    {extra['methods']['enabled']['accuracy']:.2%} plus enabled specialists"
+    )
     guard = read("guard")["language"]
     g = guard["methods"]
     print(
@@ -205,6 +210,7 @@ def main():
             "curvature",
             "prose",
             "reader",
+            "reader_refit",
             "placement",
             "timing",
             "speed",

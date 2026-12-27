@@ -204,12 +204,21 @@ def render():
     def load(name):
         return (WEB / name).read_text(encoding="utf8")
 
+    retrained = read("refit_reader/summary")["methods"]
     values = dict(
         DATA=json.dumps(
             dict(sources=sources, **people), separators=(",", ":"), allow_nan=False
         ).replace("<", "\\u003c"),
         CSS=load("decision.css") + "\n" + load("write.css"),
         JS=load("write.js"),
+        SECOND=", ".join(
+            f"{retrained[key]['accuracy']:.2%} {label}"
+            for key, label in (
+                ("table", "with offsets"),
+                ("enabled", "with selected tools"),
+                ("all", "with all 67"),
+            )
+        ),
         **choices,
         **counts,
         **runtime(),

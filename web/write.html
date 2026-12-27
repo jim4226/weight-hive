@@ -88,6 +88,7 @@
       <div><p class="eyebrow">Correct judgments</p><h3 id="historyTitle">Full history</h3><p id="historyBody" aria-live="polite"></p></div>
       <div class="bars" id="comparison">@@BARS@@</div>
     </div>
+    <p>We also retrained the shared classifier and gave it the same choice. On a second pass over those judgments it scored @@SECOND@@. This follow-up reuses the test set.</p>
     <p class="small">Only personal training is capped. Shared training and validation always have their full sets. Each cap takes a prefix in a fixed shuffled order. This is a retrospective sample of single-label choices by known readers. It says nothing about the author's true feelings.</p>
     <details><summary>Compare all history lengths</summary>
       <div class="tablewrap"><table><caption>Test accuracy after adjusting for each reader’s usual choices</caption><thead><tr><th>Cap</th><th>Offsets</th><th>Enabled</th><th>All tools</th></tr></thead><tbody>@@CAPS@@</tbody></table></div>
@@ -124,6 +125,7 @@
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/perspective/margins.md">Why the shortcut works ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/refinement_results.md">The wider correction ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/prose_results.md">WikiText check ↗</a></li>
+      <li><a href="https://github.com/jim4226/weight-hive/blob/main/perspective/refit_results.md">Stronger refit controls ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/perspective/runner_results.md">Skipping safe calls ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/forwarding/context_results.md">Testing the switch ↗</a></li>
       <li><a href="https://github.com/jim4226/weight-hive/blob/main/docs/reproduce.md">Reproduce and audit ↗</a></li>

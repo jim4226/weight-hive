@@ -4,8 +4,9 @@ Start from the repository root. Use a fresh checkout for model reruns. The commi
 
 ## Most recent studies
 
-* [Choosing where to put a correction](../docs/decide.md) includes a no-install calculator and [the interactive source](../web/write.py) for [the new report](when-to-write.html).
+* [Choosing where to put a correction](decide.md) includes a no-install calculator and [the interactive source](../web/write.py) for [the new report](when-to-write.html).
 * [Repeating the reader study](../perspective/reproduce.md) covers personalization, testing identical updates in two locations and timing the decision.
+* [Giving the refit its own specialists](../perspective/refit_results.md) tests stronger alternatives on the same judgments.
 * [Cutting calls with the top three scores](../perspective/runner_results.md) includes a second native timing comparison.
 * [Testing a banking edit outside banking](../forwarding/context_results.md) covers both the calibration and the separate text sample.
 

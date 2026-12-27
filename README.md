@@ -17,7 +17,7 @@ One small Qwen model. A shared weight change affects every future request. A spe
 
 These are **expected accuracies for one proposed edit**. Changing the traffic mix can flip the decision. A [rule selected on validation](perspective/placement_results.md) chose the better action for each task. Making a separate decision for every proposed edit did worse on both.
 
-* [**A shared model with personal tools**](perspective/README.md) went from 43.40% to 48.63% on 32,710 judgments. A lookup table supplied most of the gain. A full refit plus that table finished just two answers behind. A [faster check](perspective/runner_results.md) then skipped 68.7% of eligible specialist calls without changing a single top label.
+* [**A shared model with personal tools**](perspective/README.md) went from 43.40% to 48.63% on 32,710 judgments. A lookup table supplied most of the gain. A full refit plus that table finished just two answers behind. [Giving the refit its own specialists](perspective/refit_results.md) reached 49.70% with selected specialists and **49.80%** with all 67 on the same test. A [faster check](perspective/runner_results.md) then skipped 68.7% of eligible specialist calls in the first system without changing a single top label.
 * [**One model serving several tasks**](forwarding/context_results.md) exposed a cost of sharing. A banking write changed 197 next-token choices on 1,024 unseen prose passages. A learned switch plus a constrained edit reduced that to six while retaining 99 of 102 net banking gains. A known banking-only service key avoided the changes entirely by construction.
 
 ```sh
