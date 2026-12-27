@@ -1,0 +1,70 @@
+{
+  "inputs": {
+    "text": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+    "evidence": "e5434d4c44c8a3d92ce8cd8830b9ca1458845201a88024230bbb2c38d8933141"
+  },
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "rows": 512,
+  "eligible": 1428,
+  "context": 64,
+  "tokens": 151665,
+  "draws": 10000,
+  "methods": {
+    "free": {
+      "changed_weights": 4358144,
+      "relative_norm": 0.5405515432357788,
+      "restored": true,
+      "hits": 187,
+      "top_changes": 81,
+      "mean_loss": 3.117501670421886,
+      "loss_change": {
+        "change": 0.07967140739423184,
+        "low": 0.04896533969505835,
+        "high": 0.11125478739873794
+      },
+      "mean_kl": 0.0587696110040205,
+      "max_kl": 0.7225242747084052
+    },
+    "protected": {
+      "changed_weights": 4358144,
+      "relative_norm": 0.7349014282226562,
+      "restored": true,
+      "hits": 189,
+      "top_changes": 109,
+      "mean_loss": 3.1782625926229158,
+      "loss_change": {
+        "change": 0.14043232959526183,
+        "low": 0.09432056896683523,
+        "high": 0.18723395721817718
+      },
+      "mean_kl": 0.1178733145302306,
+      "max_kl": 1.4568762794178174
+    },
+    "weighted": {
+      "changed_weights": 4358144,
+      "relative_norm": 0.7609696984291077,
+      "restored": true,
+      "hits": 191,
+      "top_changes": 118,
+      "mean_loss": 3.1742771295507795,
+      "loss_change": {
+        "change": 0.13644686652312532,
+        "low": 0.08965563590803537,
+        "high": 0.1847221751273488
+      },
+      "mean_kl": 0.12180652754147081,
+      "max_kl": 1.7144077016588932
+    }
+  },
+  "initial": {
+    "hits": 205,
+    "mean_loss": 3.037830263027654
+  },
+  "primary": {
+    "change": 0.0039332130112402185,
+    "low": 0.00037374526472431564,
+    "high": 0.007174211922494676
+  },
+  "original_restored": true
+}

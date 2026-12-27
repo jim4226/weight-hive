@@ -70,6 +70,7 @@ def main():
         run("-I", "-S", "tools/audit_retention.py")
         run("-I", "-S", "tools/audit_refinement.py")
         run("-I", "-S", "tools/audit_curvature.py")
+        run("-I", "-S", "tools/audit_prose.py")
         run("-I", "-S", "web/decision.py", "--check")
         run("-I", "-S", "web/placement.py", "--check")
         run("stream/verify.py")

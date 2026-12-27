@@ -190,6 +190,7 @@ def main():
             "retention",
             "refinement",
             "curvature",
+            "prose",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True
