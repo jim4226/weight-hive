@@ -1,0 +1,45 @@
+{
+  "files": {
+    "shelf/source.md": "5ab0af3ea509e300c88eb2f50ef74aabff6cff097b017db142c3ab624702a82c",
+    "shelf/design.md": "fe3b02633121c4f5b1bec661297aba9ed3c50a6732bc51a53e6fa79bfe6f0c8f",
+    "shelf/source.py": "0eb4987f6796785bb22c09687e6b6fdc4bc621d84ee72173e07798d235ab1354",
+    "shelf/engine.py": "da74910a33cda68e1c6b24abb33329bb9c52d8fa68fd73efc1c5539040adf214",
+    "shelf/place.py": "7c74f85f2e03d5b1f7fd5eb0bb938823773b695a41dc8de44aadecea680caa19",
+    "shelf/policy.py": "ad77fd90f75f180abffb3c7e411f643c0e1637dd26d09f59ba593f16bf7a9e42",
+    "shelf/text.py": "d6d35c9f8136b84605209c3036d73aab4127e211da6c985d5bf8e79ab8d45761",
+    "shelf/live.py": "18a46f1b2ae85e8c30f08e827bf795a7f24aa14908af0b8fffba2c0d07bf0be3",
+    "shelf/score.py": "11801fd0f4a9490db3aba31ae3e8ea36c4a4c3d16656c7a7072c92755d687da7",
+    "shelf/study.py": "b7598f1bdef9f14de046e37ad70c359389a826080ed2ed77478080e24e3f7482",
+    "direct/run.py": "bea610d694d57a7240a5d1f1774116083d453d6daf40a3f01ce2ed3e8cbe60b0",
+    "hive/live_check.py": "7a43849bc8b575465acee946b72bec2d3c53403dab92d45c42a773416cad6709",
+    "hive/extract.py": "e92246783dd3dce44b66c1857c8c7c341e4ac7f22c56f0ba8963b2e77d0b1e56",
+    "hive/intent_data.py": "dbbb1cd41d603f6630c62ae9209d87760eba78397e52090359389a8ca7462dd8"
+  },
+  "old_lock": "cd5f55fc26c3d3291031f69788a126f28a54ba602be03b1afb0b797a84384852",
+  "model": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "manuals": "0ba2a63ebe1540246c8fd3139b9522aeca75c993cdb25b20db9f1fc5815a6c80",
+  "eligible": 201,
+  "groups": 33,
+  "manual_order": 78731,
+  "request_order": 78732,
+  "targets": 96,
+  "queries_per_group": 12,
+  "live_groups": 2,
+  "rules": {
+    "weights": {
+      "chosen": "activation",
+      "thresholds": {
+        "activation": 0.77224678647902
+      }
+    },
+    "text": {
+      "chosen": "probe",
+      "thresholds": {
+        "probe": 0.40286773571748313
+      }
+    }
+  },
+  "step": 0.003,
+  "draws": 10000,
+  "seed": 78734
+}
