@@ -93,12 +93,13 @@ def compact(folder, name):
     ]
     rows = []
     for run, log in zip(counts["runs"], probes["runs"], strict=True):
-        before, immediate, final = run["old"][CHECKED][:3]
+        before, immediate, final, reverse, both = run["old"][CHECKED]
         rows.append(
             [
-                [*decision, *effects, pre, post, last]
-                for decision, effects, pre, post, last in zip(
-                    log["decisions"][CHECKED], run["effects"], before, immediate, final, strict=True
+                [*decision, *effects, pre, post, last, swapped, twice]
+                for decision, effects, pre, post, last, swapped, twice in zip(
+                    log["decisions"][CHECKED], run["effects"], before, immediate,
+                    final, reverse, both, strict=True
                 )
             ]
         )

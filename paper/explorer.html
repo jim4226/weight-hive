@@ -140,6 +140,20 @@ table .status { display:block; font-size:.68rem; letter-spacing:.04em; color:var
 #retention { margin-top:.78rem; max-width:105ch }
 #statusline { color:var(--muted); font-size:.92rem; margin:.72rem 0 0; max-width:none }
 #retention + p { margin-top:.4rem }
+.pair {border-top:1px solid var(--border); padding-top:1rem; margin-top:1.2rem; break-inside:avoid}
+.pair h3 { margin-block:0 .4rem }
+#pair-result {max-width:100ch}
+.pair-band { display:flex; height:12px; border-radius:3px; overflow:hidden; gap:0; margin-top:1rem }
+.pair-legend { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin:.7rem 0 .6rem }
+.pair-legend div { display:flex; flex-direction:column; justify-content:space-between; border-left:3px solid var(--pair); padding-left:.58rem }
+.pair-legend dt { font-size:.91rem; color:var(--muted) }
+.pair-legend dd { margin:.13rem 0 0; font-weight:600; line-height:1.15; font-size:1.35rem }
+.pair-band span {background:var(--pair)}
+.twice {--pair:#06635e}
+.given {--pair:#447499}
+.swapped {--pair:#b36b0f}
+.neither {--pair:#b8c6ce}
+@media(max-width:660px){.pair-legend {grid-template-columns:1fr 1fr; row-gap:.8rem}}
 .methods { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem 2.4rem; margin-top:1rem }
 .methods p { color:var(--muted); margin-top:.35rem; font-size:.95rem }
 footer { padding:1.15rem 0 2.5rem; border-top:1px solid var(--border) }
@@ -326,7 +340,10 @@ footer .note { font-size:.82rem }
       <p class="eyebrow">Checked policy · One trajectory</p>
       <div class="line">
         <h2 id="decision-title">Inspect one decision</h2>
-        <a id="permalink" href="#inspection" title="Use this link to bookmark the selected model, run and step">Link to this decision</a>
+        <div class="line">
+          <a id="opening" href="#view-qwen-1-3">Opening example</a>
+          <a id="permalink" href="#inspection" title="Use this link to bookmark the selected model, run and step">Link to this decision</a>
+        </div>
       </div>
       <p class="note" id="overview-counts"></p>
       <div class="controls">
@@ -391,6 +408,21 @@ footer .note { font-size:.82rem }
       <p class="note" id="retention"></p>
       <p class="note">Changes count extra or lost correct answers compared with keeping the same parent. Only the deployed row continued through the run.
       The two hypothetical rows change this one decision and stop. None of these evaluation answers informed the vote or the check.</p>
+      <div class="pair">
+        <h3>4. What happens if we switch A and B?</h3>
+        <p id="pair-result"></p>
+        <div class="pair-band" aria-hidden="true">
+          <span class="twice"></span><span class="given"></span><span class="swapped"></span><span class="neither"></span>
+        </div>
+        <dl class="pair-legend">
+          <div class="twice"><dt>Right both ways</dt><dd id="twice"></dd></div>
+          <div class="given"><dt>Training order only</dt><dd id="given"></dd></div>
+          <div class="swapped"><dt>Swapped order only</dt><dd id="swapped"></dd></div>
+          <div class="neither"><dt>Wrong both ways</dt><dd id="neither"></dd></div>
+        </dl>
+        <p class="note">This check uses the final weights from this run on both readings of the same questions.
+        The second reading swaps which answer goes with each letter. Choosing a reversed run in the menu above also changes the training history.</p>
+      </div>
       <p id="statusline"></p>
     </section>
     <section id="method" aria-labelledby="method-title">
@@ -430,6 +462,7 @@ footer .note { font-size:.82rem }
 const el = id => document.getElementById(id);
 const data = JSON.parse(el("reports").textContent);
 const runs = data.schedule;
+el("opening").hidden = data.synthetic;
 const N = data.n;
 const names = ["Keep", "Share", "Fork"];
 const keys = ["keep", "share", "fork"];
@@ -470,7 +503,7 @@ const option = (label, value, disabled=false) => {
   o.disabled = disabled;
   return o;
 };
-let model = "qwen", run = 0, step = 21, filter = "all";
+let model = "qwen", run = 0, step = 2, filter = "all";
 const report = () => data.models[model];
 const idAt = (r,t) => runs[r][4][t];
 const runText = r => {
@@ -605,8 +638,8 @@ function strip() {
 function decision() {
   const row = report().rows[run][step];
   // One row holds two placement IDs, eight practice counts, four conditional effects
-  // and three current-task evaluation counts. No item labels are embedded.
-  const [vote,act,b,c,p,q,r,w,m,n,local,prior,exposed,panel,before,post,last] = row;
+  // and five current-task evaluation counts. No item labels are embedded.
+  const [vote,act,b,c,p,q,r,w,m,n,local,prior,exposed,panel,before,post,last,swapped,twice] = row;
   const id = idAt(run,step);
   const veto = vote !== act;
   el("decision").dataset.veto = String(veto);
@@ -653,6 +686,15 @@ function decision() {
   }).join("");
   el("retention").innerHTML =
     `<strong>Actual return to ${taskText(id)}</strong> &nbsp; ${before} correct before the decision, ${post} just after it and ${last} at the end. All three scores use the same ${N} evaluation questions.`;
+  const bins = [twice, last-twice, swapped-twice, N-last-swapped+twice];
+  if (bins.some(k => !Number.isInteger(k) || k<0 || k>N)) throw new Error("Invalid paired results");
+  const band = document.querySelector(".pair-band").children;
+  ["twice","given","swapped","neither"].forEach((k,i) => {
+    el(k).textContent = bins[i];
+    band[i].style.width = (100*bins[i]/N)+"%";
+  });
+  el("pair-result").innerHTML =
+    `With the mapping used during training, the ${act===2?"specialist":"final parent"} got <strong>${last} of ${N}</strong> right. After the swap it got <strong>${swapped} of ${N}</strong> right.`;
   el("statusline").textContent = `Run ${run+1} of 80 · ${runText(run)} · Untouched task IDs ${runs[run][3].map(pad).join(", ")}`;
 }
 function redraw(withOverview=false, save=true) {
