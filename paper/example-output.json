@@ -1,0 +1,62 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cpu",
+  "precision": "float32",
+  "batch": 4,
+  "threads": 2,
+  "tasks": [
+    59,
+    48,
+    12
+  ],
+  "offers": [
+    [
+      1,
+      1,
+      8,
+      7,
+      0,
+      0,
+      8,
+      11,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      8,
+      9,
+      7,
+      6,
+      10,
+      10,
+      11,
+      7
+    ],
+    [
+      2,
+      2,
+      8,
+      12,
+      9,
+      8,
+      9,
+      13,
+      10,
+      7
+    ]
+  ],
+  "tweetqa": {
+    "before": 26,
+    "after": 41,
+    "reversed": 11,
+    "both": 4
+  },
+  "writes": {
+    "installs": 18,
+    "changed_installs": 15,
+    "max_changed_weights": 4343147,
+    "restores": 18
+  }
+}
