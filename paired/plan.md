@@ -1,0 +1,30 @@
+# Can an edit that helps with one token also finish two different answers?
+
+This follow-up was designed after seeing the [one-word results](https://github.com/jim4226/weight-hive/commit/2237253ee602ff6f5bb9daa7f37ce5c805f5fef7). Both Qwen sizes gained on unseen domains, and sharing every edit scored higher. That exercise required choosing just the next token. A model could favor short copied answers without learning to select the requested field. We test the same final states on fresh turns, asking separately for two different values from each turn. We will publish prediction digests for both models before grading.
+
+## Fixed design
+
+* **Primary comparison.** On Qwen2.5-1.5B-Instruct, compare the checked policy after 12 offers against the starting model. Score the fraction of requests for which **both** answers match their annotated spans exactly and stop. Give each of 15 domains equal weight. Use only the four histories per domain in which that domain never entered practice. No tuning or new updates on paired requests. Repeat for Qwen2.5-0.5B-Instruct.
+* **Controls.** Test the same final states for the count rule with veto and unconditional sharing, paired by fold and order. A private-only learner returns the starting model on these unknown domains. A higher score than the starting model is evidence of transfer on this task. Evidence that model decisions add value would also require an advantage over the simpler alternatives. Show the differences and intervals regardless of sign.
+* **Outside domains.** Alarm, Calendar and Homes did not qualify for the one-word bank. For each of these domains all 16 histories per model qualify. Average by domain and report descriptively. The extra three domains come from the same corpus. They cannot serve as independent replications.
+* All comparisons are exploratory. This test changes the request wording, example selection and grading rule. Differences across tests cannot isolate a cause. No earlier hypothesis test or outcome is changed.
+
+## Fresh turns
+
+Use the same pinned [Schema-Guided Dialogue archive](../docs/sources.md). Rebuild the earlier selection and exclude all 1,280 dialogue IDs and normalized requests. For each user turn with one frame and at least 13 characters, form pairs of distinct slots each annotated once. Require different descriptions, disjoint spans, one to twelve tokens per answer, nonempty normalized texts, and neither normalized answer contained in the other. Use the original descriptions. Keep one pair per dialogue and normalized utterance, allocating scarce domains first. Hash the split, dialogue ID, turn and slot names with separate purposes for sampling and ordering the fields. See [exact selection](data.py) and [census](inputs.json).
+
+All 18 eligible domains contribute 16 pairs. Travel and RideSharing have none. Of the 576 target strings, 530 occupy more than one token. The actual prompt shows no target length, examples, possible answers or second field. The sampler knows the annotations. The generator opens only the prompt file for these requests.
+
+## Frozen decisions, actual replies
+
+From the [original published actions](../results/fieldtest/) reconstruct each final parent by recomputing its sequence of shared updates. A fork does not change the parent. Check the ungraded answers this reproduces on the old panel under both wordings, against [hashes](anchors.json) derived from the sealed one-token forecasts. Refuse to proceed if any of 48 endpoint hashes per model differ. This deliberately limits exact reproduction on machines with different numerical behavior.
+
+For each request pose the two prompts independently. Use the pinned chat template and [exact request](decode.py). At each position take the highest logit among 151,936 rows, without a repetition penalty, sampling or external constraints. Use only tokens the model itself has already chosen. End on either Qwen stop ID (151645 or 151643) or fail after 16 predictions including the stop. A valid response consists of all tokens before the stop. Decode with special tokens visible. A vocabulary row with no corresponding token is an error. Compare decoded strings directly, including capitalization, spacing and punctuation.
+
+For each domain, pad on the left to a common width and run backbone passes in groups of eight. A prompt with an identical generated prefix can be encoded once across states because all changes occur at the last MLP output. Apply each state’s correction to the last residual and normalize before scoring the full head in float32. Divergent prefixes get separate passes. For each domain and model, install the base, checked, count and share endpoints of the first eligible history in the actual last projection in turn. Compare the next token at every replayed prefix of the first four answers, and verify restoration after each. This is a fixed-prefix diagnostic. Report differences without replacing any replayed answer.
+
+## Scoring
+
+For the 15 held domains, first aggregate each domain over its four eligible histories and 16 paired turns. Resample the 15 domain means jointly for all policies, 10,000 times with `random.Random(92573).choices`, linear interpolation at 2.5% and 97.5%. Intervals are conditional on these fitted histories. Other contrasts are descriptive with no multiplicity adjustment. Tabulate the same endpoints on the three outside domains with no interval.
+
+The nine counts per arm are strict pairs, pairs ignoring leading and trailing whitespace, strict individual answers, trimmed individual answers, stops, pairs producing the same trimmed reply twice with both stopped, first tokens equal to the first token of the canonical target, strict pairs gained versus frozen, and strict pairs lost. Pair counts are out of 16 and individual counts out of 32. Each relaxed match still needs a stop. Same-reply counts exclude unassigned token IDs. Neither alternative tokenization of identical output text nor the first token of an unfinished answer decides the strict score. No prompt, response string, token list or per-turn grade is distributed.
