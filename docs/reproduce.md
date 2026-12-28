@@ -4,6 +4,8 @@ Start from the repository root. Use a fresh checkout for model reruns. The commi
 
 ## Most recent studies
 
+* [Skip a full local call](../interval/README.md#try-it) includes a two-class example, a NumPy implementation and a CPU benchmark.
+
 * [Local specialist timing](../dispatch/README.md#verify-or-repeat) compares wall times with a native CPU implementation and checks every decision.
 
 * [Keeping a learned fraction](../carry/README.md#reproduce) tests what part of a specialist's answer is reusable and when to ask again. [Open the budget report](call-budget.html) after saving the repository.

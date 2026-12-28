@@ -4,6 +4,8 @@
 
 [Timing plan fixed before measurement](https://github.com/jim4226/weight-hive/commit/b40bb0cc68a125c1ecb8faf8c89860184c9e0a54) · [Raw pass times](../results/dispatch/summary.json) · [Reference](run.py) · [Native loop](time.cpp) · [Audit](../tools/audit_dispatch.py)
 
+**Follow-up.** When the router can read a specialist’s weights, an [interval check](../interval/README.md) preserved every leading label and reduced the time needed to pick it. It cannot replace a probability forecast.
+
 ## What was timed
 
 This follow-up uses the **known specialist, no feedback** conditions. Every prediction belongs to one of 67 reader profiles or 14 banking locales. Each receives the same sequence as the [direct comparison](../carry/design.md), with a new session after at most 32 inputs. The separately reported 4,952-comment study with uncertain assignments and label updates uses a different controller. These timings do not apply to that study.

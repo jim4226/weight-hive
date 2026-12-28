@@ -8,6 +8,8 @@ One small Qwen model can keep a correction local, share it with everyone, or cal
 
 ## The practical answer
 
+**When you have the specialist’s weights, first check whether it can change the answer.** On 32,710 reader judgments, [a tighter check](interval/README.md) cut full specialist evaluations from 8,905 to **2,347** and kept every winning label. Median CPU time for that decision fell from 461 to **212 ns** after feature extraction. If you need the whole probability vector, run the full computation.
+
 * **Share a correction** if it helps unrelated requests too. This worked better for [banking intent than personal preferences](perspective/placement_results.md).
 * **Keep a short-lived copy** when feedback is personal or the specialist might be wrong. Give the copy a chance to learn and stop asking for advice that consistently fails.
 * **Call again on a close decision.** A single answer rarely teaches a specialist's whole task. In the [latest experiment](carry/README.md), we saved the part of its correction that tended to transfer between inputs. We asked again when an error of typical size could change the winner.
