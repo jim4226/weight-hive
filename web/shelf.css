@@ -1,0 +1,478 @@
+.hero {
+  padding: clamp(37px, 4vw, 58px) 0;
+  grid-template-columns: 1.5fr 1fr;
+}
+h1 {
+  font-size: clamp(50px, 6.7vw, 91px);
+  line-height: 0.97;
+}
+h1 em {
+  color: var(--pine);
+}
+.stamp i {
+  font: inherit;
+  font-size: 0.64em;
+  color: var(--soft);
+}
+.card {
+  padding: clamp(18px, 3vw, 37px);
+}
+#experiment .panelhead + p {
+  max-width: 87ch;
+  margin: 13px 0 18px;
+}
+[hidden] {
+  display: none !important;
+}
+.stepper,
+#choices,
+#splits,
+.requestHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stepper label {
+  font-size: 15px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+.stepper button,
+.stepper select,
+#choices button,
+#splits button {
+  border-radius: 100px;
+}
+.stepper button {
+  padding: 5px 10px;
+  min-width: 42px;
+  font-size: 20px;
+}
+#group {
+  border-color: transparent;
+  background: var(--paper);
+  padding-left: 14px;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+.matrix button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  position: relative;
+  border-radius: 14px;
+  min-height: 77px;
+  padding: 0 20px;
+  color: var(--soft);
+  border: 1px solid #9ea99b;
+  font-size: 16px;
+}
+.matrix b {
+  font:
+    400 32px/1 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+.matrix button:before,
+.matrix button:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 17px;
+  height: 22px;
+  width: 38px;
+  border-radius: 30px;
+  background: #bac8bf;
+}
+.matrix button:after {
+  height: 16px;
+  width: 16px;
+  right: 36px;
+  background: #132e29;
+}
+.matrix button[aria-pressed="true"]:before {
+  background: #e1f2e4;
+}
+.matrix button[aria-pressed="true"]:after {
+  right: 20px;
+  background: var(--pine);
+}
+#choices {
+  margin: 17px 0 13px;
+}
+#choices button,
+#splits button {
+  font-weight: 600;
+  min-height: 39px;
+  border-color: #9ea99b;
+  padding: 9px 16px;
+}
+#choices button[aria-pressed="true"],
+#splits button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+#placement,
+.fine,
+#splitNote,
+.requestHead p {
+  font-size: 15px;
+  color: var(--soft);
+}
+#placement {
+  white-space: pre-wrap;
+}
+.readout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid var(--rule);
+  padding: 20px 0;
+  margin: 18px 0 30px;
+}
+.readout div {
+  padding: 0 14px 0 24px;
+  border-left: 1px solid var(--rule);
+}
+.readout div:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.readout span,
+.readout b {
+  display: block;
+}
+.readout span {
+  font:
+    600 14px/1.35 "Segoe UI",
+    sans-serif;
+  color: var(--soft);
+}
+.readout b {
+  font-size: clamp(25px, 3vw, 35px);
+  letter-spacing: -0.038em;
+  line-height: 1.3;
+  margin-top: 5px;
+  font-weight: 550;
+}
+.requestHead {
+  gap: 14px;
+  align-items: baseline;
+}
+.requestHead h3 {
+  margin: 0;
+}
+#tape {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 6px;
+  margin: 17px 0 11px;
+}
+#tape button {
+  padding: 9px 2px 12px;
+  display: grid;
+  gap: 9px;
+  background: var(--paper);
+  color: var(--soft);
+  border: 2px solid transparent;
+  position: relative;
+  font-size: 13px;
+}
+#tape button strong {
+  font-size: 20px;
+  line-height: 1;
+}
+#tape button[data-direction="gain"] {
+  background: #dbeee3;
+  color: #04543f;
+}
+#tape button[data-direction="loss"] {
+  background: #fbe7d8;
+  color: #883510;
+}
+#tape button[aria-pressed="true"],
+#tape button:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+#tape button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 36%;
+  width: 28%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.explanation {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 15px 19px;
+  background: var(--ink);
+  color: white;
+  border-radius: 10px;
+  font-size: 16px;
+  flex-wrap: wrap;
+}
+.explanation b {
+  color: #e3f8c8;
+}
+.fine {
+  margin-top: 20px;
+  max-width: 92ch;
+}
+#scores {
+  margin: 58px auto;
+  max-width: 935px;
+}
+#scores .intro,
+#protocol p:not(.eyebrow) {
+  margin: 14px 0 21px;
+  max-width: 81ch;
+  color: var(--soft);
+}
+#splitNote {
+  margin: 20px 0 6px;
+  font-weight: 600;
+}
+#ranked th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+#ranked td:last-child,
+#ranked th:last-child {
+  padding-right: 7px;
+}
+#ranked tbody tr:nth-child(4),
+#ranked tbody tr:nth-child(6),
+#ranked tbody tr:nth-child(9) {
+  border-top: 2px solid #a5b7aa;
+}
+#ranked tr[data-policy="text_preview"] {
+  background: var(--mint);
+}
+#ranked tr[data-policy="text_preview"] th {
+  padding-left: 10px;
+  font-weight: 650;
+}
+#ranked tr:hover {
+  background: #eef0e8;
+}
+#protocol {
+  max-width: 1010px;
+  margin: auto;
+}
+#protocol details p {
+  margin-bottom: 0;
+}
+@media (max-width: 900px) {
+  .matrix button {
+    min-height: 75px;
+    align-content: center;
+    align-items: start;
+    display: grid;
+    gap: 2px;
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+  .matrix button:before {
+    right: 12px;
+    top: 30px;
+  }
+  .matrix button:after {
+    right: 31px;
+    top: 30px;
+  }
+  .matrix button[aria-pressed="true"]:after {
+    right: 15px;
+  }
+  .readout div {
+    padding: 0 10px;
+  }
+  .readout span {
+    min-height: 38px;
+  }
+  .explanation {
+    display: grid;
+    gap: 4px;
+  }
+  #tape {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .matrix,
+  .readout {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .readout {
+    row-gap: 17px;
+    margin-bottom: 22px;
+  }
+  .readout div:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .readout span {
+    min-height: auto;
+  }
+  .matrix button {
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    gap: 8px;
+  }
+  .matrix button:before,
+  .matrix button:after {
+    top: 50%;
+  }
+  #choices button,
+  #splits button {
+    font-size: 14px;
+    padding: 8px 11px;
+  }
+  #placement {
+    white-space: normal;
+  }
+  #scores {
+    padding: 0 6px;
+  }
+  #ranked {
+    font-size: 14px;
+  }
+  #ranked td,
+  #ranked th {
+    padding: 10px 5px;
+  }
+  #tape button {
+    padding-block: 8px 12px;
+  }
+  #tape button strong {
+    font-size: 18px;
+  }
+}
+@media (max-width: 470px) {
+  .card {
+    padding: 19px 14px;
+  }
+  .matrix button {
+    display: grid;
+    gap: 2px;
+    min-height: 77px;
+    font-size: 14px;
+    padding: 8px 11px;
+  }
+  .matrix button:after,
+  .matrix button:before {
+    top: 26px;
+  }
+  .readout span {
+    font-size: 13px;
+    min-height: 34px;
+  }
+  .readout b {
+    font-size: 24px;
+  }
+  #tape {
+    gap: 4px;
+  }
+  #tape button {
+    font-size: 12px;
+  }
+  #tape button strong {
+    font-size: 16px;
+  }
+  #ranked {
+    font-size: 13px;
+  }
+  #ranked td,
+  #ranked th {
+    padding: 9px 3px;
+  }
+  #ranked tr[data-policy="text_preview"] th {
+    padding-left: 5px;
+  }
+  #splits {
+    gap: 4px;
+  }
+  #splits button {
+    padding: 8px;
+  }
+  .requestHead {
+    gap: 7px;
+  }
+  h1 {
+    font-size: clamp(42px, 13vw, 58px);
+  }
+  .explanation {
+    font-size: 15px;
+    padding: 13px;
+  }
+  .stamp strong {
+    white-space: nowrap;
+  }
+}
+@media print {
+  #experiment,
+  #protocol,
+  nav {
+    display: none;
+  }
+  #scores {
+    margin: 0;
+  }
+  #scores h2 {
+    font-size: 26px;
+  }
+  #scores table {
+    font-size: 12px;
+  }
+  #scores td,
+  #scores th {
+    padding: 4px 3px;
+  }
+  #scores p,
+  .stamp p,
+  .dek {
+    font-size: 13px;
+  }
+  .hero {
+    padding: 9px 0;
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .hero h1,
+  .stamp strong {
+    font-size: 41px;
+  }
+  #scores .intro {
+    margin: 8px 0;
+  }
+}
+
+.matrix button[aria-pressed="true"] {
+  color: #ffffff;
+  border-color: var(--pine);
+}
+.matrix button[aria-pressed="true"]:hover {
+  background: #004b3b;
+}
+#experiment .intro strong {
+  white-space: nowrap;
+}
+@media (max-width: 450px) {
+  .hero > div:first-child > p.eyebrow {
+    letter-spacing: 0.075em;
+    font-size: 11px;
+  }
+}

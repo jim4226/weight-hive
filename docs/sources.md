@@ -43,6 +43,10 @@ Jorge-L. Reyes-Ortiz, Davide Anguita, Luca Oneto and Xavier Parra. [Smartphone-B
 
 We created nonoverlapping windows and summary features from raw signals. The study reports aggregate held-out results. Use is limited here to a laboratory activity-recognition evaluation.
 
+## Python documentation
+
+The [four-specialist test](../shelf/README.md) uses the Python Software Foundation's [3.13.7 documentation archive](https://www.python.org/ftp/python/doc/3.13.7/). See [selection and attribution](../shelf/source.md) for the exact file, filters and license references. The release contains decisions and aggregate measurements without any manual text.
+
 ## Qwen
 
 [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) from the Qwen team. The pinned model files carry the [Apache 2.0 license](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/LICENSE). Weight Hive downloads a separate local copy when requested. No checkpoint or adapter weights accompany this archive.

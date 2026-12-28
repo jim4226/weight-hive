@@ -167,5 +167,5 @@ if __name__ == "__main__":
         f"Checked {results['groups']} groups, {results['requests']} requests and "
         f"{results['targets']:,} targets. Rebuilt all paired intervals."
     )
-    print(f"Saved {primary['nats']:.6f} nats per token for separate placement decisions.")
+    print(f"Net savings versus the simple rule {primary['nats']:+.6f} nats/token.")
     print("Verified the archived observations. No model was run.")

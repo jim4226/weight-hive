@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Who inherits a change? · Weight Hive</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<a href="#experiment" class="skip">Skip to replay</a>
+<header class="bar">
+<div class="logo"><svg aria-hidden="true" viewBox="0 0 40 36" width="36" height="33"><path fill="currentColor" d="M10 0l8 4.6v9.2l-8 4.6-8-4.6V4.6zm20 0 8 4.6v9.2l-8 4.6-8-4.6V4.6z"/><path fill="var(--rust)" d="M20 17l8 4.6v9.2l-8 4.6-8-4.6V21.6z"/></svg> Weight Hive</div>
+<nav aria-label="Report sections"><a href="#experiment">Replay</a><a href="#scores">Results</a><a href="#protocol">Method</a><a href="https://github.com/jim4226/weight-hive/tree/main/shelf">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="hero">
+<div><p class="eyebrow">Study 06 &nbsp; / &nbsp; 198 Python manuals</p>
+<h1>Who inherits<br><em>a change?</em></h1>
+<p class="dek">In each group, Qwen learned one correction from each of four manuals. A shared correction affects every request. A specialist applies it only when called. Which changes would you share?</p></div>
+<div class="stamp">
+<span class="eyebrow">Specialists vs. sharing everything</span>
+<strong>@@WINS@@ <i>of 33</i></strong>
+<span>groups gave specialists lower prediction loss</span>
+<p>The accuracy difference was small. Specialists got @@GAIN@@ more tokens right in 38,016 attempts. The clearest gain came from reading the source again.</p>
+</div>
+</div>
+<section class="card" id="experiment" aria-labelledby="runTitle">
+<div class="panelhead">
+ <div><p class="eyebrow">01 &nbsp; / &nbsp; Recorded decisions</p><h2 id="runTitle">Run one group again</h2></div>
+ <div class="stepper"><label for="group">Group</label><button type="button" id="before" aria-label="Previous group">←</button><select id="group">@@PICKER@@</select><button type="button" id="after" aria-label="Next group">→</button></div>
+</div>
+<p class="intro">Each letter is a different manual in this group. Set an update to <strong>Shared</strong> to give it to everyone. Set it to <strong>On call</strong> to wait for a match. Four of the twelve requests come from other manuals.</p>
+<noscript>The controls need JavaScript. Read the <a href="#scores">full results</a> below.</noscript>
+<div id="lab" hidden>
+<div class="matrix" role="group" aria-label="Which updates should be shared?">
+<button type="button" data-bit="1"><b>A</b><span></span></button>
+<button type="button" data-bit="2"><b>B</b><span></span></button>
+<button type="button" data-bit="4"><b>C</b><span></span></button>
+<button type="button" data-bit="8"><b>D</b><span></span></button>
+</div>
+<div id="choices" role="group" aria-label="Choose a shared configuration">
+<button type="button" data-mode="chosen">Model’s pick</button>
+<button type="button" data-mode="simple">Simple rule</button>
+<button type="button" data-mode="tools">Call only</button>
+<button type="button" data-mode="shared">Share all</button>
+<button type="button" data-mode="leave">No change</button>
+</div>
+<p id="placement"></p>
+<div class="readout" role="status" aria-live="polite" aria-atomic="true">
+<div><span>Correct out of 1,152</span><b id="accuracy"></b></div>
+<div><span>Net correct vs. fresh</span><b id="net"></b></div>
+<div><span>Specialist calls</span><b id="calls"></b></div>
+<div><span>Nats saved per token</span><b id="saved"></b></div>
+</div>
+<div class="requestHead"><h3>Follow a request</h3><p>Choose a tile to see the route. Each number is the change in correct predictions.</p></div>
+<div id="tape" role="group" aria-label="Inspect a request"></div>
+<div class="explanation" role="status" aria-live="polite" aria-atomic="true"><b id="where"></b><span id="trace"></span></div>
+</div>
+<p class="fine">The router sees 32 tokens before choosing. The true source appears here only for evaluation. Every setting replays a measured outcome. You can compare configurations after seeing the answers, so a handpicked win applies only to this replay.</p>
+</section>
+<section id="scores" aria-labelledby="scoresTitle">
+<p class="eyebrow">02 &nbsp; / &nbsp; All 33 groups</p>
+<h2 id="scoresTitle">What actually helped?</h2>
+<p class="intro">Choosing separately for four corrections produced @@PRIMARY@@ extra correct predictions over the simple three-way rule. The paired interval includes zero. On the primary measure, prediction loss, neither rule had a clear advantage.</p>
+<div id="splits" role="group" aria-label="Filter the results" hidden>
+<button type="button" data-key="all" aria-pressed="true">All requests</button>
+<button type="button" data-key="returning" aria-pressed="false">Returning</button>
+<button type="button" data-key="new" aria-pressed="false">Unfamiliar</button>
+</div>
+<p id="splitNote" role="status">396 requests · 38,016 scored tokens</p>
+<table id="ranked">
+<caption class="sr">Correct predictions, change from unchanged Qwen and loss per token</caption>
+<thead><tr><th scope="col">Decision</th><th scope="col">Correct</th><th scope="col">Gain</th><th scope="col">Nats ↓</th></tr></thead>
+<tbody>@@BODY@@</tbody>
+</table>
+<p class="fine">Gain counts correct predictions above unchanged Qwen. Lower nats mean the model assigned higher probabilities to the actual text on average. Full feedback assumes we can score every possible decision after each request. A preview checks the earlier passages against the visible prefix.</p>
+</section>
+<section id="protocol" class="card" aria-labelledby="noteTitle">
+<div><p class="eyebrow">03 &nbsp; / &nbsp; Interpretation</p><h2 id="noteTitle">When to keep the text</h2></div>
+<p>Four histories were available. Reading the one that best predicted the visible prefix, when the evidence was strong enough, raised accuracy from @@FRESH@@ to @@TEXT@@. Adding its weight correction on top cost @@DEBIT@@ correct answers.</p>
+<details><summary>How did the model choose?</summary>
+<p>Each of the four manuals contributed 256 tokens. Qwen learned one small change per manual from its own prediction errors. An earlier block provided training and a second block checked which changes helped. The model’s pick searches all 16 combinations plus a complete bypass. The simple rule chooses from call only, share all, and no change.</p>
+<p>At evaluation, the router compares the visible 32-token prefix with each history. A match can trigger a specialist. A correction already installed applies only once. Two other manuals supply requests but no corrections.</p></details>
+<details><summary>How certain are these comparisons?</summary>
+<p>We drew 10,000 paired samples of the 33 groups, keeping each group intact. On the primary comparison the 95% interval ran from @@CI@@ nats saved per token. The accuracy interval ran from @@PP@@ percentage points. The other comparisons are exploratory.</p></details>
+<details><summary>What does this tell us about a live model?</summary>
+<p>This is next-token prediction with the correct earlier words supplied. A reader comparing generated answers may reach a different conclusion. Keeping text involves extra storage and computation, and requires permission to reuse it. The offline file contains aggregate measures and decisions only.</p></details>
+</section>
+</main>
+<footer class="bar"><span>Weight Hive &nbsp; / &nbsp; Jaron Mohammed</span><a href="https://github.com/jim4226/weight-hive/blob/main/shelf/design.md">Read the protocol ↗</a></footer>
+<script type="application/json" id="evidence">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

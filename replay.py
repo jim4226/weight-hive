@@ -182,6 +182,14 @@ def scores():
         f"    {line['text_gate']['overall']['nats']:.4f} text preview"
         f"    ({blind['requests']} anonymous requests)"
     )
+    manual = read("shelf")["summary"]
+    board = manual["methods"]
+    print(
+        f"Manuals          {board['shared']['all']['correct']:,} shared"
+        f"    {board['tools']['all']['correct']:,} calls only"
+        f"    {board['text_preview']['all']['correct']:,} text preview"
+        f"    ({manual['targets']:,} targets)"
+    )
     for corpus, study in read("capacity").items():
         head, packed = (study["scores"][k]["macro"] for k in ("head", "packed"))
         print(
@@ -235,6 +243,7 @@ def main():
             "blind",
             "blind_timing",
             "reuse",
+            "service",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True

@@ -288,3 +288,7 @@ The first field command verifies or fetches the UCI HAPT archive (about 76 MiB) 
 * Archived text-classification results contain label names, row identifiers, decision codes and scores. The browser includes a synthetic example, with no natural-language dataset rows embedded. The license links and citations are in [the data notes](sources.md).
 * Rebuild the standalone report with `python web/build.py`. Its source uses no framework, server, analytics or network requests. It reads the checked-in score tables. Compare an alternate run under a fresh working copy before replacing reference artifacts.
 * The scripts never accept executable model output or overwrite the downloaded checkpoint. Only use trusted local caches. A checksum detects accidental changes against a recorded digest. A writable local cache is not an authorization boundary.
+
+## Four specialists, 198 manuals
+
+Run `python -I -S tools/audit_service.py` for the archived study, call-matched diagnostic, and live trace. Explore individual decisions with `python -I -S shelf/play.py --group 1 --mode chosen` or the [offline replay](who-inherits.html). See [the setup](../shelf/reproduce.md) to refit and run Qwen.

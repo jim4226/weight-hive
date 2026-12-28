@@ -37,9 +37,27 @@ The bigger improvement came from keeping the evidence. A short-context model wit
 
 ### What if the model doesn’t know whose text it is?
 
-A [blind test](blind/README.md) gave Qwen 32 tokens to decide whether to use one correction. Over 308 requests, calling beat applying the same change to everyone by 0.00209 nats per token (95% interval 0.00044 to 0.00378). The difference in top choices was just **nine answers**, with an interval spanning zero. Previewing the earlier text was more useful when it was available, at a higher runtime cost.
+A [blind test](blind/README.md) gave Qwen 32 tokens to decide whether to use one correction. Over 308 requests, calling beat applying the same change to everyone by 0.00209 nats per token (95% interval 0.00044 to 0.00378). The difference in top choices was just **nine answers**, with an interval spanning zero. Previewing the earlier text was more useful when it was available, at a higher runtime cost. In a [paired timing test](blind/README.md#can-the-model-do-the-reading-once), reusing attention cut median preview time from 85.42 to 65.91 ms with the same predictions.
 
 ![Change in correct next tokens on 154 returning and 154 unfamiliar requests](docs/anonymous.svg)
+
+### Can the model run four specialists at once?
+
+**Yes. The bigger question is how many changes to share.** We tested 396 anonymous requests from 198 Python manuals. The [locked four-specialist study](shelf/README.md) found that calling a specialist beat installing every change on prediction loss in **31 of 33 groups**. Choosing separately for each update did no better on that measure than choosing from just three policies. The live run made 186 calls with the shared weights already installed and reproduced all 38,016 top predictions from the control.
+
+| Same model and targets | Correct next tokens | Accuracy |
+|---|---:|---:|
+| Leave it alone | 20,543 | 54.04% |
+| Share every change | 20,559 | 54.08% |
+| Call by prefix similarity | 20,591 | 54.16% |
+| Preview the source text when available | 22,024 | **57.93%** |
+
+[Download the interactive replay](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/who-inherits.html) · [Check one request](shelf/reproduce.md) · [How the live model routes](shelf/service.md)
+
+```sh
+python -I -S shelf/play.py --group 1 --mode chosen --request 1
+python -I -S shelf/play.py --group 1 --mode manual --write A,C
+```
 
 ## What if we install all the updates?
 
