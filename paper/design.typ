@@ -2,7 +2,9 @@
 
 #titleline[1][What would count as improvement?]
 
-Suppose a model learns to classify a new kind of document. It can keep a copy that knows the new task or change the shared weights used on every new task. A month later it may be excellent at classifying those documents. Has any of that practice improved its first answer on a different task? A growing library of specialists could conceal a shared model that still makes the same mistakes.
+A small language model was learning to judge proposed answers to questions about tweets. On 48 fresh questions it got 26 right. The model chose to store an edit as a private specialist. That specialist got 41 right, even after the model went on to 41 other tasks. We then exchanged the labels A and B for “yes” and “no.” The same weights got 11 right on exactly the same questions.
+
+That was the third task in the first Qwen 0.5B run. It illustrates why asking whether a model gets better with practice is incomplete. A system might remember the format of a task, learn something about the task itself, or improve on a task that nobody has yet shown it.
 
 We study a narrow form of this problem. After one candidate edit, the current language model sees how many checks each of three actions would pass. It chooses where to put the edit. A second check can veto the choice. We can then follow two consequences of exactly the same proposal. One is the change for the key that supplied the examples. The other is the cost or benefit to every key that would inherit the edit. These counterfactuals share a starting state. Once two policies have taken different actions, their later proposals can differ.
 
@@ -29,7 +31,7 @@ The unit of analysis is a task from a distinct source group. The repeated runs m
 
 Self-adapting language models can generate training material and learn update procedures. SEAL trains a model to produce self-edits using downstream performance #ref("zweiger2025seal"). Two more recent preprints, Recursive Self-Editing and Self-WSP, investigate models that program changes to their own weights #ref("zhang2026selfwrite", "ling2026selfwsp"). Self-WSP also reports settings in which random search performs competitively. That observation motivates our random placement control.
 
-The Agentic-TTT preprint asks when to adapt at test time, which algorithm to use and whether to reuse an existing skill #ref("lu2026agentic"). The SLIFT preprint distinguishes generally applicable feedback from context-specific refinements #ref("li2026slift"). Both place a decision between new information and a parameter change. We restrict the learner to one numerical candidate at a time. This restriction lets us hold the candidate fixed when comparing the consequences of sharing and isolation.
+The Agentic-TTT preprint asks when to adapt at test time, which algorithm to use and whether to reuse an existing skill #ref("lu2026agentic"). The SLIFT preprint separates general feedback, specialist feedback and information that warrants no update #ref("li2026slift"). SELFWRITE screens successive candidates before keeping a change #ref("zhang2026selfwrite"). We compare three possible destinations for one fixed numerical candidate from the same parent. This lets us measure who wins and loses from sharing that exact edit.
 
 #sub[Where an edit lives]
 

@@ -18,9 +18,9 @@ The arithmetic control uses these same candidate weights and probes with a large
 
 There is an important difference between *reversing a training stream* and *reversing a question*. In the former, earlier decisions can yield different parents. For the latter, we hold the parent fixed and count whether it gets zero, one or two displays of a question right. A move from zero to two adds two correct displays. Resolving a split adds one if both answers become right and costs one if both become wrong. This accounting depends only on choices.
 
-For a second diagnostic let $A_(i j)$ be mean accuracy over displays after combining the midpoint at state $i$ with the contrast at state $j$, where 0 denotes the initial state and 1 the endpoint. The average contribution of replacing the midpoint first and last is
+For a second diagnostic let $A_(i j)$ be mean accuracy over displays after combining the midpoint at state $i$ with the contrast at state $j$, where 0 denotes the initial state and 1 the endpoint. The two-factor Shapley allocation averages the effect of replacing the midpoint first and last #ref("kumar2020shapley"),
 
 $ phi_b = ((A_(1 0)-A_(0 0)) + (A_(1 1)-A_(0 1)))/2,
   quad phi_c = A_(1 1)-A_(0 0)-phi_b. $
 
-These two contributions depend on the score scale #ref("kumar2020shapley"). In both states we divide by each prompt’s original RMS. This preserves single-display signs but need not preserve a cross-display comparison of live logits. The hybrid scores describe the chosen representation and cannot identify a change in knowledge.
+Scale matters. Let the correct letters be B then A. Starting at $(1,-1)$, the margins can change to $(1,3)$ or to $(5,3)$. Either way accuracy falls from one to one half. In the first case $A_(1 0)=1/2$ and $A_(0 1)=0$, so $phi_b=0$. In the second, $c$ is unchanged and $phi_b=-1/2$. We use each prompt’s original RMS in both states. The allocation alone cannot establish a change in knowledge.

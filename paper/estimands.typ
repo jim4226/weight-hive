@@ -19,8 +19,12 @@ A task outside the panel appears in four training folds, with 16 runs per fold. 
 
 $ F-B = underbrace(P-B,"inherited") + underbrace(I-P,"own decision") + underbrace(F-I,"later updates"). $
 
-The last term is zero for a task that received a permanent specialist. We separately compute the change that each shared edit causes in the panel and earlier exposed keys. The sum of these individual changes has to equal the measured drift in each panel interval and, for the earlier keys, the aggregate last term above. We check both identities in integer counts.
+The last term is zero for a task that received a permanent specialist. For the checked policy we also compute the change that each shared edit causes in the panel and earlier exposed keys. The sum of these individual changes has to equal the measured drift in each panel interval and, for the earlier keys, the aggregate last term above. We check both identities in integer counts.
 
 #sub[What the intervals mean]
 
 We average matched differences within each task first. We then resample 55 tasks with replacement 10,000 times and report the 2.5th and 97.5th percentiles. These intervals show sensitivity to which target tasks receive weight, conditional on the learned states. Overlapping training folds and reused questions preclude interpreting the repeated runs as independent samples. We report the five fold estimates separately. The policy comparisons are secondary and unadjusted for multiplicity.
+
+#sub[Reading secondary tests]
+
+We also score each arriving task before its first decision, against its own unedited baseline with the same letter mapping. Each block of 11 arrivals weights all 55 sources equally across orders. Appendix I holds each parent fixed to isolate one deployment decision. A separate set of full runs lets each policy accumulate its own history. We test for two potential side effects. Appendix H measures changes to ordinary next-token probabilities. Appendices J and K change the exam questions, number of choices and answer letters without any further training. We recorded these plans before grading the original study. They cannot change its primary criterion.

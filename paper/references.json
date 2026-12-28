@@ -29,7 +29,7 @@
     "title": "Three types of incremental learning",
     "venue": "Nature Machine Intelligence 4, 1185–1197",
     "year": 2022,
-    "url": "https://doi.org/10.1038/s42256-022-00568-3"
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9771807/"
   },
   {
     "key": "zweiger2025seal",
@@ -177,11 +177,11 @@
   },
   {
     "key": "benallal2025smollm2",
-    "authors": "Loubna Ben Allal, Anton Lozhkov, Elie Bakouch, Gabriel Martín Blázquez, Guilherme Penedo, Lewis Tunstall, Andrés Marafioti, Hynek Kydlíček, Agustín Piqueres Lajarín, Vaibhav Srivastav, Joshua Lochner, Caleb Fahlgren, Xuan-Son Nguyen, Clémentine Fourrier, Ben Burtenshaw, Hugo Larcher, Haojun Zhao, Cyril Zakka, Mathieu Morlon, Colin Raffel, Leandro von Werra, Thomas Wolf",
-    "title": "SmolLM2: When Smol Goes Big — Data-Centric Training of a Small Language Model",
-    "venue": "arXiv technical report 2502.02737",
+    "authors": "Loubna Ben Allal, Anton Lozhkov, Elie Bakouch, Gabriel Martín Blázquez, Guilherme Penedo, Lewis Tunstall, Andrés Marafioti, Hynek Kydlíček, Vaibhav Srivastav, Joshua Lochner, Clémentine Fourrier, Hugo Larcher, Ben Burtenshaw, Haojun Zhao, Caleb Fahlgren, Mathieu Morlon, Agustín Piqueres Lajarín, Xuan-Son Nguyen, Cyril Zakka, Colin Raffel, Leandro von Werra, Thomas Wolf",
+    "title": "SmolLM2: When Smol Goes Big — Data-Centric Training of a Fully Open Small Language Model",
+    "venue": "COLM",
     "year": 2025,
-    "url": "https://arxiv.org/abs/2502.02737v1"
+    "url": "https://proceedings.colm.cc/paper_files/paper/2025/hash/474ada926b331d78f06d95e8913111cc-Abstract-Conference.html"
   },
   {
     "key": "huggingface2025card",
@@ -238,5 +238,77 @@
     "venue": "Proceedings of ICML, 5491–5500",
     "year": 2020,
     "url": "https://proceedings.mlr.press/v119/kumar20e.html"
+  },
+  {
+    "key": "hendrycks2021mmlu",
+    "authors": "Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, Jacob Steinhardt",
+    "title": "Measuring Massive Multitask Language Understanding",
+    "venue": "ICLR",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2009.03300"
+  },
+  {
+    "key": "kenton2024oversight",
+    "authors": "Zachary Kenton, Noah Y. Siegel, János Kramár, Jonah Brown-Cohen, Samuel Albanie, Jannis Bulian, Rishabh Agarwal, David Lindner, Yunhao Tang, Noah D. Goodman, Rohin Shah",
+    "title": "On scalable oversight with weak LLMs judging strong LLMs",
+    "venue": "NeurIPS",
+    "year": 2024,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/899511e37a8e01e1bd6f6f1d377cc250-Abstract-Conference.html"
+  },
+  {
+    "key": "robinson2023choices",
+    "authors": "Joshua Robinson, Christopher Michael Rytting, David Wingate",
+    "title": "Leveraging Large Language Models for Multiple Choice Question Answering",
+    "venue": "ICLR",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2210.12353"
+  },
+  {
+    "key": "yang2025symbol",
+    "authors": "Zhen Yang, Ping Jian, Chengzhi Li",
+    "title": "Option Symbol Matters: Investigating and Mitigating Multiple-Choice Option Symbol Bias of Large Language Models",
+    "venue": "NAACL, 1902–1917",
+    "year": 2025,
+    "url": "https://aclanthology.org/2025.naacl-long.95/"
+  },
+  {
+    "key": "golik2024hybrid",
+    "authors": "Paweł Golik, Maciej Grzenda, Elżbieta Sienkiewicz",
+    "title": "Hybrid Ensemble-Based Travel Mode Prediction",
+    "venue": "Intelligent Data Analysis (IDA), author manuscript",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2404.14017"
+  },
+  {
+    "key": "dutta2026train",
+    "authors": "Aditya Dutta",
+    "title": "Train Often, Deploy Selectively: Forward-Gated Model Replacement in Crypto Markets",
+    "venue": "Accepted at ICAIF, author manuscript",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.28577"
+  },
+  {
+    "key": "ermis2022memory",
+    "authors": "Beyza Ermis, Giovanni Zappella, Martin Wistuba, Aditya Rawal, Cédric Archambeau",
+    "title": "Memory Efficient Continual Learning with Transformers",
+    "venue": "NeurIPS",
+    "year": 2022,
+    "url": "https://papers.nips.cc/paper_files/paper/2022/file/4522de4178bddb36b49aa26efad537cf-Paper-Conference.pdf"
+  },
+  {
+    "key": "mcdonnell2023ranpac",
+    "authors": "Mark D. McDonnell, Dong Gong, Amin Parvaneh, Ehsan Abbasnejad, Anton van den Hengel",
+    "title": "RanPAC: Random Projections and Pre-trained Models for Continual Learning",
+    "year": 2023,
+    "venue": "NeurIPS",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/2793dc35e14003dd367684d93d236847-Abstract-Conference.html"
+  },
+  {
+    "key": "zong2024fool",
+    "authors": "Yongshuo Zong, Tingyang Yu, Ruchika Chavhan, Bingchen Zhao, Timothy Hospedales",
+    "title": "Fool Your (Vision and) Language Model with Embarrassingly Simple Permutations",
+    "venue": "ICML",
+    "year": 2024,
+    "url": "https://proceedings.mlr.press/v235/zong24b.html"
   }
 ]

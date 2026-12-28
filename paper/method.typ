@@ -1,4 +1,5 @@
 #import "style.typ": *
+#import "tables.typ": numbers
 
 #titleline[3][A controlled change to the same model]
 
@@ -8,7 +9,7 @@ Let $W_0 in RR^(h times p)$ be the original output projection of the final feedf
 $ W = W_0 + a u^top, quad a = d/(d^top d), quad
  ell_B - ell_A = (d^top r + z^top u)/(sqrt(norm(r+a(z^top u))^2/h + epsilon)). $ <eq-sign>
 
-The denominator stays positive. For fitting, use the original denominator $s_0$ to define $x=z/s_0$ and $m=d^top r/s_0$. A positive $m+x^top u$ selects B. All other values select A. This is an exact sign rule in real arithmetic. The magnitude need not equal the edited logit difference.
+The denominator stays positive. For fitting, use the original denominator $s_0$ to define $x=z/s_0$ and $m=d^top r/s_0$. A positive $m+x^top u$ selects B. All other values select A. For binary decisions the weight edit is exactly a linear score correction on fixed features in real arithmetic. Its magnitude need not equal the edited logit difference.
 
 The shared state starts at $u=0$. Each new task supplies 16 support rows in $X$, original scaled margins $m$, and targets $y$ of $+2$ for B and $-2$ for A. The update solves a regularized least-squares problem around the current parent,
 $ v = u + X^top (X X^top + lambda I)^(-1) (y - m - X u), quad
@@ -29,9 +30,20 @@ We rescale $v$ if needed so $norm(a v^top)_F <= 0.02 norm(W_0)_F$. We evaluate p
   [Fork], [Save a copy of $v$], [Keep $u$], [Stay frozen],
   table.hline(stroke:0.65pt+ink),
 )
-#cap[Table 1][A specialist stores a complete task vector $v$ relative to $W_0$. Saving only $v-u$ would allow later changes to the parent to alter the specialist’s answers.]
+#cap[Table 1a][A specialist stores a complete task vector $v$ relative to $W_0$. Saving only $v-u$ would allow later changes to the parent to alter the specialist’s answers.]
 
 A fork is permanent for the remainder of this experiment. It reuses the checkpoint and stores only the right vector. A subsequent shared write cannot overwrite it. The size of the specialist library grows with the number of forks. We charge no explicit storage cost at selection time, an advantage for the fork-everything control.
+
+#sub[Three real decisions on the first run]
+
+#numbers(
+  ([Step],[Keep],[Share],[Fork],[Vote],[New probe],[Replay],[Applied]),
+  (([3],[17],[20],[21],[Fork],[8 → 12],[9 → 8],[Fork]),
+   ([12],[18],[22],[23],[Fork],[10 → 15],[8 → 7],[Keep]),
+   ([20],[21],[25],[24],[Share],[13 → 16],[8 → 9],[Share])),
+  (0.7fr,.76fr,.81fr,.73fr,1.03fr,1.36fr,1.04fr,1fr),
+  (left,right,right,right,left,center,center,left),fs:9.6pt,dy:2.9pt)
+#cap[Table 1b][Qwen 0.5B. The three totals are what the voter saw, in six orders. Arrows compare parent and candidate on each probe of 16. At step 12 the candidate raised the new score by five. On a second set it fell from 9 to 6, so we discarded the edit.]
 
 #pagebreak()
 
@@ -39,11 +51,11 @@ A fork is permanent for the remainder of this experiment. It reuses the checkpoi
 
 #sub[First vote, then check]
 
-We evaluate the same candidate on 16 new probe questions and 16 replay questions drawn from earlier tasks. The first step has no replay. For each scope in Table 1, the runner counts how many checks pass. The current model sees three operation names and three counts. It returns a choice through the scores of digits 0, 1 and 2. Its job is to select a scope. The runner supplies the numerical update, scores, prompts, memory and acceptance rule.
+We evaluate the same candidate on 16 new probe questions and 16 replay questions drawn from earlier tasks. The first step has no replay. For each action in Table 1a, the runner counts how many checks pass. The current model sees three operation names and counts. We ask, “Which option passed the most tests?” The next-token scores for digits 0, 1 and 2 determine its choice. The model is explicitly asked to maximize the count. It is given no separate signal about future tasks or memory costs. The runner supplies the numerical update, scores, prompts, memory and acceptance rule.
 
 We permute the actions over all six digit assignments. For each ordering we subtract the logits of an otherwise identical prompt in which every operation receives the keep count. We center the three differences, align them by action and average across permutations. We recompute the edited normalization denominator for each prompt, since logits from different prompts are compared. Ties within $10^(-10)$ favor keep, share and fork in that order.
 
-Only after the vote do we open 16 different practice questions from the current task. A proposed edit must pass strictly more of these checks than the parent. A shared write must also avoid a net loss on a second replay block. Failure leaves the parent unchanged. The veto cannot substitute an alternative action. The old-task questions come from the corresponding blocks of earlier tasks, so they can recur. We use a separate bank of questions for the final retention measurement.
+Only after the vote do we use the audit scores on 16 other practice questions from the current task. A proposed edit must pass strictly more of these checks than the parent. A shared write must also avoid a net loss on a second replay block. Failure leaves the parent unchanged. The veto cannot substitute an alternative action. The old-task questions come from the corresponding blocks of earlier tasks, so they can recur. We use a separate bank of questions for the final retention measurement.
 
 #sub[How much feedback does the learner get?]
 

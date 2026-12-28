@@ -5,7 +5,7 @@
 
 #sub[What is stored]
 
-A specialist needs the original checkpoint, a shared left vector and its own right vector. The table counts additional right-vector storage at the float64 precision used in the experiments. It excludes keys, dictionary overhead, checkpoints, the optional voting update and all activation caches. These are costs for retaining specialists, not peak inference memory.
+A specialist needs the original checkpoint, a shared left vector and its own right vector. Table D1 counts only additional float64 vectors. It excludes keys, mapping overhead, checkpoints, the optional voting update and activation caches.
 
 #numbers(
   ([*Model*],[*Projection*],[*One fork*],[*44 forks*],[*Mean forks*]),
@@ -17,7 +17,7 @@ A specialist needs the original checkpoint, a shared left vector and its own rig
 
 #sub[What was rerun]
 
-For the first scheduled trajectory of each model we physically installed the saved changes for both the checked policy and the trained voter. At every step we recomputed six digit permutations and six controls. Four hidden questions per arriving task were checked with the parent and the candidate, then checked again at the end. One question per untouched task was read at each of five checkpoints. The overlay was removed and the underlying checkpoint compared bit for bit after each installation.
+For the first scheduled trajectory of each model we physically installed the saved changes for both the checked policy and the trained voter. At every step we recomputed six digit permutations and six controls. Four hidden questions per arriving task were checked with the parent and the candidate, then checked again at the end. One question per untouched task was read at each of five checkpoints. After each installation we restored the edited projection and checked it for exact equality to the original tensor.
 
 #numbers(
   ([*Model*],[*Choice errors*],[*A/B mismatches*],[*Restorations*]),
@@ -28,10 +28,14 @@ For the first scheduled trajectory of each model we physically installed the sav
     (names.at(i),str(votes)+" / 88",str(disagreements)+" / 1,166",str(runs.map(d => d.restores).sum()))
   }),
   (1.4fr,1.15fr,1.35fr,1.1fr),(left,right,right,right))
-#cap[Table D2][A choice error is a disagreement between the live and reconstructed votes. The A/B column compares the same edited state under the two implementations. These counts measure numerical fidelity, not question accuracy.]
+#cap[Table D2][Installed weights compared with replay. For Qwen 1.5B we matched the A/B batch layouts. For the two smaller models we compared across capture and check layouts. Restorations include the initial state.]
 
-#sub[How to inspect the evidence]
+#sub[Changing the batch changes some answers]
 
-The #link(home)[public repository] contains the cohort manifest, code, per-task counts, action histories and verification records. The offline audit recomputes the tables from the aggregate counts. Repeating the full study requires separate downloads from the original providers. No weight file, individual question or answer key is redistributed. Some source tasks restrict commercial reuse.
+#let case = json("../results/prospect/layout.json")
+#let items = case.total
+With the mixed-precision 1.5B backbone, rearranging the 12-row capture batches into groups of 4 or 11 changed one of 187 unedited choices. The reshaped batches also disagreed with 34 of 1,090 saved answers across the two policies. The remaining 76 checks were on proposals without a saved prediction. Two of those also changed between layouts.
 
-We used Python 3.11, PyTorch 2.5.1, Transformers 4.51.3 and one NVIDIA GeForce RTX 4060 Laptop GPU. We paused between batches to control heat. We draw no timing or energy-efficiency conclusions from these runs.
+We then #link(home + "/blob/8bfdcbc3b6f400da7f8f9016efad62cb583083d3/prospect/layout.py")[reran all 1,166 comparisons] under both layouts with the actual weights installed. In the original layout, #items.original.saved_disagreements archived answers differed. With the other layout, #items.live_changes choices changed. We kept the original forecasts and treat the 1.5B results as conditional on that configuration.
+
+#note[We used Python 3.11, PyTorch 2.5.1, Transformers 4.51.3 and an NVIDIA GeForce RTX 4060 Laptop GPU. We paused between batches to control heat. We draw no latency or energy conclusions.]
