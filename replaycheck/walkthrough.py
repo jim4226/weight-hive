@@ -52,7 +52,7 @@ Qwen2.5-1.5B voted to share an update for **{task}**. On a separate practice set
 
 | How the 16 earlier questions were chosen | Before | After | Decision |
 | --- | ---: | ---: | --- |
-| Original sampled all earlier tasks. Specialists answered {private} questions. | {a} | {b} | {original.title()} |
+| Original sampled all earlier tasks. Specialists answered {private} of the 16. | {a} | {b} | {original.title()} |
 | Exposed sampled the tasks using the shared model and spread its questions across them. | {c} | {d} | {alternative.title()} |
 
 This is the first disagreement in schedule order for the primary model. Both checks start from exactly the same weights. An earlier-task tie passes.

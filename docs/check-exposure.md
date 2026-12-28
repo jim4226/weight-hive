@@ -12,7 +12,7 @@ Qwen2.5-1.5B voted to share an update for **metaphor boolean**. On a separate pr
 
 | How the 16 earlier questions were chosen | Before | After | Decision |
 | --- | ---: | ---: | --- |
-| Original sampled all earlier tasks. Specialists answered 1 questions. | 11 | 10 | Keep |
+| Original sampled all earlier tasks. Specialists answered 1 of the 16. | 11 | 10 | Keep |
 | Exposed sampled the tasks using the shared model and spread its questions across them. | 8 | 9 | Share |
 
 This is the first disagreement in schedule order for the primary model. Both checks start from exactly the same weights. An earlier-task tie passes.

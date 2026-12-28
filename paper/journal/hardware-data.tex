@@ -1,0 +1,8 @@
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4.4pt}
+\caption{GPU work for the three live policies combined and a separate check with the weight changes installed. Batches are cache misses for menus of six prompts. The next column counts sampled offers. Fractions count disagreements over comparisons. Answers use the archived binary decisions. Digits use the individual menu argmax. Votes combine twelve prompts. Actions include the veto.}
+\label{tab:readback}\begin{tabular}{lrrrrrr}\toprule
+Model & Batches & Offers & Answers & Digits & Votes & Actions \\\midrule
+Qwen 1.5B & 1,862 & 32 & 5/256 & 0/384 & 0/32 & 0/32 \\
+Qwen 0.5B & 1,610 & 35 & 0/280 & 0/420 & 0/35 & 0/35 \\
+SmolLM2 360M & 1,313 & 36 & 0/288 & 0/432 & 0/36 & 0/36 \\
+\bottomrule\end{tabular}\end{table}
