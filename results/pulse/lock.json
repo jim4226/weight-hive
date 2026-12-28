@@ -1,0 +1,117 @@
+{
+  "files": {
+    "design.md": "9cc055a8b4a5b3c42d65fe7059052f71c8c47924629a3f644925104f2dd34ec5",
+    "source.py": "52558e7b05e7b3b41a65b1164faf89a970b4236f9342957259cae0543e3d235b",
+    "engine.py": "cc595519fe7e6c69fb9db0e1041c272ed3e4cb9806ff800fe8cd30522a13e803",
+    "study.py": "050b343084d833ea385013be4ee099b4f0283ae9d478802580667e33140bc33d",
+    "memory.py": "85276ba5e2cec448994a7f2649ef3268fb236dc91b567758cabcb16139a43272",
+    "outcome.py": "5f91ae4c1f7cf94df5ed90e8958634af3f0e03666545efdef11a85fa06263ed4"
+  },
+  "veto": "6cd3b5f866f04414e638fe81ca0027d22d2499fbcb06efce7db50f0eaabceaee",
+  "earlier_result": "ac4db53239fb8a006ea62f51f41066a10c84c92cc12282bcf75946a02b042247",
+  "model": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "sources": [
+    "0ba2a63ebe1540246c8fd3139b9522aeca75c993cdb25b20db9f1fc5815a6c80",
+    "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"
+  ],
+  "counts": {
+    "manuals": 86,
+    "articles": 232
+  },
+  "per_domain": 21,
+  "permutation": 90411,
+  "start": 1536,
+  "window": 32,
+  "rate": 0.003,
+  "share": 0.01,
+  "beta": 32.0,
+  "batch": 3,
+  "bootstrap": 90414,
+  "draws": 10000,
+  "methods": [
+    "base",
+    "write",
+    "call",
+    "stale",
+    "initial",
+    "next",
+    "across",
+    "prev",
+    "cache",
+    "call_cache",
+    "uniform",
+    "mix",
+    "select",
+    "retrieve"
+  ],
+  "paired": [
+    [
+      "call",
+      "write"
+    ],
+    [
+      "call",
+      "base"
+    ],
+    [
+      "write",
+      "base"
+    ],
+    [
+      "call",
+      "initial"
+    ],
+    [
+      "call",
+      "stale"
+    ],
+    [
+      "cache",
+      "base"
+    ],
+    [
+      "call_cache",
+      "cache"
+    ],
+    [
+      "call_cache",
+      "call"
+    ],
+    [
+      "retrieve",
+      "write"
+    ],
+    [
+      "retrieve",
+      "base"
+    ],
+    [
+      "call",
+      "retrieve"
+    ],
+    [
+      "mix",
+      "base"
+    ],
+    [
+      "mix",
+      "uniform"
+    ],
+    [
+      "mix",
+      "call"
+    ],
+    [
+      "select",
+      "call"
+    ],
+    [
+      "select",
+      "base"
+    ],
+    [
+      "cache",
+      "call"
+    ]
+  ]
+}
