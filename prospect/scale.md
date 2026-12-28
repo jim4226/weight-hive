@@ -1,0 +1,7 @@
+# Size check under a separate numerical configuration
+
+The [main plan](protocol.md) covers two models under 0.6 billion parameters. Before grading any model we add a separate replication with [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306). A result on this model cannot rescue an unsuccessful primary outcome. This check asks how the qualitative pattern travels to a stronger checkpoint in the Qwen family. This is one additional model on the same evaluation tasks.
+
+Repeat the same prompts, data, vote, edit budgets, orders, controls, outcomes, intervals and summary code. All 80 runs start from the new checkpoint. Use the original 12-row capture batch and preserve the full final projection in float32. To fit locally, evaluate the frozen upstream layers in bfloat16. Promote the input to the final down projection to float32 before applying the edit, retain the residual sum and final normalization in float32, and use the five selected readout rows in float32. This comparison cannot isolate the effect of parameter count from training or precision.
+
+Publish hashes of this implementation separately. Commit all predictions before any grading. Use the same first trajectory checks and report differences induced by changing minibatch composition separately from same-batch patch errors. Any additional use of held-out outcomes to develop new policies is exploratory.
