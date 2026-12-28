@@ -5,7 +5,7 @@ from itertools import permutations
 from math import comb, perm
 import unittest
 
-from replaycheck.inclusion import chances, conditional
+from replaycheck.inclusion import chances, conditional, contributions
 
 
 class TestInclusion(unittest.TestCase):
@@ -36,6 +36,20 @@ class TestInclusion(unittest.TestCase):
                                 ways = comb(h, a) * comb(t-1, b) * comb(n-h-t, below)
                                 total += ways * min(Fraction(1), Fraction(8-a, b+1))
                     self.assertEqual(total/comb(n-1, 29), conditional(n, 30, 8, h, t))
+
+    def test_uniform_vs_ranked_contributions(self):
+        # A single key leads every ranking and improves on both fitted
+        # orientations, then loses the same amount on a changed mapping.
+        ledger = {(j, k): (int(k == 0), int(k == 0), -int(k == 0))
+                  for j in (0, 1) for k in range(37)}
+        one = Fraction(100*(30-8), 37*30*48)
+        self.assertEqual(contributions(ledger, 1), [one] + [0]*36)
+        self.assertEqual(contributions(ledger, 2), [-one] + [0]*36)
+        with self.assertRaises(ValueError):
+            contributions(ledger, 0)
+        # Exchanging gains across the two training orientations cancels exactly.
+        ledger[1, 0] = (1, -1, 1)
+        self.assertEqual(contributions(ledger, 1), [0]*37)
 
     def test_conditional_extremes(self):
         self.assertEqual(conditional(37, 30, 8, 0, 1), 1)

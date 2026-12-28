@@ -6,9 +6,11 @@ the distribution of groups used to evaluate the existing eight-slot rule.
 """
 
 import argparse
+import csv
 from fractions import Fraction
 from functools import lru_cache
 from hashlib import sha256
+from io import StringIO
 import json
 from math import comb
 from pathlib import Path
@@ -79,6 +81,44 @@ def evaluate(ledger, omitted=None):
     return total
 
 
+def contributions(ledger, mapping):
+    """Signed percentage points of ranked minus uniform, averaged over fit orders.
+
+    A positive term can mean more use of a helpful patch or less use of
+    a harmful one. Only practice scores enter selection probabilities.
+    """
+    if mapping not in (1, 2):
+        raise ValueError("Use test column 1 for fitted or 2 for reversed")
+    result = [Fraction()] * d.FAMILIES
+    base = Fraction(ra.BUDGET, d.FAMILIES)
+    scale = Fraction(100, 2*d.N*d.TEST)
+    for j in (0, 1):
+        scores = [ledger[j, i][0] for i in range(d.FAMILIES)]
+        p = chances(scores, d.N, ra.BUDGET)
+        for i, prob in enumerate(p):
+            result[i] += scale*(prob-base)*ledger[j, i][mapping]
+    return result
+
+
+def breakdown(root, report):
+    manifest = json.loads((root / "tasks.json").read_bytes())
+    names = [row["name"] for row in manifest["tasks"]]
+    require(len(set(names)) == len(names) == d.FAMILIES, "Expected all 37 families")
+    s = StringIO(newline="")
+    writer = csv.writer(s, lineterminator="\n")
+    writer.writerow(["model", "index", "task", "fitted_pp", "reversed_pp"])
+    for model in d.MODELS:
+        ledger = records(root, model)
+        cols = [contributions(ledger, i) for i in (1, 2)]
+        for label, column in zip(ra.FIELD, cols, strict=True):
+            total = Fraction(*report["models"][model][label]["fraction"])
+            require(sum(column) == total, "Task terms fail to sum")
+        for i, task in enumerate(names):
+            require(task and task[0].isalnum(), "Unexpected task name")
+            writer.writerow([model, i, task, *(f"{float(c[i]):.8f}" for c in cols)])
+    return s.getvalue().encode("utf-8")
+
+
 def analysis(root):
     out = {}
     for model in d.MODELS:
@@ -109,6 +149,12 @@ def main():
         with target.open("xb") as f:
             f.write(d.data(report))
     require(target.read_bytes() == d.data(report), "Check exact subset results")
+    csv_path = args.root / "capacity-by-family.csv"
+    attribution = breakdown(args.root, report)
+    if args.write and not csv_path.exists():
+        with csv_path.open("xb") as f:
+            f.write(attribution)
+    require(csv_path.read_bytes() == attribution, "Changed family terms")
     print("Exact expectation over", report["combinations"], "subsets and all orders")
     for model, results in report["models"].items():
         for name, row in results.items():
