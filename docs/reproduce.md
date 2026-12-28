@@ -2,11 +2,15 @@
 
 Start from the repository root. Use a fresh checkout for model reruns. The committed `results/` directory is the evidence for the original experiments. Write new results under `runs/`. Several commands refuse an existing destination so that two runs cannot be silently mixed.
 
+## Repeated edits and specialist copies
+
+The [preprint](../paper/weight-hive.pdf) follows three models through 55 binary tasks and five measurement points. From the repository root run `python -I -S -O tools/verify_preprint.py` with Python 3.11. It checks all nine releases, recomputes study results from counts, verifies the paper and checks the interactive reader without downloading weights. See [the full protocol and commands](../prospect/README.md) to repeat the forward passes, [the one-word extraction test](../fieldtest/README.md) to rerun the dialogue study, [the paired test](../paired/README.md) to score complete responses, or [the paper guide](../paper/README.md) to rebuild the figures, reader and PDF.
+
 ## Illustrated findings
 
 [The three-page report](findings.pdf) reads the archived measurements. To rebuild it from the repository root, use ReportLab 5.1.0 with local Georgia, Georgia Italic, Segoe UI and Segoe UI Bold font files. Run `python web/findings.py --fonts /path/to/fonts --output my-findings.pdf`. The default font location is the Windows system font directory. The plots are vectors and the links lead to the individual protocols and results.
 
-## Most recent studies
+## Earlier studies
 
 * [Skip a full local call](../interval/README.md#try-it) includes a two-class example, a NumPy implementation and a CPU benchmark.
 

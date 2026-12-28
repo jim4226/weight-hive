@@ -65,8 +65,8 @@
   let entry=refs.at(i)
   let names = entry.authors.split(", ")
   let authors = if names.len()>5 { names.slice(0,3).join(", ") + ", et al." } else {entry.authors}
-  block(width:100%, above:4pt, below:8.3pt, breakable:false)[
-    #set text(size: 10.9pt)
+  block(width:100%, above:4pt, below:6.45pt, breakable:false)[
+    #set text(size: 10.45pt)
     #set par(leading:0.52em,justify:false)
     #grid(columns:(24pt,1fr), [#text(weight:"bold", fill:accent)[\[#(i+1)\]]], [
       #authors (#entry.year).

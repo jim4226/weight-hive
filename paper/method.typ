@@ -68,3 +68,6 @@ Only after the vote do we use the audit scores on 16 other practice questions fr
 #sub[Can the voting rule itself improve?]
 
 A separate policy trains the three decision logits after every audit. It aims to predict the relative audit counts from the first probe. We restrict this second update to directions orthogonal to $d$. This preserves the A/B decision for any fixed task vector, so the update can influence task accuracy only by changing a later placement. Appendix A gives the update and the paired vote comparison.
+
+#v(5pt)
+#note[#link(home + "/blob/main/paper/README.md#rerun-the-opening-example-on-cpu")[CPU walkthrough.] Reproduce the first three offers from three task files and one checkpoint. The script physically installs the updates for both checks and tests the third specialist under both answer orders. It reads archived scores only at the end.]

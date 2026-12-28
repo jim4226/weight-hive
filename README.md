@@ -1,18 +1,102 @@
 # Weight Hive
 
-**When should one model change its own weights, and when should it call a specialist?**
+**If a model can test a change to its own weights, will it know when to share that change and when to make a specialist?**
 
-One small Qwen model can keep a correction local, share it with everyone, or call a specialist that remembers earlier feedback. The expensive mistake is sharing a correction that helps one person and hurts the next.
+[Read the preprint](paper/weight-hive.pdf) · [Download PDF](https://raw.githubusercontent.com/jim4226/weight-hive/main/paper/weight-hive.pdf) · [Save the offline explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/test-and-fork.html) · [Inspect task scores](results/prospect/by-task.csv) · [Reproduce the study](paper/README.md)
+
+Qwen 0.5B got 26 of 48 right when judging proposed answers to questions about tweets. It chose to save a private weight edit. On the same held-out questions, that specialist got **41 of 48** right, even after the parent worked on 41 other tasks. Then we switched which letter meant “yes.” With the same weights and questions, the specialist got **11 of 48** right. Only four answers were right in both orders.
+
+[Repeat these three decisions on CPU](paper/README.md#rerun-the-opening-example-on-cpu) with the small Qwen checkpoint and three task files.
+
+## Does it keep getting better?
+
+**It improved on one-word answers. The gain disappeared on full replies.** Across 55 classification tasks, none of the three models improved consistently. When the task was to extract a single word, both Qwen models improved at every checkpoint on new domains. Sharing every edit did even better. When we asked for two complete answers to each new request, neither policy showed a clear gain. Both training studies used answers supplied by the dataset.
+
+![Checked policy on untouched tasks. The larger Qwen loses accuracy on binary tasks. Both Qwen models gain on one word. Neither clearly improves on complete answers.](paper/fig/comparison.svg)
+
+### Different tasks with two answer choices
+
+We offered each model 44 edits. At five checkpoints, we tested the same 11 untouched tasks. We repeated the study with five held-out groups, eight orders and both mappings of the answers to A and B. Across the three models, 96 of 240 runs finished higher. None rose in all four intervals. These runs share tasks.
+
+| Model | New tasks at start | After 44 offers | Change in points, 95% interval | Return to earlier tasks | Always save a specialist, on return |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5 0.5B | 50.08% | 50.39% | +0.31 [−0.54, +1.24] | 59.50% | 64.81% |
+| SmolLM2 360M | 49.75% | 49.64% | −0.12 [−0.94, +0.74] | 53.23% | 58.45% |
+| Qwen2.5 1.5B | 60.23% | 55.63% | −4.60 [−6.25, −3.02] | 61.90% | 70.80% |
+
+Each row gives equal weight to 55 task sources. Intervals resample tasks under the observed training histories. Returns use new questions from previously encountered tasks with their familiar mapping and a supplied task key. Making a specialist every time stores 44 small correction vectors. The checked policy stored about 12 to 17 on average.
+
+**When should a specialist take a call?** Keep the answer mapping fixed and private copies beat the checked model by 5.31, 5.22 and 8.89 points in table order. Reverse the answer letters at test time, keeping each policy’s weights fixed, and the differences become −2.81, −3.67 and +4.42 points. The ranking changed for the first two models. [Paired results and intervals](paper/reversals.json) come from a follow-up analysis of the same 55 tasks.
+
+![Transfer on the same untouched tasks at 0, 11, 22, 33 and 44 offers](paper/fig/transfer.svg)
+
+### New domains of a shared task
+
+For the [one-word test](fieldtest/README.md) we asked for one value from each customer request, such as the date of a reservation. All 151,936 output rows competed. Each model practiced on 12 domains and could save at most four specialists. We scored the same four other domains after every three opportunities to learn. Across four folds and four orders, both models gained even on turns whose answer never appeared in that run’s practice labels.
+
+| Model | Frozen | Checked after 12 | Change in points, 95% interval | Take the largest count, then check | Share every edit |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5 0.5B | 70.51% | 76.56% | +6.05 [+3.56, +8.45] | 80.08% | 82.91% |
+| Qwen2.5 1.5B | 78.91% | 84.67% | +5.76 [+2.98, +9.47] | 84.72% | 87.01% |
+
+In a [follow-up scoring check](paper/spelling.py), ignoring case and outer whitespace reduced the gain to 2.88 points on the larger Qwen and 5.81 on the smaller one.
+
+The two studies changed the update rule, practice length, memory limit and task family together. They do not isolate the effect of task similarity. **A win over a frozen model is a different claim from a win over a simple rule.**
+
+### Can it finish two replies?
+
+We gave those same models [240 new requests from 15 of the domains](paired/README.md) without any further training. For a trip request, for example, we separately asked where the trip starts and where it ends. Getting credit meant giving both complete answers and stopping. Each answer had to match the annotation exactly.
+
+| Model | Frozen | Checked after 12 | Change in points, 95% interval |
+|---|---:|---:|---:|
+| Qwen2.5 0.5B | 22.50% | 22.29% | −0.21 [−4.06, +3.33] |
+| Qwen2.5 1.5B | 45.83% | 45.31% | −0.52 [−4.48, +3.44] |
+
+We checked whether requiring two correct answers explained the difference. In an [exploratory comparison](paper/domain_match.json) we kept the same 15 domains and training orders, then gave credit for each complete answer separately. For Qwen 0.5B the gain changed from +6.15 points on one word to −0.36 on complete answers. For Qwen 1.5B it changed from +5.73 to −0.26. The requests and instructions also changed. These data cannot isolate the effect of length. Intervals in both dialogue tests resample domains with the training histories held fixed.
+
+## What the model decides
+
+1. A numerical solver proposes one rank-one change to the last feedforward layer.
+2. The model compares scores for keeping the current state, editing the shared weights or saving a private copy. We ask which option passed the most tests. The model’s digit scores determine the vote.
+3. A second set of checks can veto it. A specialist shares the backbone and keeps its own correction. Later shared writes cannot overwrite it.
+
+**Does the veto help?** In the 55-task study, Qwen 1.5B proposed 1,940 shared writes and 1,323 specialists across 80 histories. Its second check blocked [1,547 proposals](results/prospect/large-stats.json), leaving 793 shared writes and 923 specialists. That check recovered 1.97 points on new tasks relative to deploying each vote automatically. It still finished 4.60 points below the starting model. On the two smaller models the paired intervals for the benefit of the veto included zero.
+
+**Can the model learn to make the choice itself?** We also updated the weights that score the three actions after each round of checks. Qwen 1.5B improved from 61.90% to 65.19% on returning tasks compared with the original voter. On new tasks it scored 56.56%, still short of its 60.23% starting point.
+
+**Who grades the test matters.** The main run uses supplied practice answers. When the evolving model supplied its own answers and rewarded agreement across displays, only Qwen 0.5B improved at every interval. A separate frozen teacher that read both displays produced no clear transfer gain on any model. The changes affect a narrow A/B readout. This study does not establish autonomous improvement of a general assistant.
+
+**Can the next task catch a bad edit?** We repeated the test on [1,746 new questions](probation/README.md) from the same tasks. We kept an approved edit private until it beat the parent on the next task's practice questions. Qwen 1.5B reached 58.84% on unseen tasks, above sharing after the same delay (55.95%) and still below the unedited 60.31%. A coin that shared 25% of pending edits reached 58.50%. Sharing less can explain part of the improvement.
+
+**What if the letter assignments can change?** If you control the prompt, keep the mapping used in training. Otherwise, fitting both mappings can help. On Qwen 1.5B it answered 49.00% of [new questions from earlier tasks](swaptest/plan.md) correctly in both orders, up from 42.50%. The crossing points below mix two observed outcomes. They assume switches are independent of question difficulty.
+
+![Break-even fraction of reversed prompts for fitting both orders. 41.0 percent for the smaller Qwen, 51.6 percent for SmolLM2 and 24.6 percent for the larger Qwen.](paper/fig/mapping.svg)
+
+**Can the system find a specialist itself?** We trained private edits on both answer orders. Matching the prompt to the nearest specialist found the correct task on 97.37% of Qwen 1.5B returns. On new requests the effect was uncertain. [The routing test](keyless/README.md) reuses exact task instructions. Finding an expert from a paraphrase remains open.
+
+**Changing the answer format changed the result.** On the [outside exam](beyond/README.md), the same checked Qwen 0.5B edits gained 2.51 points on two-choice prompts and lost 1.16 with all four answers present. On the two-choice prompts, reading each item in both orders before choosing worked better than learning from the earlier tasks.
+
+The [study notes](paper/README.md) separate the original tests from the [follow-up on 1,746 fresh questions](probation/README.md) and the [rerun with isolated batches](layoutcheck/plan.md). In a [physical replay](results/prospect/layout.json) the larger model changed 34 of 1,090 archived answers when we regrouped the prompts. We then repeated all 80 histories. The loss on new tasks was 4.60 points in the original run, 4.47 in separate batches and 4.25 with separate batches in float32. Yet [1,648 of 3,520 actions](results/layoutcheck/summary.json) differed between the original and float32 runs. Small changes can accumulate when each decision changes what the model sees next.
+
+## Verify it with Python 3.11
+
+```sh
+python -I -S -O tools/verify_preprint.py
+```
+
+This offline check reads published counts and digests. For an interactive walkthrough, download [the decision reader](docs/test-and-fork.html) with GitHub’s **Download raw file** button and open the saved HTML file in a browser. It runs locally. For new GPU runs, start with the [study instructions](prospect/README.md).
+
+## Earlier work on calling a specialist
 
 [Three-page findings](docs/findings.pdf) · [Call budget explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/call-budget.html) · [Routing calculator](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-learn.html) · [Run the controller](handoff/README.md#use-the-controller) · [Verify the numbers](docs/reproduce.md) · [Research notes](docs/research.md)
 
-## The practical answer
+### When can you skip a call?
 
 **When you have the specialist’s weights, first check whether it can change the answer.** On 32,710 reader judgments, [a tighter check](interval/README.md) cut full specialist evaluations from 8,905 to **2,347** and kept every winning label. Median CPU time for that decision fell from 461 to **212 ns** after feature extraction. If you need the whole probability vector, run the full computation.
 
 * **Share a correction** if it helps unrelated requests too. This worked better for [banking intent than personal preferences](perspective/placement_results.md).
 * **Keep a short-lived copy** when feedback is personal or the specialist might be wrong. Give the copy a chance to learn and stop asking for advice that consistently fails.
-* **Call again on a close decision.** A single answer rarely teaches a specialist's whole task. In the [latest experiment](carry/README.md), we saved the part of its correction that tended to transfer between inputs. We asked again when an error of typical size could change the winner.
+* **Call again on a close decision.** A single answer rarely teaches a specialist's whole task. In the [carryover experiment](carry/README.md), we saved the part of its correction that tended to transfer between inputs. We asked again when an error of typical size could change the winner.
 
 | Scenario | Live advice | Ask again on close decisions | Reduction in calls |
 |---|---:|---:|---:|
@@ -226,4 +310,4 @@ Keep the first answer available. Collect reliable feedback. Give a candidate spe
 
 The first public commit is a snapshot of the original experiments. Short commit IDs in the initial reports refer to local development history. The included protocols, decisions and checks let readers recompute the reported scores. They cannot independently certify the chronology of the earlier experiments. Subsequent protocols and results are recorded in this repository.
 
-See [sources and licenses](docs/sources.md) for the datasets, model checkpoint and derived tables. The local model, original messages and training caches are separate downloads.
+See [sources and licenses](docs/sources.md) for the datasets, model checkpoint and derived tables. We provide steps to fetch public source files. We exclude original messages, local weights and private caches.

@@ -302,6 +302,15 @@ def main():
             "carry",
             "dispatch",
             "interval",
+            "prospect",
+            "beyond",
+            "probation",
+            "gateluck",
+            "swaptest",
+            "keyless",
+            "layoutcheck",
+            "fieldtest",
+            "paired",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True
@@ -317,6 +326,9 @@ def main():
         )
         subprocess.run(
             [sys.executable, "-I", "-S", "web/write.py", "--check"], cwd=ROOT, check=True
+        )
+        subprocess.run(
+            [sys.executable, "-I", "-S", "tools/verify_preprint.py", "--record-only"], cwd=ROOT, check=True
         )
     b = scores()
     try:

@@ -10,9 +10,9 @@ We study a narrow form of this problem. After one candidate edit, the current la
 
 #sub[Three outcomes that can move in different directions]
 
-*Transfer.* At five points in each run we read out predictions on a fixed panel of 11 tasks. Their examples and scores never influence an edit. A new key cannot directly call an existing specialist. Improvement here has to come through changes to the shared model. We measure first-contact accuracy on new instructions, one aspect of forward transfer #ref("lopezpaz2017gem", "zhang2023citb").
+*Transfer.* At five checkpoints we score the same 11 tasks. The learner never receives their answers or scores (see Appendix P on batching). A new task cannot directly call a specialist. Improvement here has to come through changes to the shared model. We measure first-contact accuracy on new instructions, one aspect of forward transfer #ref("lopezpaz2017gem", "zhang2023citb").
 
-*Specialization.* A return request supplies the task’s identity and a fresh question. A saved copy can help even when the shared model has learned nothing useful for other tasks. We use the known identity throughout, a distinction that matters for continual learning #ref("vandeven2022types"). Our setup leaves inference of the task identity to future work.
+*Specialization.* A return request supplies the task’s identity and a fresh question. A saved copy can help even when the shared model has learned nothing useful for other tasks. The main study provides the identity, a distinction that matters for continual learning #ref("vandeven2022types"). Appendix Q removes the explicit key and allows a new task to call a specialist.
 
 *Learning to choose.* If a second check catches a bad decision today, can the model use that experience to make a better decision tomorrow? We edit the weights used to vote, then compare the resulting vote with the one the model would have cast without that extra edit, on exactly the same evidence. A better vote may still yield the same deployment when the second check intervenes.
 
@@ -22,7 +22,7 @@ We first fixed the task sources and then used five separate development tasks to
 
 If a candidate raises this task’s score while lowering the score on replay, saving it privately could protect earlier requests. Yet that same edit might have helped a future task. To measure what was forgone, we also evaluate the candidate on the untouched panel without installing it permanently. Those answers play no part in deciding which change to keep.
 
-The unit of analysis is a task from a distinct source group. The repeated runs measure sensitivity to order and letter assignment. They do not multiply the number of independent tasks in the study.
+The unit of analysis is the task. Repetitions measure sensitivity to order and letter assignment. We then tested transfer to new domains of one task, first on single words and then on complete replies (Sections 10.2 and 10.3).
 
 #pagebreak()
 #titleline[2][Related work]
@@ -35,7 +35,7 @@ The Agentic-TTT preprint asks when to adapt at test time, which algorithm to use
 
 #sub[Where an edit lives]
 
-SERAC uses a memory and a learned scope classifier to decide when an edit should apply #ref("mitchell2022serac"). WISE separates an edited memory path from the original parameters and learns to route between them #ref("wang2024wise"). SeqMMR combines sequential merging with model routing #ref("qiao2025seqmmr"). We remove the retrieval problem by giving the learner task keys. Even with that advantage, a specialist has a clear limit. A new task cannot directly use an existing specialist. The specialist can still affect which proposals pass future replay checks.
+SERAC uses a memory and a learned scope classifier to decide when an edit should apply #ref("mitchell2022serac"). WISE separates an edited memory path from the original parameters and learns to route between them #ref("wang2024wise"). SeqMMR combines sequential merging with model routing #ref("qiao2025seqmmr"). Our main study gives the learner task keys. Even with that advantage, a specialist has a clear limit. A new task cannot directly use an existing specialist. The specialist can still affect which proposals pass future replay checks.
 
 ForkMerge uses validation performance to combine branches trained with different auxiliary losses #ref("jiang2023forkmerge"). The SETA preprint tests subspace and sign agreement before deciding whether to reuse a parameter block or add an expert #ref("siddika2026seta"). The STABLE preprint screens proposed low-rank merges using changes to predictions on reference questions #ref("hoy2025stable"). Our check can compare separate trial blocks for the new key and earlier keys. We also record which edits the model wanted before the check could reject them. This separates the evidence for choosing a scope from the evidence for vetoing a choice.
 

@@ -275,7 +275,7 @@
     "key": "golik2024hybrid",
     "authors": "Paweł Golik, Maciej Grzenda, Elżbieta Sienkiewicz",
     "title": "Hybrid Ensemble-Based Travel Mode Prediction",
-    "venue": "Intelligent Data Analysis (IDA), author manuscript",
+    "venue": "Advances in Intelligent Data Analysis XXII, author manuscript",
     "year": 2024,
     "url": "https://arxiv.org/abs/2404.14017"
   },
@@ -283,7 +283,7 @@
     "key": "dutta2026train",
     "authors": "Aditya Dutta",
     "title": "Train Often, Deploy Selectively: Forward-Gated Model Replacement in Crypto Markets",
-    "venue": "Accepted at ICAIF, author manuscript",
+    "venue": "ICAIF, author manuscript",
     "year": 2026,
     "url": "https://arxiv.org/abs/2607.28577"
   },
@@ -310,5 +310,53 @@
     "venue": "ICML",
     "year": 2024,
     "url": "https://proceedings.mlr.press/v235/zong24b.html"
+  },
+  {
+    "key": "jang2023experts",
+    "authors": "Joel Jang, Seungone Kim, Seonghyeon Ye, Doyoung Kim, Lajanugen Logeswaran, Moontae Lee, Kyungjae Lee, Minjoon Seo",
+    "title": "Exploring the Benefits of Training Expert Language Models over Instruction Tuning",
+    "venue": "ICML",
+    "year": 2023,
+    "url": "https://proceedings.mlr.press/v202/jang23a.html"
+  },
+  {
+    "key": "ostapenko2024modular",
+    "authors": "Oleksiy Ostapenko, Zhan Su, Edoardo Ponti, Laurent Charlin, Nicolas Le Roux, Lucas Caccia, Alessandro Sordoni",
+    "title": "Towards Modular LLMs by Building and Reusing a Library of LoRAs",
+    "venue": "ICML",
+    "year": 2024,
+    "url": "https://proceedings.mlr.press/v235/ostapenko24a.html"
+  },
+  {
+    "key": "rastogi2020sgd",
+    "authors": "Abhinav Rastogi, Xiaoxue Zang, Srinivas Sunkara, Raghav Gupta, Pranav Khaitan",
+    "title": "Towards Scalable Multi-Domain Conversational Agents: The Schema-Guided Dialogue Dataset",
+    "venue": "AAAI 34, 8689–8696",
+    "year": 2020,
+    "url": "https://cdn.aaai.org/ojs/6394/6394-13-9619-1-10-20200517.pdf"
+  },
+  {
+    "key": "lee2022sgdx",
+    "authors": "Harrison Lee, Raghav Gupta, Abhinav Rastogi, Yuan Cao, Bin Zhang, Yonghui Wu",
+    "title": "SGD-X: A Benchmark for Robust Generalization in Schema-Guided Dialogue Systems",
+    "venue": "AAAI 36, 10938–10946",
+    "year": 2022,
+    "url": "https://cdn.aaai.org/ojs/21341/21341-13-25354-1-2-20220628.pdf"
+  },
+  {
+    "key": "gupta2022show",
+    "authors": "Raghav Gupta, Harrison Lee, Jeffrey Zhao, Yuan Cao, Abhinav Rastogi, Yonghui Wu",
+    "title": "Show, Don’t Tell: Demonstrations Outperform Descriptions for Schema-Guided Task-Oriented Dialogue",
+    "venue": "NAACL-HLT, 4541–4549",
+    "year": 2022,
+    "url": "https://aclanthology.org/2022.naacl-main.336/"
+  },
+  {
+    "key": "meng2022rome",
+    "authors": "Kevin Meng, David Bau, Alex Andonian, Yonatan Belinkov",
+    "title": "Locating and Editing Factual Associations in GPT",
+    "venue": "Advances in Neural Information Processing Systems 35",
+    "year": 2022,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/6f1d43d5a82a37e89b0665b33bf3a182-Abstract-Conference.html"
   }
 ]

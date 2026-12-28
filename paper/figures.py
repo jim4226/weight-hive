@@ -212,14 +212,109 @@ def trajectories(items, where):
     save(fig, where)
 
 
+def mapping(source, where):
+    """Linearly mix the two observed accuracies, without simulating new requests."""
+    fig, axes = plt.subplots(1, 3, figsize=(6.44, 1.98), sharey=True)
+    fig.subplots_adjust(left=0.107, right=0.975, bottom=0.238, top=0.70, wspace=0.17)
+    for ax, name, model in zip(axes, LAB, IDS, strict=True):
+        d = json.loads((source / f"{model}.json").read_bytes())["summary"]
+        a = d["accuracy"]["one"]
+        b = d["accuracy"]["both"]
+        x = d["crossover"]
+        left, right = a["original"], a["reversed"]
+        if (
+            abs(b["original"] - b["reversed"]) > 1e-5
+            or x is None
+            or not (0 < x < 1)
+            or abs(left * (1 - x) + right * x - b["original"]) > 1e-4
+        ):
+            raise ValueError("Expected a cross-over for each model")
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", lw=0.57, color=GRID)
+        ax.set_xlim(-0.045, 1.045)
+        ax.set_ylim(39, 75)
+        ax.tick_params(length=0, pad=3)
+        ax.set_xticks([0, .5, 1], ["0", "50", "100"])
+        ax.set_yticks([40,50,60,70])
+        ax.set_title(name, pad=4, color=INK)
+        ax.plot([0,1],[left,right], marker="o", ms=3.9, color=INDIGO, lw=1.55,
+                label="Fit one order")
+        ax.plot([0,1],[b["original"],b["reversed"]], marker="s", ms=3.4,
+                color=TEAL, lw=1.55, linestyle=(0,(3.6,1.6)), label="Fit both orders")
+        ax.scatter([x],[b["original"]],s=23,c=COCOA,edgecolors="white",
+                   linewidth=.72, zorder=4, label="Equal estimated accuracy")
+        ax.annotate(f"{x:.1%}", (x, b["original"]), xytext=(4.8,5.3),
+                    textcoords="offset points", ha="left", va="bottom",
+                    fontsize=8.0, color=COCOA, fontweight="bold")
+    axes[0].set_ylabel("Accuracy (%)")
+    fig.supxlabel("Return requests with the answer letters reversed (%)",
+                  fontsize=8.3, x=.54, y=.018, color=MUTED)
+    handles, labels = axes[-1].get_legend_handles_labels()
+    fig.legend(handles,labels,ncol=3, loc="upper center", handlelength=1.8,
+               columnspacing=1.7, handletextpad=0.55, bbox_to_anchor=(.53,1.01))
+    save(fig,where)
+
+
+def comparison(items, results, where):
+    """The trajectories and a separate end-state test with its own domain intervals."""
+    fig, axes = plt.subplots(
+        1, 3, figsize=(6.44, 2.40), sharey=True,
+        gridspec_kw={"width_ratios": [1.12, 1.12, 0.86]},
+    )
+    fig.subplots_adjust(left=.091, right=.987, top=.713, bottom=.225, wspace=.145)
+    colors = (TEAL, COCOA, INDIGO)
+    marks = ("o", "s", "^")
+    styles = ("-", (0, (2, 1.5)), (0, (4, 1.6)))
+    for j, ax in enumerate(axes):
+        tidy(ax)
+        ax.set_title(("Binary tasks", "One word", "Both full replies")[j])
+        ax.set_ylim(-5.8, 7.2)
+        ax.set_yticks([-4,-2,0,2,4,6])
+        if j == 2:
+            ax.set_xlim(-.6,1.6)
+            for x,i in enumerate((0,2)):
+                path = results / "paired" / (IDS[i] + ".json")
+                block = json.loads(path.read_bytes())["summary"]["held"]
+                est = block["strict_both"]["checked_vs_base"]
+                lo,hi = est["interval"]
+                y = est["delta"]
+                ax.errorbar(x,y,yerr=[[y-lo],[hi-y]],fmt=marks[i],ms=5.3,lw=1.4,
+                            capsize=3.6,color=colors[i],zorder=3)
+            ax.set_xticks([0,1],["0.5B","1.5B"])
+            ax.set_xlabel("Qwen after 12", labelpad=3.2)
+            continue
+        inc = (11, 3)[j]
+        ax.set_xlim(-.21*inc, 4.23*inc)
+        steps = [inc*i for i in range(5)]
+        ax.set_xticks(steps)
+        for i, key in enumerate(IDS):
+            if j and key == "smol":
+                continue
+            series = items[i]["new"]["checked"]
+            if j:
+                doc = json.loads((results / "fieldtest" / (key + ".json")).read_bytes())
+                series = doc["summary"]["checked"]["new"][0]
+            ax.plot(steps, [v - series[0] for v in series], marker=marks[i],
+                    ms=4.65, color=colors[i],lw=1.55, label=LAB[i],
+                    markeredgecolor="white",markeredgewidth=.55,linestyle=styles[i])
+        ax.set_xlabel(("Practice tasks", "Practice domains")[j], labelpad=3.2)
+    axes[0].set_ylabel("Accuracy change (pp)", fontsize=8.1, labelpad=2.4)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles,labels,ncol=3,loc="upper center",handlelength=2.1,
+               columnspacing=1.5, handletextpad=.48, bbox_to_anchor=(.53,1.02))
+    save(fig, where)
+
+
 def build(source=DATA, dest=OUT):
     items = [json.loads((source / f"{model}-stats.json").read_bytes()) for model in IDS]
     if [item["model"] for item in items] != list(IDS):
         raise ValueError("Wrong study model order")
     with mpl.rc_context(STYLE):
         paths(items, dest / "transfer.svg")
+        comparison(items, source.parent, dest / "comparison.svg")
         forest(items, dest / "contrasts.svg")
         trajectories(items, dest / "stages.svg")
+        mapping(source.parent / "swaptest", dest / "mapping.svg")
 
 
 if __name__ == "__main__":

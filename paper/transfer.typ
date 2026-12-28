@@ -14,7 +14,7 @@
 
 Neither original model improved at every checkpoint. In a descriptive count after grading, 43, 41 and 12 of 80 histories respectively ended above their starting accuracy. None of the 240 rose at all four intervals. These histories share tasks.
 
-On Qwen 1.5B, mean accuracy fell in every interval. Of 55 tasks, 45 finished below baseline. Losses by fold ranged from 0.96 to 6.68 points. Changing batch layout affected 34 of 1,090 archived choices in a mixed-precision replay (Appendix D). We cannot isolate the effect of scale.
+On Qwen 1.5B, mean accuracy fell in every interval. Of 55 tasks, 45 finished below baseline. Losses by fold ranged from 0.96 to 6.68 points. Changing the batch layout affected 34 of 1,090 archived choices (Appendix D). Repeating all 80 histories with separate batches and float32 arithmetic still gave a 4.25-point loss (Appendix P). We cannot isolate the effect of scale.
 
 
 #image("fig/contrasts.svg",width:100%,alt:"Endpoint changes against the starting checkpoint for six policies, with task-resampling intervals. Left, untouched tasks. Right, earlier tasks.")
