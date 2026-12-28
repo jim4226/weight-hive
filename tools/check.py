@@ -89,6 +89,7 @@ def main():
         run("-I", "-S", "tools/audit_metastep.py")
         run("-I", "-S", "tools/audit_pulse.py")
         run("-I", "-S", "tools/audit_single.py")
+        run("-I", "-S", "tools/audit_relay.py")
         run("-I", "-S", "web/veto.py", "--check")
         run("-I", "-S", "web/learn.py", "--check")
         run("-I", "-S", "web/shelf.py", "--check")

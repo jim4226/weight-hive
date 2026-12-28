@@ -206,6 +206,12 @@ def scores():
             f"    {combo['accuracy']:.2%} learned controller"
             f"    {1 - combo['call_rate']:.2%} calls skipped (half correct assignments)"
         )
+    single_call = read("relay")["summary"]["additional"]["every"]["tables"]["half"]
+    print(
+        f"Call budget      {single_call['once']['accuracy']:.2%} one call per session"
+        f"    {single_call['disagree']['accuracy']:.2%} ask on disagreement"
+        f"    {single_call['live']['accuracy']:.2%} live controller (half correct assignments)"
+    )
     earlier = read("metastep")["summary"]["every"]["metrics"]
     print(
         f"Earlier replay   {earlier['fresh_dense']['half']['accuracy']:.2%} learn locally"
@@ -285,6 +291,7 @@ def main():
             "metastep",
             "pulse",
             "single",
+            "relay",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True
