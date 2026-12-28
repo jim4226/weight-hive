@@ -1,0 +1,42 @@
+#import "style.typ": *
+
+#titleline[1][What would count as improvement?]
+
+Suppose a model learns to classify a new kind of document. It can keep a copy that knows the new task or change the shared weights used on every new task. A month later it may be excellent at classifying those documents. Has any of that practice improved its first answer on a different task? A growing library of specialists could conceal a shared model that still makes the same mistakes.
+
+We study a narrow form of this problem. After one candidate edit, the current language model sees how many checks each of three actions would pass. It chooses where to put the edit. A second check can veto the choice. We can then follow two consequences of exactly the same proposal. One is the change for the key that supplied the examples. The other is the cost or benefit to every key that would inherit the edit. These counterfactuals share a starting state. Once two policies have taken different actions, their later proposals can differ.
+
+#sub[Three outcomes that can move in different directions]
+
+*Transfer.* At five points in each run we read out predictions on a fixed panel of 11 tasks. Their examples and scores never influence an edit. A new key cannot directly call an existing specialist. Improvement here has to come through changes to the shared model. We measure first-contact accuracy on new instructions, one aspect of forward transfer #ref("lopezpaz2017gem", "zhang2023citb").
+
+*Specialization.* A return request supplies the task’s identity and a fresh question. A saved copy can help even when the shared model has learned nothing useful for other tasks. We use the known identity throughout, a distinction that matters for continual learning #ref("vandeven2022types"). Our setup leaves inference of the task identity to future work.
+
+*Learning to choose.* If a second check catches a bad decision today, can the model use that experience to make a better decision tomorrow? We edit the weights used to vote, then compare the resulting vote with the one the model would have cast without that extra edit, on exactly the same evidence. A better vote may still yield the same deployment when the second check intervenes.
+
+#sub[How the experiment was fixed]
+
+We first fixed the task sources and then used five separate development tasks to exercise the code. A model often favored a single answer letter. It could also misread the largest number on a short menu. We therefore included both a letter-preference correction and an arithmetic decision rule. We published the #link(protocol)[two-model protocol] before the study decision runs and recorded a separate #link(supplement)[scale check] before grading. We report all three models. The scale check cannot overturn the primary criterion.
+
+The unit of analysis is a task from a distinct source group. The repeated runs measure sensitivity to order and letter assignment. They do not multiply the number of independent tasks in the study.
+
+#pagebreak()
+#titleline[2][Related work]
+
+#sub[What the model controls]
+
+Self-adapting language models can generate training material and learn update procedures. SEAL trains a model to produce self-edits using downstream performance #ref("zweiger2025seal"). Two more recent preprints, Recursive Self-Editing and Self-WSP, investigate models that program changes to their own weights #ref("zhang2026selfwrite", "ling2026selfwsp"). Self-WSP also reports settings in which random search performs competitively. That observation motivates our random placement control.
+
+The Agentic-TTT preprint asks when to adapt at test time, which algorithm to use and whether to reuse an existing skill #ref("lu2026agentic"). The SLIFT preprint distinguishes generally applicable feedback from context-specific refinements #ref("li2026slift"). Both place a decision between new information and a parameter change. We restrict the learner to one numerical candidate at a time. This restriction lets us hold the candidate fixed when comparing the consequences of sharing and isolation.
+
+#sub[Where an edit lives]
+
+SERAC uses a memory and a learned scope classifier to decide when an edit should apply #ref("mitchell2022serac"). WISE separates an edited memory path from the original parameters and learns to route between them #ref("wang2024wise"). SeqMMR combines sequential merging with model routing #ref("qiao2025seqmmr"). We remove the retrieval problem by giving the learner task keys. Even with that advantage, a specialist has a clear limit. A new task cannot directly use an existing specialist. The specialist can still affect which proposals pass future replay checks.
+
+ForkMerge uses validation performance to combine branches trained with different auxiliary losses #ref("jiang2023forkmerge"). The SETA preprint tests subspace and sign agreement before deciding whether to reuse a parameter block or add an expert #ref("siddika2026seta"). The STABLE preprint screens proposed low-rank merges using changes to predictions on reference questions #ref("hoy2025stable"). Our check can compare separate trial blocks for the new key and earlier keys. We also record which edits the model wanted before the check could reject them. This separates the evidence for choosing a scope from the evidence for vetoing a choice.
+
+#sub[When self-consistency is misleading]
+
+Answer letters can carry preferences unrelated to the task. Contextual calibration estimates a bias from content-free inputs, and PriDe estimates option preferences through permutations #ref("zhao2021calibrate", "zheng2024pride"). PA-GRPO uses semantic agreement across permutations as a reinforcement signal #ref("zheng2026pagrpo"). Reversal can also stabilize an incorrect prediction #ref("ok2026bias"). We count cases in which both orders are right, both are wrong or they disagree. We never equate stability with accuracy.
+
+The outcome is a forced choice between two first-token scores. A freely generated answer can differ from that choice #ref("wang2024mismatch"). This distinction limits the conclusions we can draw about language models in ordinary use.

@@ -1,0 +1,210 @@
+[
+  {
+    "key": "wang2022superni",
+    "authors": "Yizhong Wang, Swaroop Mishra, Pegah Alipoormolabashi, Yeganeh Kordi, Amirreza Mirzaei, Anjana Arunkumar, Arjun Ashok, Arut Selvan Dhanasekaran, Atharva Naik, David Stap, Eshaan Pathak, Giannis Karamanolakis, Haizhi Gary Lai, Ishan Purohit, Ishani Mondal, Jacob Anderson, Kirby Kuznia, Krima Doshi, Maitreya Patel, Kuntal Kumar Pal, Mehrad Moradshahi, Mihir Parmar, Mirali Purohit, Neeraj Varshney, Phani Rohitha Kaza, Pulkit Verma, Ravsehaj Singh Puri, Rushang Karia, Shailaja Keyur Sampat, Savan Doshi, Siddhartha Mishra, Sujan Reddy, Sumanta Patro, Tanay Dixit, Xudong Shen, Chitta Baral, Yejin Choi, Noah A. Smith, Hannaneh Hajishirzi, Daniel Khashabi",
+    "title": "Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks",
+    "venue": "Proceedings of EMNLP",
+    "year": 2022,
+    "url": "https://aclanthology.org/2022.emnlp-main.340/"
+  },
+  {
+    "key": "lopezpaz2017gem",
+    "authors": "David Lopez-Paz, Marc'Aurelio Ranzato",
+    "title": "Gradient Episodic Memory for Continual Learning",
+    "venue": "Advances in Neural Information Processing Systems 30",
+    "year": 2017,
+    "url": "https://proceedings.neurips.cc/paper/2017/hash/f87522788a2be2d171666752f97ddebb-Abstract.html"
+  },
+  {
+    "key": "zhang2023citb",
+    "authors": "Zihan Zhang, Meng Fang, Ling Chen, Mohammad-Reza Namazi-Rad",
+    "title": "CITB: A Benchmark for Continual Instruction Tuning",
+    "venue": "Findings of the Association for Computational Linguistics, EMNLP",
+    "year": 2023,
+    "url": "https://aclanthology.org/2023.findings-emnlp.633/"
+  },
+  {
+    "key": "vandeven2022types",
+    "authors": "Gido M. van de Ven, Tinne Tuytelaars, Andreas S. Tolias",
+    "title": "Three types of incremental learning",
+    "venue": "Nature Machine Intelligence 4, 1185–1197",
+    "year": 2022,
+    "url": "https://doi.org/10.1038/s42256-022-00568-3"
+  },
+  {
+    "key": "zweiger2025seal",
+    "authors": "Adam Zweiger, Jyo Pari, Han Guo, Yoon Kim, Pulkit Agrawal",
+    "title": "Self-Adapting Language Models",
+    "venue": "Advances in Neural Information Processing Systems 38",
+    "year": 2025,
+    "url": "https://papers.neurips.cc/paper_files/paper/2025/hash/6b41e04c41726e2a60e456d0a2b961ab-Abstract-Conference.html"
+  },
+  {
+    "key": "zhang2026selfwrite",
+    "authors": "Linghua Zhang, Yunhe Li",
+    "title": "Recursive Self-Editing: LLMs Program Their Own Weight Edits for Self-Improvement",
+    "venue": "arXiv preprint 2611.29513",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.29513v1"
+  },
+  {
+    "key": "ling2026selfwsp",
+    "authors": "Guoming Ling, Shanshan Zhong, Kaixuan Zhang, Zhongzhan Huang",
+    "title": "Self-WSP: Can Language Models Improve Themselves Through Weight-Space Programming?",
+    "venue": "arXiv preprint 2611.28833",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.28833v1"
+  },
+  {
+    "key": "lu2026agentic",
+    "authors": "Jiahao Lu, Mohan Kankanhalli",
+    "title": "Agentic-TTT: Training test-time policy for test-time training",
+    "venue": "arXiv preprint 2610.12002",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.12002v1"
+  },
+  {
+    "key": "li2026slift",
+    "authors": "Xuancheng Li, Haitao Li, Yujia Zhou, Qingyi Pan, Heng Wang, Yiqun Liu, Min Zhang, Qingyao Ai",
+    "title": "Different Feedback, Different Updates: Selective Self-Learning from User Interactions for Large Language Models",
+    "venue": "arXiv preprint 2608.09109",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.09109v2"
+  },
+  {
+    "key": "mitchell2022serac",
+    "authors": "Eric Mitchell, Charles Lin, Antoine Bosselut, Christopher D Manning, Chelsea Finn",
+    "title": "Memory-Based Model Editing at Scale",
+    "venue": "International Conference on Machine Learning, PMLR 162",
+    "year": 2022,
+    "url": "https://proceedings.mlr.press/v162/mitchell22a.html"
+  },
+  {
+    "key": "wang2024wise",
+    "authors": "Peng Wang, Zexi Li, Ningyu Zhang, Ziwen Xu, Yunzhi Yao, Yong Jiang, Pengjun Xie, Fei Huang, Huajun Chen",
+    "title": "WISE: Rethinking the Knowledge Memory for Lifelong Model Editing of Large Language Models",
+    "venue": "Advances in Neural Information Processing Systems 37",
+    "year": 2024,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/60960ad78868fce5c165295fbd895060-Abstract-Conference.html"
+  },
+  {
+    "key": "qiao2025seqmmr",
+    "authors": "Shanbao Qiao, Xuebing Liu, Akshat Gupta, Seung-Hoon Na",
+    "title": "SeqMMR: Sequential Model Merging and LLM Routing for Enhanced Batched Sequential Knowledge Editing",
+    "venue": "Findings of the Association for Computational Linguistics, ACL",
+    "year": 2025,
+    "url": "https://aclanthology.org/2025.findings-acl.870/"
+  },
+  {
+    "key": "jiang2023forkmerge",
+    "authors": "Junguang Jiang, Baixu Chen, Junwei Pan, Ximei Wang, Dapeng Liu, Jie Jiang, Mingsheng Long",
+    "title": "ForkMerge: Mitigating Negative Transfer in Auxiliary-Task Learning",
+    "venue": "Advances in Neural Information Processing Systems 36",
+    "year": 2023,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/60f9118a849e8e9a0c67e2a36ad80ebf-Abstract-Conference.html"
+  },
+  {
+    "key": "siddika2026seta",
+    "authors": "Fatema Siddika, Md Anwar Hossen, Tanwi Mallick, Ali Jannesari",
+    "title": "Sparse Subspace-to-Expert Sharing for Task-Agnostic Continual Learning",
+    "venue": "arXiv preprint 2601.17616",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2601.17616v3"
+  },
+  {
+    "key": "hoy2025stable",
+    "authors": "William Hoy, Nurcin Celik",
+    "title": "STABLE: Gated Continual Learning for Large Language Models",
+    "venue": "arXiv preprint 2510.16089",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2510.16089v1"
+  },
+  {
+    "key": "zhao2021calibrate",
+    "authors": "Zihao Zhao, Eric Wallace, Shi Feng, Dan Klein, Sameer Singh",
+    "title": "Calibrate Before Use: Improving Few-shot Performance of Language Models",
+    "venue": "International Conference on Machine Learning, PMLR 139",
+    "year": 2021,
+    "url": "https://proceedings.mlr.press/v139/zhao21c.html"
+  },
+  {
+    "key": "zheng2024pride",
+    "authors": "Chujie Zheng, Hao Zhou, Fandong Meng, Jie Zhou, Minlie Huang",
+    "title": "Large Language Models Are Not Robust Multiple Choice Selectors",
+    "venue": "International Conference on Learning Representations",
+    "year": 2024,
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/54dd9e0cff6d9214e20d97eb2a3bae49-Abstract-Conference.html"
+  },
+  {
+    "key": "zheng2026pagrpo",
+    "authors": "Jinquan Zheng, Jia Yuan, Jiacheng Yao, Chenyang Gu, Pujun Zheng, Guoxiu He",
+    "title": "Mitigating Selection Bias in Large Language Models via Permutation-Aware GRPO",
+    "venue": "Proceedings of ACL, Volume 1, Long Papers",
+    "year": 2026,
+    "url": "https://aclanthology.org/2026.acl-long.1621/"
+  },
+  {
+    "key": "ok2026bias",
+    "authors": "Hyunjong Ok, Minjae Park, Jaeho Lee",
+    "title": "One Bias Score, Two Factors: How Mitigations Affect Option Bias in Multiple-Choice Evaluation",
+    "venue": "arXiv preprint 2610.20993",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.20993v1"
+  },
+  {
+    "key": "wang2024mismatch",
+    "authors": "Xinpeng Wang, Bolei Ma, Chengzhi Hu, Leon Weber-Genzel, Paul Röttger, Frauke Kreuter, Dirk Hovy, Barbara Plank",
+    "title": "“My Answer is C”: First-Token Probabilities Do Not Match Text Answers in Instruction-Tuned Language Models",
+    "venue": "Findings of the Association for Computational Linguistics, ACL",
+    "year": 2024,
+    "url": "https://aclanthology.org/2024.findings-acl.441/"
+  },
+  {
+    "key": "qwen2024report",
+    "authors": "Qwen Team",
+    "title": "Qwen2.5 Technical Report",
+    "venue": "arXiv technical report 2412.15115",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2412.15115v2"
+  },
+  {
+    "key": "qwen2024card",
+    "authors": "Qwen Team",
+    "title": "Qwen2.5-0.5B-Instruct",
+    "venue": "Hugging Face model card, revision 7ae5576",
+    "year": 2024,
+    "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/README.md"
+  },
+  {
+    "key": "benallal2025smollm2",
+    "authors": "Loubna Ben Allal, Anton Lozhkov, Elie Bakouch, Gabriel Martín Blázquez, Guilherme Penedo, Lewis Tunstall, Andrés Marafioti, Hynek Kydlíček, Agustín Piqueres Lajarín, Vaibhav Srivastav, Joshua Lochner, Caleb Fahlgren, Xuan-Son Nguyen, Clémentine Fourrier, Ben Burtenshaw, Hugo Larcher, Haojun Zhao, Cyril Zakka, Mathieu Morlon, Colin Raffel, Leandro von Werra, Thomas Wolf",
+    "title": "SmolLM2: When Smol Goes Big — Data-Centric Training of a Small Language Model",
+    "venue": "arXiv technical report 2502.02737",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2502.02737v1"
+  },
+  {
+    "key": "huggingface2025card",
+    "authors": "HuggingFaceTB",
+    "title": "SmolLM2-360M-Instruct",
+    "venue": "Hugging Face model card, revision a10cc15",
+    "year": 2025,
+    "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/blob/a10cc1512eabd3dde888204e902eca88bddb4951/README.md"
+  },
+  {
+    "key": "qwen2024big",
+    "authors": "Qwen Team",
+    "year": 2024,
+    "title": "Qwen2.5-1.5B-Instruct",
+    "venue": "Hugging Face model card, revision 989aa79",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/README.md"
+  },
+  {
+    "key": "cawley2010selection",
+    "authors": "Gavin C. Cawley, Nicola L. C. Talbot",
+    "title": "On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation",
+    "venue": "Journal of Machine Learning Research 11, 2079–2107",
+    "year": 2010,
+    "url": "https://www.jmlr.org/papers/v11/cawley10a.html"
+  }
+]
