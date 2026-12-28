@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>When should memory stay quiet? · Weight Hive</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<a href="#mix" class="skip">Skip to comparison</a>
+<header class="bar">
+<div class="logo"><svg aria-hidden="true" viewBox="0 0 40 36" width="36" height="33"><path fill="currentColor" d="M10 0l8 4.6v9.2l-8 4.6-8-4.6V4.6zm20 0 8 4.6v9.2l-8 4.6-8-4.6V4.6z"/><path fill="var(--rust)" d="M20 17l8 4.6v9.2l-8 4.6-8-4.6V21.6z"/></svg>Weight Hive</div>
+<nav aria-label="Sections"><a href="#mix">Compare</a><a href="#trial">Try it</a><a href="#notes">Method</a><a href="https://github.com/jim4226/weight-hive/tree/main/veto">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="hero">
+<div><p class="eyebrow">Experiment 08 &nbsp; / &nbsp; 432 requests &nbsp; / &nbsp; One Qwen model</p>
+<h1>When should<br>memory <em>stay quiet?</em></h1>
+<p class="dek">The model has four earlier passages. A request arrives without a name. Should it use a shared correction, call a specialist, or check the text itself?</p></div>
+<div class="stamp"><span class="eyebrow">Unfamiliar requests</span>
+<strong><span class="before">−92</span> <span aria-hidden="true" class="arrow">→</span> <span>+11</span></strong>
+<span>net correct predictions over the unchanged model</span>
+<p>Reading the closest passage hurt on new sources. Previewing all four and allowing a decline avoided most of that damage. The small positive result is uncertain.</p></div>
+</div>
+<noscript>Enable JavaScript for the interactive controls. The experiment and all results are also available on GitHub.</noscript>
+<section class="card" id="mix" aria-labelledby="mixhead">
+<p class="eyebrow">01 &nbsp; / &nbsp; Change the traffic</p>
+<div class="panelhead"><h2 id="mixhead">Who comes back?</h2>
+<label class="select">History access<select id="budget">
+<option value="4">Four histories</option><option value="1">One history per request</option><option value="0">Weight changes only</option></select></label></div>
+<p class="intro">A returning request belongs to one of the four stored sources. An unfamiliar request belongs to none. Move the slider to see what each approach buys you.</p>
+<div class="knob">
+<div class="trackbox"><div class="split"><label for="share">Unfamiliar requests</label><output id="fraction" for="share">33.3%</output></div>
+<input type="range" min="0" max="432" value="144" step="1" id="share" aria-describedby="est">
+<div class="ends"><span>All returning</span><button id="reset">Observed mix</button><span>All new</span></div></div>
+<div class="basebox"><span>Unchanged Qwen</span><strong id="basepct">47.48%</strong><span id="basecount">19,690 correct</span></div>
+</div>
+<div class="legend"><span>Change from the base, percentage points</span><span><i></i> Gain &nbsp; <i class="neg"></i> Loss</span></div>
+<div class="plot" id="bars" role="list" aria-label="Policies and accuracy differences"></div>
+<div class="compare" id="insight" aria-live="polite"></div>
+<p id="est" class="footnote">Only the observed mix is a measured total. Other mixes reweight the observed rates for the two types of requests. They assume those rates stay fixed. Rounded ranks can switch on small differences.</p>
+</section>
+<section id="trial" aria-labelledby="trialhead">
+<p class="eyebrow">02 &nbsp; / &nbsp; Replay any of 432 requests</p>
+<div class="panelhead"><h2 id="trialhead">Make the call yourself.</h2>
+<div class="stepper"><button id="prev" aria-label="Previous request">←</button>
+<label for="index">Request</label><input id="index" type="number" min="1" max="432" value="1" step="1" inputmode="numeric"><button id="next" aria-label="Next request">→</button></div></div>
+<p class="intro">You can see the same evidence available after the first 32 tokens. Pick an action to reveal the source and the next 96 outcomes.</p>
+<div class="chooser" aria-label="Example requests" role="group"><button data-case="wrong">A misleading match</button><button data-case="close">A close decision</button><button data-case="right">A useful history</button></div>
+<div class="arena">
+<div class="board"><div class="eyebrow" id="requestlabel"></div>
+<h3>Which passage helped?</h3><p>Each score measures the improvement in predicting the visible words. Higher is better.</p>
+<div id="signals"></div><p id="explain"></p></div>
+<div class="play"><h3 id="ask">Choose one response</h3><p>How should the model predict the next 96 tokens?</p>
+<div id="options" role="group" aria-labelledby="ask"></div></div>
+</div>
+<div class="outcome" aria-live="polite" aria-atomic="true" id="outcome"></div>
+</section>
+<section id="notes" class="card" aria-labelledby="noteshead">
+<p class="eyebrow">03 &nbsp; / &nbsp; The result to trust</p>
+<h2 id="noteshead">When extra work is worth it</h2>
+<div class="facts">
+<div><strong>+38</strong><h3>Correct tokens</h3><p>Reconsidering the best preview as words arrived added 38 correct answers over choosing once. The accuracy interval includes zero.</p></div>
+<div><strong>0.00676</strong><h3>Nats saved per token</h3><p>Reconsidering improved the probability given to actual outcomes. The prespecified 95% interval was 0.00227 to 0.01157.</p></div>
+<div><strong>5 paths</strong><h3>Cost of the full mix</h3><p>Blending all four contexts and the original model gained 1,400 answers. Using a shared edit instead of the base added 12, with no clear advantage.</p></div>
+</div>
+<details><summary>How were these scores measured?</summary>
+<p>One Qwen2.5-0.5B-Instruct checkpoint supplied predictions for 36 groups of six documents. Each group provided four 256-token histories and two unseen sources. Two 128-token requests per document gave 432 requests and 41,472 observed targets. The model received each true token only after predicting it. Document identities can recur from earlier studies.</p>
+<p>Each history supplied 192 earlier prediction errors. The shared change combined all four corrections. The specialist chose one from the visible prefix. Both weight changes had the same matrix norm. Reading a passage uses the actual stored text and additional computation. “One history” limits how many passages can be opened, with all four available for similarity ranking.</p>
+<p>The primary comparison was average loss for revisiting versus choosing once. The other comparisons are exploratory. The slider shows point estimates without uncertainty intervals, and the example buttons select individual cases to illustrate different decisions. This experiment measures next-token prediction on two public sources. It does not measure how useful a generated answer is.</p>
+</details>
+<p class="refs"><a href="https://github.com/jim4226/weight-hive/blob/main/veto/README.md">All 24 policies and intervals</a> · <a href="https://github.com/jim4226/weight-hive/blob/90f1a9fe1f2e26a160bf35ea3298441939e26c94/veto/design.md">Original plan</a> · <a href="https://github.com/jim4226/weight-hive/blob/main/veto/reproduce.md">Reproduce</a></p>
+</section>
+<footer>Weight Hive &nbsp; / &nbsp; Jaron Mohammed &nbsp; · &nbsp; All calculations run offline using published measurements.</footer>
+</main>
+<script type="application/json" id="record">@@DATA@@</script>
+<script>@@CODE@@</script>
+</body></html>

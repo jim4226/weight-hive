@@ -83,6 +83,8 @@ def main():
         run("-I", "-S", "tools/audit_reuse.py")
         run("-I", "-S", "tools/audit_service.py")
         run("-I", "-S", "tools/audit_dose.py")
+        run("-I", "-S", "tools/audit_veto.py")
+        run("-I", "-S", "web/veto.py", "--check")
         run("-I", "-S", "web/shelf.py", "--check")
         run("-I", "-S", "web/blind.py", "--check")
         run("-I", "-S", "web/read.py", "--check")
@@ -98,6 +100,7 @@ def main():
             run("web/write.test.cjs", exe=node)
             run("web/read.test.cjs", exe=node)
             run("web/shelf.test.cjs", exe=node)
+            run("web/veto.test.cjs", exe=node)
     else:
         print("Browser replay test skipped because Node is unavailable.")
     print("All requested checks passed.")

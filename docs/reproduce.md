@@ -4,6 +4,7 @@ Start from the repository root. Use a fresh checkout for model reruns. The commi
 
 ## Most recent studies
 
+* [Declining earlier text](../veto/reproduce.md) tests choosing once or reconsidering a passage as actual tokens arrive.
 * [Equal-size weight changes](../dose/reproduce.md) covers the matched experiment on later passages and the previous-token feedback rules.
 * [Four specialists](../shelf/reproduce.md) includes an offline replay, a live check and the comparison with a text preview.
 * [Anonymous requests](../blind/reproduce.md) removes the article ID and checks the cost of the actual chosen path.

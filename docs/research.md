@@ -89,6 +89,10 @@ Search indexing also surfaced [Alex Krentsel's X replication discussion](https:/
 
 [Interrupted reading](../articles/design.md) compares a shared update, a matching small weight correction, a memory lookup and keeping the original text. [Research on dynamic evaluation and retrieval](../articles/research.md) motivates testing all four on the same targets. The [anonymous request](../blind/design.md) removes the article ID to test whether the correction helps when the choice of specialist is uncertain.
 
+## Should the model be able to decline a memory?
+
+The [size control](../dose/README.md) found a large penalty from using the wrong passage. That led us to test [how the value of a history changes as real words arrive](../veto/research.md), with fixed and adaptive choices on the same requests.
+
 ## Next test worth running
 
 Give the same assistant recurring work from several different workflows. Include requests outside the known labels and let it ask for clarification. For example, a message about canceling could concern a reservation, a card or a recurring payment. Record the cost of a second question and of acting on the wrong interpretation. Score the time saved on return visits alongside new mistakes. The difficult comparison is a shared model with the same corrections, time and memory.

@@ -4,9 +4,27 @@
 
 One small Qwen model. A shared weight change affects every future request. A specialist keeps the change separate and applies it only when called. A third option leaves the weights alone.
 
-[Read the three-page brief](docs/decision-brief.pdf) · [Download the decision explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-write.html) · [Test your own numbers](docs/decide.md) · [Check the numbers](docs/reproduce.md) · [Try a banking request](forwarding/example.md) · [Research notes](docs/research.md)
+[Download the latest interactive test](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-trust.html) · [Read the three-page brief](docs/decision-brief.pdf) · [Download the decision explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-write.html) · [Test your own numbers](docs/decide.md) · [Check the numbers](docs/reproduce.md) · [Try a banking request](forwarding/example.md) · [Research notes](docs/research.md)
 
-## The short answer
+## Latest experiment
+
+**Keeping the right passage accounted for almost all the gain.** In [432 anonymous requests](veto/README.md), a model that could change how much it trusted earlier passages as each new token arrived did better on prediction loss than a rule that chose once. Keeping every context active was more expensive. Here are the scores on the same 41,472 tokens.
+
+| What Qwen could use | Correct | Accuracy |
+|---|---:|---:|
+| Current request only | 19,690 | 47.48% |
+| A shared update | 19,756 | 47.64% |
+| An equally large specialist update | 19,776 | 47.69% |
+| Preview four passages, choose once or decline | 21,023 | 50.69% |
+| Reconsider that choice as words arrive | 21,061 | 50.78% |
+| All four passages plus the unchanged model | 21,090 | 50.85% |
+| All four plus the shared update | 21,102 | 50.88% |
+
+The last 12 answers were within sampling uncertainty. The primary gain from reconsidering versus choosing once was **0.00676 nats saved per token** [0.00227, 0.01157]. Its 38 extra top predictions were less conclusive. These are predictions of observed text with feedback, with no larger model supplying answers.
+
+[All 24 alternatives](veto/README.md#all-policies) · [Protocol](veto/design.md) · [Try the decisions offline](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-trust.html)
+
+## When should you write or call?
 
 **Measure who benefits before sharing a correction.** Test how often it repairs a mistake and how often it spoils a good answer, both inside and outside the group that supplied it. We compared exactly the same weights in two places. In a scenario where half of requests match the edit and a specialist can identify three quarters of them, the best choice switched with the task.
 

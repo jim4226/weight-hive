@@ -196,6 +196,13 @@ def scores():
         f"Matched norms    {gain['nats']:+.5f} nats saved by calling vs writing"
         f"    {gain['net']:+} net correct    ({equal['targets']:,} targets)"
     )
+    trust = read("veto")["summary"]["all"]
+    candidates = trust["methods"]
+    print(
+        f"Evidence         {candidates['preview']['correct']:,} choose once"
+        f"    {candidates['revisit']['correct']:,} reconsider"
+        f"    {candidates['all']['correct']:,} full mix    ({trust['targets']:,} targets)"
+    )
     for corpus, study in read("capacity").items():
         head, packed = (study["scores"][k]["macro"] for k in ("head", "packed"))
         print(
@@ -251,6 +258,7 @@ def main():
             "reuse",
             "service",
             "dose",
+            "veto",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True
