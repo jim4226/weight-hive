@@ -1,0 +1,198 @@
+{
+  "files": {
+    "design.md": "98abce7c4ea21c99e43c047a9d6f203c8324d34f83b3f9c510fda6206c62e1f2",
+    "study.py": "7843505277edb900640186ce34b23752fc6c29a8bd50207fd2033376e20f5e59",
+    "engine.py": "61d6bd378a00a8d7bd195ad264200e7aff870da721d94bd7b8ddc2b525e0f4c4",
+    "outcome.py": "9e14448abaab1e1680d3f5e6676bc2780137ccf6cc53cb71082c455c59593e52",
+    "source.py": "ffc0bf43d3c3b3169a7225aab10ebe69bd9e474fde40d264ae2399b2ce11d674",
+    "rules.py": "b07f7b9aed114affa145eb9af5337f350992f7c349bddc16220f6d18cc000b35"
+  },
+  "dose": "735cbfb17e3ab23208294418e8390960cf8680069108045c204059e65749c8da",
+  "earlier_result": "da65ca318145c3cbaa765964e31c439d9e2ffead1838049df2a06fdad6b09758",
+  "model": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "sources": [
+    "0ba2a63ebe1540246c8fd3139b9522aeca75c993cdb25b20db9f1fc5815a6c80",
+    "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"
+  ],
+  "counts": {
+    "manuals": 111,
+    "articles": 277
+  },
+  "per_domain": 18,
+  "permutation": 90311,
+  "request_seed": 90313,
+  "bootstrap": 90314,
+  "draws": 10000,
+  "cutoff": 0.40286773571748313,
+  "confidence": 0.99,
+  "chunk": 8,
+  "start": 1024,
+  "methods": [
+    "leave",
+    "write",
+    "call",
+    "forced",
+    "accept",
+    "preview",
+    "preview_write",
+    "preview_call",
+    "check",
+    "check_write",
+    "check_call",
+    "identity",
+    "frozen",
+    "pick",
+    "restart",
+    "revisit",
+    "nearby",
+    "revisit_write",
+    "revisit_call",
+    "all",
+    "all_write",
+    "all_call",
+    "all_routes",
+    "commit"
+  ],
+  "paired": [
+    [
+      "revisit",
+      "preview"
+    ],
+    [
+      "revisit",
+      "frozen"
+    ],
+    [
+      "revisit",
+      "pick"
+    ],
+    [
+      "revisit",
+      "restart"
+    ],
+    [
+      "revisit",
+      "nearby"
+    ],
+    [
+      "revisit",
+      "leave"
+    ],
+    [
+      "revisit",
+      "forced"
+    ],
+    [
+      "check",
+      "forced"
+    ],
+    [
+      "check",
+      "preview"
+    ],
+    [
+      "preview",
+      "accept"
+    ],
+    [
+      "preview",
+      "leave"
+    ],
+    [
+      "preview",
+      "forced"
+    ],
+    [
+      "preview",
+      "identity"
+    ],
+    [
+      "call",
+      "write"
+    ],
+    [
+      "call",
+      "leave"
+    ],
+    [
+      "write",
+      "leave"
+    ],
+    [
+      "check_write",
+      "check"
+    ],
+    [
+      "check_call",
+      "check"
+    ],
+    [
+      "preview_call",
+      "preview"
+    ],
+    [
+      "preview_write",
+      "preview"
+    ],
+    [
+      "nearby",
+      "forced"
+    ],
+    [
+      "nearby",
+      "check"
+    ],
+    [
+      "nearby",
+      "preview"
+    ],
+    [
+      "revisit_write",
+      "revisit"
+    ],
+    [
+      "revisit_call",
+      "revisit"
+    ],
+    [
+      "all",
+      "revisit"
+    ],
+    [
+      "all",
+      "identity"
+    ],
+    [
+      "all",
+      "preview"
+    ],
+    [
+      "all",
+      "leave"
+    ],
+    [
+      "all_write",
+      "all"
+    ],
+    [
+      "all_call",
+      "all"
+    ],
+    [
+      "all_routes",
+      "all"
+    ],
+    [
+      "commit",
+      "revisit"
+    ],
+    [
+      "commit",
+      "preview"
+    ],
+    [
+      "commit",
+      "leave"
+    ]
+  ]
+}
