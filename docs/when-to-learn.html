@@ -1,0 +1,1570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>When should a model learn or call? · Weight Hive</title>
+<style>:root {
+  --ink: #132e29;
+  --soft: #465d57;
+  --rule: #ccd4c9;
+  --sheet: #fffefa;
+  --pine: #00614b;
+  --rust: #9c411a;
+  --mint: #d9ebe1;
+  --paper: #f6f5ef;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    17px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+b,
+strong,
+button,
+output,
+table {
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h2,
+p,
+ul,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+.stamp strong {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.03;
+  font-weight: 400;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(48px, 6.3vw, 85px);
+  max-width: 15ch;
+}
+h2 {
+  font-size: clamp(31px, 3.05vw, 45px);
+  line-height: 1.13;
+}
+a {
+  color: var(--pine);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--rust);
+}
+:focus-visible {
+  outline: 3px solid #9b4800;
+  outline-offset: 4px;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bar,
+main {
+  width: min(1120px, 91.5%);
+  margin: auto;
+}
+.bar,
+.logo,
+nav,
+.panelhead,
+.select,
+.buttons,
+.charthead,
+.item,
+.ends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.bar {
+  padding: 21px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+.logo {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  gap: 11px;
+}
+.logo svg {
+  color: var(--pine);
+}
+nav {
+  gap: clamp(18px, 3vw, 44px);
+}
+nav a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+.hero,
+.duo,
+.strip,
+.traffic {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(32px, 7vw, 90px);
+  align-items: center;
+}
+.hero {
+  padding: clamp(44px, 5.8vw, 80px) 0;
+}
+.eyebrow,
+.charthead,
+.select,
+.label,
+.tally div > span {
+  font-weight: 650;
+  line-height: 1.48;
+  font-size: 14px;
+}
+.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--pine);
+  margin-bottom: 14px;
+}
+.dek {
+  font-size: clamp(18px, 1.5vw, 21px);
+  max-width: 57ch;
+  margin-top: 23px;
+  line-height: 1.53;
+  color: var(--soft);
+}
+.stamp {
+  border-left: 1px solid #98aa9e;
+  padding: 7px 0 7px clamp(26px, 4vw, 60px);
+  display: grid;
+  gap: 6px;
+}
+.stamp .eyebrow {
+  margin: 0;
+}
+.stamp strong {
+  font-size: clamp(52px, 6vw, 81px);
+  color: var(--pine);
+}
+.stamp span:not(.eyebrow) {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.stamp p {
+  font-size: 16px;
+  color: var(--soft);
+  margin-top: 9px;
+  max-width: 38ch;
+}
+section {
+  scroll-margin-top: 20px;
+}
+.card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: clamp(21px, 3.8vw, 48px);
+}
+.panelhead {
+  align-items: end;
+}
+.panelhead + .intro,
+.panelhead + p {
+  margin: 15px 0 27px;
+  max-width: 74ch;
+  color: var(--soft);
+}
+.select {
+  flex: none;
+  gap: 9px;
+  color: var(--soft);
+  flex-wrap: wrap;
+}
+select,
+button,
+input {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+select,
+button {
+  border: 1px solid #869f94;
+  border-radius: 7px;
+  background: transparent;
+  padding: 9px 14px;
+  min-height: 42px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25;
+}
+select {
+  max-width: 100%;
+  padding-right: 10px;
+}
+button[aria-pressed="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: white;
+}
+button:hover:not([aria-pressed="true"]) {
+  background: var(--mint);
+}
+.tally {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 22px 0;
+  margin-bottom: 28px;
+}
+.tally > div {
+  padding: 0 14px 0 clamp(22px, 3vw, 42px);
+  display: grid;
+  gap: 4px;
+  border-left: 1px solid var(--rule);
+}
+.tally > div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.tally > div:last-child {
+  padding-right: 0;
+}
+.tally b {
+  font-size: clamp(29px, 3.1vw, 43px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.tally small {
+  color: var(--soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#fixed,
+#accuracy {
+  color: var(--pine);
+}
+#broken,
+#mode {
+  color: var(--rust);
+}
+#mode {
+  text-align: right;
+}
+#curve {
+  display: block;
+  width: 100%;
+  height: 213px;
+  margin-top: 5px;
+}
+#drawing text {
+  font:
+    13px "Segoe UI",
+    Arial,
+    sans-serif;
+  fill: var(--soft);
+}
+.slider {
+  display: block;
+  margin: -18px 5px 6px 21px;
+}
+input[type="range"] {
+  margin: 0;
+  width: 100%;
+  height: 35px;
+  accent-color: var(--pine);
+  display: block;
+}
+.buttons {
+  margin: 0 0 20px;
+}
+.small,
+caption,
+summary,
+details,
+footer.bar {
+  font-size: 15px;
+  color: var(--soft);
+}
+details {
+  border-top: 1px solid var(--rule);
+  margin-top: 21px;
+  padding-top: 15px;
+}
+summary {
+  color: var(--pine);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+}
+.duo {
+  grid-template-columns: 1.03fr 1fr;
+  align-items: start;
+  margin: 60px 0;
+}
+.duo h2 + p,
+.notes h2 + p,
+.duo p + .small,
+.strip p + p {
+  margin-top: 15px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 16px;
+}
+caption {
+  text-align: left;
+  padding: 2px 0 10px;
+}
+th,
+td {
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 8px;
+  font-weight: 400;
+}
+thead th {
+  font-weight: 650;
+  font-size: 14px;
+  color: var(--soft);
+}
+th:first-child {
+  text-align: left;
+}
+.marked > * {
+  background: var(--mint);
+  color: #13352f;
+  font-weight: 600;
+}
+table + .small {
+  margin-top: 15px;
+}
+.strip {
+  grid-template-columns: 0.73fr 1.3fr;
+  padding: clamp(22px, 4vw, 48px);
+  color: #fffefa;
+  background: var(--ink);
+  align-items: start;
+  border-radius: 15px;
+  margin: 0 auto 36px;
+}
+.strip .eyebrow {
+  color: #b6e8cf;
+}
+.traffic {
+  grid-template-columns: 0.85fr 1.2fr;
+  align-items: start;
+  padding: 25px 0 28px;
+  border-block: 1px solid var(--rule);
+  margin-bottom: 20px;
+}
+#share {
+  display: block;
+  color: var(--pine);
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+.ends {
+  color: var(--soft);
+  font-size: 14px;
+}
+.item {
+  font-size: 16px;
+  line-height: 1.4;
+  position: relative;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+}
+.item:last-child {
+  margin-bottom: 0;
+}
+.item:after,
+.item i {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 8px;
+  background: #e7ece5;
+  width: 100%;
+  border-radius: 2px;
+}
+.item i {
+  background: #536964;
+  z-index: 1;
+}
+#specialist + i {
+  background: var(--pine);
+}
+#shared + i {
+  background: var(--rust);
+}
+#switch {
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+.notes {
+  max-width: 83ch;
+  padding: 50px 0;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 17px;
+}
+li {
+  margin-top: 9px;
+}
+footer.bar {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 920px) {
+  .hero,
+  .duo {
+    gap: 34px;
+  }
+  .hero {
+    grid-template-columns: 1.32fr 1fr;
+  }
+  .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+  .panelhead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .duo table {
+    font-size: 15px;
+  }
+  .select {
+    flex: none;
+  }
+  .tally > div {
+    padding: 0 8px 0 15px;
+  }
+}
+@media (max-width: 720px) {
+  .hero,
+  .duo,
+  .strip,
+  .traffic {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .bar {
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  nav {
+    gap: 19px;
+  }
+  .hero {
+    padding: 39px 0;
+  }
+  .stamp {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 20px 0 0;
+    grid-template-columns: auto 1fr;
+    gap: 8px 20px;
+    align-items: center;
+  }
+  .stamp .eyebrow,
+  .stamp p {
+    grid-column: 1/-1;
+    max-width: none;
+    margin: 0;
+  }
+  .stamp span:not(.eyebrow) {
+    max-width: 20ch;
+  }
+  .tally {
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 0;
+    padding: 17px 0;
+  }
+  .tally > div:nth-child(odd) {
+    padding-left: 0;
+    border: 0;
+  }
+  .charthead {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .charthead strong {
+    min-width: 100%;
+    text-align: left !important;
+  }
+  .buttons button,
+  .ends button {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 7px 10px;
+  }
+  .buttons {
+    gap: 5px;
+  }
+  .duo {
+    margin: 40px 0;
+  }
+  th,
+  td {
+    padding: 9px 5px;
+  }
+  table,
+  #steps,
+  .duo table {
+    font-size: 15px;
+  }
+  #steps th,
+  #steps td {
+    font-size: 13px;
+    padding: 9px 2px;
+  }
+  .traffic {
+    align-items: start;
+  }
+}
+@media (max-width: 450px) {
+  body {
+    font-size: 16px;
+  }
+  .bar,
+  main {
+    width: 93%;
+  }
+  .bar {
+    padding: 15px 0;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  nav {
+    width: 100%;
+  }
+  .hero {
+    padding: 30px 4px;
+  }
+  .card {
+    padding: 18px 14px;
+  }
+  .buttons button {
+    font-size: 13px;
+    padding: 8px 7px;
+  }
+  .tally small {
+    font-size: 13px;
+  }
+  .tally > div {
+    padding: 0 2px 0 12px;
+  }
+  .tally b {
+    font-size: 27px;
+  }
+  .stamp {
+    column-gap: 14px;
+  }
+  .stamp strong {
+    font-size: 46px;
+  }
+  .stamp span:not(.eyebrow) {
+    font-size: 15px;
+  }
+  .tablewrap {
+    overflow-x: auto;
+  }
+  #steps th,
+  #steps td {
+    font-size: 12px;
+  }
+  .label,
+  .select {
+    font-size: 15px;
+  }
+  h1 {
+    font-size: 45px;
+  }
+}
+@media print {
+  body {
+    background: white;
+    font-size: 12pt;
+  }
+  .bar,
+  main {
+    width: 100%;
+  }
+  .hero,
+  .duo {
+    padding: 15px 0;
+    margin: 0;
+  }
+  .strip {
+    color: var(--ink);
+    background: white;
+    border: 1px solid var(--rule);
+  }
+  .strip .eyebrow {
+    color: var(--pine);
+  }
+  section,
+  .card,
+  .tally {
+    break-inside: avoid;
+  }
+  button,
+  nav,
+  input,
+  .skip,
+  summary {
+    display: none !important;
+  }
+  .card {
+    padding: 16px;
+  }
+  h1 {
+    font-size: 33pt;
+  }
+  h2 {
+    font-size: 22pt;
+  }
+}
+
+.strip.light {
+  color: var(--ink);
+  background: var(--mint);
+}
+.strip.light .eyebrow {
+  color: var(--pine);
+}
+@media (max-width: 1080px) {
+  .panelhead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (min-width: 1081px) {
+  .panelhead > .select {
+    max-width: 46%;
+    justify-content: end;
+  }
+}
+@media (max-width: 540px) {
+  .select {
+    width: 100%;
+  }
+  .select select {
+    min-width: 65%;
+  }
+}
+
+#speech {
+  margin-top: 36px;
+}
+.situation,
+.speechresults {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: start;
+  gap: 35px;
+}
+.situation {
+  padding: 27px;
+  background: var(--paper);
+  border-radius: 11px;
+  margin: 27px 0;
+}
+h3 {
+  margin: 0 0 13px;
+  font:
+    400 31px/1.12 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.speechresults {
+  margin: 20px 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 27px;
+}
+#voteTable {
+  font-variant-numeric: tabular-nums;
+}
+#speech details[open] p {
+  margin-top: 12px;
+  max-width: 80ch;
+}
+#memory {
+  padding-bottom: 42px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0;
+}
+@media (max-width: 800px) {
+  .situation,
+  .speechresults {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .situation {
+    padding: 15px;
+  }
+  h3 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 450px) {
+  nav {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .situation {
+    padding: 13px;
+  }
+  .situation th,
+  .situation td {
+    font-size: 13px;
+  }
+  .situation td {
+    padding: 8px 3px;
+  }
+}
+
+.hero h1 {
+  max-width: none;
+  font-size: clamp(45px, 6.1vw, 83px);
+}
+.hero em {
+  color: var(--pine);
+}
+.stamp strong {
+  font-size: clamp(48px, 5.6vw, 72px);
+}
+.choices,
+.grid,
+.demo,
+.about {
+  display: grid;
+  align-items: start;
+  gap: clamp(22px, 3vw, 42px);
+  grid-template-columns: 1.52fr 1fr;
+}
+.choices {
+  align-items: end;
+  grid-template-columns: 1fr 1fr 1.19fr;
+  gap: 22px;
+  border-block: 1px solid var(--rule);
+  padding: 21px 0 24px;
+}
+.choices label {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--soft);
+  min-width: 0;
+}
+.choices select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  background: var(--sheet);
+}
+#mode {
+  text-align: left;
+  color: var(--ink);
+}
+.choices .slider {
+  margin: 0 6px 0 0;
+  display: block;
+}
+.slider input[type="range"] {
+  margin-top: 7px;
+  height: 42px;
+}
+.slider output {
+  float: right;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--pine);
+}
+.grid {
+  margin-block: 32px 30px;
+  align-items: center;
+  gap: clamp(14px, 2.7vw, 36px);
+}
+.grid > * {
+  min-width: 0;
+}
+#legend,
+.actions,
+.sessionbuttons,
+.historyline,
+.reports {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+#legend {
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 4px 19px;
+  padding-bottom: 10px;
+}
+#legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#legend span:before {
+  display: block;
+  content: "";
+  width: 25px;
+  border-top: 4px var(--type) var(--clr);
+}
+#plot svg {
+  display: block;
+  overflow: visible;
+}
+#plot text {
+  font-size: 18px;
+  fill: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.xlab {
+  font-size: 14px;
+  text-align: center;
+  color: var(--soft);
+  font-weight: 600;
+}
+.callout,
+.demo {
+  padding: clamp(18px, 2vw, 31px);
+  background: #edf3eb;
+  border-radius: 12px;
+}
+.callout .eyebrow {
+  letter-spacing: 0.075em;
+  margin: 0 0 10px;
+}
+.callout h3 {
+  margin: 0;
+}
+#big,
+#forecast {
+  font:
+    400 clamp(54px, 4.9vw, 72px) / 1.15 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  color: var(--pine);
+  font-variant-numeric: lining-nums tabular-nums;
+  margin: 5px 0 9px;
+}
+#caption,
+#reason {
+  font-size: 16px;
+  line-height: 1.48;
+}
+#cut {
+  border-top: 1px solid #c3d1c1;
+  padding-top: 11px;
+  margin-top: 16px;
+  color: var(--ink);
+}
+#cut strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: var(--soft);
+}
+#cut div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+#cut b {
+  font-weight: 600;
+  text-align: right;
+}
+.evidence {
+  border-top: 1px solid var(--rule);
+  padding-top: 25px;
+}
+.evidence p,
+.playheading h2 + p {
+  max-width: 73ch;
+  color: var(--soft);
+}
+#list {
+  margin-block: 12px 18px;
+}
+#list td,
+#list th {
+  padding: 10px clamp(10px, 1.4vw, 18px);
+}
+#list td {
+  width: 18%;
+}
+#list .winner > * {
+  font-weight: 650;
+  background: var(--mint);
+  color: #004e3a;
+}
+#play {
+  margin: clamp(47px, 6vw, 84px) auto;
+}
+.playheading h2 + p {
+  margin: 14px 0 24px;
+}
+.demo {
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  background: #e7eee6;
+  padding: clamp(21px, 3.4vw, 42px);
+}
+.caps {
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  color: var(--soft);
+  margin: 0 0 15px;
+}
+#forecast {
+  margin: 8px 0;
+}
+.actions {
+  margin-top: 25px;
+}
+button:not(:disabled):hover {
+  border-color: var(--pine);
+  background-color: var(--mint);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+.actions button[data-reply="0"],
+.actions button[data-reply="1"] {
+  background-color: var(--pine);
+  color: white;
+  border-color: var(--pine);
+}
+.actions button:not(:disabled):hover {
+  background-color: #003d2e;
+  color: white;
+}
+.breakdown {
+  border-left: 1px solid #b3c3b8;
+  padding-left: clamp(20px, 3vw, 42px);
+}
+.meter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 15px;
+  gap: 5px;
+  margin-top: 12px;
+}
+.meter i,
+.meter u {
+  flex-basis: 100%;
+  background: #c8d5ca;
+  border-radius: 4px;
+  height: 8px;
+  display: block;
+}
+.meter u {
+  background: var(--pine);
+}
+.meter:first-child u {
+  background: #566961;
+}
+.meter:nth-child(2) u {
+  background: #2b5c96;
+}
+.meter:last-child u {
+  background: #a14113;
+}
+#reason {
+  margin: 18px 0 0;
+  color: var(--soft);
+}
+.historyline {
+  justify-content: space-between;
+  padding: 16px 0;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+#history {
+  color: var(--soft);
+  font:
+    15px/1.6 Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.about {
+  grid-template-columns: 0.8fr 1.55fr;
+  padding: 42px 0 55px;
+  border-top: 1px solid var(--rule);
+}
+.about p + p {
+  margin-top: 16px;
+}
+.reports {
+  margin-top: 24px;
+  gap: 16px 27px;
+  font-weight: 600;
+  font-size: 15px;
+}
+@media (max-width: 1080px) {
+  .panelhead {
+    flex-direction: row;
+    align-items: center;
+  }
+  .grid {
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .choices {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+  }
+  #legend {
+    gap: 5px 14px;
+  }
+}
+@media (max-width: 900px) {
+  .choices {
+    grid-template-columns: 1fr 1fr;
+  }
+  .choices .slider {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .grid,
+  .demo {
+    grid-template-columns: 1fr;
+  }
+  .grid {
+    gap: 24px;
+  }
+  .breakdown {
+    border-left: 0;
+    border-top: 1px solid #b3c3b8;
+    padding: 22px 0 0;
+  }
+  #cut {
+    max-width: 520px;
+  }
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .hero h1 {
+    font-size: clamp(37px, 8.6vw, 58px);
+  }
+  .stamp strong {
+    font-size: clamp(36px, 8vw, 50px);
+  }
+  #big,
+  #forecast {
+    font-size: 48px;
+  }
+  .about {
+    padding-top: 28px;
+  }
+}
+@media (max-width: 540px) {
+  .stamp {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .stamp span:not(.eyebrow) {
+    max-width: none;
+  }
+  .choices {
+    grid-template-columns: 1fr;
+  }
+  .panelhead {
+    flex-direction: column;
+    align-items: start;
+  }
+  #legend {
+    justify-content: start;
+    font-size: 13px;
+    gap: 5px 12px;
+  }
+  #legend span:before {
+    width: 18px;
+    border-top-width: 3px;
+  }
+  #plot text {
+    font-size: 21px;
+  }
+  #list td,
+  #list th {
+    padding: 9px 4px;
+    font-size: 14px;
+  }
+  #list td {
+    width: auto;
+    white-space: nowrap;
+  }
+  .demo {
+    padding: 19px;
+  }
+  .actions button {
+    flex: 1 1 auto;
+  }
+  #cut div {
+    font-size: 14px;
+  }
+  footer.bar {
+    font-size: 13px;
+  }
+}
+@media (max-width: 374px) {
+  #list td,
+  #list th {
+    font-size: 13px;
+    padding-inline: 3px;
+  }
+  #cut div {
+    font-size: 13px;
+  }
+  #forecast {
+    font-size: 42px;
+  }
+}
+@media print {
+  .card {
+    break-inside: auto;
+  }
+  .grid,
+  .evidence,
+  .demo {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+<a href="#compare" class="skip">Skip to the experiment</a>
+<header class="bar">
+<div class="logo"><svg aria-hidden="true" viewBox="0 0 40 36" width="36" height="33"><path fill="currentColor" d="M10 0l8 4.6v9.2l-8 4.6-8-4.6V4.6zm20 0 8 4.6v9.2l-8 4.6-8-4.6V4.6z"/><path fill="var(--rust)" d="M20 17l8 4.6v9.2l-8 4.6-8-4.6V21.6z"/></svg>Weight Hive</div>
+<nav aria-label="Sections"><a href="#compare">Compare</a><a href="#play">Try it</a><a href="#about">Evidence</a><a href="https://github.com/jim4226/weight-hive">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="hero">
+<div><p class="eyebrow">Session experiments &nbsp; / &nbsp; 67 specialists</p>
+<h1>Learn on the fly<br>or <em>call for help?</em></h1>
+<p class="dek">You’re predicting which label someone will give a comment. Your specialist may have learned from the wrong reader. Should you trust it, learn locally, or do both?</p></div>
+<div class="stamp"><span class="eyebrow">The update rule</span><strong>28 biases</strong><span>Learn from one response at a time.</span><p>One adjustable score per label. A small matrix tells the model how much to change each one. The adjustments expire at the end of the session.</p></div>
+</div>
+<section id="compare" aria-labelledby="question" class="card">
+<div class="panelhead"><h2 id="question">How often do we get the right specialist?</h2><button id="reset" type="button">Reset</button></div>
+<p>Move the slider to change the share of sessions assigned to the correct reader. The model never sees whether the assignment is right.</p>
+<div class="choices">
+<label>Evidence
+<select id="sample"><option value="old">32,710 earlier judgments</option><option value="new" selected>4,952 new judgments</option></select></label>
+<label>Feedback received
+<select id="mode"><option value="every">After each answer</option><option value="quarter">After every fourth answer</option></select></label>
+<label class="slider">Correct assignments <output for="reliable" id="proportion" aria-live="off">50%</output>
+<input id="reliable" aria-label="Correct assignments" type="range" min="0" max="100" step="1" value="50"></label>
+</div>
+<div class="grid">
+<div>
+<div id="legend"></div>
+<div id="plot" role="img" aria-label="Expected accuracy as correct assignments increase"></div>
+<div class="xlab">Sessions with the right specialist</div>
+</div>
+<div class="callout">
+<p class="eyebrow">Highest expected accuracy of the three</p>
+<h3 id="best"></h3>
+<div id="big"></div>
+<p id="caption" role="status"></p>
+<div id="cut" class="small"></div>
+</div>
+</div>
+<div class="evidence">
+<h3>For every 1,000 predictions</h3><p>The fixed blend always gives half the weight to the specialist. The two stopping rules can drop it. One uses a fixed update. <strong>Learn + call</strong> uses an update learned from earlier feedback. Lower loss means more probability went to the observed labels.</p>
+<div id="list"></div>
+</div>
+<p class="small" id="note"></p>
+</section>
+<section id="play" aria-labelledby="playtitle">
+<div class="playheading"><p class="eyebrow">Interactive example &nbsp; / &nbsp; invented numbers</p><h2 id="playtitle">Teach it when to stop calling.</h2>
+<p>Imagine a two-label task. The shared model gives B an 80% chance. The specialist gives B just 10%. Choose the actual label after each prediction. Try B twice.</p></div>
+<div class="demo">
+<div>
+<div class="caps" id="round"></div>
+<div id="forecast"></div>
+<div id="which"></div>
+<div class="actions"><button data-reply="0">Answer was A</button><button data-reply="1">Answer was B</button><button data-reply="-1">No feedback</button></div>
+<div id="status" class="sr" role="status"></div>
+</div>
+<div class="breakdown"><div class="caps">Share of the next prediction</div>
+<div id="strength"></div><p id="reason"></p></div>
+</div>
+<div class="historyline"><div id="history"></div><div class="sessionbuttons"><button id="undo">Undo</button><button id="startover">New session</button></div></div>
+<p class="small">Here the temporary head uses a fixed step of 0.5 so you can follow each update. This teaching example runs entirely on your device. It shares no data with the chart above.</p>
+</section>
+<section id="about" class="about" aria-label="Method and sources">
+<div><p class="eyebrow">Evidence</p><h2>What was measured?</h2></div>
+<div>
+<p><strong>Real judgments, simulated sessions.</strong> We used <a href="https://github.com/jim4226/weight-hive/blob/main/perspective/source.md">GoEmotions</a> ratings from 67 readers. Each judgment uses one of 28 labels. We predicted each reader’s recorded choice. A new session contains up to 32 judgments from one reader.</p>
+<p><strong>The same evidence for every policy.</strong> Every session was scored with the correct specialist and all 66 wrong ones. The slider averages the wrong ones uniformly and mixes the two results. These are expected scores under that assumption. They say little about how often a live service would assign the wrong key.</p>
+<p><strong>Learned weights.</strong> The temporary model updates 28 biases. The mapping from a mistake to an update was fitted on 112,449 earlier judgments. The adaptive controller starts with half its probability on the supplied specialist. Below 5% it stops calling that specialist until the next session.</p>
+<p><strong>Look at both samples.</strong> The earlier test was reused in development. The separate test used new comments with exactly one qualifying response from a known reader. Its 62 readers overlap the earlier cohort. Check the linked reports for uncertainty before interpreting a small lead.</p>
+<div class="reports"><a href="https://github.com/jim4226/weight-hive/tree/main/handoff">Stopping rule ↗</a><a href="https://github.com/jim4226/weight-hive/tree/main/metastep">Learning rule ↗</a><a href="https://github.com/jim4226/weight-hive/tree/main/single">New sample ↗</a></div>
+</div>
+</section>
+</main>
+<footer class="bar"><span>Weight Hive &nbsp; / &nbsp; Jaron Mohammed</span><a href="#compare">Back to controls ↑</a></footer>
+<script type="application/json" id="record">{"old":{"every":{"shared":[[0.43714460409660655,1.9410907250641318,0.0],[0.43714460409660655,1.941090725064133,0.0]],"call":[[0.3776196696404584,2.2451943666761665,1.0],[0.4979822684194436,1.7016327015339596,1.0]],"static":[[0.42410948370899454,2.0013848740450952,1.0],[0.48086212167532866,1.7606481541475714,1.0]],"guard":[[0.4499541424640783,1.9018621858037388,0.42474176185579426],[0.49134821155609903,1.7223598593657572,0.9738306328339957]],"fresh_dense":[[0.4569856313054112,1.8675280787533182,0.0],[0.4569856313054112,1.8675280787533188,0.0]],"guard_dense":[[0.452723659709291,1.8905716364904146,0.42044180725012276],[0.491592785081015,1.7217563815376284,0.9756037908896362]]},"quarter":{"shared":[[0.43714460409660655,1.9410907250641318,0.0],[0.43714460409660655,1.941090725064133,0.0]],"call":[[0.3776196696404584,2.2451943666761665,1.0],[0.4979822684194436,1.7016327015339596,1.0]],"static":[[0.42410948370899454,2.0013848740450952,1.0],[0.48086212167532866,1.7606481541475714,1.0]],"guard":[[0.4356502969159649,1.957995337272203,0.8505502904310608],[0.4873433200856007,1.7409793066926416,0.9919290736777744]],"fresh_dense":[[0.4448792418220728,1.9109010563323943,0.0],[0.4448792418220728,1.9109010563323934,0.0]],"guard_dense":[[0.43600789305466775,1.956847433367373,0.8502343829613778],[0.486609599510853,1.74079714682468,0.993274228064812]]}},"new":{"every":{"shared":[[0.4095315024232633,1.9325193533361773,0.0],[0.4095315024232633,1.9325193533361784,0.0]],"call":[[0.36467359377294756,2.217067587066112,1.0],[0.4638529886914378,1.7133453128296559,1.0]],"static":[[0.3981525676800313,1.9875458624242084,1.0],[0.44951534733441034,1.758796089557666,1.0]],"guard":[[0.42333370049444363,1.9079136768182567,0.45450873843442496],[0.4610258481421648,1.7338926916674127,0.9767770597738288]],"fresh_dense":[[0.4311389337641357,1.872540245438327,0.0],[0.4311389337641357,1.872540245438327,0.0]],"guard_dense":[[0.4242271258628286,1.8978424064715824,0.4516448817741225],[0.4618336025848142,1.733757662991122,0.9731421647819063]]},"quarter":{"shared":[[0.4095315024232633,1.9325193533361773,0.0],[0.4095315024232633,1.9325193533361784,0.0]],"call":[[0.36467359377294756,2.217067587066112,1.0],[0.4638529886914378,1.7133453128296559,1.0]],"static":[[0.3981525676800313,1.9875458624242084,1.0],[0.44951534733441034,1.758796089557666,1.0]],"guard":[[0.4070378665491751,1.9572970040479531,0.8658179125667009],[0.4527463651050081,1.7498979462179065,0.9844507269789984]],"fresh_dense":[[0.4117528271405493,1.9123913141758913,0.0],[0.4117528271405493,1.9123913141758906,0.0]],"guard_dense":[[0.4061077250697606,1.9557268478081906,0.864952024281588],[0.45294830371567046,1.7494207506712367,0.9844507269789984]]}}}</script>
+<script>"use strict";
+const COLORS = {
+  fresh_dense: "#2b5c96",
+  call: "#a14113",
+  guard_dense: "#00614b",
+};
+const NAMES = {
+  shared: "Shared model",
+  call: "Trust specialist",
+  static: "Fixed 50/50 blend",
+  fresh_dense: "Learn locally",
+  guard: "Fixed update + stop",
+  guard_dense: "Learn + call",
+};
+const THREE = ["fresh_dense", "call", "guard_dense"];
+function project(data, which, feedback, p) {
+  if (!(Number.isFinite(p) && p >= 0 && p <= 1))
+    throw RangeError("Invalid assignment reliability");
+  const d = data[which][feedback];
+  const values = {};
+  for (const id of Object.keys(NAMES)) {
+    const [lo, hi] = d[id];
+    const [accuracy, loss, calls] = lo.map((v, i) => (1 - p) * v + p * hi[i]);
+    values[id] = { accuracy, loss, calls, start: lo[0], end: hi[0] };
+  }
+  const highest = (x) => THREE.reduce((a, b) => (x(b) > x(a) ? b : a));
+  const winner = highest((k) => values[k].accuracy);
+  const roots = [0, 1];
+  for (let i = 0; i < THREE.length; i++)
+    for (let j = i + 1; j < THREE.length; j++) {
+      const a = values[THREE[i]],
+        b = values[THREE[j]];
+      const t = (b.start - a.start) / (a.end - a.start - (b.end - b.start));
+      if (t > 0 && t < 1) roots.push(t);
+    }
+  roots.sort((a, b) => a - b);
+  const regions = [];
+  for (let j = 1; j < roots.length; j++) {
+    const a = roots[j - 1],
+      b = roots[j];
+    if (b - a < 1e-12) continue;
+    const x = (a + b) / 2;
+    const key = highest(
+      (id) => (1 - x) * values[id].start + x * values[id].end,
+    );
+    const last = regions[regions.length - 1];
+    if (last && last.key === key) last.end = b;
+    else regions.push({ start: a, end: b, key });
+  }
+  return { values, winner, regions, p };
+}
+function example(trace) {
+  if (trace.length > 31 || trace.some((x) => ![-1, 0, 1].includes(x)))
+    throw Error("Expected at most 31 responses");
+  let mass = [0.25, 0.25, 0.5],
+    bias = 0,
+    active = true,
+    calls = 0;
+  let forecast, truth;
+  for (let i = 0; i <= trace.length; i++) {
+    if (mass[2] < 0.05 && active) {
+      active = false;
+      mass[2] = 0;
+      const q = mass[0] + mass[1];
+      mass = mass.map((x) => x / q);
+    }
+    const local = 1 / (1 + Math.exp(-(Math.log(4) + bias)));
+    truth = [0.8, local, 0.1];
+    forecast = truth.reduce((acc, x, j) => acc + x * mass[j], 0);
+    if (active) calls++;
+    if (i === trace.length) break;
+    const y = trace[i];
+    if (y < 0) continue;
+    const prob = y === 1 ? forecast : 1 - forecast;
+    mass = mass.map((x, j) => (x * (y === 1 ? truth[j] : 1 - truth[j])) / prob);
+    bias += y - local;
+  }
+  return { forecast, active, mass, local: truth[1], calls };
+}
+if (typeof module !== "undefined" && module.exports)
+  module.exports = { project, example, THREE, NAMES };
+else {
+  const $ = (id) => document.getElementById(id);
+  const data = JSON.parse($("record").textContent);
+  const pct = (x, n = 1) => (100 * x).toFixed(n) + "%";
+  const svg = (text) =>
+    '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 640 320">' +
+    text +
+    "</svg>";
+  function chart(a) {
+    const x = (q) => 64 + 558 * q;
+    const ends = THREE.flatMap((id) => [a.values[id].start, a.values[id].end]);
+    const min = Math.floor((Math.min(...ends) * 100) / 2) * 2 - 1,
+      max = Math.ceil((Math.max(...ends) * 100) / 2) * 2 + 1;
+    const y = (q) => 267 - 243 * ((q * 100 - min) / (max - min));
+    let body = "";
+    for (let i = 0; i <= 4; i++) {
+      const t = i / 4;
+      const h = min + t * (max - min);
+      body +=
+        '<path d="M64 ' +
+        y(h / 100) +
+        'h558" stroke="#cbd8ce"/><text x="50" y="' +
+        (y(h / 100) + 6) +
+        '" text-anchor="end">' +
+        +h.toFixed(1) +
+        '%</text><text x="' +
+        x(t) +
+        '" y="300" text-anchor="' +
+        (i === 4 ? "end" : "middle") +
+        '">' +
+        pct(t, 0) +
+        "</text>";
+    }
+    body +=
+      '<line x1="' +
+      x(a.p) +
+      '" x2="' +
+      x(a.p) +
+      '" y1="12" y2="270" stroke="#496057" stroke-width="1.6" stroke-dasharray="4 5"/>';
+    for (const k of THREE) {
+      const m = a.values[k],
+        color = COLORS[k];
+      const d = k === "fresh_dense" ? "9 5" : k === "call" ? "3 6" : "none";
+      body +=
+        '<path fill="none" d="M64 ' +
+        y(m.start) +
+        "L622 " +
+        y(m.end) +
+        '" stroke="' +
+        color +
+        '" stroke-width="' +
+        (k === "guard_dense" ? 5 : 3.7) +
+        '" stroke-linecap="round" stroke-dasharray="' +
+        d +
+        '"/>';
+    }
+    for (const k of THREE) {
+      const m = a.values[k];
+      body +=
+        '<circle cx="' +
+        x(a.p) +
+        '" cy="' +
+        y(m.accuracy) +
+        '" r="7" fill="' +
+        COLORS[k] +
+        '" stroke="white" stroke-width="2.5"/>';
+    }
+    $("plot").innerHTML = svg(body);
+    $("plot").setAttribute(
+      "aria-label",
+      "Accuracy at zero to 100% correct assignment. " +
+        THREE.map(
+          (k) =>
+            NAMES[k] +
+            " changes from " +
+            pct(a.values[k].start, 2) +
+            " to " +
+            pct(a.values[k].end, 2),
+        ).join(". "),
+    );
+  }
+  function render() {
+    const p = +$("reliable").value / 100;
+    const set = $("sample").value,
+      mode = $("mode").value;
+    const a = project(data, set, mode, p);
+    $("proportion").textContent = pct(p, 0);
+    $("reliable").setAttribute(
+      "aria-valuetext",
+      pct(p, 0) + " of sessions match",
+    );
+    $("legend").innerHTML = THREE.map(
+      (id, i) =>
+        '<span style="--clr:' +
+        COLORS[id] +
+        ";--type:" +
+        ["dashed", "dotted", "solid"][i] +
+        '">' +
+        NAMES[id] +
+        "</span>",
+    ).join("");
+    chart(a);
+    const best = a.values[a.winner];
+    $("best").textContent = NAMES[a.winner];
+    $("big").textContent = pct(best.accuracy, 2);
+    $("caption").textContent =
+      NAMES[a.winner] +
+      " gets about " +
+      Math.round(1000 * best.accuracy) +
+      " of 1,000 right and uses about " +
+      Math.round(best.calls * 1000) +
+      " specialist calls.";
+    $("cut").innerHTML =
+      "<strong>Where each of the three leads</strong>" +
+      a.regions
+        .map(
+          (g) =>
+            "<div><span>" +
+            pct(g.start, 0) +
+            " – " +
+            pct(g.end, 0) +
+            "</span><b>" +
+            NAMES[g.key] +
+            "</b></div>",
+        )
+        .join("");
+    $("list").innerHTML =
+      '<table><thead><tr><th scope="col">Policy</th><th scope="col">Correct</th><th scope="col">Calls</th><th scope="col">Loss</th></tr></thead><tbody>' +
+      Object.keys(NAMES)
+        .map(
+          (k) =>
+            "<tr" +
+            (a.winner === k ? ' class="winner"' : "") +
+            '><th scope="row">' +
+            NAMES[k] +
+            "</th><td>" +
+            (a.values[k].accuracy * 1000).toFixed(1) +
+            "</td><td>" +
+            Math.round(a.values[k].calls * 1000) +
+            "</td><td>" +
+            a.values[k].loss.toFixed(3) +
+            "</td></tr>",
+        )
+        .join("") +
+      "</tbody></table>";
+    $("note").textContent =
+      "The highlight compares only the three plotted rules. We hold the initial trust and stopping threshold fixed. The ranges are point estimates rounded to the nearest percent. Loss is in nats per answer. These are " +
+      (set === "new"
+        ? "separately scored comments."
+        : "the original replayed judgments.") +
+      " " +
+      (mode === "every"
+        ? "The model receives feedback on every request."
+        : "The first correction arrives after request four.");
+  }
+  let trace = [];
+  function demo() {
+    const o = example(trace);
+    const done = trace.length === 31;
+    $("round").textContent =
+      "PREDICTION " + String(trace.length + 1).padStart(2, "0") + " / 32";
+    $("forecast").textContent = pct(o.forecast, 1) + " for B";
+    $("which").textContent = o.active
+      ? "The specialist was called."
+      : "The specialist was skipped.";
+    $("status").textContent =
+      $("round").textContent +
+      ". " +
+      $("forecast").textContent +
+      ". " +
+      $("which").textContent;
+    $("strength").innerHTML = ["Shared model", "Learning head", "Specialist"]
+      .map(
+        (s, i) =>
+          '<div class="meter"><span>' +
+          s +
+          "</span><b>" +
+          pct(o.mass[i]) +
+          '</b><i><u style="width:' +
+          pct(o.mass[i], 3) +
+          '"></u></i></div>',
+      )
+      .join("");
+    $("reason").textContent =
+      (o.active
+        ? "Below 5%, the specialist will be skipped for the rest of the session."
+        : "The specialist fell below 5% and stays off for this session.") +
+      " The learning head now gives B " +
+      pct(o.local) +
+      ".";
+    $("undo").disabled = trace.length === 0;
+    $("startover").disabled = trace.length === 0;
+    document
+      .querySelectorAll("[data-reply]")
+      .forEach((btn) => (btn.disabled = done));
+    $("history").textContent = done
+      ? "Session limit reached. Start a new session or undo."
+      : trace.length
+        ? "Observed  " +
+          trace.map((t) => (t < 0 ? "·" : t ? "B" : "A")).join(" ")
+        : "No feedback yet.";
+  }
+  $("sample").onchange = $("mode").onchange = $("reliable").oninput = render;
+  $("reset").onclick = () => {
+    $("reliable").value = 50;
+    $("sample").value = "new";
+    $("mode").value = "every";
+    render();
+  };
+  document.querySelectorAll("[data-reply]").forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        trace.push(+btn.dataset.reply);
+        demo();
+      }),
+  );
+  $("undo").onclick = () => {
+    trace.pop();
+    demo();
+  };
+  $("startover").onclick = () => {
+    trace = [];
+    demo();
+  };
+  render();
+  demo();
+}
+</script>
+</body>
+</html>

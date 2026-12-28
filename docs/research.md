@@ -1,8 +1,14 @@
 # When should a model write another model?
 
-Literature and design notes · 27 December 2026 · [Experiments](../README.md)
+Literature and design notes · 27–28 December 2026 · [Experiments](../README.md)
 
 A model that produces a small reusable specialist is plausible. Three different things could account for an improvement. A specialist might represent a task better. A system might save computation by reusing earlier work. Or a verifier might supply the missing information. Weight Hive separates those explanations. The notes draw on primary papers, preprints, research posts and public discussion selected for their bearing on these tests.
+
+## What should feedback change?
+
+[Andrychowicz et al.](https://arxiv.org/abs/1606.04474) train an optimizer by differentiating through its earlier steps. [Li et al., Meta-SGD](https://arxiv.org/abs/1707.09835) learn the initialization and an update rule for few-shot adaptation. In [our test](../metastep/README.md) the initialization is fixed, the learner gets one label at a time, and a matrix transforms the prediction error into the next adjustment. We compare a learned rate per label with a full matrix so that we can test what a mistake on one label teaches about another.
+
+The [prospective check](../single/README.md) separates the value of having an adaptive policy from the extra benefit of learning that matrix. The [direct weight experiment](../pulse/research.md) asks what happens when the signal is the next observed token rather than an explicit label.
 
 ## Four interpretations of the idea
 

@@ -196,6 +196,27 @@ def scores():
         f"Matched norms    {gain['nats']:+.5f} nats saved by calling vs writing"
         f"    {gain['net']:+} net correct    ({equal['targets']:,} targets)"
     )
+    recent = read("single")["summary"]
+    for mode, period in (("every", 1), ("quarter", 4)):
+        table = recent[mode]["tables"]["half"]
+        combo = table["guard_dense"]
+        print(
+            f"New comments 1/{period}   {table['static']['accuracy']:.2%} fixed blend"
+            f"    {table['guard']['accuracy']:.2%} simple controller"
+            f"    {combo['accuracy']:.2%} learned controller"
+            f"    {1 - combo['call_rate']:.2%} calls skipped (half correct assignments)"
+        )
+    earlier = read("metastep")["summary"]["every"]["metrics"]
+    print(
+        f"Earlier replay   {earlier['fresh_dense']['half']['accuracy']:.2%} learn locally"
+        f"    {earlier['guard_dense']['half']['accuracy']:.2%} learn and call (half correct assignments)"
+    )
+    rolling = read("pulse")["summary"]["full"]["all"]["results"]
+    print(
+        f"Four streams     {rolling['base']['correct']:,} unchanged"
+        f"    {rolling['write']['correct']:,} shared"
+        f"    {rolling['call']['correct']:,} specialist (48,384 token predictions)"
+    )
     trust = read("veto")["summary"]["all"]
     candidates = trust["methods"]
     print(
@@ -262,6 +283,8 @@ def main():
             "streaming",
             "handoff",
             "metastep",
+            "pulse",
+            "single",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True

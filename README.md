@@ -2,11 +2,36 @@
 
 **When should one model change its own weights, and when should it call a specialist?**
 
-One small Qwen model. A shared weight change affects every future request. A specialist keeps the change separate and applies it only when called. A third option leaves the weights alone.
+One small Qwen model can keep a correction local, share it with everyone, or call a specialist that remembers earlier feedback. The expensive mistake is sharing a correction that helps one person and hurts the next.
 
-[Download the latest interactive test](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-trust.html) · [Read the three-page brief](docs/decision-brief.pdf) · [Download the decision explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-write.html) · [Test your own numbers](docs/decide.md) · [Check the numbers](docs/reproduce.md) · [Try a banking request](forwarding/example.md) · [Research notes](docs/research.md)
+[Download the interactive calculator](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-learn.html) · [Inspect the new test](single/README.md) · [Use the controller](handoff/README.md#use-the-controller) · [Verify the numbers](docs/reproduce.md) · [Research notes](docs/research.md)
 
-## Latest experiment
+## What to do when the specialist might be wrong
+
+**Learn locally while the specialist earns the next call.** In a new sample of 4,952 comments, we tested all 67 possible assignments for every session. When the supplied specialist was right half the time, the controller gained **1.92 percentage points** over a fixed blend and would have skipped **28.76% of specialist calls**. That is about 95 additional correct judgments and 1,424 fewer calls. The observed labels are real. The sessions and routing errors are simulated.
+
+| What the system does | Earlier replay, 32,710 judgments | New sample, 4,952 judgments | Calls per 1,000 on new sample |
+|---|---:|---:|---:|
+| Keep the shared classifier | 43.71% | 40.95% | 0 |
+| Always use the supplied specialist | 43.78% | 41.43% | 1,000 |
+| Give the specialist half the weight | 45.25% | 42.38% | 1,000 |
+| Learn locally with 28 temporary biases | 45.70% | 43.11% | 0 |
+| Update with a fixed step, drop weak specialists | 47.07% | 44.22% | 716 |
+| Learn the update rule, drop weak specialists | **47.22%** | **44.30%** | **712** |
+
+All rows above receive feedback after each prediction. A shared classifier uses frozen Qwen features to predict a reader's choice among 28 labels. When feedback arrives, [the controller](handoff/README.md) rewards whichever predictor assigned more probability to the observed answer. A specialist whose share falls below 5% gets no more calls for that session. Only the temporary head's 28 biases change online. [Learning the update rule](metastep/README.md) fits 784 coefficients on historical judgments.
+
+* **Start simple.** The learned controller reduced log loss by 0.05737 nats [0.04239, 0.07060] over the fixed blend, the [preregistered comparison](single/design.md). Its accuracy gain was 1.92 points [1.47, 2.32]. Its additional accuracy over the simple controller was only 0.085 points [−0.282, 0.409].
+* **Watch the feedback rate.** With an answer revealed once every four requests, the learned controller's gain over the fixed blend shrank to 0.57 points. It skipped only 7.53% of calls. The two samples have different comment selection rules and overlap in readers. The intervals condition on those readers and the fitted models.
+* **Measure routing quality.** With only wrong assignments, learning locally scored 43.11% on the new sample. With only right assignments, the specialist alone scored 46.39%. [Move the slider offline](docs/when-to-learn.html) to see where those choices overtake the combined rule. Save the HTML file and open it in a browser.
+
+## What about changing the language model itself?
+
+In a separate [four-stream experiment](pulse/README.md) we changed the actual final MLP weights of Qwen2.5-0.5B-Instruct as text arrived. On 48,384 new token positions the shared update got 25,393 right and the correctly routed specialists got 25,406. The accuracy difference was inconclusive. Restoring earlier text to the unchanged model gained **2,543** correct answers over resetting its context. Preserve relevant context first.
+
+[Three-page brief on the earlier studies](docs/decision-brief.pdf) · [Download the placement explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-write.html) · [Test your own numbers](docs/decide.md) · [Try a banking request](forwarding/example.md)
+
+## When is it worth reading an earlier passage?
 
 **Keeping the right passage accounted for almost all the gain.** In [432 anonymous requests](veto/README.md), a model that could change how much it trusted earlier passages as each new token arrived did better on prediction loss than a rule that chose once. Keeping every context active was more expensive. Here are the scores on the same 41,472 tokens.
 

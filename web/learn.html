@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>When should a model learn or call? · Weight Hive</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<a href="#compare" class="skip">Skip to the experiment</a>
+<header class="bar">
+<div class="logo"><svg aria-hidden="true" viewBox="0 0 40 36" width="36" height="33"><path fill="currentColor" d="M10 0l8 4.6v9.2l-8 4.6-8-4.6V4.6zm20 0 8 4.6v9.2l-8 4.6-8-4.6V4.6z"/><path fill="var(--rust)" d="M20 17l8 4.6v9.2l-8 4.6-8-4.6V21.6z"/></svg>Weight Hive</div>
+<nav aria-label="Sections"><a href="#compare">Compare</a><a href="#play">Try it</a><a href="#about">Evidence</a><a href="https://github.com/jim4226/weight-hive">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="hero">
+<div><p class="eyebrow">Session experiments &nbsp; / &nbsp; 67 specialists</p>
+<h1>Learn on the fly<br>or <em>call for help?</em></h1>
+<p class="dek">You’re predicting which label someone will give a comment. Your specialist may have learned from the wrong reader. Should you trust it, learn locally, or do both?</p></div>
+<div class="stamp"><span class="eyebrow">The update rule</span><strong>28 biases</strong><span>Learn from one response at a time.</span><p>One adjustable score per label. A small matrix tells the model how much to change each one. The adjustments expire at the end of the session.</p></div>
+</div>
+<section id="compare" aria-labelledby="question" class="card">
+<div class="panelhead"><h2 id="question">How often do we get the right specialist?</h2><button id="reset" type="button">Reset</button></div>
+<p>Move the slider to change the share of sessions assigned to the correct reader. The model never sees whether the assignment is right.</p>
+<div class="choices">
+<label>Evidence
+<select id="sample"><option value="old">32,710 earlier judgments</option><option value="new" selected>4,952 new judgments</option></select></label>
+<label>Feedback received
+<select id="mode"><option value="every">After each answer</option><option value="quarter">After every fourth answer</option></select></label>
+<label class="slider">Correct assignments <output for="reliable" id="proportion" aria-live="off">50%</output>
+<input id="reliable" aria-label="Correct assignments" type="range" min="0" max="100" step="1" value="50"></label>
+</div>
+<div class="grid">
+<div>
+<div id="legend"></div>
+<div id="plot" role="img" aria-label="Expected accuracy as correct assignments increase"></div>
+<div class="xlab">Sessions with the right specialist</div>
+</div>
+<div class="callout">
+<p class="eyebrow">Highest expected accuracy of the three</p>
+<h3 id="best"></h3>
+<div id="big"></div>
+<p id="caption" role="status"></p>
+<div id="cut" class="small"></div>
+</div>
+</div>
+<div class="evidence">
+<h3>For every 1,000 predictions</h3><p>The fixed blend always gives half the weight to the specialist. The two stopping rules can drop it. One uses a fixed update. <strong>Learn + call</strong> uses an update learned from earlier feedback. Lower loss means more probability went to the observed labels.</p>
+<div id="list"></div>
+</div>
+<p class="small" id="note"></p>
+</section>
+<section id="play" aria-labelledby="playtitle">
+<div class="playheading"><p class="eyebrow">Interactive example &nbsp; / &nbsp; invented numbers</p><h2 id="playtitle">Teach it when to stop calling.</h2>
+<p>Imagine a two-label task. The shared model gives B an 80% chance. The specialist gives B just 10%. Choose the actual label after each prediction. Try B twice.</p></div>
+<div class="demo">
+<div>
+<div class="caps" id="round"></div>
+<div id="forecast"></div>
+<div id="which"></div>
+<div class="actions"><button data-reply="0">Answer was A</button><button data-reply="1">Answer was B</button><button data-reply="-1">No feedback</button></div>
+<div id="status" class="sr" role="status"></div>
+</div>
+<div class="breakdown"><div class="caps">Share of the next prediction</div>
+<div id="strength"></div><p id="reason"></p></div>
+</div>
+<div class="historyline"><div id="history"></div><div class="sessionbuttons"><button id="undo">Undo</button><button id="startover">New session</button></div></div>
+<p class="small">Here the temporary head uses a fixed step of 0.5 so you can follow each update. This teaching example runs entirely on your device. It shares no data with the chart above.</p>
+</section>
+<section id="about" class="about" aria-label="Method and sources">
+<div><p class="eyebrow">Evidence</p><h2>What was measured?</h2></div>
+<div>
+<p><strong>Real judgments, simulated sessions.</strong> We used <a href="https://github.com/jim4226/weight-hive/blob/main/perspective/source.md">GoEmotions</a> ratings from 67 readers. Each judgment uses one of 28 labels. We predicted each reader’s recorded choice. A new session contains up to 32 judgments from one reader.</p>
+<p><strong>The same evidence for every policy.</strong> Every session was scored with the correct specialist and all 66 wrong ones. The slider averages the wrong ones uniformly and mixes the two results. These are expected scores under that assumption. They say little about how often a live service would assign the wrong key.</p>
+<p><strong>Learned weights.</strong> The temporary model updates 28 biases. The mapping from a mistake to an update was fitted on 112,449 earlier judgments. The adaptive controller starts with half its probability on the supplied specialist. Below 5% it stops calling that specialist until the next session.</p>
+<p><strong>Look at both samples.</strong> The earlier test was reused in development. The separate test used new comments with exactly one qualifying response from a known reader. Its 62 readers overlap the earlier cohort. Check the linked reports for uncertainty before interpreting a small lead.</p>
+<div class="reports"><a href="https://github.com/jim4226/weight-hive/tree/main/handoff">Stopping rule ↗</a><a href="https://github.com/jim4226/weight-hive/tree/main/metastep">Learning rule ↗</a><a href="https://github.com/jim4226/weight-hive/tree/main/single">New sample ↗</a></div>
+</div>
+</section>
+</main>
+<footer class="bar"><span>Weight Hive &nbsp; / &nbsp; Jaron Mohammed</span><a href="#compare">Back to controls ↑</a></footer>
+<script type="application/json" id="record">@@DATA@@</script>
+<script>@@CODE@@</script>
+</body>
+</html>

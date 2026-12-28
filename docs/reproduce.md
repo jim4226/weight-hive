@@ -4,6 +4,9 @@ Start from the repository root. Use a fresh checkout for model reruns. The commi
 
 ## Most recent studies
 
+* [Separate comment test](../single/README.md#check-it) covers the prospective score and the [offline calculator](when-to-learn.html). Running `node web/learn.test.cjs` compares all 404 slider scenarios with the raw group totals.
+* [The stopping controller and the learned update](../handoff/reproduce.md) cover 1,057 simulated sessions, ordered feedback and two ways to update the weights.
+* [Four simultaneous streams](../pulse/reproduce.md) checks rolling weight changes directly on Qwen, including both shared and specialist updates.
 * [Declining earlier text](../veto/reproduce.md) tests choosing once or reconsidering a passage as actual tokens arrive.
 * [Equal-size weight changes](../dose/reproduce.md) covers the matched experiment on later passages and the previous-token feedback rules.
 * [Four specialists](../shelf/reproduce.md) includes an offline replay, a live check and the comparison with a text preview.
