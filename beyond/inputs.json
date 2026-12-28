@@ -1,0 +1,30 @@
+{
+  "dataset": "cais/mmlu",
+  "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+  "subjects": {
+    "astronomy": "bcdfe1afcb9421747b4edd8d426ac87d47fd4d03e7c3455bcb149d1ba14db228",
+    "business_ethics": "7910a4b8236c64ef339410a41d5806637087c84635278dda0ff674b8f894dfbb",
+    "conceptual_physics": "c66a861048a25f96baa59517b613c3ed1a26abf4d7717ae5aab2da29bac7fa70",
+    "econometrics": "63501e9de9f822b4d0f60919024c660b40a78791b9cfcf1e69e759f16eef9123",
+    "global_facts": "9e4b5a22ad1cbe5c58c21f6a96fe65bd0dbb05c8295e1db6fc57c9ee7676b6ef",
+    "high_school_european_history": "2bcf46d76656082263b22d871c6ba16f29f4abed600d07381018b843769620c1",
+    "high_school_geography": "d083f0a37e9802ff70af8c0ccee95dc6836d80db74f45327519756327076a2c1",
+    "high_school_government_and_politics": "54bb3fcc3987afc3ce0e605343752de94ca227bd4ae13c84b7b1ec9bc3998292",
+    "high_school_macroeconomics": "a0f2d6a33352452442a13ffb947ab04dcf16513e87bee7c52e8957c2bc761a4c",
+    "high_school_microeconomics": "8a55dc2fa10fa86cc4cf5565bb49416bdcf45b545ebb83f6ce8e4360cc65b453",
+    "high_school_psychology": "9df4a744eb6faa12bb359df1f808c0461c055f240b998a9ec9d97b1c4e49a958",
+    "high_school_statistics": "4922828bda3ae4c4470e95d8fa809e3abe18f6239047b21d675267ebefb1c691",
+    "high_school_us_history": "7e3c242fa3b087b918d30a5202948ed462363ca9de9e65a76970e2c58d5659b7",
+    "high_school_world_history": "abc9b0182e7cdd19ef7b70ec9734f62436f99e76c740c67f41155611eccbcd7d",
+    "jurisprudence": "0f302db5178cb629b3b1514cc5f9b2a94e6bbbf0925e3d18b09ed4394099e059",
+    "logical_fallacies": "87eefcf75ec88f69379d848bddab3f8936e4d340ef1e51498c334c5a76031fe7",
+    "management": "b5579485f3b83ceabcf2269720c7ce087b76ad473f020336c5ec7e724900767f",
+    "marketing": "3c975f1b0dc699b113fe9ac9a438cda04995b5fab8613e949693cd85e360240a",
+    "philosophy": "51a6715bca767d89652f782825610b7acd22dd5feb9331dce53cb52a772e4d22",
+    "prehistory": "f4cf1e103e6494dd2f77bd1d732b58d8386cc3182346609b7c04353207122a25",
+    "public_relations": "9ce4ff437b2b6192505d2b5dbe745a5012711ce911ada34f8574fb18411d07cd",
+    "sociology": "0cdb1dab92e7d5a8c1b617b1c868ae72dade770eb64d6539b26e256594a5d67a",
+    "us_foreign_policy": "8051dfc5f49bc73c4882049cbfe476fea2f57ec1879eb23319ed4bdd8f6b0cd3",
+    "world_religions": "b59bdb0cb4b16fd8a0a81362d8bd8241c0013940b877c5c6e76d66f536613aff"
+  }
+}
