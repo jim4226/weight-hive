@@ -109,8 +109,60 @@ def rows(folder, name):
         )
 
 
-def render(folder):
-    records = [row for m in extra.MODELS for row in rows(folder, m)]
+def diagnostics(folder, model):
+    # Descriptive breakdown added after inspecting practice counts. The same
+    # pass definition applies within each row but differs between check types.
+    for src, policies in (("probes", plan.TRAJECTORIES), ("paired-counts", extra.OFFERED)):
+        runs = json.loads((folder / f"{model}-{src}.json").read_bytes())["runs"]
+        for col, tag in enumerate(policies):
+            items = [z for v in runs for z in v["decisions"][col]]
+            n = len(items)
+            validate(n == 3520, "schedule length")
+            counts = list(zip(*items, strict=True))
+            proposal, action = counts[:2]
+            veto_current = sum(
+                p != 0 and p != a and y <= x for p, a, x, y in zip(proposal, action, *counts[6:8])
+            )
+            veto_past = sum(
+                p == 1 and a == 0 and y > x and v < u for p, a, _, _, _, _, x, y, u, v in items
+            )
+            validate(
+                veto_current + veto_past == sum(p != a for p, a in zip(proposal, action)),
+                "veto reasons",
+            )
+            check = (
+                "agreement"
+                if tag in ("agreement", "blind")
+                else "teacher"
+                if tag in extra.OFFERED
+                else "reference"
+            )
+            data = dict(
+                model=model,
+                policy=tag,
+                check=check,
+                offers=n,
+                proposed_keep=proposal.count(0),
+                proposed_share=proposal.count(1),
+                proposed_fork=proposal.count(2),
+                deployed_keep=action.count(0),
+                deployed_share=action.count(1),
+                deployed_fork=action.count(2),
+                veto_new=veto_current,
+                veto_replay_after_gain=veto_past,
+                new_questions=16 * n,
+                replay_questions=16 * (n - len(runs)),
+            )
+            for phase, idx in (("probe", 2), ("audit", 6)):
+                x, y, u, v = counts[idx : idx + 4]
+                for field, values in (("parent", x), ("edit", y), ("prior", u), ("prior_edit", v)):
+                    data[phase + "_" + field] = sum(values)
+                data[phase + "_gain"] = sum(r > s for r, s in zip(y, x))
+                data[phase + "_loss"] = sum(r < s for r, s in zip(y, x))
+            yield data
+
+
+def csv_data(records):
     out = io.StringIO(newline="")
     writer = csv.DictWriter(out, fieldnames=list(records[0]), lineterminator="\n")
     writer.writeheader()
@@ -123,12 +175,14 @@ def main():
     cli.add_argument("--check", action="store_true")
     args = cli.parse_args()
     where = ROOT / plan.PUBLIC / "by-task.csv"
-    data = render(where.parent)
-    if args.check:
-        validate(where.read_bytes() == data, "task export")
-    else:
-        where.write_bytes(data)
-    print("Verified 165 model and task rows and six task-level interval calculations.")
+    for fname, collect in (("by-task", rows), ("by-policy", diagnostics)):
+        data = csv_data([row for m in extra.MODELS for row in collect(where.parent, m)])
+        path = where.parent / (fname + ".csv")
+        if args.check:
+            validate(path.read_bytes() == data, fname + " export")
+        else:
+            path.write_bytes(data)
+    print("Verified 165 model-task rows, 51 policy summaries and six paired intervals.")
 
 
 if __name__ == "__main__":
