@@ -10,7 +10,7 @@ import sys
 
 from . import plan
 
-STAGES = ("fetch", "capture", "predict", "replay", "seal", "grade")
+STAGES = ("fetch", "capture", "predict", "replay", "seal", "grade", "plain")
 
 
 def run(*cmd):
@@ -72,6 +72,9 @@ def stage(args):
         run("prospect.seal", "--out", primary)
         run("prospect.large", "seal", "--commitment", extra)
         run("prospect.paired_predict", "seal", "--commitment", paired)
+    elif args.stage == "plain":
+        run("prospect.plain_sources", "--assets", args.assets, "--fetch")
+        run("prospect.plain", "--assets", args.assets, "--primary", primary, "--paired", paired)
     elif args.stage == "grade":
         run("prospect.paired_predict", "verify", "--commitment", paired)
         run("prospect.grade", "--commitment", primary, "--scale", extra)
