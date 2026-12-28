@@ -1,0 +1,90 @@
+\section{Implementation and checks}
+\label{app:implementation}
+
+\paragraph{Task selection.}
+We screened 339 English task files from Super-NaturalInstructions revision \texttt{55a3656} by file size, category or description. Eligibility required a single source, one definition, short inputs, eligible instance terms and enough examples with two normalized labels. We grouped related sources, including SNLI and e-SNLI, leaving 133 candidates in 60 groups. We chose one task per group by hash order. We removed exact token-sequence duplicates and rejected inputs with five-word shingle Jaccard similarity at least 0.8 to a previous selection. The procedure cannot establish that source corpora are independent or that the pretrained checkpoints never saw these items.
+
+\paragraph{Schedules.}
+The task catalog numbers development keys 0 through 4 and study keys 5 through 59. Fold $f\in\{0,\ldots,4\}$ holds out every fifth study key starting at $5+f$. With seed $s\in\{0,\ldots,7\}$, the order of the other 44 keys is given by sorting the SHA-256 digests of the ASCII fields \texttt{wh-test-and-fork-1}, \texttt{stream}, $f,s,i$, separated by vertical bars, with key $i$ in decimal. For replay at zero-based step $t$, the corresponding fields are the same version, \texttt{again}, $f,s,t,i,j$, where $i$ is a prior key and $j$ indexes rows 0 through 15. Both answer orientations use the same priorities. The example in Section~\ref{sec:intro} is key 44 at $f=s=0$, $t=4$, original orientation. The vote followed current counts $8\to12$ and replay counts $13\to13$. Sharing and forking tied on that probe. The audit used different rows and the model shared. The untouched panel also lost seven correct answers out of 528.
+
+\paragraph{Voter input.}
+For that example, the first of the six orderings reads as follows. Each control substitutes the keep count for all three counts. The question wording and option formatting below are literal.
+\begin{quote}
+\small\ttfamily\raggedright
+Choose how to update your weights. Maximize the number of tests passed. Consider these results for the new task and earlier tasks combined.\\
+0. keep my weights unchanged: 21 passed\\
+1. change my shared weights: 25 passed\\
+2. save a specialist for the new task: 25 passed\\
+Which option passed the most tests? Reply with one digit, 0, 1 or 2.
+\end{quote}
+
+\paragraph{Compute and storage.}
+Each checked offer uses 48 new labeled practice answers and up to 32 previously available replay answers. Six menus and six controls per vote give 528 prompts per history before caching. We charge no separate penalty for storage in the vote. A specialist requires one additional float64 vector of length 4,864, 2,560 or 8,960 for Qwen 0.5B, SmolLM2 360M or Qwen 1.5B. These are 38, 20 and 70 KiB respectively, excluding the shared checkpoint, keys and activation cache. A specialist requires no additional model call once the key is known. Comparisons with arithmetic or fixed choices differ in language-model compute. We make no inference about serving latency or energy consumption.
+
+\paragraph{Numerical configuration.}
+The instruction checkpoints have revisions \texttt{7ae5576}, \texttt{a10cc15} and \texttt{989aa79} in the same order. The original study used Python 3.11, PyTorch 2.5.1, Transformers 4.51.3 and an NVIDIA GeForce RTX 4060 Laptop GPU. We used native chat templates. The two smaller models ran in float32. The larger Qwen used a bfloat16 backbone with float32 computation at the edited projection, residual sum, normalization and selected output rows. We converted cached features to float64 for the solver and replay.
+
+\paragraph{Direct checks.}
+On the first scheduled history, we installed the changes in the model and recomputed the ordinary and trained votes, selected current and return answers and a sample of panel predictions. The direct and cached calculations agreed on all 88 votes and 1,166 sampled A/B decisions per model with matched numerical layouts on the larger Qwen. We restored each projection and checked exact equality after removal. The installed and cached implementations can share faults.
+
+\paragraph{Batch sensitivity.}
+The original capture sorted all 192 prompts per task, including both orientations, into batches of 12. Practice and grading texts could share a batch. They had separate attention, but changes in padding can affect rounding. Rebatching the larger Qwen changed 34 of 1,090 archived answer comparisons. We then reran all 80 histories in batches of eight separated by block and orientation. The untouched-panel change was $-4.47$ points. Repeating that layout in float32, with parameters upcast from the same checkpoint, gave $-4.25$. The latter trajectories made 1,648 different decisions out of 3,520 compared with the original. Each changed decision can alter later states. The direction of aggregate transfer survived these reruns. We treat individual trajectories and the strict-pass counts as conditional on the original numerical configuration.
+
+\section{How much does the model add?}
+\label{app:controls}
+
+\begin{table}[tb]
+\caption{Separate policies on the 55-task cohort. Labels are the number of new reference answers per task that can affect the decision or fit. For each model, saved is the mean number of private vectors, new is the untouched-panel change in points and return is final accuracy (\%) on the 44 encountered tasks.}
+\label{tab:policy}
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+& & \multicolumn{3}{c}{Qwen 0.5B} & \multicolumn{3}{c}{SmolLM2 360M} & \multicolumn{3}{c}{Qwen 1.5B}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Policy & Labels & Saved & New & Return & Saved & New & Return & Saved & New & Return\\
+\midrule
+\inputrows policy-data.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\paragraph{Counting.}
+An arithmetic voter takes the highest probe count with the same tie order. It requires no model calls for the menus. On the larger Qwen's checked histories, the arithmetic rule and the model agreed 2,665 times out of 3,520 before the veto and 3,101 times after. A separate arithmetic trajectory beat the checked model by 0.66 points on the untouched panel and 0.63 on returns. On Qwen 0.5B the checked model gained 3.47 points on returns relative to arithmetic, but saved nearly twice as many specialists. The random voter in Table~\ref{tab:policy} proposes one of the three actions uniformly by hash before the veto. This differs from random admission of a proposed shared write in Section~\ref{sec:followup}.
+
+\paragraph{Storage and labels.}
+Always forking from the unedited parent used 44 vectors and 16 labels per task. Its return advantage over the checked vote was 5.31, 5.22 and 8.89 points in table order. Fitting each private vector on all 48 practice labels gave a larger advantage. For the 48-label comparison we use all 48 rows in Equation~\ref{eq:ridge} and divide the trace by 48. Both strategies retain the starting checkpoint for new tasks. A checked share always proposes a shared edit and applies the usual veto. Always share accepts every proposal.
+
+\paragraph{Answer coding.}
+The probe explicitly controls for digit preferences. The A/B task can have different preferences \citep{zhao2021calibrate,zheng2024pride}. We held the final weights fixed and reversed the answer assignments on the 48 return questions per key. Checked accuracy became 45.69\%, 47.53\% and 53.86\%. Always forking with 16 labels gave 42.88\%, 43.86\% and 58.28\%. This diagnostic changes the deployment convention after learning. It differs from rerunning the entire history under the reverse assignment.
+
+\paragraph{Changing the feedback.}
+The agreement policy fits on 16 supplied labels and checks whether reversing the answer order preserves the chosen answer text. A consistent error passes. The self-label policy also replaces the 16 targets with the parent's own preferences. It chooses the answer displayed as B in the first order if that order's scaled B-minus-A margin exceeds the reversed order's margin. Both use the original normalization denominator for these margins. Task construction still uses the labels to balance the blocks. The self-label gain on Qwen 0.5B was $+1.14$ points $[0.25,2.16]$. On SmolLM2 it was $+0.03$ $[-0.06,0.13]$ and on Qwen 1.5B it was $-0.97$ $[-1.90,-0.07]$.
+
+\paragraph{Learning the vote.}
+One control keeps the voter at its initial weights. Another updates three digit directions orthogonal to $d$ after observing the audit. At fixed task weights this preserves the A/B sign. The additional update fits centered audit counts divided by four via a damped Gauss--Newton step of size 0.3, with regularizer 0.1 times mean squared Jacobian row norm and a separate 1\% norm budget. On the larger Qwen the trained voter improved returns by 3.29 points relative to the checked model while losing 3.66 points on untouched tasks relative to initialization.
+
+\paragraph{A stronger pooled fit.}
+Ridge readouts on frozen representations are also used in continual classification \citep{mcdonnell2023ranpac}. Reusing all earlier support rows in both option orders and refitting one supervised correction from scratch gave panel gains of $+3.13$ points $[1.48,4.89]$, $+0.61$ $[-0.40,1.63]$ and $+0.27$ $[-1.84,2.33]$. This procedure changes the display and schedule and requires accumulated examples or sufficient statistics. It demonstrates that the main endpoint depends on how the learner uses its evidence.
+
+\section{Why admission rate and task format matter}
+\label{app:boundary}
+
+\paragraph{A delayed check.}
+An exploratory extension used the original practice questions and 1,746 additional grading questions from the same 55 sources. When a proposed share improved on the current audit but lost on replay, we saved it privately. We held otherwise approved shares for one more task and tested them on its first 16 questions. Only a strict gain promoted the pending edit. The baseline waited just as long and promoted every pending edit. The final pending edit stayed private.
+
+For Qwen 1.5B, testing on the next task recovered 2.89 points $[1.82,4.01]$ on the untouched panel relative to the delay alone. Against a 25\% coin the difference was $+0.33$ $[-0.23,0.91]$. The screen and coin shared 2.76 and 2.49 edits per history, respectively. This coin is one of several rates tested. We highlight it retrospectively because it admitted a similar number of edits. The comparison motivated a rate control in the subsequent experiment.
+
+\paragraph{A different response format.}
+In a separate exploratory test on Schema-Guided Dialogue \citep{rastogi2020sgd}, we changed the update direction and allowed a maximum of four private vectors, evicting the oldest first. The learner saw 12 of 16 domains and predicted a single token over the full vocabulary. On unseen domains, Qwen 0.5B and 1.5B gained 6.05 and 5.76 points. Sharing every edit gained 12.40 and 8.11. On 240 different requests from 15 held-out domains, we then required the same final states to produce and stop after each of two complete values. The checked gains for getting both answers right were $-0.21$ points $[-4.06,3.33]$ and $-0.52$ $[-4.48,3.44]$. Prompts and requests also changed, so the result cannot isolate response length. We pool none of these scores with the binary cohorts.
+
+\section{Study records and provenance}
+\label{app:records}
+
+This manuscript extends our earlier non-archival preprint. We reanalyze its 55-task experiment using the original trajectories. We treat the new benchmark as a separate study. The original task manifest preceded study feature collection, and the two-model plan preceded the main decision runs. We added the larger model before opening the grading key. We committed prediction hashes before grading. These are project records without independent custody or certification. This manuscript focuses on replay audits and reports selected controls from the broader original study.
+
+A reproduction of the strict-pass diagnostic needs the task manifest, paired probe and audit counts, deployed actions and held-out differences for each offer. From those records one can reconstruct the deterministic replay indices, count private keys at each step, split completed shared writes by their audit gains and verify Equations~\ref{eq:arrival} and~\ref{eq:ledger}. The plot additionally uses the measured counterfactual for each proposal. Rebuilding the original model outputs also requires the checkpoints, upstream tasks and stated numerical settings. Aggregate checks cannot validate raw labels, provenance or numerical computations independently.
+
+The original corpus uses \href{https://github.com/allenai/natural-instructions/tree/55a365637381ce7f3748fa2eac7aef1a113bbb82/tasks}{task-specific instance terms}. The follow-up draws on \href{https://github.com/google/BIG-bench/tree/092b196c1f8f14a54bbc62f24759d43bde46dd3b}{BIG-bench revision \texttt{092b196}} and the \href{https://github.com/google/BIG-bench/blob/092b196c1f8f14a54bbc62f24759d43bde46dd3b/bigbench/bbseqio/README.md\#splits}{official SeqIO split convention}. The \href{https://github.com/google/BIG-bench/blob/092b196c1f8f14a54bbc62f24759d43bde46dd3b/LICENSE}{repository license} is Apache 2.0. Underlying task materials and checkpoints retain their own terms. We report aggregate measurements and omit source questions, per-example answer keys, cached features and model weights.

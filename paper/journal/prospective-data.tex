@@ -1,0 +1,17 @@
+\begin{table}[tb]
+\caption{Three policies on the same schedules. Before and Final are accuracies in percent. Gain is immediate improvement and Loss is subsequent forgetting, both in percentage points. Panel is the change on seven untouched tasks in points. Shares and forks are means per 30 offers. Each arm accumulates its own history.}
+\label{tab:prospective}\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrrrrrr}\toprule
+Model & Gate & Before & Gain & Loss & Final & Panel & Shares & Forks\\\midrule
+Qwen 1.5B & Original & $54.57$ & $+3.71$ & $+2.13$ & $56.15$ & $-3.69$ & $4.79$ & $6.21$ \\
+ & Exposed & $54.63$ & $+3.55$ & $+2.08$ & $56.10$ & $-3.36$ & $4.47$ & $6.11$ \\
+ & Random & $54.54$ & $+3.54$ & $+2.33$ & $55.75$ & $-4.15$ & $4.46$ & $6.24$ \\
+\midrule
+Qwen 0.5B & Original & $50.45$ & $+2.97$ & $+0.42$ & $52.99$ & $+0.43$ & $3.01$ & $6.40$ \\
+ & Exposed & $50.48$ & $+2.87$ & $+0.39$ & $52.96$ & $+0.31$ & $2.94$ & $6.35$ \\
+ & Random & $50.40$ & $+2.93$ & $+0.40$ & $52.93$ & $+0.45$ & $2.67$ & $6.56$ \\
+\midrule
+SmolLM2 360M & Original & $49.96$ & $+0.58$ & $+0.11$ & $50.43$ & $-0.20$ & $2.29$ & $6.81$ \\
+ & Exposed & $50.00$ & $+0.60$ & $+0.11$ & $50.49$ & $-0.10$ & $2.23$ & $6.74$ \\
+ & Random & $50.00$ & $+0.56$ & $+0.09$ & $50.48$ & $-0.08$ & $2.19$ & $6.93$ \\
+\bottomrule\end{tabular}\end{table}

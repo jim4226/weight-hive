@@ -1,0 +1,17 @@
+\paragraph{What eight slots buy.}
+On Qwen 1.5B, the first eight vectors by practice gain recover 3.07 of the 3.60 points gained by retaining all thirty (Tables~\ref{tab:reference} and~\ref{tab:capacity}). This costs 560~KiB per history in private vectors versus 2,100~KiB for all thirty. The corresponding ranked bank on Qwen 0.5B gains 2.76 points over uniform retention. On SmolLM2, the same rule falls 0.08 points below uniform retention. The intervals cover order variation within the scheduled panels only. Training new specialists on a different set of 37 families could change the ranking.
+
+\paragraph{A change of convention.}
+Figure~\ref{fig:capacity} shows why it matters to evaluate the stored corrections a second time. The bank selected on Qwen 1.5B answers 60.00\% correctly under the original convention and 57.41\% when the options are exchanged. Because both original conventions occur equally often, the frozen checkpoint scores 56.93\% in either evaluation. The corresponding drop in the advantage over uniform storage appears on both Qwen models. SmolLM2 moves the other way. A private correction can keep an old answer rule intact while its usefulness changes.
+
+\paragraph{Is the result driven by the selected panels?}
+After viewing the scores we integrated the same rule exactly over all $\binom{37}{30}=10{,}295{,}472$ groups of 30 tasks and all arrival orders. For one answer mapping, let $h_i$ be the number of tasks with higher practice gain than $i$ and $t_i$ the size of its tie group, including $i$. Random arrival assigns $i$ a uniform rank within that group. If $r$ tasks outrank it after resolving ties, the number of these present among the other $n-1$ arrivals is hypergeometric. Its unconditional probability of occupying one of $k$ slots among $n$ arrivals from $N$ families is
+\[
+ p_i=\frac{n}{Nt_i}\sum_{r=h_i}^{h_i+t_i-1}
+      \sum_{a=0}^{k-1}\frac{\binom{r}{a}\binom{N-1-r}{n-1-a}}{\binom{N-1}{n-1}}.
+\]
+For test gain $\Delta_i$ in correct answers over the frozen model, the expected advantage in points is $100\sum_i(p_i-k/N)\Delta_i/(48n)$. We average the two practice mappings, then repeat after dropping each family and recalculating the ranks. This works because each specialist starts from a frozen parent. It would be invalid for edits whose effects depend on the preceding trajectory.
+
+\input{inclusion-data.tex}
+
+On Qwen 1.5B the exact advantage is 2.13 points. The terms in the sum are positive for 23 families, negative for 13 and zero for one. The largest term, 0.89 points, comes from \texttt{social\_support}. Omitting that family and recomputing all ranks leaves a 1.35-point advantage (Table~\ref{tab:subsets}). On SmolLM2 the fitted advantage changes sign with the omitted family. This calculation averages over a fixed set of candidate fits. Different training examples or new tasks could produce different results.

@@ -1,8 +1,35 @@
-# Who Should Inherit a Weight Edit?
+# Who Should Inherit a Weight Edit? Replay Checks Can Miss Losses on Earlier Tasks
 
-Working preprint by Jaron Mohammed. Independent research, December 2026. No external peer review or independent replication is claimed.
+Jaron Mohammed · Independent Researcher · Version 2 · December 2026 · AI-assisted research preprint. No external review or independent replication is claimed.
 
-[Paper (PDF)](weight-hive.pdf) · [Offline reader](../docs/test-and-fork.html) · [Task-level counts](../results/prospect/by-task.csv) · [Reproduction instructions](../prospect/README.md)
+[Current paper](weight-hive.pdf) · [TeX and build instructions](journal/README.md) · [Explorer and walkthrough](../docs/check-exposure.md) · [Reproduction steps](../replaycheck/README.md)
+
+Version 2 starts from the original 55 tasks and asks which accepted weight edits caused losses on other tasks. The count of 523 losses among 882 shared edits is retrospective. The new experiment compares three policies on 37 different task families. A secondary diagnostic measures how much of the damage would pass a check on every available practice row. It holds the proposal and history fixed. See [the conditional audit](../replaycheck/REDRAW.md).
+
+## Chronology
+
+1. [Version 1 and the original counts](https://github.com/jim4226/weight-hive/commit/b7b9c429f5e0e0d3c2a50fe1069d95c9626e05f6).
+2. [The new task manifest, schedules, calibration and primary criterion](https://github.com/jim4226/weight-hive/commit/c7308e1ba86fce20273882e69fe16939c291e1f3).
+3. [The live implementation before scoring](https://github.com/jim4226/weight-hive/commit/25d054b36d4df2d7f0cdfdaae0bcf30118bdcafa).
+4. [The additional fixed-state calculation](https://github.com/jim4226/weight-hive/commit/3aef272725d0d7f22208e048fa8dd3576f54aa53).
+5. [Baseline and capacity addendum](https://github.com/jim4226/weight-hive/commit/5840511f9075cc1e0870257560cf726fab21e982) and [ungraded baseline commitments](https://github.com/jim4226/weight-hive/commit/64778e1535e69f01727386ccc7f3ca657fc69e53).
+6. [The independent scoring code and sustained transfer diagnostic](https://github.com/jim4226/weight-hive/commit/6a38a2daf206e094e9f343011ed9013c8f200dcc) and [decisions and digests of ungraded predictions](https://github.com/jim4226/weight-hive/commit/bf53025feb58065f9bafa852ad5674507b099f5e).
+7. [Complete live results](../results/replaycheck/summary.json) and [fixed-state redraws](../results/replaycheck/redraw.json). The [specialist comparisons](../results/replaycheck/references.json) include every storage budget from 0 to 30. [Transfer counts](../results/replaycheck/trajectories.json) distinguish reaching a higher final score from improving in every interval.
+8. [First public results](https://github.com/jim4226/weight-hive/commit/3b27a3ced01afe48412ce7c364a609a7fcc6f89e) before the [exploratory veto experiment](https://github.com/jim4226/weight-hive/commit/68efe518cc1a1f12f1551a52b8441c8d1c66598f). The new check reuses tasks and adds no independent test population.
+9. [Spot checks with the edits installed](https://github.com/jim4226/weight-hive/commit/2abb30e2bdaad14f5ff2360bc3982c2bcadab8f9) and a [batch layout diagnostic](../replaycheck/READBACK.md). The [exact capacity calculation](../results/replaycheck/capacity-sensitivity.json) and [per-family contributions](../results/replaycheck/capacity-by-family.csv) are descriptive follow-ups.
+10. [Exploratory decisions and prediction digests](https://github.com/jim4226/weight-hive/commit/ffc207ff07a46be81262936031bd43c405cc7763) before grading the [four follow-up policies](../results/replaycheck/fallback.json). The control reproduced each original vote, action and prediction. In a separate [precision check](../results/replaycheck/order-precision.json), computing the exact finite bootstrap distribution left every primary loss interval spanning zero.
+
+These are project records. No third party held the test keys. Source curation used labels to balance the examples. The adaptation code saw only practice labels.
+
+## Audit the new paper
+
+Run `python -I -S tools/verify_journal.py` at the repository root. This uses the standard library. To recompute the intervals with two code paths, install NumPy 2.4.6, run `python -m replaycheck.stats` and then `python paper/journal/verify_followup.py .`. For the additional specialist tests, use `python -m replaycheck.reference_stats` and `python -m replaycheck.inclusion`. Use `python -m replaycheck.branch_stats` to check the four exploratory policies and five paired intervals. The [build notes](journal/README.md) explain the numerical and PDF checks.
+
+The canonical PDF now holds version 2. [The earlier list of 67 hashes](digests.json) is unchanged. Three original files moved into [the archive](v1/). These are the prior PDF, its citation file and the original build script, saved as text. The operational Typst builder now writes into `v1/`. [The version 2 checksums](journal/digests.json) cover the current manuscript, score files and study code. To cite the first version use its [permanent original link](https://github.com/jim4226/weight-hive/blob/b7b9c429f5e0e0d3c2a50fe1069d95c9626e05f6/paper/weight-hive.pdf).
+
+## Earlier experiments and version 1
+
+[Original paper (PDF)](v1/weight-hive.pdf) · [Original reader](../docs/test-and-fork.html) · [Task-level counts](../results/prospect/by-task.csv) · [Reproduction instructions](../prospect/README.md)
 
 Does a model improve on its first encounter with a task if it can keep, share or privately save an edit on every earlier task? A second experiment asks whether teaching a model to reproduce its own answers across two answer orders can improve a single reading. A diagnostic measures changes to ordinary next-token predictions after the same edits. Sections 10.2 and 10.3 ask whether gains transfer to new dialogue domains, first on a single word and then on paired complete replies.
 
@@ -93,7 +120,7 @@ python -I -S -O tools/verify_preprint.py
 
 The verifier checks the nine study releases, recomputes comparisons from counts, rebuilds the task CSVs and the decision reader in memory and checks the manuscript's file digests. It also verifies the opening example, counts how often each checkpoint improved within a run, distinguishes exact and tied votes, and resolves the reference keys. File integrity cannot establish that a model really made a prediction. For that you need [new inference](../prospect/README.md), including the separate [exam](../beyond/README.md), [delayed and specialist comparisons](../probation/README.md), [automatic retrieval](../keyless/README.md), [numerical checks](../layoutcheck/plan.md), the [full-vocabulary experiment](../fieldtest/README.md) and the [paired replies](../paired/README.md).
 
-To regenerate the CSVs, HTML and paired policy comparisons, run `python -I -S paper/export.py`, `python -I -S paper/explorer.py` and `python -I -S paper/reversals.py`. The last command uses the published end counts for both policies under both mappings, pairing the same questions within each history before grouping by task. To render the figures and paper in a separate environment, install the packages with `python -m pip install -r paper/requirements.txt`. Run `python paper/build.py` and optionally `python paper/build.py --check` to compare the PDF and all vector figures byte for byte. Font, graphics or renderer versions on another platform can change file bytes. The numeric checks are independent of PDF rendering. References are in [references.json](references.json). The source uses Typst and its bundled text fonts.
+To regenerate the CSVs, HTML and paired policy comparisons, run `python -I -S paper/export.py`, `python -I -S paper/explorer.py` and `python -I -S paper/reversals.py`. The last command uses the published end counts for both policies under both mappings, pairing the same questions within each history before grouping by task. To render the figures and version 1 paper in a separate environment, install the packages with `python -m pip install -r paper/requirements.txt`. Run `python paper/build.py` and optionally `python paper/build.py --check` to compare the PDF and all vector figures byte for byte. Font, graphics or renderer versions on another platform can change file bytes. The numeric checks are independent of PDF rendering. References are in [references.json](references.json). The source uses Typst and its bundled text fonts.
 
 ## Authorship and assistance
 

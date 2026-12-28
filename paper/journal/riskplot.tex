@@ -1,0 +1,32 @@
+\begin{figure}[tb]
+\begin{center}
+\definecolor{riskink}{RGB}{22,55,83}
+\definecolor{riskpale}{RGB}{238,240,242}
+\begin{tikzpicture}[font=\footnotesize\sffamily,x=15.5pt,y=1.38pt]
+  \node[anchor=west,font=\small\sffamily\bfseries] at (-1.6,112)
+      {Proposals that would reduce earlier accuracy if shared (\%)};
+  \newcommand{\riskseries}[3]{%
+    \begin{scope}[shift={(#1,0)}]
+      \node[font=\small\sffamily] at (4,100) {#2};
+      \fill[riskpale] (4.50,40) rectangle (8.55,93);
+      \foreach \h in {40,50,60,70,80,90}{
+        \draw[black!25,line width=0.35pt] (-0.50,\h) -- (8.55,\h);
+      }
+      \foreach \i in {0,...,8}{\draw[black!60,line width=.45pt] (\i,40) -- (\i,38.7);}
+      \foreach \i/\l in {0/{\leq\!{-4}},2/{-2},4/{0},6/{2},8/{\geq\!4}}{
+         \node[anchor=north,inner sep=1pt] at (\i,38) {$\l$};
+      }
+      \draw[riskink,line width=0.85pt] plot[mark=*,mark size=1.7pt,mark options={fill=riskink}] coordinates {#3};
+    \end{scope}
+  }
+  \foreach \h in {40,50,60,70,80,90}{
+    \node[anchor=east,inner sep=1pt] at (-0.64,\h) {\h};
+  }
+  \input{risk-data.tex}
+  \node[font=\small\sffamily] at (13.8,18)
+    {Net change in correct answers on the 16 replay questions};
+\end{tikzpicture}
+\end{center}
+\caption{Replay can identify risk without ruling it out. The shaded region shows gains on replay. Each point is the fraction of proposed edits in that bin that would lower the total correct on earlier grading questions. We include all candidates that improve on the current audit while at least one earlier task is exposed, whether shared or withheld. There are 55 to 625 proposals per bin. Lines connect descriptive rates in overlapping histories.}
+\label{fig:risk}
+\end{figure}

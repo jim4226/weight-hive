@@ -115,27 +115,36 @@ def check_citations():
 
 
 def verify_paper():
+    # Three v1 artifacts moved when the journal revision became the canonical PDF.
+    # The published v1 paths and SHA-256 digests are preserved in digests.json.
+    archive = {
+        "paper/weight-hive.pdf": "paper/v1/weight-hive.pdf",
+        "paper/build.py": "paper/v1/build.py.txt",
+        "CITATION.cff": "paper/v1/CITATION.cff",
+    }
     table = ROOT / "paper/digests.json"
     if not table.is_file():
         raise ValueError("No manuscript checksums available")
     files = json.loads(table.read_bytes())["files"]
+    if len(files) != 67 or not archive.keys() <= files.keys():
+        raise ValueError("Partial archive manifest")
     for name, sha in files.items():
-        p = ROOT / name
+        p = ROOT / archive.get(name, name)
         if (
             not p.resolve().is_relative_to(ROOT)
             or hashlib.sha256(p.read_bytes()).hexdigest() != sha
         ):
             raise ValueError("Changed manuscript artifact " + name)
-    pdf = ROOT / "paper/weight-hive.pdf"
+    pdf = ROOT / archive["paper/weight-hive.pdf"]
     b = pdf.read_bytes()
     if (
-        pdf.relative_to(ROOT).as_posix() not in files
+        "paper/weight-hive.pdf" not in files
         or not b.startswith(b"%PDF-")
         or not b.rstrip().endswith(b"%%EOF")
     ):
         raise ValueError("PDF not covered or truncated")
     print(
-        "Source and artifact digests match the accompanying file list. PDF SHA-256",
+        "Original 67 source and artifact digests match. Version 1 PDF SHA-256",
         hashlib.sha256(b).hexdigest(),
     )
 
@@ -179,6 +188,9 @@ def main():
     check_progress()
     check_citations()
     verify_paper()
+    subprocess.run(
+        [sys.executable, "-I", "-S", "tools/verify_journal.py"], cwd=ROOT, check=True
+    )
     print(
         "Recorded aggregates and artifacts only. Independent inference needs the source tasks and checkpoints."
     )

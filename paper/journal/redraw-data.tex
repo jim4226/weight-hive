@@ -1,0 +1,25 @@
+\begin{table}[tb]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Rereading the practice pool at the same proposals. Counts cover eligible shared proposals on Original histories. Rows with a new draw give expectations over all samples. Harm counts admissions that lower the total correct on earlier test items. The percentage is the ratio of expected harmful admissions to expected admissions. Gain and loss are contributions in percentage points per arrival from these proposals only.}
+\label{tab:redraw}\begin{tabular}{llrrrrr}\toprule
+Model & Audit & Admit & Harm & Harm (\%) & Gain & Loss\\\midrule
+Qwen 1.5B & Original, realized & $1352$ & $857$ & $63.4$ & $+1.72$ & $+2.13$ \\
+ & Exposed, realized & $1293$ & $817$ & $63.2$ & $+1.63$ & $+2.11$ \\
+ & New random draw & $1365.7$ & $860.5$ & $63.0$ & $+1.73$ & $+2.25$ \\
+ & New draw, exposed only & $1310.7$ & $816.2$ & $62.3$ & $+1.67$ & $+2.07$ \\
+ & New draw, balanced & $1306.6$ & $814.1$ & $62.3$ & $+1.66$ & $+2.08$ \\
+ & All exposed rows & $763$ & $308$ & $40.4$ & $+1.04$ & $-0.61$ \\
+\midrule
+Qwen 0.5B & Original, realized & $853$ & $454$ & $53.2$ & $+0.80$ & $+0.42$ \\
+ & Exposed, realized & $832$ & $445$ & $53.5$ & $+0.75$ & $+0.43$ \\
+ & New random draw & $821.4$ & $437.7$ & $53.3$ & $+0.75$ & $+0.42$ \\
+ & New draw, exposed only & $803.5$ & $425.2$ & $52.9$ & $+0.74$ & $+0.40$ \\
+ & New draw, balanced & $801.0$ & $423.8$ & $52.9$ & $+0.73$ & $+0.40$ \\
+ & All exposed rows & $600$ & $253$ & $42.2$ & $+0.59$ & $-0.02$ \\
+\midrule
+SmolLM2 360M & Original, realized & $668$ & $343$ & $51.3$ & $+0.17$ & $+0.11$ \\
+ & Exposed, realized & $621$ & $316$ & $50.9$ & $+0.15$ & $+0.08$ \\
+ & New random draw & $660.5$ & $341.3$ & $51.7$ & $+0.16$ & $+0.13$ \\
+ & New draw, exposed only & $646.9$ & $333.7$ & $51.6$ & $+0.16$ & $+0.13$ \\
+ & New draw, balanced & $644.5$ & $332.5$ & $51.6$ & $+0.16$ & $+0.12$ \\
+ & All exposed rows & $445$ & $216$ & $48.5$ & $+0.09$ & $+0.02$ \\
+\bottomrule\end{tabular}\end{table}

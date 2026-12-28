@@ -91,6 +91,10 @@ footer p{max-width:100%;margin:0}
 }
 .bankview{display:grid;grid-template-columns:1fr 1.08fr;gap:28px;align-items:center;padding:18px 0 6px}
 .bankview>*{min-width:0}
+#omit{min-width:0}
+#choiceResult{font-weight:600;margin-top:12px}
+#fourHistories th{font-weight:500}
+#fourHistories .current th{font-weight:700}
 #nkeep{font-size:1.2rem;color:var(--teal)}
 #budget{display:block;width:100%;margin:12px 0;accent-color:var(--teal);height:27px;cursor:pointer}
 #budgetChart svg{width:100%;display:block}
@@ -188,13 +192,35 @@ footer p{max-width:100%;margin:0}
 <figcaption class="fine">Points gained over uniform storage at each budget. The solid line uses the original answer letters. The dashed line swaps the letters on return, keeping the same specialists.</figcaption></figure>
 </div>
 <p class="fine">These are final accuracies on encountered keys. Uniform is the exact average over possible banks. The seven untouched tasks always use the frozen model. This extra comparison was specified before grading. The order intervals apply to the eight-slot test only.</p>
+<details id="allGroups"><summary>Would eight specialists work on a different mix of tasks?</summary>
+<p>Here the budget stays at eight, regardless of the slider. We calculated the exact average over all 10,295,472 groups of 30 tasks and every possible arrival order. Drop one family below to repeat the calculation with the other 36.</p>
+<div class="filters"><label for="omit">Family to leave out</label><select id="omit"></select></div>
+<p class="fine" id="choiceResult" role="status"></p>
+<p class="fine">This later check uses the same private fits. No new model or task was tested.</p>
+</details>
+</section>
+<section aria-labelledby="vetoTitle" id="veto">
+<p class="kicker">05 &nbsp; / &nbsp; Exploratory rerun · Qwen2.5 1.5B only</p>
+<h2 id="vetoTitle">If an edit fails the check, should we keep it privately?</h2>
+<p>The model votes to share and the new task improves on practice questions. Then earlier tasks lose ground. We can throw away the change or save it for this task alone. That choice changes who answers the next replay.</p>
+<div class="switches">
+<div class="filters"><label for="evidence">Earlier questions</label><select id="evidence"><option value="sample">Original 16</option><option value="full">All exposed</option></select></div>
+<div class="filters"><label for="after">If the check fails</label><select id="after"><option value="keep">Discard the edit</option><option value="save">Save a specialist</option></select></div>
+</div>
+<div role="status" id="vetoReadout"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Compare all four policies">
+<table aria-label="Four histories per schedule"><thead><tr><th>Policy</th><th>Final</th><th>Letters swapped</th><th>Untouched</th><th>Shared</th><th>Private</th><th>Checks</th></tr></thead>
+<tbody id="fourHistories"></tbody></table></div>
+<p class="fine">Final accuracy covers the 30 tasks the model encountered. Untouched shows the change on the seven other tasks in percentage points. Shared and Private count edits per 30 decisions. The last column counts earlier questions needed per arrival, averaged over all offers. Each specialist takes 70 KiB and needs a known task ID.</p>
+<p class="fine">We proposed this rerun after seeing the primary results and reused all 296 schedules. Each policy built its own history. The intervals describe variation across orders of these same families. <a href="https://github.com/jim4226/weight-hive/blob/68efe518cc1a1f12f1551a52b8441c8d1c66598f/replaycheck/FALLBACK.md">Read the exploratory plan</a>.</p>
 </section></main>
-<footer><p class="fine">Research preprint · Jaron Mohammed · The reader works offline. Source links require an internet connection. <a href="https://github.com/jim4226/weight-hive/tree/main/results/replaycheck">Download the records</a>.</p></footer>
+<footer><p class="fine">Jaron Mohammed · Independent research · The reader works offline. Source links require an internet connection. <a href="https://github.com/jim4226/weight-hive/tree/main/results/replaycheck">Download the records</a>.</p></footer>
 <script>
 'use strict';
 const db=/*RECORDS*/null;
 const $=id=>document.getElementById(id);
 const format=x=>Math.abs(x)<0.005?'0.00':(x>0?'+':'−')+Math.abs(x).toFixed(2);
+const precision=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(3);
 const pretty=s=>s.replaceAll('_',' ').replace('/',' / ');
 const title=s=>s[0].toUpperCase()+s.slice(1);
 const plural=(x,w)=>x+' '+w+(x===1?'':'s');
@@ -207,7 +233,7 @@ function effect(heading,values,limit,hint){
  const pos=x=>207+179*x/span;
  const x=pos(limit),label=limit===0?'0':'−1';
  return `<div class="effect"><h3>${heading}</h3>
- <span class="num">${format(c)} <small>pp</small></span><p>95% interval &nbsp; ${format(a)} to ${format(b)}</p>
+ <span class="num">${precision(c)} <small>pp</small></span><p>95% interval &nbsp; ${precision(a)} to ${precision(b)}</p>
  <svg aria-hidden="true" viewBox="0 0 414 78"><rect x="${x}" y="11" width="${386-x}" height="28" fill="#e7f4f0"/>
  <path d="M28 25H386" stroke="#abc1c1"/><path d="M${x} 5V45" stroke="#7f4f0d" stroke-dasharray="3 2"/>
  <path d="M${pos(a)} 25H${pos(b)}" stroke="#06635e" stroke-width="5"/>
@@ -217,6 +243,7 @@ function effect(heading,values,limit,hint){
  <text x="${x}" y="61" fill="#7f4f0d">${label}</text></g></svg><p>${hint}</p></div>`;
 }
 function updateBank(){
+ showOmission();
  const records=tables().reference, k=Number($('budget').value);
  const data=['fitted','reversed'].map(field=>records['curve_'+field]);
  const labels=['Original','Swapped'],colors=['#06635e','#8a530b'];
@@ -283,5 +310,35 @@ $('model').onchange=()=>{active=0;refresh()};
 $('prev').onclick=()=>{active--;drawEvent()};$('next').onclick=()=>{active++;drawEvent()};
 for(const id of ['original','random'])$(id).onclick=()=>{compare=id;refresh()};
 $('sort').onchange=familyTable;
+function showOmission(){
+ const series=db.omit[$('bankmodel').value], n=Number($('omit').value);
+ const delta=k=>format(n<0?series[k].difference:series[k].drop_one[n]);
+ const result=n<0?'All 37 families':('Without '+pretty(db.names[n]));
+ $('choiceResult').textContent=result+' · '+$('bankmodel').selectedOptions[0].text+'. Ranked minus uniform storage, in percentage points. Original letters '+delta('fitted')+'. Swapped letters '+delta('reversed')+'.';
+}
+function showVeto(){
+ const budget=$('evidence').value, action=$('after').value;
+ const key=budget+'_'+action, sibling=budget+'_'+(action==='keep'?'save':'keep');
+ const {means,final}=db.fallback, row=means[key];
+ const pair=final[budget+'_save-'+budget+'_keep'];
+ const [est,lo,hi]=action==='save'?pair:[-pair[0],-pair[2],-pair[1]];
+ const fact=(name,val,sub)=>`<div><b>${name}</b><strong>${val}</strong><span>${sub}</span></div>`;
+ const factset=fact('Final accuracy',row.final.toFixed(2)+'%','After 30 decisions')+
+   fact('Reversed letters',row.swap.toFixed(2)+'%','Same stored edits')+
+   fact('Private memory',(row.forks*70).toFixed(0)+' KiB',row.forks.toFixed(2)+' specialists per history');
+ const label=action==='save'?'Saving versus discarding':'Discarding versus saving';
+ $('vetoReadout').innerHTML=`<div class="facts">${factset}</div><div class="rule ${lo<=0?'fail':''}"><p><b>${label} with the same check.</b> Final accuracy changed by ${format(est)} percentage points (95% order interval ${format(lo)} to ${format(hi)}). The number of private vectors changed by ${format(row.forks-means[sibling].forks)} per history.</p></div>`;
+ const labels={sample_keep:'16 · discard',sample_save:'16 · save',full_keep:'All · discard',full_save:'All · save'};
+ $('fourHistories').innerHTML=Object.entries(labels).map(([k,tag])=>{
+   const v=means[k];
+   return `<tr class="${k===key?'current':''}"><th scope="row">${tag}</th><td>${v.final.toFixed(2)}%</td><td>${v.swap.toFixed(2)}%</td><td>${format(v.panel)}</td><td>${v.shares.toFixed(2)}</td><td>${v.forks.toFixed(2)}</td><td>${v.old_rows.toFixed(2)}</td></tr>`;
+ }).join('');
+}
+$('omit').add(new Option('None',-1));
+db.names.map((v,i)=>[pretty(v),i]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([s,i])=>$('omit').add(new Option(s,i)));
+$('omit').onchange=showOmission;
+$('after').onchange=showVeto;
+$('evidence').onchange=showVeto;
+showVeto();
 refresh();
 </script></body></html>

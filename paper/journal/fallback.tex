@@ -1,0 +1,20 @@
+\section{Can a vetoed edit still help its own task?}
+\label{app:fallback}
+
+\paragraph{Why we ran a further experiment.}
+Discarding a vetoed edit sacrifices any benefit to its own task. Saving it privately preserves that benefit without changing the parent. It also removes the task from future exposure. We designed this rerun after seeing the main scores and the fixed-state analysis (Appendix~\ref{app:redraw}). We recorded a separate plan and prediction digests before scoring the new policies. The tasks and model were already familiar.
+
+\paragraph{Design.}
+We reran all 296 Qwen 1.5B histories under four policies. The probe, vote and current audit follow the original procedure. A proposed share with a current gain is checked on the original sample of 16 or on all exposed audit rows. A decline vetoes the share. The supervisor then discards the edit or saves it privately. It never overrides a keep vote or a failed current check. The 16-question discard control reproduced all original decisions and predictions bit for bit.
+
+\input{fallback-data.tex}
+
+Each edge of the design changes one rule. The fifth contrast changes both. Table~\ref{tab:fallback} uses the paired order intervals of Section~\ref{sec:followup}. A full check can read 464 old rows in one decision. A private fallback adds one vector.
+
+\paragraph{What changed.}
+With sixteen questions, saving rejected edits raised final accuracy by 1.29 points. The gain came mainly at arrival. Immediate learning rose from 3.71 to 5.13 points, while later loss rose slightly. Checking all exposed practice rows and discarding rejected edits had a different effect. The parent changed only 1.27 times per history on average, down from 4.79. Later loss fell to 0.08 points, but the system also learned less on arrival. With that full check in place, saving rejected proposals added 1.99 points over discarding them.
+
+Combining both changes raised final accuracy by 3.57 points over Original (95\% order interval $[3.36,3.77]$). The difference includes a 1.23-point improvement in accuracy \emph{before} each task's own update. The remaining terms are 0.30 points more immediate gain and 2.03 points less subsequent loss, up to rounding. The policy kept about twice as many private vectors and consulted about eight times as many earlier questions per arrival. It used fewer old questions than the full check with discard because saving a task can remove its block from later audits.
+
+\paragraph{Is sharing worth the extra checks?}
+The combined policy scored 59.71\% on returning tasks, above the frozen model's 56.93\% and below the 60.53\% from storing all 30 specialists. The ranked bank scored 60.00\% with eight vectors against the combined policy's mean of 12.42. Reversing the letters gave 57.41\% for the bank and 57.29\% for the combined policy. These comparisons are descriptive. On untouched tasks, the combined policy still lost 1.28 points relative to the frozen model.

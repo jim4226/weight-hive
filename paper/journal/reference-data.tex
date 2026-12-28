@@ -1,0 +1,98 @@
+\paragraph{Reading the menu.} On Original histories the model voted for a highest-scoring action on 76.4\%, 50.6\% and 67.7\% of offers for Qwen 1.5B, Qwen 0.5B and SmolLM2, respectively. This includes ties and uses the probe scores before the veto. Choosing the highest count perfectly would still leave the question of whether those scores predict the effects on other examples.
+\begin{table}[ht]\centering\small
+\caption{Secondary reference policies. Final accuracy on the 30 encountered tasks, accuracy after reversing the letters, change on the untouched panel (points) and private vectors per history. Count uses arithmetic to choose the largest probe score. Its two versions apply different replay checks to that choice.}
+\label{tab:reference}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrrr}\toprule
+Model & Policy & Fitted (\%) & Reversed (\%) & Panel & Vectors \\\midrule
+Qwen 1.5B & Frozen & 56.93 & 56.93 & 0.00 & 0.00 \\
+ & Always share & 52.61 & 51.52 & -4.84 & 0.00 \\
+ & Always fork & 60.53 & 57.94 & 0.00 & 30.00 \\
+ & Count, Original & 56.57 & 54.54 & -2.88 & 4.38 \\
+ & Count, Exposed & 56.56 & 54.60 & -2.71 & 4.36 \\
+\midrule
+Qwen 0.5B & Frozen & 50.23 & 50.23 & 0.00 & 0.00 \\
+ & Always share & 50.97 & 50.24 & +0.24 & 0.00 \\
+ & Always fork & 55.80 & 51.21 & 0.00 & 30.00 \\
+ & Count, Original & 52.32 & 50.76 & +0.45 & 2.96 \\
+ & Count, Exposed & 52.42 & 50.80 & +0.50 & 2.99 \\
+\midrule
+SmolLM2 360M & Frozen & 50.11 & 50.11 & 0.00 & 0.00 \\
+ & Always share & 49.94 & 50.11 & -0.36 & 0.00 \\
+ & Always fork & 51.94 & 49.55 & 0.00 & 30.00 \\
+ & Count, Original & 50.30 & 50.03 & +0.02 & 2.07 \\
+ & Count, Exposed & 50.35 & 50.01 & +0.03 & 2.02 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[ht]\centering\small
+\caption{Which eight specialists to keep? Final accuracy and the advantage of ranking over uniform retention at the same capacity. The uniform result is the exact expectation. Intervals capture order sensitivity only. The chosen bank is fixed before either evaluation.}
+\label{tab:capacity}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrr}\toprule
+Model & Mapping & Ranked (\%) & Uniform (\%) & Difference in points [95\%] \\\midrule
+Qwen 1.5B & Fitted & 60.00 & 57.89 & $+2.11~[+2.10, +2.13]$ \\
+ & Reversed & 57.41 & 57.20 & $+0.22~[+0.19, +0.24]$ \\
+Qwen 0.5B & Fitted & 54.47 & 51.71 & $+2.76~[+2.74, +2.78]$ \\
+ & Reversed & 51.00 & 50.49 & $+0.51~[+0.49, +0.53]$ \\
+SmolLM2 360M & Fitted & 50.53 & 50.60 & $-0.08~[-0.10, -0.05]$ \\
+ & Reversed & 50.82 & 49.96 & $+0.86~[+0.84, +0.88]$ \\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[ht]\centering
+\definecolor{hiveink}{RGB}{12,80,111}\definecolor{hivebrown}{RGB}{152,69,28}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize\sffamily]
+\draw[hiveink,very thick] (70,120)--(91,120);
+\node[anchor=west] at (94,120) {Fitted mapping};
+\draw[hivebrown,thick,dashed] (216,120)--(237,120);
+\node[anchor=west] at (240,120) {Reversed mapping};
+\begin{scope}[xshift=16pt]
+\node[font=\small\sffamily\bfseries] at (54,99) {Qwen 1.5B};
+\draw[black!17] (0,8)--(108,8);
+\node[anchor=east] at (-1,8) {$-3$};
+\draw[black!50] (0,45)--(108,45);
+\node[anchor=east] at (-1,45) {$0$};
+\draw[black!17] (0,82)--(108,82);
+\node[anchor=east] at (-1,82) {$3$};
+\draw[black!38,densely dotted] (28.8,8)--(28.8,82);
+\node at (0.0,-3) {0};
+\node at (28.8,-3) {8};
+\node at (57.6,-3) {16};
+\node at (86.4,-3) {24};
+\node at (108.0,-3) {30};
+\draw[hiveink,very thick,line join=round] plot coordinates {(0.0,45.0000) (3.6,58.6169) (7.2,60.0260) (10.8,63.8426) (14.4,66.4120) (18.0,68.0295) (21.6,69.8235) (25.2,70.7263) (28.8,71.0764) (32.4,71.0388) (36.0,70.7928) (39.6,70.3038) (43.2,69.9248) (46.8,69.5428) (50.4,69.3721) (54.0,69.5341) (57.6,69.4792) (61.2,69.1985) (64.8,68.2031) (68.4,66.5914) (72.0,64.5689) (75.6,62.8877) (79.2,60.8652) (82.8,58.7095) (86.4,55.9809) (90.0,52.9832) (93.6,50.3270) (97.2,49.4271) (100.8,48.2697) (104.4,47.5897) (108.0,45.0000)};
+\draw[hivebrown,thick,dashed,line join=round] plot coordinates {(0.0,45.0000) (3.6,47.5579) (7.2,49.8495) (10.8,50.1447) (14.4,49.5718) (18.0,48.9236) (21.6,48.4143) (25.2,48.0150) (28.8,47.6707) (32.4,47.6707) (36.0,47.6997) (39.6,47.5463) (43.2,47.4335) (46.8,47.8906) (50.4,47.6707) (54.0,47.6042) (57.6,47.2714) (61.2,47.2338) (64.8,46.7043) (68.4,46.1314) (72.0,45.6539) (75.6,45.4051) (79.2,45.7465) (82.8,45.8709) (86.4,45.3009) (90.0,44.7483) (93.6,44.8235) (97.2,44.6904) (100.8,44.5284) (104.4,44.8264) (108.0,45.0000)};
+\end{scope}
+\begin{scope}[xshift=152pt]
+\node[font=\small\sffamily\bfseries] at (54,99) {Qwen 0.5B};
+\draw[black!17] (0,8)--(108,8);
+\node[anchor=east] at (-1,8) {$-3$};
+\draw[black!50] (0,45)--(108,45);
+\node[anchor=east] at (-1,45) {$0$};
+\draw[black!17] (0,82)--(108,82);
+\node[anchor=east] at (-1,82) {$3$};
+\draw[black!38,densely dotted] (28.8,8)--(28.8,82);
+\node at (0.0,-3) {0};
+\node at (28.8,-3) {8};
+\node at (57.6,-3) {16};
+\node at (86.4,-3) {24};
+\node at (108.0,-3) {30};
+\draw[hiveink,very thick,line join=round] plot coordinates {(0.0,45.0000) (3.6,54.9942) (7.2,58.9844) (10.8,62.9138) (14.4,66.8056) (18.0,70.9867) (21.6,74.0770) (25.2,76.4670) (28.8,79.0336) (32.4,80.8247) (36.0,81.3281) (39.6,80.7523) (43.2,79.8524) (46.8,79.3692) (50.4,77.7459) (54.0,75.7726) (57.6,73.4491) (61.2,71.2529) (64.8,69.3981) (68.4,67.7575) (72.0,66.0417) (75.6,64.3056) (79.2,62.6534) (82.8,61.0677) (86.4,59.6325) (90.0,57.8067) (93.6,56.4207) (97.2,54.6412) (100.8,52.3756) (104.4,50.1100) (108.0,45.0000)};
+\draw[hivebrown,thick,dashed,line join=round] plot coordinates {(0.0,45.0000) (3.6,52.1209) (7.2,49.9479) (10.8,49.6586) (14.4,51.6464) (18.0,53.1510) (21.6,53.4780) (25.2,52.4016) (28.8,51.2876) (32.4,50.6597) (36.0,50.4485) (39.6,50.3993) (43.2,50.8478) (46.8,50.6424) (50.4,50.4398) (54.0,50.2459) (57.6,49.6586) (61.2,49.0191) (64.8,48.7876) (68.4,48.7674) (72.0,49.3113) (75.6,49.7627) (79.2,49.8003) (82.8,49.1146) (86.4,48.0122) (90.0,46.8027) (93.6,45.8160) (97.2,45.0347) (100.8,44.3142) (104.4,43.4057) (108.0,45.0000)};
+\end{scope}
+\begin{scope}[xshift=288pt]
+\node[font=\small\sffamily\bfseries] at (54,99) {SmolLM2 360M};
+\draw[black!17] (0,8)--(108,8);
+\node[anchor=east] at (-1,8) {$-3$};
+\draw[black!50] (0,45)--(108,45);
+\node[anchor=east] at (-1,45) {$0$};
+\draw[black!17] (0,82)--(108,82);
+\node[anchor=east] at (-1,82) {$3$};
+\draw[black!38,densely dotted] (28.8,8)--(28.8,82);
+\node at (0.0,-3) {0};
+\node at (28.8,-3) {8};
+\node at (57.6,-3) {16};
+\node at (86.4,-3) {24};
+\node at (108.0,-3) {30};
+\draw[hiveink,very thick,line join=round] plot coordinates {(0.0,45.0000) (3.6,53.1134) (7.2,52.1875) (10.8,51.0185) (14.4,48.5301) (18.0,47.5608) (21.6,46.0185) (25.2,44.9161) (28.8,44.0683) (32.4,44.1869) (36.0,44.6123) (39.6,44.2361) (43.2,44.3200) (46.8,44.4502) (50.4,44.7077) (54.0,44.9161) (57.6,44.9248) (61.2,44.6788) (64.8,44.8495) (68.4,44.9653) (72.0,45.3067) (75.6,45.7841) (79.2,46.6927) (82.8,47.5405) (86.4,48.4115) (90.0,48.9294) (93.6,49.4068) (97.2,48.2957) (100.8,46.6638) (104.4,45.8333) (108.0,45.0000)};
+\draw[hivebrown,thick,dashed,line join=round] plot coordinates {(0.0,45.0000) (3.6,44.9450) (7.2,46.0561) (10.8,48.2263) (14.4,51.6493) (18.0,52.4305) (21.6,54.3258) (25.2,55.3009) (28.8,55.6134) (32.4,54.8351) (36.0,53.3941) (39.6,53.1019) (43.2,52.4537) (46.8,51.4699) (50.4,50.1823) (54.0,49.1377) (57.6,48.2407) (61.2,47.7228) (64.8,47.0631) (68.4,46.3831) (72.0,45.4369) (75.6,44.5168) (79.2,43.2176) (82.8,42.0428) (86.4,41.0272) (90.0,40.3299) (93.6,39.6730) (97.2,40.7002) (100.8,41.9965) (104.4,43.1655) (108.0,45.0000)};
+\end{scope}
+\node at (206,-18) {Specialists retained out of 30};
+\end{tikzpicture}
+\caption{Return advantage of ranked retention over uniform retention in percentage points. Each pair of curves uses the same bank. The dotted line marks the eight-vector comparison. At both endpoints the methods agree by construction.}
+\label{fig:capacity}\end{figure}

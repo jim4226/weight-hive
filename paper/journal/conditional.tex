@@ -1,0 +1,38 @@
+\section{Would more practice questions catch the loss?}
+\label{app:redraw}
+
+\paragraph{A new draw at a recorded proposal.}
+We specified this secondary calculation after the main protocol and before grading the follow-up. Consider only proposals to share on the Original path that passed the current audit and had at least one exposed key. Fix the parent, candidate and vote. For each earlier audit item record the change $z$ in correctness, either $-1$, 0 or 1. A protected key contributes only zeros. Compare the observed decisions with a fresh random draw from all keys, a draw from exposed keys only and a balanced draw from exposed keys. Also consider checking all $16e$ exposed audit rows. This last check spends more when $e>1$. It uses no held-out answers.
+
+The original probe and audit use coupled priorities. Our fresh draw breaks that link deliberately. Its expectation describes an independent rereading of the same practice pool at the recorded proposal. The pool can have been consulted on earlier occasions. The calculation does not rerun the vote or change subsequent parents.
+
+\paragraph{Exact admission probabilities.}
+For a pool of $N$ rows with $a$ improvements and $b$ regressions, the number of size-$s$ subsets with score change $z$ is
+\begin{equation}
+ C_{N,a,b}(s,z)=\sum_{u-v=z}\binom{a}{u}\binom{b}{v}\binom{N-a-b}{s-u-v},
+ \label{eq:subset}
+\end{equation}
+where infeasible choices contribute zero. Summing over $z\ge0$ and dividing by $\binom Ns$ gives the admission probability for uniform sampling.
+
+For balanced replay let $16=qe+r$ with $0\le r<e$. Exactly $r$ keys contribute one extra draw. Exchangeability of the key labels makes this subset uniform. The order of rows within a key is independent of the interleaving of keys. Thus, conditional on the allocation, subsets within keys are uniform and independent. For key $i$ define $P_i(s,x)=\sum_z C_{16,a_i,b_i}(s,z)x^z$. Form
+\begin{equation}
+ [y^r]\prod_{i=1}^{e}\{P_i(q,x)+yP_i(q+1,x)\}.
+ \label{eq:balanced}
+\end{equation}
+The coefficients of nonnegative powers of $x$ count admissions. Their sum divided by $\binom er\binom{16}{q}^{e-r}\binom{16}{q+1}^r$ is the required probability, omitting the last factor when $r=0$. The program keeps integer counts indexed by the number of extra draws and the score difference. It multiplies each proposal's probability by its measured one-step effect to obtain Table~\ref{tab:redraw}. Tests compare this computation with exhaustive permutations in small pools.
+
+\input{redraw-data.tex}
+
+\paragraph{How much harm survives a complete check?}
+For Qwen 1.5B a fresh balanced draw admits an expected 1,306.6 proposals, with 62.3\% harmful by the ratio of expectations. Checking every exposed practice item costs 206.8 rows on average per eligible proposal. It admits 763 proposals and lowers the harmful fraction to 40.4\% (308 of 763). This includes 209 of the 857 harmful approvals under Original. The selected edits together improve earlier scores by 0.61 points, while their immediate contribution falls from 1.72 to 1.04 points. A larger practice pool can trade away current gains. What if vetoed changes could help the new task privately? Appendix~\ref{app:fallback} investigates this on evolving histories.
+
+\paragraph{When covering more keys reduces variance.}
+Even with only exposed keys, covering more of them need not give a less noisy score. Here is a finite-population calculation \citep{cochran1977} for the exact allocation above. For $e>1$, let $W$ be the average of the within-key sample variances of $z$ (divisor 15), and $B$ the sample variance across key means (divisor $e-1$). Let $K_i$ count the rows drawn from key $i$ with mean $\lambda=16/e$ and variance $v$. For the sum $T$ of the 16 sampled changes,
+\begin{equation}
+ \operatorname{Var}(T)=e\left[\left(\lambda-\frac{\lambda^2}{16}\right)W+
+ v\left(B-\frac W{16}\right)\right].
+ \label{eq:variance}
+\end{equation}
+Indeed, conditional on the allocation, key $i$ contributes variance $K_i(1-K_i/16)$ times its sample variance. Averaging and summing gives $e[\lambda-(\lambda^2+v)/16]W$. Since the total allocation is fixed, $\operatorname{Cov}(K_i,K_j)=-v/(e-1)$ for distinct keys under either rule. The variance of the conditional mean is therefore $evB$. Adding gives Equation~\ref{eq:variance}.
+
+Balancing minimizes $v$ among exchangeable integer allocations with this mean. For every integer $K_i$, $(K_i-q)(K_i-q-1)\ge0$, with equality at the two balanced counts. Consequently moving from uniform exposed rows to balanced draws reduces variance when $B>W/16$ and raises it when $B<W/16$. The two rules have the same mean. Variance alone does not order the probabilities of crossing zero or the effects on held-out items.

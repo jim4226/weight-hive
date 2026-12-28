@@ -2,13 +2,39 @@
 
 **If a model can test a change to its own weights, will it know when to share that change and when to make a specialist?**
 
-[Read the preprint](paper/weight-hive.pdf) · [Download PDF](https://raw.githubusercontent.com/jim4226/weight-hive/main/paper/weight-hive.pdf) · [Save the offline explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/test-and-fork.html) · [Inspect task scores](results/prospect/by-task.csv) · [Reproduce the study](paper/README.md)
+[Read the preprint](paper/weight-hive.pdf) · [Download PDF](https://raw.githubusercontent.com/jim4226/weight-hive/main/paper/weight-hive.pdf) · [See one decision](docs/check-exposure.md) · [Save the interactive explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/check-exposure.html) · [Reproduce the study](replaycheck/README.md)
+
+**One proposed edit fixed four more answers on a new task and cost nine correct answers on earlier tasks.** Qwen had voted to share it. A check on 16 practice questions would have stopped the edit. Changing which 16 questions we asked let it through. [See the two checks side by side](docs/check-exposure.md).
+
+## Who should inherit a weight edit?
+
+In the [first study](paper/README.md#earlier-experiments-and-version-1), **523 of 882** shared edits that strictly improved both practice checks reduced accuracy on earlier tasks' held-out questions. Some of the questions we spent checking for damage went to tasks with private copies. A shared edit could never change those answers.
+
+We tried to fix that on **37 different task families**. For each new task, a solver fits a small weight update. The language model votes to keep the old weights, share the edit or save a private copy for that task. A supervisor checks the vote against labeled examples. Each policy below changes how the supervisor screens a proposal to share. The final scores cover the 30 tasks encountered in each run. Seven tasks stay untouched to test transfer.
+
+| Model | Check 16 earlier questions | Focus 16 on tasks still using the shared model | Randomly admit shares at a historical rate |
+|---|---:|---:|---:|
+| Qwen2.5 1.5B | 56.15% | 56.10% | 55.75% |
+| Qwen2.5 0.5B | 52.99% | 52.96% | 52.93% |
+| SmolLM2 360M | 50.43% | 50.49% | 50.48% |
+
+**Checking more exposed tasks did not reliably reduce forgetting.** On the primary model, Qwen 1.5B, the estimated reduction was 0.055 percentage points relative to the original check and 0.255 relative to random admission. Both intervals included zero. No task order improved at every checkpoint on untouched tasks under both answer mappings for any of these three policies. The 296 histories per model and policy reuse the same 37 families.
+
+**What if the supervisor keeps a rejected edit for its own task?** Saving it privately instead of discarding it raised Qwen 1.5B's score to 57.43%. Also checking every earlier practice block still exposed to an edit raised it to **59.71%**, up 3.57 points from the original rule using unrounded scores. This used about twice as much private storage and eight times as many earlier questions per arrival. Untouched tasks still lost 1.28 points relative to the frozen model. We designed this [four-way comparison](results/replaycheck/fallback.json) after seeing the first results on these same tasks.
+
+**Private edits helped when the task was familiar.** With a frozen parent and the correct task key supplied, keeping the eight edits with the largest practice gains scored 60.00% on Qwen 1.5B. Eight uniformly chosen edits scored 57.89%. When we reversed the answer letters, the advantage fell from 2.11 points to 0.22. [Inspect every storage budget](results/replaycheck/references.json) or [check the exact calculation over all task groups](results/replaycheck/capacity-sensitivity.json).
+
+[Recorded plan](replaycheck/PROTOCOL.md) · [All three policies](results/replaycheck/summary.json) · [Transfer at each checkpoint](results/replaycheck/trajectories.json) · [Check the chronology](paper/README.md)
+
+## Earlier experiments with private edits
+
+[Original preprint](paper/v1/weight-hive.pdf) · [Earlier explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/test-and-fork.html) · [Inspect task scores](results/prospect/by-task.csv)
 
 Qwen 0.5B got 26 of 48 right when judging proposed answers to questions about tweets. It chose to save a private weight edit. On the same held-out questions, that specialist got **41 of 48** right, even after the parent worked on 41 other tasks. Then we switched which letter meant “yes.” With the same weights and questions, the specialist got **11 of 48** right. Only four answers were right in both orders.
 
 [Repeat these three decisions on CPU](paper/README.md#rerun-the-opening-example-on-cpu) with the small Qwen checkpoint and three task files.
 
-## Does it keep getting better?
+### Does it keep getting better?
 
 **It improved on one-word answers. The gain disappeared on full replies.** Across 55 classification tasks, none of the three models improved consistently. When the task was to extract a single word, both Qwen models improved at every checkpoint on new domains. Sharing every edit did even better. When we asked for two complete answers to each new request, neither policy showed a clear gain. Both training studies used answers supplied by the dataset.
 
@@ -84,7 +110,7 @@ The [study notes](paper/README.md) separate the original tests from the [follow-
 python -I -S -O tools/verify_preprint.py
 ```
 
-This offline check reads published counts and digests. For an interactive walkthrough, download [the decision reader](docs/test-and-fork.html) with GitHub’s **Download raw file** button and open the saved HTML file in a browser. It runs locally. For new GPU runs, start with the [study instructions](prospect/README.md).
+This offline check reads published counts and digests. For an interactive walkthrough, download [the decision reader](docs/test-and-fork.html) with GitHub’s **Download raw file** button and open the saved HTML file in a browser. It runs locally. For new runs, start with the [37-task protocol](replaycheck/README.md) or the [earlier study](prospect/README.md).
 
 ## Earlier work on calling a specialist
 

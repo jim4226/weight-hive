@@ -1,0 +1,22 @@
+\section{Can the same sixteen checks protect more of the past?}
+\label{sec:followup}
+
+\paragraph{Intervention.}
+We fixed the schedules, primary model, outcomes and decision thresholds before grading this follow-up. The only change in a decision concerns the final veto on sharing. For each vote after the first, the probe samples sixteen questions from the pool of all earlier keys.
+\emph{Original} uses the same key and row indices on a separate block of audit questions.
+\emph{Exposed} skips protected keys, taking one question per remaining key before a second from any key, and so on until it has sixteen.
+\emph{Random} evaluates the original audit but replaces its old-task veto with a coin. All three rules first require a strict current audit gain. They treat a fork identically and let a qualifying shared proposal through if no earlier key is exposed.
+
+For the coin, we estimated how often the exposed audit would admit a proposed share at the original study's recorded parent states, conditional on the current gain and at least one exposed key. These probabilities were $709/1419$ on Qwen 1.5B, $351/674$ on Qwen 0.5B and $380/702$ on SmolLM2. We fixed these probabilities for the new study. The realized rates can differ.
+
+\paragraph{New tasks.}
+We adapted 37 BIG-bench task families to balanced binary choice \citep{bigbench}. We selected a single subtask per family and one distractor per item when necessary. We drew the three practice blocks from the training split and the 48 held-out items from validation. Each history encounters 30 keys once and reserves seven as an untouched panel. We rotated the panel across all 37 starting positions in a fixed random ordering of the families. Four orders of the other keys and two answer mappings give 296 paired histories per model. Each arm ran from the same checkpoint and accumulated its own edits and private snapshots.
+
+\paragraph{Criterion.}
+A policy could appear to forget less simply by learning less. We therefore score two outcomes on the same held-out items. For each key, immediate gain is accuracy just after its decision minus accuracy just before it. Retention loss is accuracy just after that decision minus accuracy at the end. Negative loss means subsequent edits helped. We average over keys and histories. This loss has the opposite sign to the later contribution in Equation~\ref{eq:ledger}.
+
+We chose Qwen 1.5B as primary because it lost the most on earlier tasks in the first study. To count as protection, the lower endpoints of paired 95\% intervals must exceed zero for the reduction in loss and $-1$ percentage point for the difference in immediate gain. A point corresponds to just under half an answer on a 48-item task. We require both conditions against Original and then against Random to claim a benefit beyond admitting fewer edits. We resample four order pairs within each panel 10,000 times, keeping both mappings and all arms together. The percentile intervals describe uncertainty from order for this fixed collection. They cannot establish generalization to another population of tasks or models.
+
+\input{prospective-data.tex}
+\input{effects.tex}
+\input{prospective-results.tex}

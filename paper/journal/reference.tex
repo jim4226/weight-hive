@@ -1,0 +1,17 @@
+\section{How many specialists are worth keeping?}
+\label{app:reference}
+
+We added this comparison during prediction and committed its rules and prediction hashes before grading. It concerns final accuracy given a storage budget. The primary comparison in Section~\ref{sec:followup} concerns which proposals pass the second check. We use the same task orders, label assignments and test items in both.
+
+Space and retrieval are different constraints. CAST freezes selected parts of a shared adapter and routes inputs to those parts \citep{fan2026cast}. CaLLM routes batches to adapters using their nearest prototype \citep{celik2026callm}. Here we give every method the right task key and store whole correction vectors. This isolates the value of retaining a particular correction. It leaves open whether an input router could find it.
+
+To separate the model's choice from the evidence on its menu, Count takes the largest of the three probe totals, breaking ties in the order keep, share, fork. It then applies the same audit as Original or Exposed. We also compare three simple policies that bypass the menu entirely. Frozen makes no changes. Always share accepts each new candidate, starting each fit from the updated parent. Always fork starts each fit from the frozen checkpoint and saves a separate patch for every key. We charge storage for each private vector in addition to the common model. All policies that store vectors need the task key at return.
+
+\input{reference-data.tex}
+
+\paragraph{An online rule for a fixed budget.}
+With the parent frozen, score each candidate by the increase in correct answers over the parent on the 32 current practice questions outside the fit. Keep the $k$ highest scores to date, favoring earlier arrivals in a tie. Once the bank is full, replace its lowest-ranked vector only if the incoming score is higher. If a key loses its place, the original parent answers for it. This strategy always fills its budget, even if the remaining gains are negative. For $k=0$ and $k=30$ it recovers Frozen and Always fork exactly.
+
+A uniform bank of $k$ slots includes each encountered key with probability $k/30$. If $A_0$ and $A_{30}$ denote the two endpoint accuracies for this history and test mapping, linearity gives expected accuracy $A_0+(k/30)(A_{30}-A_0)$. This comparison holds the parent fixed and matches the number of private vectors exactly. We specified eight as the focal budget. Ranking uses the practice mapping even when the test mapping is reversed. Each key and mapping produces just one distinct private fit reused across histories. The intervals therefore quantify sensitivity to ordering, conditional on this small collection and its practice scores.
+
+\input{reference-findings.tex}

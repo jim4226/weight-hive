@@ -1,0 +1,101 @@
+\section{What passed the check on 55 instruction tasks?}
+\label{sec:original}
+
+\subsection{Cohort, schedule and grading}
+
+We selected one English binary instruction task per source group in a custom subset of Super-NaturalInstructions. Five tasks were reserved for development. The 55 study tasks span 26 catalog categories and 5,280 distinct inputs. Each task supplies 96 questions, balanced by source label within each of the three practice blocks and a fourth block of 48 grading questions. The model sees the instruction, the input and the two answer choices. The runner can use the practice labels but withholds all grading answers and scores during adaptation.
+
+We partition the tasks into five folds. In each fold the learner encounters 44 tasks, once each. We set 11 tasks aside as an untouched panel. We use eight orders and run each twice, reversing the answers assigned to A and B throughout the second run. Each policy starts from scratch on the same 80 schedules per model. We evaluate Qwen2.5-0.5B-Instruct and SmolLM2-360M-Instruct \citep{qwen2024report,benallal2025smollm2}. We added Qwen2.5-1.5B-Instruct as a scale check before grading, with a different numerical configuration. Appendix~\ref{app:implementation} describes selection, precision, checks with physically installed weights and sensitivity to batching.
+
+The primary endpoint was the change in accuracy on the same 11 untouched tasks between 0 and 44 offers. Each task is held out in 16 histories and encountered in 64. We average paired differences within task, then give all 55 tasks equal weight. We report percentile intervals from 10,000 resamples of the 55 task differences. These intervals measure sensitivity to the mix of evaluation tasks conditional on the fitted histories. Training sets overlap, and questions recur. The 240 model histories cannot be treated as independent replications. Comparisons beyond the primary endpoint are secondary, without adjustment for multiplicity.
+
+We fixed the original transfer criterion and logged how each candidate would affect earlier and untouched tasks before grading. The restriction to \emph{shared} edits with strict gains on both audit blocks, the replay coverage analysis and the partition of later losses below were motivated by the graded results. They are exploratory. Section~\ref{sec:followup} evaluates a proposed change on a different set of tasks.
+
+\subsection{Improvement on replay can coexist with loss on earlier tasks}
+\label{sec:strict}
+
+For offer $t$, let $E_t$ be the earlier keys still exposed, and let $C_i(w)$ count correct answers on the 48 grading questions of key $i$ using vector $w$. Define
+\begin{equation}
+ D_t=\sum_{i\in E_t}\left[C_i(v_t)-C_i(u_t)\right].
+ \label{eq:diff}
+\end{equation}
+This quantity is the immediate change in the number correct on \emph{all} earlier grading questions if shared. Protected keys are absent because their contributions vanish. For a shared edit $D_t$ is realized. For a keep or fork decision it is counterfactual, and the realized change on earlier tasks is zero.
+
+\begin{table}[tb]
+\caption{Shared edits with strict gains on both audit blocks. A loss means $D_t<0$. Joint counts those losses for which the current task improved on grading questions. Current, earlier and panel changes are in percentage points. Earlier weights each exposed task once per edit. The last column counts replay rows served by frozen specialists, out of 16.}
+\label{tab:strict}
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & Edits & Losses & Loss rate & Joint & Current & Earlier & Panel & Frozen \\
+\midrule
+Qwen 0.5B & 220 & 147 & 66.8\% & 128 & $+13.85$ & $-1.10$ & $+0.07$ & 5.44 \\
+SmolLM2 360M & 230 & 129 & 56.1\% & 99 & $+11.97$ & $-0.50$ & $+0.02$ & 4.90 \\
+Qwen 1.5B & 432 & 247 & 57.2\% & 230 & $+20.23$ & $-0.74$ & $-0.23$ & 4.08 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+Of 10,560 offers, 1,593 led to shared writes. In 882 of those, both audit counts increased strictly. On separate grading questions, the total correct on earlier tasks fell in 523 cases (59.3\%), stayed constant in 22 and rose in 337. The current task itself improved in 457 of the 523 losses. Thus an audit can miss damage elsewhere even when its assessment of local improvement holds up. The pooled rate describes this particular mixture of edits. A one-question loss and a much larger loss each count once.
+
+The earlier column in Table~\ref{tab:strict} equals $100\sum_t D_t/(48\sum_t |E_t|)$ over the selected edits. Giving every edit equal weight instead yields $-0.97$, $-0.60$ and $-1.13$ points in table order. Both summaries are negative in each of the five folds for every model. These are immediate differences. Increasing the stringency of the rule would also change later candidates.
+
+\input{riskplot.tex}
+
+Figure~\ref{fig:risk} asks a different question. Before restricting to shared writes, how much did a replay gain say about the risk of sharing? For the larger Qwen, 672 proposals gained on both audits. Sharing each from its own starting state would have lowered the earlier score in 427 cases. In the bin losing at least four replay answers, the loss rate was 157/177. Even among proposals gaining at least four replay answers, it was 40/60. Replay distinguished higher-risk groups on this model, yet even the strongest replay bin lost earlier answers two times in three. The smaller models show less separation across bins.
+
+The 882 strict passes used 4,084 of 14,112 replay slots on frozen keys, or 4.63 per check. Still, 25 of the 49 strict passes with all 16 slots exposed lost earlier answers. This small, selected subset shows that spending slots on specialists is only one possible source of failure. The follow-up therefore tests the policy change directly.
+
+\subsection{Which losses accumulate?}
+\label{sec:account}
+
+For each encountered key $i$ we score the same 48 questions at initialization ($B_i$), just before the task arrives ($P_i$), immediately after its action ($I_i$) and at the final return ($F_i$). In counts,
+\begin{align}
+ F_i-B_i &= (P_i-B_i) + (I_i-P_i) + (F_i-I_i), \label{eq:arrival}\\
+ \sum_i(F_i-I_i)&=\sum_{t:\,\text{share}}D_t . \label{eq:ledger}
+\end{align}
+To see the second identity, sum successive score changes for a task after its arrival. Every subsequent keep or fork contributes zero. Summing the shared changes across tasks gives Equation~\ref{eq:diff}. The same argument for a fixed panel accounts for its entire change between any two checkpoints. We verified both identities in integer counts for each run, including all four panel intervals.
+
+\begin{table}[tb]
+\caption{Final return gain split into inherited change, the task's own decision and the contribution of subsequent writes. We split the latter between strict replay gains and replay ties. A write with no earlier exposure contributes zero. All terms use points per encountered task, including protected tasks. The common denominator is $80\times44\times48$ answers per model.}
+\label{tab:ledger}
+\begin{center}
+\begin{tabular}{lrrrrl}
+\toprule
+Model & Inherited & Own & Later, strict & Later, tie & Total [95\% interval] \\
+\midrule
+Qwen 0.5B & $+0.66$ & $+10.17$ & $-0.94$ & $-0.47$ & $+9.42\ [6.32,12.87]$ \\
+SmolLM2 360M & $+0.26$ & $+4.18$ & $-0.51$ & $-0.46$ & $+3.47\ [1.84,5.29]$ \\
+Qwen 1.5B & $-2.82$ & $+9.18$ & $-1.68$ & $-3.01$ & $+1.68\ [-0.47,3.82]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+For Qwen 1.5B, decisions on the arriving tasks added 9.18 points. Earlier writes had already cost 2.82 points when those tasks arrived. Subsequent writes erased another 4.69. Of the latter loss, 1.68 points came from the 432 strict passes and 3.01 from 330 writes with an exposed task and a replay tie (Table~\ref{tab:ledger}). This accounting attributes realized changes along one trajectory. It cannot estimate the gain from retrospectively deleting an entire class of edits.
+
+\subsection{What the audit bought}
+\label{sec:transfer}
+
+\begin{table}[tb]
+\caption{Accuracy (\%) on untouched tasks after the indicated numbers of offers under the checked policy. The final column reports the paired change from initialization in percentage points.}
+\label{tab:panel}
+\begin{center}
+\begin{tabular}{lrrrrrl}
+\toprule
+Model & 0 & 11 & 22 & 33 & 44 & Change [95\% interval] \\
+\midrule
+Qwen 0.5B & 50.08 & 50.37 & 50.65 & 50.36 & 50.39 & $+0.31\ [-0.54,1.24]$ \\
+SmolLM2 360M & 49.75 & 49.71 & 49.55 & 49.75 & 49.64 & $-0.12\ [-0.94,0.74]$ \\
+Qwen 1.5B & 60.23 & 57.56 & 56.80 & 56.07 & 55.63 & $-4.60\ [-6.25,-3.02]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+The original criterion required an increase at each interval and a positive lower endpoint on both smaller models. Neither model met it (Table~\ref{tab:panel}). Across the three models, 96 of 240 histories finished above baseline. None improved at all four intervals. The larger Qwen declined in all five folds, with 45 of 55 tasks finishing below baseline.
+
+To evaluate the audit itself, we ran a policy that always followed the model's vote. On the larger Qwen, the checked policy did better by 1.97 points on untouched tasks $[1.15,2.86]$ and 0.81 on returns $[0.14,1.51]$. Both policy differences included zero in their intervals on both smaller models. These comparisons include the extra supervision used by the audit. They also include the changes to later histories.
+
+Holding the starting state fixed exposes the price of the veto. Of 1,547 vetoed votes on the larger Qwen, 1,190 would have raised the current grading score. Applying every vote at those original states across all 3,520 decisions would have raised the average immediate gain from 9.18 to 13.95 points. On the same offers the average change on earlier tasks would have fallen from $-0.25$ to $-1.09$ points, including protected tasks and excluding the first offer. Appendix~\ref{app:controls} compares placement rules, private storage and weaker sources of feedback.

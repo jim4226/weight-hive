@@ -1,0 +1,52 @@
+\begin{table}[tb]
+\caption{One-step comparisons at identical Original states. All gates see the same proposals. \emph{Omit} skips protected keys only. \emph{Spread} covers different keys without removing protected ones. \emph{Matched} gives the exact expectation for selecting as many eligible shares as Exposed uniformly within each history. Gain and loss are contributions in points per encountered task. Shares are totals.}
+\label{tab:fixed}\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Model & Quantity & Original & Omit & Spread & Exposed & Matched & Random\\\midrule
+Qwen 1.5B & Shares & $1417$ & $1389$ & $1422$ & $1358$ & $1358$ & $1319$ \\
+ & Gain & $+3.71$ & $+3.67$ & $+3.65$ & $+3.62$ & $+3.61$ & $+3.56$ \\
+ & Loss & $+2.13$ & $+2.11$ & $+2.30$ & $+2.11$ & $+2.51$ & $+2.90$ \\
+\midrule
+Qwen 0.5B & Shares & $890$ & $861$ & $875$ & $869$ & $869$ & $784$ \\
+ & Gain & $+2.97$ & $+2.94$ & $+2.94$ & $+2.92$ & $+2.91$ & $+2.87$ \\
+ & Loss & $+0.42$ & $+0.40$ & $+0.40$ & $+0.43$ & $+0.51$ & $+0.48$ \\
+\midrule
+SmolLM2 360M & Shares & $677$ & $649$ & $656$ & $630$ & $630$ & $663$ \\
+ & Gain & $+0.58$ & $+0.56$ & $+0.57$ & $+0.56$ & $+0.56$ & $+0.60$ \\
+ & Loss & $+0.11$ & $+0.08$ & $+0.04$ & $+0.08$ & $+0.10$ & $+0.13$ \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[tb]\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Costs and transfer for each evolving trajectory. Pass is the percentage of eligible share proposals accepted. Memory is average extra storage in KiB for private vectors. Panel columns give accuracy on untouched keys. Return columns compare final with frozen accuracy after reversing the option order only at return.}
+\label{tab:costs}\begin{tabular}{llrrrrrrrr}\toprule
+& & & & \multicolumn{4}{c}{Panel after offers} & \multicolumn{2}{c}{Reversed}\\\cmidrule(lr){5-8}\cmidrule(lr){9-10}
+Model & Gate & Pass & KiB & 0 & 10 & 20 & 30 & Frozen & Final\\\midrule
+Qwen 1.5B & Original & $53.7$ & $434.7$ & $56.93$ & $55.17$ & $53.97$ & $53.24$ & $56.93$ & $54.24$ \\
+ & Exposed & $50.2$ & $427.6$ & $56.93$ & $55.07$ & $54.11$ & $53.56$ & $56.93$ & $54.45$ \\
+ & Random & $49.1$ & $436.8$ & $56.93$ & $54.98$ & $53.65$ & $52.78$ & $56.93$ & $54.09$ \\
+\midrule
+Qwen 0.5B & Original & $59.9$ & $243.0$ & $50.23$ & $50.48$ & $50.61$ & $50.66$ & $50.23$ & $51.07$ \\
+ & Exposed & $58.5$ & $241.2$ & $50.23$ & $50.52$ & $50.53$ & $50.53$ & $50.23$ & $51.02$ \\
+ & Random & $52.0$ & $249.4$ & $50.23$ & $50.61$ & $50.57$ & $50.68$ & $50.23$ & $50.96$ \\
+\midrule
+SmolLM2 360M & Original & $58.6$ & $136.3$ & $50.11$ & $50.01$ & $49.90$ & $49.92$ & $50.11$ & $50.05$ \\
+ & Exposed & $55.0$ & $134.9$ & $50.11$ & $50.02$ & $49.90$ & $50.01$ & $50.11$ & $49.98$ \\
+ & Random & $55.2$ & $138.5$ & $50.11$ & $49.93$ & $49.96$ & $50.04$ & $50.11$ & $49.90$ \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[tb]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Exposed compared with Original. Positive values favor Exposed. Two columns score each mapping separately. Omit 3 excludes targets sharing known source lineages with the earlier study. Signs count the 37 family means above, at and below zero. All except signs are percentage points.}
+\label{tab:sensitivity}\begin{tabular}{llrrrrr}\toprule
+Model & Outcome & First & Reversed & Omit 3 & Median & Signs $(+/0/-)$ \\\midrule
+Qwen 1.5B & Loss prevented & $-0.05$ & $+0.16$ & $+0.04$ & $+0.03$ & $20/1/16$ \\
+ & Gain difference & $-0.21$ & $-0.10$ & $-0.17$ & $-0.14$ & $12/0/25$ \\
+ & Final difference & $-0.20$ & $+0.10$ & $-0.08$ & $+0.05$ & $20/0/17$ \\
+\midrule
+Qwen 0.5B & Loss prevented & $+0.01$ & $+0.06$ & $+0.03$ & $+0.10$ & $21/0/16$ \\
+ & Gain difference & $-0.10$ & $-0.09$ & $-0.10$ & $0.00$ & $17/3/17$ \\
+ & Final difference & $-0.06$ & $-0.01$ & $-0.03$ & $+0.10$ & $21/0/16$ \\
+\midrule
+SmolLM2 360M & Loss prevented & $0.00$ & $+0.01$ & $+0.02$ & $-0.03$ & $15/1/21$ \\
+ & Gain difference & $+0.07$ & $-0.04$ & $+0.01$ & $+0.02$ & $19/1/17$ \\
+ & Final difference & $+0.09$ & $+0.04$ & $+0.05$ & $+0.03$ & $21/0/16$ \\
+\bottomrule\end{tabular}\end{table}

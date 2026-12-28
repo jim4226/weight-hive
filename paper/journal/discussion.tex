@@ -1,0 +1,25 @@
+\section{Implications and limits}
+\label{sec:discussion}
+
+\paragraph{A check has two jobs.}
+A useful veto changes which proposals make it into the parent. A reliable assurance about an individual update would also require the accepted proposals to preserve performance on other examples. The first property can hold when the second fails. To test both, report the effect on fresh earlier examples for each accepted update, including the magnitude of any loss. Then compare complete histories against a rule that shares at a similar rate. The two evaluations answer different questions because today's shared weights determine tomorrow's candidate.
+
+\paragraph{When to keep an edit private.}
+In the first study all three models did better on returning tasks with a private vector for every task than with the checked policy. This comparison assumes a stable answer code, known keys and enough storage. Changing the answer mapping at test time reversed that ranking on the smaller two. A specialist can preserve a task convention that a future request will no longer follow. The choice of return conditions matters as much as the accuracy obtained under them.
+
+\paragraph{What the benchmark permits.}
+A constant letter earns 50\% on every balanced block. The frozen Qwen 0.5B and SmolLM2 models begin within a quarter point of this level on the second collection. A near-zero change in their average accuracy can coexist with many changed answers. Each private patch also has access to a reliable task key. Without that key, a learner must decide which specialist to call, if any, and a routing error can undo a correct edit.
+
+\paragraph{Scope.}
+The fixed projection direction makes sequential edits unusually easy to measure and may make them unusually prone to interference. The voter sees a count-maximizing instruction with no objective for future utility or storage. It has no access to future grading outcomes. The main policy needs external supervision at every step. The experiments establish neither a general strategy for autonomous learning nor a performance guarantee for generated answers. First-token choices can differ from free responses \citep{wang2024mismatch}. Appendix~\ref{app:boundary} reports a separate test of that boundary.
+
+\paragraph{Broader impact.}
+Saving a correction locally could let a user fix a recurring error without changing another user's model. A shared update that corrects a frequent request could quietly degrade less common tasks. Aggregate changes can also conceal losses for particular users, languages or groups. This study evaluates English benchmark items, including potentially offensive text, and includes no assessment of subgroup safety. A deployment would need evaluations tied to the affected users, a way to roll back changes and controls on the collection and retention of replay examples.
+
+\section{Conclusion}
+
+A shared update can help the task that produced it and pass a second, labeled replay check while reducing accuracy on earlier tasks. Tracking which tasks still use the shared weights makes that loss directly measurable.
+\FollowupConclusion{}
+
+\paragraph{Reproducibility and AI assistance.}
+The human author proposed the question of testing updates and retaining callable copies. OpenAI Codex and parallel AI agents contributed to experimental design, implementation, execution, analysis, literature checks, writing and figures. The original evidence comes from the same research project as the follow-up. No independent party held the grading keys or replicated the experiments. Appendix~\ref{app:records} describes the records needed to audit the results. \artifactnote{}

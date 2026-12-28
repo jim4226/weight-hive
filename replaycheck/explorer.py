@@ -48,7 +48,15 @@ def payload():
             if [len(ids), sum(e[14] for e in ids), sum(e[13]-e[12] for e in ids)] != [
                     check["n"], check["old"], check["new"]]:
                 raise ValueError("Event table differs: "+m)
-    return dict(names=names, models=models)
+    omission = json.loads((d.OUT/"capacity-sensitivity.json").read_bytes())
+    fallback = json.loads((d.OUT/"fallback.json").read_bytes())
+    if (omission["capacity"] != 8 or omission["families"] != 37
+            or omission["combinations"] != 10295472):
+        raise ValueError("Unexpected omission design")
+    control = fallback["means"]["sample_keep"]
+    if any(control[s] != models["large"]["arms"]["original"][s] for s in ("final", "swap")):
+        raise ValueError("Different follow-up control")
+    return dict(names=names, models=models, omit=omission["models"], fallback=fallback)
 
 
 def render(content):

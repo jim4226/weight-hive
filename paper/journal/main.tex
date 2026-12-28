@@ -1,0 +1,48 @@
+\documentclass[10pt]{article}
+\InputIfFileExists{format-mode.tex}{}{}
+\ifdefined\PublicPreprint
+  \usepackage[preprint]{tmlr}
+\else
+  \usepackage{tmlr}
+\fi
+\usepackage{amsmath,amssymb,booktabs,graphicx,tikz}
+\usepackage{url}
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+\usepackage[hidelinks]{hyperref}
+\title{Who Should Inherit a Weight Edit?\\Replay Checks Can Miss Losses on Earlier Tasks}
+\hypersetup{pdftitle={Who Should Inherit a Weight Edit? Replay Checks Can Miss Losses on Earlier Tasks},
+ pdfsubject={Replay, specialization and transfer in continual learning}}
+\ifdefined\PublicPreprint
+  \input{public.tex}
+\else
+  \author{Anonymous authors}
+  \hypersetup{pdfauthor={Anonymous}}
+  \newcommand{\artifactnote}{}
+\fi
+\input{followup-claim.tex}
+\begin{document}
+\maketitle
+\ifdefined\WorkingCopy
+  \textbf{Internal working draft. Follow-up pending. No submission has been made.}
+\fi
+\begin{abstract}
+When should a language model share a correction across tasks? We test whether an improvement on a small replay sample predicts what happens to earlier tasks.
+The model votes to share a rank-one edit, save it for the current task or discard it. A supervisor checks the vote on labeled practice examples. In a retrospective analysis across three models and 55 binary tasks, 882 shared edits strictly improved both practice scores. Of these, 523 reduced the number of correct answers on held-out questions from earlier tasks. In 457 of those cases the current task improved on held-out questions. Frozen specialists answered an average of 4.63 of the 16 replay questions in these 882 cases. A shared edit could never change those answers.
+\FollowupAbstract{}
+\end{abstract}
+\input{motivation.tex}
+\input{method.tex}
+\input{discovery.tex}
+\input{followup.tex}
+\input{discussion.tex}
+\bibliography{references}
+\bibliographystyle{tmlr}
+\appendix
+\input{appendix.tex}
+\input{prospective-appendix.tex}
+\input{conditional.tex}
+\input{reference.tex}
+\input{fallback.tex}
+\end{document}

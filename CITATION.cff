@@ -1,18 +1,20 @@
 cff-version: 1.2.0
-message: "Please cite the working preprint when using the test-and-fork study. For other experiments include the exact repository revision."
+message: "Please cite the current preprint when using the two replay studies. For other experiments include the exact repository revision."
 title: "Weight Hive"
 type: software
 authors:
   - family-names: Mohammed
     given-names: Jaron
+    affiliation: Independent Researcher
 repository-code: "https://github.com/jim4226/weight-hive"
 preferred-citation:
   type: unpublished
-  title: "Who Should Inherit a Weight Edit?"
+  title: "Who Should Inherit a Weight Edit? Replay Checks Can Miss Losses on Earlier Tasks"
   authors:
     - family-names: Mohammed
       given-names: Jaron
+      affiliation: Independent Researcher
   year: 2026
   month: 12
-  notes: "AI-assisted working preprint. No peer review."
+  notes: "Version 2. AI-assisted research preprint. No peer review."
   url: "https://github.com/jim4226/weight-hive/blob/main/paper/weight-hive.pdf"

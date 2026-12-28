@@ -1,0 +1,27 @@
+\section{What did the replay check miss?}
+\label{sec:intro}
+
+On its fifth task, Qwen2.5-1.5B improved from 8 to 14 correct answers on 16 check questions. It also improved from 12 to 13 on a replay of 16 earlier questions. The model had voted to share the edit. The check allowed it. On 48 fresh questions from the current task, its score rose from 24 to 33. On 144 fresh questions from three earlier tasks, it lost 11 correct answers in total.
+
+There had been \emph{four} earlier tasks. The third, about tweets, had a frozen specialist that answered six of the replay questions. The shared edit could never change any of those six answers. A private copy for the new task would have produced the same nine extra correct answers at this step and spared the earlier tasks. It would also have cost another stored vector and changed which future edits the system considered.
+
+This is the first shared update in the first scheduled run of our largest model. It illustrates a decision that arises whenever a learner can choose the scope of an update. A new example can teach a rule that future requests will need, or a convention that conflicts with earlier tasks. Even if the system can estimate the gain on the current task, how should it tell which other tasks can safely inherit the edit?
+
+We study this question under deliberately favorable conditions for specialization. Each task has a reliable key. A numerical solver supplies one candidate change. A language model sees practice scores and votes to keep its weights, share the candidate or save it for the current key. An external check can veto the vote. We can therefore hold the candidate and its starting state fixed while measuring who gains and who loses from each action.
+
+We first use 55 tasks from Super-NaturalInstructions \citep{wang2022superni}. The original study asked whether repeated decisions improve performance on new tasks. After measuring that endpoint, we went back to each decision. We show how to account exactly for the accumulated losses on earlier tasks, including the share attributable to edits with favorable replay scores. A follow-up on different tasks from BIG-bench \citep{bigbench} tests whether the choice of replay questions matters when the number of checks is limited. We compare targeting the replay questions with simply admitting fewer edits. A separate comparison holds the number of private copies fixed and asks which copies to keep (Appendix~\ref{app:reference}).
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{What the model decides.}
+SEAL learns to generate material for its own updates \citep{zweiger2025seal}. More recent preprints study models that write programs to edit their weights \citep{zhang2026selfwrite,ling2026selfwsp}, learn when to call adaptation procedures \citep{lu2026agentic}, or separate general feedback from specific refinements \citep{li2026slift}. In our experiment the model votes on where to put a proposed edit. The solver, feedback, memory and veto rule come from the experimenter. This restriction lets us assign the same candidate to different destinations and evaluate all three at the time of the vote.
+
+\paragraph{Who inherits an edit.}
+SERAC learns when to use a stored correction \citep{mitchell2022serac}. GRACE retrieves local corrections from a codebook while keeping the original weights fixed \citep{hartvigsen2023grace}. WISE routes queries between an original memory and an edited one \citep{wang2024wise}. In a recent preprint, \citet{alshoibi2026task} infer task identity from hidden-state subspaces and check answer compatibility and expert utility before sharing an expert. We supply task identity on return, a setting with a distinct information advantage \citep{vandeven2022types}. Even perfect retrieval leaves a question for the shared model. Which earlier tasks still depend on it, and how much evidence did they contribute to the decision?
+
+\paragraph{What replay protects.}
+Gradient episodic memory constrains loss on stored examples \citep{lopezpaz2017gem}. Maximally interfered retrieval prioritizes examples a provisional update puts at risk \citep{aljundi2019mir}. \citet{jin2024} learn to forecast which examples a language model will forget. In later work, they exploit low-rank associations between updates and forgotten examples to guide replay \citep{jin2025}. STABLE screens updates against a stability budget on reference questions \citep{hoy2025stable}. In a recent preprint, \citet{ariq2026certified} limit the largest change in an output distribution on a reserved set and give conditions for extending that bound beyond the set. Our check compares total correct answers. Several regressions can therefore cancel against improvements. A query handled by an unchanged specialist contributes zero to the measured change even if the shared model would now get the answer wrong. We distinguish that structural zero from a genuinely unchanged answer under the new shared weights.
+
+\paragraph{How to evaluate a history.}
+Continual instruction benchmarks track forgetting and transfer \citep{zhang2023citb}. The Control Map of \citet{zhao2026control} separates acquisition, retention, locality and transfer, and shows why equal numbers of updates need not imply comparable histories. We use this distinction at the level of an individual offer. We can evaluate an unused action immediately from the same starting weights. To assess how a different policy would finish, we run its own sequence of decisions.

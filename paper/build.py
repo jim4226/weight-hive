@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "paper"
-PAPER = HERE / "weight-hive.pdf"
+PAPER = HERE / "v1" / "weight-hive.pdf"
 
 
 def main():

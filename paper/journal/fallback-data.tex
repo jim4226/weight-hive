@@ -1,0 +1,17 @@
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3.6pt}
+\caption{Exploratory rerun on Qwen 1.5B. Each policy starts from the same checkpoint. The Rows column gives the old audit items needed per arrival, averaged over all offers, if only qualifying shares are checked. Shares, saved vetoes and total private vectors are means per 30 offers. Gain, loss and untouched panel change are in points. Final and reversed accuracies are percentages.}
+\label{tab:fallback}\begin{tabular}{lrrrrrrrrr}\toprule
+Check, veto & Rows & Shares & Saved & Private & Gain & Loss & Panel & Final & Reversed\\\midrule
+16, discard & $4.54$ & $4.79$ & $0.00$ & $6.21$ & $+3.71$ & $+2.13$ & $-3.69$ & $56.15$ & $54.24$ \\
+16, save & $4.58$ & $4.95$ & $3.86$ & $9.97$ & $+5.13$ & $+2.25$ & $-3.67$ & $57.43$ & $54.99$ \\
+All, discard & $49.91$ & $1.27$ & $0.00$ & $5.88$ & $+2.07$ & $+0.08$ & $-1.45$ & $57.72$ & $56.30$ \\
+All, save & $36.78$ & $0.92$ & $6.63$ & $12.42$ & $+4.01$ & $+0.10$ & $-1.28$ & $59.71$ & $57.29$ \\
+\bottomrule\end{tabular}\par\medskip
+\begin{tabular}{llrr}\toprule
+Policy & Comparator & Final difference (points) & 95\% order interval\\\midrule
+16, save & 16, discard & $+1.29$ & $[+1.10, +1.47]$ \\
+All, discard & 16, discard & $+1.57$ & $[+1.35, +1.79]$ \\
+All, save & All, discard & $+1.99$ & $[+1.85, +2.14]$ \\
+All, save & 16, save & $+2.28$ & $[+2.08, +2.49]$ \\
+All, save & 16, discard & $+3.57$ & $[+3.36, +3.77]$ \\
+\bottomrule\end{tabular}\end{table}

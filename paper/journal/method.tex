@@ -1,0 +1,63 @@
+\section{An experiment with one candidate and three actions}
+\label{sec:design}
+
+\subsection{The proposal}
+
+Each request has two possible answers. The prompt assigns them to A and B. We modify only $W_0\in\mathbb{R}^{h\times p}$, the output projection of the last feedforward block. At the last prompt token, let $z$ be its input and $r$ the original residual just before final normalization. Multiply the B-minus-A output embedding difference elementwise by the normalization gains to obtain $d$. For a stored vector $u\in\mathbb{R}^p$, the model uses
+\begin{equation}
+  a=\frac{d}{d^\top d}, \qquad
+  W(u)=W_0+a u^\top, \qquad
+  \ell_B-\ell_A =
+  \frac{d^\top r+z^\top u}{\sqrt{\lVert r+a(z^\top u)\rVert^2/h+\epsilon}} .
+  \label{eq:edit}
+\end{equation}
+The denominator is positive. Dividing $z$ and $d^\top r$ by the original denominator gives a feature $x$ and margin $m$. We answer B if $m+x^\top u>0$ and A otherwise. Thus the binary decision reduces exactly, in real arithmetic, to a linear correction on frozen features. We use the actual edited denominator when comparing digit logits across prompts.
+
+The shared model, or parent, starts at $u=0$. The first 16 examples of each new task provide feature rows $X$, original margins $m$ and targets $y$ of $+2$ for B and $-2$ for A. A ridge fit \citep{hoerl1970} around the current parent gives
+\begin{equation}
+ v=u+X^\top(XX^\top+\lambda I)^{-1}(y-m-Xu), \qquad
+ \lambda=0.01\,\mathrm{tr}(XX^\top)/16 .
+ \label{eq:ridge}
+\end{equation}
+If necessary, we shrink $v$ to enforce $\lVert av^\top\rVert_F\le 0.02\lVert W_0\rVert_F$. All successive shared writes use the same left direction. This enables exact comparisons from cached features and restricts the changes the model can express.
+
+\subsection{The vote and the veto}
+
+Three disjoint blocks of 16 questions support fitting, voting and auditing. The vote and audit each replay 16 additional earlier questions, except on the first task. We rank pairs of earlier key and row index by hash and take the lowest 16 without replacement. Both checks use the same indices in different blocks. The current audit questions are fresh. Earlier ones can recur.
+
+Let $g$ and $r_{\rm old}$ be the changes in current and replay probe counts if shared. We show the parent the three total scores (Table~\ref{tab:actions}) and ask which action passed the most tests. The model scores digits under all six assignments to actions. We subtract the logits from matched menus with all counts set to the keep count, center over digits, align actions and average. Ties within $10^{-10}$ favor keep, share and fork in that order. Appendix~\ref{app:implementation} gives the prompt and costs.
+
+\begin{table}[tb]
+\caption{One proposal, three destinations. The left columns show which weights answer each key and how the probe score changes. The right columns reconstruct the opening example at the instant of the decision. Sharing and forking tied on the probe. A fork would have preserved eleven more held-out answers at the cost of one extra vector.}
+\label{tab:actions}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccrrrr}\toprule
+ & \multicolumn{2}{c}{Weights used} & & \multicolumn{4}{c}{Correct answers on held-out items} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-8}
+Action & New & Exposed & Probe change & New & Exposed & Private & Total \\
+ & & & & /48 & /144 & /48 & /240 \\\midrule
+\inputrows example-data.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+A fork saves $v$ relative to $W_0$, insulating its answers from later parent changes. An earlier task is \emph{exposed} if it still uses the parent. Keep and share leave the current task exposed. Every new key uses the parent.
+
+The audit requires a strict gain in current correct answers for either edit and a nonnegative replay change for sharing. A veto means keep. We call shared edits that improved both audit counts \emph{strict passes}. This retrospective subset excludes replay ties and candidates the model declined to share.
+
+\subsection{What the replay budget can reveal}
+\label{sec:budget}
+
+Suppose $n$ earlier tasks each supply 16 audit rows and $e$ tasks are exposed. For any fixed proposal, an audit row from a specialist contributes exactly zero to the change in correct answers. Removing those zeros and rescaling the observed mean by a positive factor cannot change the sign. Replacing them with new measurements can.
+
+Imagine a fixed proposal, $n\ge e>0$ and random priorities before we observe the vote. Suppose $k$ exposed rows switch from correct to wrong and none improve. Under simple sampling without replacement, the chance of detecting a loss is
+\begin{equation}
+  1-\binom{16s-k}{16}\bigg/\binom{16s}{16}, \qquad
+  s=n\ \text{for all tasks},\quad s=e\ \text{for exposed tasks only}.
+  \label{eq:coverage}
+\end{equation}
+The numerator counts samples that miss every affected row. Only $16e/n$ of the original 16 draws come from exposed tasks in expectation.
+
+The alternative in Section~\ref{sec:followup} also spreads draws across exposed tasks. Each key supplies one row before any key supplies a second. If only one row is harmed, symmetry gives detection probability $1/e$, up from $1/n$. If all 16 rows of a single exposed key are harmed, detection requires visiting that key at least once. The probability becomes $\min(1,16/e)$ because the first round visits $\min(e,16)$ distinct keys. Compare Equation~\ref{eq:coverage} with $s=n$ and $k=16$ for the original rule.
+
+Coverage alone cannot guarantee retention. Our hash order is deterministic, the vote can depend on the sampled keys, improvements can offset losses and the grading questions differ from replay.

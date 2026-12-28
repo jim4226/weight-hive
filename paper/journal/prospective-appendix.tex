@@ -1,0 +1,37 @@
+\section{Follow-up construction and accounting}
+\label{app:followup}
+
+\paragraph{Task selection and provenance.}
+We screened 40 candidate families with multiple-choice questions, selected for length, availability and task variety. We removed duplicate records, shuffled with seed 42 and reserved the final 20\% (at least 16 rows) as validation, following the SeqIO recipe. The filter required a unique correct answer, a total length at most 1,100 characters for the instruction, input and two selected choices, and 24 examples per correct letter in each split. We ordered the two options by hashing their text within each task. We used the task prefix when present and otherwise its description. Logical deduction (five objects), logic grid puzzle and moral permissibility did not meet the final selection requirements. Scores refer to this derivative, not to the official benchmark.
+
+Across all 3,552 inputs, we excluded identical normalized word sequences and pairs with at least 80\% Jaccard similarity over word five-grams, also checking the 5,760 earlier inputs. This cannot rule out paraphrases or exposure in pretraining. Three families have identifiable connections to older sources through SNLI, SQuAD and DailyDialog. We omit them as scoring targets in a sensitivity check while leaving the histories fixed. The movie recommendation task uses the MovieLens Latest Small data from GroupLens Research at the University of Minnesota \citep{harper2015}. We also acknowledge the TimeDial authors \citep{qin2021}. The supplement gives task-level credits and links to the source terms.
+
+\paragraph{Exact comparison at a fixed history.}
+We replay each decision from the Original arm with the proposal, vote, current check and parent fixed. We also evaluate two partial changes. One skips protected keys without spreading draws. The other spreads draws but includes protected keys. For a rate control, suppose Exposed passes $k$ of the $m$ eligible shares in this history. Each share would be selected with probability $k/m$ under uniform thinning to exactly $k$ shares. Summing its held-out effects with that weight gives the exact expected one-step total. Histories with no such opportunities need no thinning. The calculation preserves the common fallback. Changing a decision here leaves the next parent unchanged by construction. Only the live comparisons propagate it.
+
+The comparison separates the choice of edits from their number. Let $G_h$ contain the $m_h>0$ eligible proposals at fixed states of history $h$. Let $b_t$ indicate acceptance by Exposed and let $D_t$ be the earlier-task change in correct answers if shared. With $\bar b_h=k_h/m_h$, the advantage in earlier correct answers over the exact count control is
+\begin{equation}
+ \sum_{t\in G_h} b_t D_t - \bar b_h \sum_{t\in G_h} D_t
+  = \sum_{t\in G_h}(b_t-\bar b_h)(D_t-\bar D_h)
+  = m_h \operatorname{Cov}_{G_h}(b,D).
+ \label{eq:selection}
+\end{equation}
+The covariance uses divisor $m_h$. The identity follows because the centered indicators sum to zero. A check can reject many writes and still have zero advantage if it fails to select writes with better outcomes. When $k_h$ is zero or $m_h$ the selection advantage is exactly zero. To express protection in percentage points, sum over histories and multiply by $100/(296\cdot30\cdot48)$. The same identity applies to immediate gains after substituting the current-task change for $D_t$.
+
+\input{prospective-checks.tex}
+
+\paragraph{Precision near the decision threshold.}
+The lower bound against Random was close to zero. After viewing the results we computed the entire order bootstrap distribution. Let $d_{po}$ be the sum of the two answer-mapping contrasts in numbers correct for order $o$ in panel $p$. The coefficients of
+\[
+  \prod_{p=1}^{37} \left( \sum_{o=1}^{4} z^{d_{po}}\right)^4
+\]
+count all $4^{148}$ resamples by their total contrast. We convolved the integer counts, tracking the lowest exponent separately. We took the first totals whose cumulative fractions reached $0.025$ and $0.975$ and multiplied by $100/(296\cdot30\cdot48)$. For loss prevented on Qwen 1.5B, this gave $[-0.141,0.249]$ against Original and $[-0.006,0.520]$ against Random. All six loss intervals across the three models still include zero. This check removes Monte Carlo variation conditional on the four observed orders per panel. It adds no new orders. The main results retain the planned 10,000 draws.
+
+\paragraph{Compute and numerical checks.}
+A complete run uses 7,104 task prompts per model in 592 batches. We cache features for both answer mappings. The 26,640 live decisions per model request 53,280 menu batches, half for digit calibration. A cache of 2,048 menus shared by all arms avoids repeating upstream calculations. We count cache misses for one uninterrupted pass over the schedules, excluding loading, retries, numerical checks and offline diagnostics. The 30-vector storage limit counts private coefficients only. A complete deployment would also need lookup keys, the backbone and a routing mechanism.
+
+We selected the first order under both letter assignments. In each arm we installed the parent and proposal separately at offers 1, 10, 20 and 30 and at the first share and first fork, if present. We counted each selected offer once. For each installation we compared four current questions at fixed offsets. At the parent we also regenerated the vote and deployed decision. We verified restoration after each change. Table~\ref{tab:readback} describes agreement for this sample, including repeats of identical states across arms.
+
+\input{hardware-data.tex}
+
+All 103 sampled votes and actions agreed. Five of 256 Qwen 1.5B answers differed from the archived predictions in the small-batch check. After seeing this discrepancy, we repeated the same 256 comparisons under the original prompt grouping, order and padding. All 256 agreed. The largest absolute difference in the two-option logit margin was $1.28\times 10^{-5}$ or less under the matched layout. These observations indicate sensitivity to the evaluation batch. They do not establish exact agreement for other schedules, hardware or prompts. We retained the original scores.
