@@ -260,6 +260,7 @@ def main():
             "dose",
             "veto",
             "streaming",
+            "handoff",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True

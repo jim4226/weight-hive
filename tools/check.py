@@ -85,6 +85,7 @@ def main():
         run("-I", "-S", "tools/audit_dose.py")
         run("-I", "-S", "tools/audit_veto.py")
         run("-I", "-S", "tools/audit_streaming.py")
+        run("-I", "-S", "tools/audit_handoff.py")
         run("-I", "-S", "web/veto.py", "--check")
         run("-I", "-S", "web/shelf.py", "--check")
         run("-I", "-S", "web/blind.py", "--check")
