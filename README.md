@@ -4,7 +4,7 @@
 
 One small Qwen model can keep a correction local, share it with everyone, or call a specialist that remembers earlier feedback. The expensive mistake is sharing a correction that helps one person and hurts the next.
 
-[Call budget explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/call-budget.html) · [Routing calculator](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-learn.html) · [Run the controller](handoff/README.md#use-the-controller) · [Verify the numbers](docs/reproduce.md) · [Research notes](docs/research.md)
+[Three-page findings](docs/findings.pdf) · [Call budget explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/call-budget.html) · [Routing calculator](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-learn.html) · [Run the controller](handoff/README.md#use-the-controller) · [Verify the numbers](docs/reproduce.md) · [Research notes](docs/research.md)
 
 ## The practical answer
 

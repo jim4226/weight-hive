@@ -2,6 +2,10 @@
 
 Start from the repository root. Use a fresh checkout for model reruns. The committed `results/` directory is the evidence for the original experiments. Write new results under `runs/`. Several commands refuse an existing destination so that two runs cannot be silently mixed.
 
+## Illustrated findings
+
+[The three-page report](findings.pdf) reads the archived measurements. To rebuild it from the repository root, use ReportLab 5.1.0 with local Georgia, Georgia Italic, Segoe UI and Segoe UI Bold font files. Run `python web/findings.py --fonts /path/to/fonts --output my-findings.pdf`. The default font location is the Windows system font directory. The plots are vectors and the links lead to the individual protocols and results.
+
 ## Most recent studies
 
 * [Skip a full local call](../interval/README.md#try-it) includes a two-class example, a NumPy implementation and a CPU benchmark.
