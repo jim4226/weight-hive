@@ -1,6 +1,12 @@
 # Data and model credits
 
-The code uses six public research datasets and a local model checkpoint. The source archive includes derived score tables and one fully synthetic browser episode. Original natural-language requests, raw sensor recordings, activations, learned model dumps and downloaded checkpoint files stay outside the distribution.
+The experiments use public research datasets, documentation and locally loaded checkpoints. The source archive includes derived score tables and one fully synthetic browser episode. Original natural-language requests, raw sensor recordings, activations, learned model dumps and downloaded checkpoint files stay outside the distribution.
+
+## Super-NaturalInstructions and the three study models
+
+Yizhong Wang et al. [Super-NaturalInstructions](https://aclanthology.org/2022.emnlp-main.340/), EMNLP 2022. For the new [test-and-fork study](../prospect/README.md) we took a custom subset from [this revision](https://github.com/allenai/natural-instructions/tree/55a365637381ce7f3748fa2eac7aef1a113bbb82/tasks). The [catalog](../results/prospect/tasks.json) lists all 60 original task IDs, source groups, reported terms and file digests. Five tasks were for development and 55 were scored. See [the cohort plan](../prospect/cohort.md) for filtering, deduplication, disjoint blocks and balancing. These scores are specific to our binary subset.
+
+Each source's own terms govern its examples. Some restrict commercial use. The public records give counts, decisions and hashes. They do not contain the task inputs, reference answers, learned parameters or prompt features. The experiment uses the Qwen checkpoint below, [SmolLM2-360M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/tree/a10cc1512eabd3dde888204e902eca88bddb4951) from Hugging Face and [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306) from the Qwen team.
 
 ## CLINC150
 

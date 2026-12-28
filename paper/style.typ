@@ -17,13 +17,8 @@
   })
   text(fill: accent, size: 0.94em)[\[#entries.join([, ])\]]
 }
-#let titleline(num, body) = block(above: 0.6pt, below: 16pt, sticky:true)[
-  #set text(size: 17pt, weight: "bold")
-  #text(fill: accent)[#num]#h(9pt)#body
-]
-#let sub(body) = block(above: 16pt, below: 10pt, sticky:true)[
-  #text(size: 12.5pt, weight: "bold", fill: ink)[#body]
-]
+#let titleline(num, body) = heading(level: 1, outlined: true, bookmarked: true)[#text(fill: accent)[#num] #h(6pt)#body]
+#let sub(body) = heading(level: 2, outlined: false, bookmarked: false, body)
 #let note(body) = block(width: 100%,above: 6pt,below: 7pt)[
   #set par(leading: 0.49em,justify: false)
   #set text(fill: quiet, size: 9.4pt)
@@ -54,6 +49,12 @@
   set text(font: "Libertinus Serif", size: 11.5pt,fill:ink, lang:"en", ligatures:true)
   set par(leading: 0.63em,spacing:1.12em, justify:true)
   show link: set text(fill:accent)
+  show heading.where(level: 1): it => block(above: 0.6pt, below: 16pt, sticky:true)[
+    #text(size: 17pt, weight: "bold", font:"Libertinus Serif", fill:ink)[#it.body]
+  ]
+  show heading.where(level: 2): it => block(above: 16pt, below: 10pt, sticky:true)[
+    #text(size: 12.5pt, weight: "bold", font:"Libertinus Serif", fill:ink)[#it.body]
+  ]
   show raw: set text(size:0.84em)
   show math.equation.where(block: true): set block(above: 8pt,below:8pt)
   set table(inset:(x:5.4pt,y:4pt), stroke:none)
@@ -64,8 +65,8 @@
   let entry=refs.at(i)
   let names = entry.authors.split(", ")
   let authors = if names.len()>5 { names.slice(0,3).join(", ") + ", et al." } else {entry.authors}
-  block(width:100%, above:3pt, below:7pt, breakable:false)[
-    #set text(size: 10.05pt)
+  block(width:100%, above:3pt, below:4.5pt, breakable:false)[
+    #set text(size: 9.7pt)
     #set par(leading:0.43em,justify:false)
     #grid(columns:(24pt,1fr), [#text(weight:"bold", fill:accent)[\[#(i+1)\]]], [
       #authors (#entry.year).

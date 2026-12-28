@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Follow a single weight edit, inspect its practice checks and compare one-step effects with transfer across 55 tasks.">
+<title>Test and fork | Weight Hive</title>
+<style>
+:root {
+  --ink:#172735; --muted:#4e606e; --teal:#06635e; --blue:#365e80; --ochre:#8a530b;
+  --border:#ccd7da; --paper:#fff; --subtle:#f4f7f7; --sea:#e7f4f0; --sand:#fbf4e7;
+  --serif:Georgia, "Times New Roman", serif; --sans:"Segoe UI",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 var(--sans);
+  font-variant-numeric:tabular-nums; border-top:4px solid var(--teal) }
+h1,h2,h3,p,figure,dl,dd { margin:0 }
+h1,h2 { font:normal 2rem/1.15 var(--serif); letter-spacing:-.024em; text-wrap:balance }
+h1 { font-size:clamp(2.1rem,4.2vw,3rem) }
+h3 { font-size:1.05rem; line-height:1.35 }
+p { max-width:79ch }
+small,.note { font-size:.88rem; color:var(--muted) }
+strong { font-weight:650 }
+a,summary { color:var(--teal); text-underline-offset:.23em }
+a:hover,summary:hover { text-decoration-thickness:2px }
+button,select { font:inherit; color:inherit; background:white; border:1px solid #95aaaf;
+  border-radius:5px; min-height:42px; cursor:pointer; line-height:1.3 }
+button { padding:.4rem .8rem; font-weight:600 }
+select { padding:.5rem 1.6rem .5rem .65rem; width:100% }
+button:hover:not(:disabled),select:hover { background:var(--subtle); border-color:var(--teal) }
+button:disabled { cursor:default; color:#62737e; background:#f6f8f9; border-color:var(--border) }
+:focus-visible { outline:3px solid #a65804; outline-offset:3px }
+[hidden] { display:none !important }
+.wrap { max-width:1136px; width:calc(100% - 5rem); margin:auto }
+.skip,.sr { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%) }
+.skip:focus { width:auto; height:auto; top:.4rem; left:.5rem; padding:.65rem; clip-path:none;
+  background:white; z-index:10 }
+.mast,.wordmark,.links,.line,.model-row,.choices,.step-nav,.key { display:flex; align-items:center }
+.mast,.line,.model-row { justify-content:space-between; gap:.8rem; flex-wrap:wrap }
+.mast { padding:.85rem 0; border-bottom:1px solid var(--border); font-size:.9rem }
+.wordmark { gap:.65rem; font-weight:700; font-size:1rem }
+.wordmark span { color:var(--muted); font-weight:400; border-left:1px solid var(--border); padding-left:.7rem }
+.links { gap:1.4rem }
+.links a { font-weight:600; text-decoration:none }
+.links a:hover { text-decoration:underline }
+.links a:last-child { display:inline-flex; gap:.25rem; align-items:center }
+.intro { margin:1.65rem 0 1rem }
+.intro p { margin-top:.5rem; color:var(--muted); max-width:95ch }
+.model-row { padding:0 0 1.15rem; justify-content:flex-start; gap:1.2rem }
+.choices { gap:4px; border-radius:7px; background:var(--subtle); padding:4px }
+.choices button { color:var(--muted); font-size:.94rem; border-color:transparent;
+  background:transparent; min-height:36px; padding:.4rem .95rem }
+.choices button[aria-pressed=true],.choices button[aria-pressed=true]:hover { color:white; background:var(--teal) }
+.choices button[aria-pressed=false]:hover { border-color:#9eb6b6 }
+#example { color:#693700; background:var(--sand); padding:.65rem; text-align:center; font-weight:600 }
+section { border-top:1px solid var(--border); padding:1.45rem 0; scroll-margin-top:1rem }
+section .line { margin-bottom:.75rem }
+.eyebrow, label, .status { font-weight:650; font-size:.75rem; letter-spacing:.07em; text-transform:uppercase }
+.eyebrow { color:var(--teal); margin-bottom:.24rem }
+.overview { display:grid; grid-template-columns:1.5fr 1fr 1fr; margin:1.15rem 0 1rem }
+.overview > * { padding:0 clamp(1rem,2.2vw,2rem); border-left:1px solid var(--border) }
+.overview > :first-child { border:0; padding-left:0 }
+.overview > :last-child { padding-right:0 }
+#curve { width:100%; display:block; max-height:165px; font:14px var(--sans); margin-top:.25rem }
+#curve text { fill:var(--muted) }
+#curve .point { fill:var(--teal); font-weight:650 }
+.metric .delta { font:normal clamp(2rem,3.15vw,2.55rem)/1.2 var(--serif);
+  letter-spacing:-.025em; margin:.45rem 0 .08rem }
+.delta span { font-size:1.04rem; letter-spacing:0 }
+.metric .range { margin-top:.3rem; color:var(--muted); font-size:.91rem }
+.metric .breakdown { margin-top:.7rem; color:var(--muted); font-size:.87rem }
+.positive { color:var(--teal) }
+.negative { color:var(--ochre) }
+.note { max-width:106ch }
+details { margin-top:.72rem }
+summary { width:fit-content; cursor:pointer; font-weight:600; font-size:.94rem; padding:.18rem 0 }
+details[open] summary { margin-bottom:.55rem }
+details p+p { margin-top:.65rem }
+details .note { margin-top:.55rem }
+.controls { display:grid; grid-template-columns:1fr 1.1fr 2.4fr; gap:.85rem; margin-top:1.05rem }
+label { display:block; margin-bottom:.3rem; color:var(--muted) }
+select { font-size:.97rem }
+.timeline { margin-top:1.15rem }
+.timeline .line { margin:0 0 .6rem }
+.step-nav { gap:.5rem; flex-wrap:wrap }
+.step-nav strong { min-width:6.5rem }
+.step-nav button { font-size:.87rem; min-height:36px; padding:.35rem .6rem }
+.key { gap:.9rem; flex-wrap:wrap; font-size:.86rem; color:var(--muted) }
+.key b { display:inline-block; width:.64rem; height:.64rem; margin-right:.3rem; border-radius:2px }
+.keep { background:#dbe3e6; color:var(--ink) }
+.share { background:var(--teal); color:white }
+.fork { background:var(--blue); color:white }
+#strip { display:grid; gap:3px; grid-template-columns:repeat(44,1fr) }
+#strip button { min-width:0; border:0; border-radius:3px; padding:0;
+  min-height:32px; font:600 .77rem var(--sans) }
+#strip button:hover { background:var(--ink); color:white }
+#strip [aria-checked=true] { box-shadow:0 0 0 2px white,0 0 0 4px var(--ochre); z-index:1 }
+#strip button:focus-visible { outline:3px solid var(--ink); outline-offset:3px; z-index:2 }
+#strip [aria-checked=true]:focus-visible { outline-offset:5px }
+#task-total { margin-top:.8rem }
+#task-means { font-size:.9rem; margin-top:.28rem }
+.rank-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin:.85rem 0 }
+.rank-controls label { margin:0 }
+.rank-controls select { font-size:.9rem; max-width:23rem; width:auto }
+.task-scroll { max-height:23rem; overflow:auto; border:1px solid var(--border); border-radius:4px }
+.task-scroll table { margin:0 }
+.task-scroll thead th { position:sticky; top:0; z-index:1; background:var(--subtle) }
+.task-scroll tbody th { padding:.12rem .6rem }
+.task-scroll button { font-size:.92rem; min-height:34px; border:0; color:var(--teal); text-decoration:underline; text-underline-offset:.18em }
+.task-scroll small { display:inline-block; font-weight:400; vertical-align:middle; max-width:14rem }
+.task-scroll tr:hover { background:var(--subtle) }
+.spark { display:inline-block; position:relative; width:43%; height:.8rem; margin-right:1rem; vertical-align:middle;
+  background:linear-gradient(to right, transparent calc(50% - .5px), #87979c calc(50% - .5px),#87979c calc(50% + .5px), transparent calc(50% + .5px)) }
+.spark i { display:block; position:absolute; height:.55rem; top:.1rem; background:currentColor }
+.task-scroll .amount { display:inline-block; min-width:5.4rem }
+#decision { background:var(--subtle); padding:1rem 1.2rem; margin-top:1rem;
+  border-left:4px solid var(--teal) }
+#decision[data-veto=true] { background:var(--sand); border-color:var(--ochre) }
+#decision h3 { font-family:var(--serif); font-size:1.4rem; font-weight:normal }
+#identity { color:var(--muted); font-size:.91rem; font-weight:600; margin-bottom:.2rem; max-width:none }
+#reason { margin-top:.32rem; max-width:102ch; font-size:.96rem }
+.evidence { display:grid; grid-template-columns:1fr 1fr; gap:2.4rem; margin:1.3rem 0 1.65rem }
+.evidence .note { margin-top:.55rem }
+table { width:100%; border-collapse:collapse; margin-top:.65rem; font-size:.95rem; line-height:1.4 }
+th,td { padding:.52rem .65rem; text-align:right; border-bottom:1px solid var(--border) }
+th { font-weight:600 }
+thead th { color:var(--muted); font-size:.84rem; vertical-align:bottom; border-bottom-color:#8ea2a7 }
+tr > :first-child { text-align:left }
+tbody .selected { background:var(--sea) }
+tbody .selected th { color:var(--teal) }
+.evidence td,.evidence th { padding:.42rem .55rem }
+table .status { display:block; font-size:.68rem; letter-spacing:.04em; color:var(--muted); margin-top:.15rem }
+.selected .status { color:var(--teal) }
+.outcomes { width:100%; table-layout:fixed; margin-top:.75rem }
+.outcomes th,.outcomes td { padding:.65rem .8rem }
+.outcomes td { font-weight:600; font-size:1.05rem }
+.outcomes td span { display:block; font-size:.8rem; font-weight:400; color:var(--muted) }
+.outcomes tbody .selected th { box-shadow:inset 3px 0 var(--teal) }
+#context { margin-top:.44rem; max-width:none }
+#retention { margin-top:.78rem; max-width:105ch }
+#statusline { color:var(--muted); font-size:.92rem; margin:.72rem 0 0; max-width:none }
+#retention + p { margin-top:.4rem }
+.methods { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem 2.4rem; margin-top:1rem }
+.methods p { color:var(--muted); margin-top:.35rem; font-size:.95rem }
+footer { padding:1.15rem 0 2.5rem; border-top:1px solid var(--border) }
+footer .note { font-size:.82rem }
+@media (max-width:980px) {
+  .wrap { width:calc(100% - 3rem) }
+  .overview { grid-template-columns:1fr 1fr; gap:1rem 0 }
+  .overview figure { grid-column:span 2; padding:0; max-width:490px; width:100%; margin:auto }
+  .overview .metric:nth-child(2) { border-left:0; padding-left:0 }
+  .overview .metric .breakdown { margin-top:.35rem }
+  .spark { display:none }
+  .task-scroll small { max-width:10rem }
+  .model-row { gap:.6rem 1rem }
+  #strip { grid-template-columns:repeat(22,1fr); row-gap:7px }
+  .evidence { gap:1.5rem }
+  .evidence td,.evidence th { padding:.4rem }
+}
+@media (max-width:740px) {
+  .wrap { width:calc(100% - 2rem) }
+  .links a:not(:last-child) { display:none }
+  .intro { margin:1.2rem 0 .9rem }
+  .choices { width:100% }
+  .choices button { font-size:.88rem; flex:1; padding:.35rem .3rem }
+  .choices button span { display:block }
+  .model-row { padding-bottom:1rem }
+  section { padding:1.2rem 0 }
+  .overview { margin-top:.8rem }
+  .overview h3 { font-size:.98rem }
+  .metric .delta { font-size:1.75rem }
+  .metric .delta span { font-size:.86rem }
+  .metric .range,.metric .breakdown,.metric .rate { font-size:.83rem }
+  .controls { grid-template-columns:1fr 1.25fr; gap:.65rem }
+  .controls > :last-child { grid-column:1/-1 }
+  .evidence,.methods { grid-template-columns:1fr }
+  .timeline .line { gap:.6rem }
+  .step-nav { gap:.4rem; width:100% }
+  .step-nav strong { margin-right:auto; min-width:auto }
+  .step-nav button { min-height:40px }
+  #strip { grid-template-columns:repeat(11,1fr); gap:6px 5px }
+  #strip button { min-height:30px }
+  .outcomes { font-size:.88rem }
+  .outcomes th,.outcomes td { padding:.52rem .2rem }
+  .outcomes tbody th { padding-left:.45rem }
+  .outcomes th:first-child { width:29% }
+  .outcomes thead th,.outcomes td span { font-size:.76rem }
+  .outcomes td { font-size:.95rem }
+  .outcomes .status { font-size:.65rem; text-transform:none; letter-spacing:0 }
+  .wordmark { font-size:.9rem; gap:.4rem }
+  .wordmark span { padding-left:.45rem }
+  #decision { padding:.8rem }
+  h2 { font-size:1.7rem }
+  .links a { font-size:.82rem }
+  .wordmark svg { width:22px }
+  .mast { gap:.4rem }
+  #comparison table { font-size:.87rem }
+  .task-scroll small { display:none }
+  .task-scroll td,.task-scroll thead th { padding:.45rem .25rem; font-size:.8rem }
+  .task-scroll tbody th { padding:.1rem }
+  .task-scroll button { font-size:.85rem; padding:.25rem .4rem }
+  .task-scroll .amount { min-width:0 }
+  .rank-controls select { width:100% }
+}
+@media (max-width:370px) {
+  .wordmark span { display:none }
+  .overview .metric { padding:0 .5rem }
+  .overview .metric:nth-child(2) { padding-left:0 }
+  .metric .delta { font-size:1.5rem }
+  .key { gap:.55rem }
+  .step-nav button { padding:.3rem .45rem }
+  #occurrence { font-size:.82rem }
+}
+@media (forced-colors:active) {
+  #strip button { border:1px solid CanvasText }
+  #strip [aria-checked=true], .choices button[aria-pressed=true] { outline:3px solid Highlight }
+  tbody .selected { outline:1px solid CanvasText }
+}
+@media print {
+  @page { margin:14mm }
+  body { font-size:10pt; border:none }
+  .wrap { width:auto }
+  .links,.step-nav button,.key,#strip,details:not([open]),footer .line>a { display:none }
+  .model-row .choices { display:none }
+  #inspection { break-before:page }
+  table,.evidence,.overview { break-inside:avoid }
+  .overview { grid-template-columns:1fr 1fr }
+  .overview figure { grid-column:span 2 }
+  .evidence { grid-template-columns:1fr 1fr }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inspection">Skip to the decision log</a>
+<div id="example" hidden>Synthetic demonstration. All three displays repeat the same toy data. No study results are shown.</div>
+<div class="wrap">
+  <header class="mast">
+    <div class="wordmark">
+      <svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true">
+        <path d="M5 15H12C18 15 12 6 20 6H24M12 15C18 15 12 24 20 24H24" fill="none" stroke="#06635e" stroke-width="2.4"/>
+        <circle cx="5" cy="15" r="4" fill="#172735"/><circle cx="24" cy="6" r="4" fill="#06635e"/><circle cx="24" cy="24" r="4" fill="#365e80"/>
+      </svg>
+      Weight Hive <span>Test and fork</span>
+    </div>
+    <nav class="links" aria-label="Page sections">
+      <a href="#overview">Task means</a>
+      <a href="#inspection">Decision log</a>
+      <a href="#method">Method</a>
+      <a href="https://github.com/jim4226/weight-hive/blob/main/paper/weight-hive.pdf">Read the paper
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>When should a model share an edit?</h1>
+      <p>A model can keep its weights, share a correction or save a specialist for one task.
+      See how a second labeled check affects those choices and what happens on tasks the model has yet to practice.</p>
+    </div>
+    <noscript><p>This offline reader requires JavaScript. The paper linked above reports the results.</p></noscript>
+    <div class="model-row">
+      <div class="choices" role="group" aria-label="Model">
+        <button type="button" data-model="qwen">Qwen2.5 <span>0.5B</span></button>
+        <button type="button" data-model="smol">SmolLM2 <span>360M</span></button>
+        <button type="button" data-model="large">Qwen2.5 <span>1.5B</span></button>
+      </div>
+      <span class="note" id="model-info"></span>
+    </div>
+    <section id="overview" aria-labelledby="means">
+      <div class="line">
+        <div>
+          <p class="eyebrow">Checked policy</p>
+          <h2 id="means">Across 55 tasks</h2>
+        </div>
+        <a href="#inspection">Inspect one decision</a>
+      </div>
+      <div class="overview">
+        <figure>
+          <h3>Accuracy on new tasks</h3>
+          <svg id="curve" viewBox="0 0 420 155" role="img" aria-label="Mean accuracy at five checkpoints"></svg>
+          <figcaption class="sr" id="values"></figcaption>
+        </figure>
+        <div id="new" class="metric"></div>
+        <div id="return" class="metric"></div>
+      </div>
+      <p class="note">Changes are in percentage points (pp) from the original model. Each task counts equally after averaging
+      16 runs on new tasks or 64 runs on return. The 95% intervals come from resampling the 55 paired tasks 10,000 times while holding the learned models fixed.</p>
+      <details id="comparison">
+        <summary>Compare policies and simpler controls</summary>
+        <p class="note">Each column shows mean accuracy after 44 opportunities to edit. N/A means the control has no corresponding evaluation.</p>
+        <table>
+          <caption class="sr">Mean accuracy on new and returning tasks by policy</caption>
+          <thead><tr><th scope="col">Policy</th><th scope="col">New tasks</th><th scope="col">On return</th></tr></thead>
+          <tbody id="policies"></tbody>
+        </table>
+        <p class="note">The count rule chooses the option with the highest first-check total. Ties favor keeping, then sharing.
+        The two-example prompt and the 48-label specialist use practice from the returning task. These comparisons are descriptive.</p>
+      </details>
+      <details id="task-breakdown">
+        <summary>Find a task by its change in accuracy</summary>
+        <p class="note">Select a task ID to inspect its decisions. Both changes compare with the original model.
+        The new-task column averages runs that excluded the task from practice. The return column averages runs that included it.</p>
+        <div class="rank-controls">
+          <label for="ranking">Sort tasks by</label>
+          <select id="ranking">
+            <option value="0">Task ID</option>
+            <option value="-1">New tasks, largest gain first</option>
+            <option value="1">New tasks, largest loss first</option>
+            <option value="-2">Returning tasks, largest gain first</option>
+            <option value="2">Returning tasks, largest loss first</option>
+          </select>
+        </div>
+        <div class="task-scroll" tabindex="0" role="region" aria-label="All 55 task means">
+          <table>
+            <caption class="sr">Baseline accuracy and paired mean changes in percentage points for each task</caption>
+            <thead><tr><th scope="col">ID</th><th scope="col">Original</th><th scope="col">New (pp)</th><th scope="col">Return (pp)</th></tr></thead>
+            <tbody id="ranked"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <section id="inspection" aria-labelledby="decision-title">
+      <p class="eyebrow">Checked policy · One trajectory</p>
+      <div class="line">
+        <h2 id="decision-title">Inspect one decision</h2>
+        <a id="permalink" href="#inspection" title="Use this link to bookmark the selected model, run and step">Link to this decision</a>
+      </div>
+      <p class="note" id="overview-counts"></p>
+      <div class="controls">
+        <div><label for="task">Task ID</label><select id="task"></select></div>
+        <div><label for="filter">Action filter</label><select id="filter"></select></div>
+        <div><label for="occurrence">Run with this task</label><select id="occurrence"></select></div>
+      </div>
+      <p id="task-total" class="note"></p>
+      <p id="task-means"></p>
+      <div class="timeline">
+        <div class="line">
+          <div class="step-nav">
+            <strong id="position"></strong>
+            <button type="button" id="prev">Previous</button>
+            <button type="button" id="next">Next</button>
+          </div>
+          <div class="key">
+            <span><b class="keep"></b>K &nbsp;Keep</span>
+            <span><b class="share"></b>S &nbsp;Share</span>
+            <span><b class="fork"></b>F &nbsp;Fork</span>
+          </div>
+        </div>
+        <div id="strip" role="radiogroup" aria-label="Deployed actions in the selected run. Use arrow keys to move between steps."></div>
+      </div>
+      <div id="decision" aria-live="polite" aria-atomic="true">
+        <p id="identity"></p>
+        <h3 id="chosen"></h3>
+        <p id="reason"></p>
+      </div>
+      <div class="evidence">
+        <div>
+          <h3>1. What the model saw</h3>
+          <table>
+            <caption class="sr">First labeled check and suggested action</caption>
+            <thead><tr><th scope="col">Placement</th><th scope="col">Correct</th><th scope="col">Vote</th></tr></thead>
+            <tbody id="probe"></tbody>
+          </table>
+          <p class="note" id="probe-note"></p>
+        </div>
+        <div>
+          <h3>2. What the second check found</h3>
+          <table>
+            <caption class="sr">Correct answers on the separate labeled check</caption>
+            <thead><tr><th scope="col">Placement</th><th scope="col">Current task</th><th scope="col">Replay</th></tr></thead>
+            <tbody id="audit"></tbody>
+          </table>
+          <p class="note">An edit must improve the current task. Sharing also requires at least as many replay answers correct as keeping. A failed check leaves weights unchanged.</p>
+        </div>
+      </div>
+      <h3>3. What the same edit would change</h3>
+      <p class="note" id="context"></p>
+      <table class="outcomes">
+        <caption class="sr">Correct answers on the current task and changes from keeping on earlier and untouched tasks</caption>
+        <thead><tr>
+          <th scope="col">Placement</th>
+          <th scope="col">Current<br>correct</th>
+          <th scope="col">Earlier<br>change</th>
+          <th scope="col">Untouched<br>change</th>
+        </tr></thead>
+        <tbody id="effects"></tbody>
+      </table>
+      <p class="note" id="retention"></p>
+      <p class="note">Changes count extra or lost correct answers compared with keeping the same parent. Only the deployed row continued through the run.
+      The two hypothetical rows change this one decision and stop. None of these evaluation answers informed the vote or the check.</p>
+      <p id="statusline"></p>
+    </section>
+    <section id="method" aria-labelledby="method-title">
+      <p class="eyebrow">Reading the experiment</p>
+      <h2 id="method-title">What the counts mean</h2>
+      <div class="methods">
+        <div><h3>One edit, three placements</h3>
+          <p>Sixteen labeled examples fit a small change to the last feedforward projection.
+          Keeping declines it. Sharing changes the parent for every task without a specialist.
+          Forking freezes a copy with that edit. A known task key retrieves the copy even after the parent changes.</p>
+        </div>
+        <div><h3>Two labeled checks</h3>
+          <p>The model sees first-check totals for all three options in six display orders. Its vote can differ from the largest count.
+          Each check uses a different set of 16 examples from the current task. After step one it also includes 16 earlier examples.
+          Those replay examples can recur across steps.</p>
+        </div>
+        <div><h3>New tasks and returns</h3>
+          <p>Each run holds 11 tasks out of practice and visits the other 44 once. The same 48 evaluation questions per task are graded offline.
+          New-task accuracy follows the untouched panel. Return accuracy revisits each practiced task at the end, using its frozen specialist when available.</p>
+        </div>
+        <div><h3>Repeated runs</h3>
+          <p>Five folds, eight task orders and two answer mappings give 80 runs per model. Reversing swaps which answer is called A or B.
+          Task IDs follow the study manifest, starting at 5 after five pilots. NI identifies the source task in Super-NaturalInstructions. Folds, orders and steps here start at 1.
+          Reusing tasks across runs does not increase the number of independent tasks.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="line"><span class="note">Weight Hive · Binary instruction following on Super-NaturalInstructions</span><a href="#overview">Back to task means</a></div>
+    <p class="note">The reader contains aggregate scores and decision counts. It works offline. The paper link opens GitHub.</p>
+  </footer>
+</div>
+<script type="application/json" id="reports">__WEIGHT_HIVE_REPORTS__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("reports").textContent);
+const runs = data.schedule;
+const N = data.n;
+const names = ["Keep", "Share", "Fork"];
+const keys = ["keep", "share", "fork"];
+const modelNames = {
+  qwen: "Qwen2.5-0.5B-Instruct · Primary study",
+  smol: "SmolLM2-360M-Instruct · Replication",
+  large: "Qwen2.5-1.5B-Instruct · Supplemental scale check"
+};
+const policies = [
+  ["base", "Original model"],
+  ["checked", "Model vote with second check"],
+  ["model", "Model vote alone"],
+  ["rule_checked", "Count rule with second check"],
+  ["share", "Always share"],
+  ["fork", "Always fork"],
+  ["share_checked", "Offer to share, then check"],
+  ["fork_checked", "Offer to fork, then check"],
+  ["bias", "Correct the earlier answer bias"],
+  ["two_shot", "Prompt with two examples"],
+  ["local48", "Fit a specialist on all 48 practice labels"]
+];
+const pad = n => String(n).padStart(2, "0");
+const pct = n => n.toFixed(2) + "%";
+const signed = (n, digits=0) => {
+  const v = Math.abs(n).toFixed(digits);
+  return (Number(v) === 0 ? "" : n > 0 ? "+" : "−") + v;
+};
+const tone = n => n > 0 ? "positive" : n < 0 ? "negative" : "";
+const number = n => n.toLocaleString("en-US");
+const taskText = id => `Task ${pad(id)}`;
+function identity(id) {
+  if (data.synthetic) return taskText(id) + " · Synthetic example";
+  const [category,source,ni] = data.labels[data.tasks.indexOf(id)];
+  return `${taskText(id)} · ${category} · ${source} (NI ${ni})`;
+}
+const option = (label, value, disabled=false) => {
+  const o = new Option(label, value);
+  o.disabled = disabled;
+  return o;
+};
+let model = "qwen", run = 0, step = 21, filter = "all";
+const report = () => data.models[model];
+const idAt = (r,t) => runs[r][4][t];
+const runText = r => {
+  const [fold, order, flip] = runs[r];
+  return `Fold ${fold+1} · Order ${order+1} · ${flip ? "Reversed" : "Original"}`;
+};
+const byTask = new Map(data.tasks.map(id => [id, []]));
+runs.forEach(([, , , , order], r) => {
+  order.forEach((id, t) => byTask.get(id).push([r,t]));
+});
+const filters = [
+  ["all", "All actions", () => true],
+  ["0", "Kept", row => row[1] === 0],
+  ["1", "Shared", row => row[1] === 1],
+  ["2", "Forked", row => row[1] === 2],
+  ["v", "Vetoed", row => row[0] !== row[1]]
+];
+function metric(title, a, b, stat) {
+  const [lo,hi] = stat.interval;
+  return `<h3>${title}</h3>
+    <div class="delta ${tone(stat.delta)}">${signed(stat.delta,2)} <span>pp</span></div>
+    <div class="rate">${pct(a)} to ${pct(b)}</div>
+    <div class="range">95% interval<br>${signed(lo,2)} to ${signed(hi,2)} pp</div>
+    <p class="breakdown">${stat.better} better · ${stat.tied} tied · ${stat.worse} worse</p>`;
+}
+function chart(values) {
+  const low = Math.min(...values), high = Math.max(...values);
+  let floor = Math.floor(low)-1;
+  let ceiling = Math.max(floor+4,Math.ceil(high)+1);
+  if (floor < 0) floor = 0;
+  if (ceiling > 100) ceiling = 100;
+  const x = i => 69 + i * 78;
+  const y = v => 106 - 82 * (v-floor)/(ceiling-floor);
+  const levels = [floor, (floor+ceiling)/2, ceiling];
+  const grid = levels.map(v => `<line x1="46" x2="408" y1="${y(v)}" y2="${y(v)}" stroke="#d6e0e2"/>
+    <text x="39" y="${y(v)+5}" text-anchor="end">${v}%</text>`).join("");
+  const points = values.map((v,i) => `${x(i)},${y(v)}`).join(" ");
+  const line = `<line x1="46" x2="408" y1="${y(values[0])}" y2="${y(values[0])}"
+    stroke="#75868f" stroke-dasharray="4,4"/>
+    <polyline points="${points}" stroke="#06635e" stroke-width="2.8" fill="none"/>`;
+  const marks = values.map((v,i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4.7" fill="white" stroke="#06635e" stroke-width="2.5"/>
+    <text class="point" x="${x(i)}" y="${y(v)-11}" text-anchor="middle">${pct(v)}</text>
+    <text x="${x(i)}" y="126" text-anchor="middle">${data.checks[i]}</text>`).join("");
+  el("curve").innerHTML = grid + line + marks +
+    '<text x="225" y="151" text-anchor="middle">Edits offered</text>';
+  const description = values.map((v,i) => `${data.checks[i]} offers, ${pct(v)} accuracy`).join(". ");
+  el("curve").setAttribute("aria-label", description);
+  el("values").textContent = description;
+}
+function rank() {
+  const rows = report().changes;
+  const max = Math.max(1, ...rows.flatMap(row => row.slice(1).map(Math.abs)));
+  const column = Number(el("ranking").value);
+  const order = rows.map((values,k) => [data.tasks[k], values]);
+  if (column) order.sort((a,b) => Math.sign(column)*(a[1][Math.abs(column)] - b[1][Math.abs(column)]));
+  function cell(value) {
+    const width = Math.abs(value)*50/max;
+    const left = value < 0 ? 50-width : 50;
+    return `<td class="${tone(value)}"><span class="spark" aria-hidden="true"><i style="left:${left}%;width:${width}%"></i></span><span class="amount">${signed(value,2)}</span></td>`;
+  }
+  el("ranked").innerHTML = order.map(([id,[base,fresh,old]]) =>
+    `<tr><th scope="row"><button type="button" data-task="${id}" aria-label="Inspect ${taskText(id)}">${pad(id)}</button></th>
+      <td>${pct(base)}</td>${cell(fresh)}${cell(old)}</tr>`).join("");
+  if (!data.synthetic) {
+    for (const b of el("ranked").querySelectorAll("button")) {
+      const id = Number(b.dataset.task);
+      b.title = identity(id);
+      b.setAttribute("aria-label", "Inspect " + b.title);
+      const group = document.createElement("small");
+      group.textContent = data.labels[data.tasks.indexOf(id)][1];
+      b.after(group);
+    }
+  }
+  el("ranked").closest(".task-scroll").scrollTop = 0;
+}
+function overview() {
+  const d = report(), curve = d.new.checked;
+  el("example").hidden = !data.synthetic;
+  el("model-info").textContent = modelNames[model];
+  for (const b of document.querySelectorAll("[data-model]")) {
+    b.setAttribute("aria-pressed",String(model === b.dataset.model));
+  }
+  chart(curve);
+  rank();
+  el("new").innerHTML = metric("New tasks", curve[0], curve[4], d.newChange);
+  el("return").innerHTML = metric("Returning tasks", curve[0], d.final.checked, d.returnChange);
+  el("policies").innerHTML = policies.map(([tag,name]) => {
+    const fresh = tag === "base" ? curve[0] : d.new[tag]?.[4];
+    const old = d.final[tag];
+    return `<tr class="${tag==="checked" ? "selected" : ""}"><th scope="row">${name}</th>
+      <td>${fresh === undefined ? "N/A" : pct(fresh)}</td><td>${old === undefined ? "N/A" : pct(old)}</td></tr>`;
+  }).join("");
+  const [kept,shared,forked] = d.moves;
+  el("overview-counts").textContent =
+    `Across 80 runs, the model declined ${number(kept)} edits, shared ${number(shared)} and saved ${number(forked)} specialists. The declines include ${number(d.vetoed)} edits blocked by the second check.`;
+}
+function menu() {
+  const id = idAt(run,step);
+  const matches = byTask.get(id);
+  const d = report();
+  el("task").value = String(id);
+  const sets = filters.map(([value,label,match]) => {
+    const items = matches.filter(([r,t]) => match(d.rows[r][t]));
+    return {value,label,items};
+  });
+  el("filter").replaceChildren(...sets.map(s => option(`${s.label} (${s.items.length})`,s.value,!s.items.length)));
+  const selected = sets.find(s => s.value === filter);
+  el("filter").value = filter;
+  el("occurrence").replaceChildren(...selected.items.map(([r,t]) =>
+    option(`${runText(r)} · Step ${t+1}`,r)));
+  el("occurrence").value = String(run);
+  el("task-total").textContent =
+    `${taskText(id)} appears in ${matches.length} runs. The model declined ${sets[1].items.length} edits, shared ${sets[2].items.length} and saved ${sets[3].items.length} specialists. The second check blocked ${sets[4].items.length} edits.`;
+  const [base,fresh,old] = d.changes[data.tasks.indexOf(id)];
+  el("task-means").textContent =
+    `${taskText(id)} means · Original ${pct(base)} · New ${signed(fresh,2)} pp · Return ${signed(old,2)} pp`;
+}
+function strip() {
+  el("position").textContent = `Step ${step+1} of 44`;
+  el("prev").disabled = step === 0;
+  el("next").disabled = step === 43;
+  const rows = report().rows[run];
+  rows.forEach(([proposal,act],t) => {
+    const b = el("strip").children[t];
+    b.className = keys[act];
+    b.textContent = names[act][0];
+    b.title = `Step ${t+1} · ${taskText(idAt(run,t))} · ${names[act]}${proposal !== act ? " after veto" : ""}`;
+    b.setAttribute("aria-label", b.title);
+    b.setAttribute("aria-checked", String(t === step));
+    b.tabIndex = t === step ? 0 : -1;
+  });
+}
+function decision() {
+  const row = report().rows[run][step];
+  // One row holds two placement IDs, eight practice counts, four conditional effects
+  // and three current-task evaluation counts. No item labels are embedded.
+  const [vote,act,b,c,p,q,r,w,m,n,local,prior,exposed,panel,before,post,last] = row;
+  const id = idAt(run,step);
+  const veto = vote !== act;
+  el("decision").dataset.veto = String(veto);
+  el("identity").textContent = identity(id);
+  el("chosen").textContent = ["Kept the parent", "Shared the edit", "Saved a specialist"][act];
+  const currentEvidence = `On the second check, the parent got ${r} of 16 current questions right and the candidate got ${w}. `;
+  let why = ["The model chose to keep its weights. ","The model proposed sharing the edit. ","The model proposed saving a specialist. "][vote];
+  if (!vote) {
+    why += "The second check can block a proposed edit but cannot introduce one.";
+  } else if (w <= r) {
+    why += currentEvidence + "The check blocked the edit because it did not improve the current task.";
+  } else if (veto) {
+    why += currentEvidence + `Sharing cut the replay score from ${m} to ${n} out of 16, so the check blocked it.`;
+  } else {
+    why += currentEvidence;
+    if (act === 2) why += "Only this task gets the edited copy.";
+    else if (!step) why += "There were no earlier tasks to replay.";
+    else why += m === n ? `The replay score stayed at ${n} out of 16.` : `The replay score rose from ${m} to ${n} out of 16.`;
+  }
+  el("reason").textContent = why;
+  const total = step ? 32 : 16;
+  el("probe").innerHTML = [b+p,c+q,c+p].map((score,k) =>
+    `<tr class="${vote===k?"selected":""}"><th scope="row">${names[k]}</th><td>${score} / ${total}</td>
+    <td>${k === vote ? "<strong>Proposed</strong>" : ""}</td></tr>`).join("");
+  el("probe-note").textContent = step ?
+    "Each total combines 16 current and 16 replay questions. The model chose among the totals. Its vote can differ from the highest count." :
+    "Step one has only the 16 current questions. Sharing and forking therefore have equal totals.";
+  el("audit").innerHTML = [[r,m],[w,n],[w,m]].map(([a,old],k) =>
+    `<tr class="${vote===k?"selected":""}"><th scope="row">${names[k]}</th><td>${a} / 16</td>
+    <td>${step ? old+" / 16" : "None"}</td></tr>`).join("");
+  const frozen = step - exposed;
+  el("context").textContent = step ?
+    `Before this step, ${exposed} earlier ${exposed===1?"task":"tasks"} used the parent and ${frozen} had a frozen specialist. All 11 untouched tasks use the parent.` :
+    "There are no earlier tasks at step one. The 11 untouched tasks use the parent.";
+  const change = (value,total) => total ?
+    `<td class="${tone(value)}">${signed(value)}<span>of ${number(total)}</span></td>` :
+    '<td>None<span>exposed</span></td>';
+  el("effects").innerHTML = names.map((name,k) => {
+    const current = k ? local : 0;
+    return `<tr class="${act===k?"selected":""}"><th scope="row">${name}
+      <span class="status">${act===k?"Deployed":"Hypothetical"}</span></th>
+      <td>${before+current} / ${N}<span class="shift">${signed(current)} vs keep</span></td>
+      ${change(k===1 ? prior : 0,exposed*N)}${change(k===1 ? panel : 0,11*N)}</tr>`;
+  }).join("");
+  el("retention").innerHTML =
+    `<strong>Actual return to ${taskText(id)}</strong> &nbsp; ${before} correct before the decision, ${post} just after it and ${last} at the end. All three scores use the same ${N} evaluation questions.`;
+  el("statusline").textContent = `Run ${run+1} of 80 · ${runText(run)} · Untouched task IDs ${runs[run][3].map(pad).join(", ")}`;
+}
+function redraw(withOverview=false, save=true) {
+  if (withOverview) overview();
+  menu();
+  strip();
+  decision();
+  const link = `#view-${model}-${run+1}-${step+1}`;
+  el("permalink").href = link;
+  if (save && location.hash !== link) {
+    try { history.replaceState(null,"",link); }
+    catch { /* Local file URLs may restrict history changes. The link still works. */ }
+  }
+}
+function fromLink() {
+  const match = /^#view-(qwen|smol|large)-(\d{1,2})-(\d{1,2})$/.exec(location.hash);
+  if (!match || !(+match[2]>0 && +match[2]<=runs.length && +match[3]>0 && +match[3]<=44)) return false;
+  model = match[1];
+  run = Number(match[2])-1;
+  step = Number(match[3])-1;
+  filter = "all";
+  redraw(true,false);
+  el("inspection").scrollIntoView();
+  return true;
+}
+function choose(t, focus=false) {
+  if (t<0 || t>=44) return;
+  step = t;
+  filter = "all";
+  redraw();
+  if (focus) el("strip").children[t].focus();
+}
+for (const button of document.querySelectorAll("[data-model]")) {
+  button.addEventListener("click", () => {
+    model = button.dataset.model;
+    filter = "all";
+    redraw(true);
+  });
+}
+el("task").replaceChildren(...data.tasks.map((id,k) => {
+  const item = option(data.synthetic ? taskText(id) : `${pad(id)} · NI ${data.labels[k][2]}`,id);
+  item.title = identity(id);
+  return item;
+}));
+function selectTask(id) {
+  const entries = byTask.get(id);
+  [run,step] = entries.find(([r]) => r === run) || entries[0];
+  filter = "all";
+  redraw();
+}
+el("task").addEventListener("change", e => selectTask(Number(e.target.value)));
+el("ranking").addEventListener("change", rank);
+el("ranked").addEventListener("click", e => {
+  const button = e.target.closest("[data-task]");
+  if (!button) return;
+  selectTask(Number(button.dataset.task));
+  el("inspection").scrollIntoView();
+  el("task").focus({preventScroll:true});
+});
+el("filter").addEventListener("change", e => {
+  filter = e.target.value;
+  const match = filters.find(f => f[0] === filter)[2];
+  if (!match(report().rows[run][step])) {
+    [run,step] = byTask.get(idAt(run,step)).find(([r,t]) => match(report().rows[r][t]));
+  }
+  redraw();
+});
+el("occurrence").addEventListener("change", e => {
+  const id = idAt(run,step);
+  run = Number(e.target.value);
+  step = runs[run][4].indexOf(id);
+  redraw();
+});
+el("prev").addEventListener("click", () => choose(step-1));
+el("next").addEventListener("click", () => choose(step+1));
+for (let t=0;t<44;t++) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("role","radio");
+  b.addEventListener("click", () => choose(t,true));
+  el("strip").append(b);
+}
+el("strip").addEventListener("keydown", e => {
+  const moves = {ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1,Home:-step,End:43-step};
+  if (Object.hasOwn(moves,e.key)) {
+    e.preventDefault();
+    choose((step+moves[e.key]+44)%44,true);
+  }
+});
+window.addEventListener("hashchange", fromLink);
+if (!fromLink()) redraw(true,false);
+</script>
+</body>
+</html>

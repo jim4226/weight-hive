@@ -18,6 +18,8 @@ We study a narrow form of this problem. After one candidate edit, the current la
 
 We first fixed the task sources and then used five separate development tasks to exercise the code. A model often favored a single answer letter. It could also misread the largest number on a short menu. We therefore included both a letter-preference correction and an arithmetic decision rule. We published the #link(protocol)[two-model protocol] before the study decision runs and recorded a separate #link(supplement)[scale check] before grading. We report all three models. The scale check cannot overturn the primary criterion.
 
+If a candidate raises this task’s score while lowering the score on replay, saving it privately could protect earlier requests. Yet that same edit might have helped a future task. To measure what was forgone, we also evaluate the candidate on the untouched panel without installing it permanently. Those answers play no part in deciding which change to keep.
+
 The unit of analysis is a task from a distinct source group. The repeated runs measure sensitivity to order and letter assignment. They do not multiply the number of independent tasks in the study.
 
 #pagebreak()
@@ -37,6 +39,10 @@ ForkMerge uses validation performance to combine branches trained with different
 
 #sub[When self-consistency is misleading]
 
-Answer letters can carry preferences unrelated to the task. Contextual calibration estimates a bias from content-free inputs, and PriDe estimates option preferences through permutations #ref("zhao2021calibrate", "zheng2024pride"). PA-GRPO uses semantic agreement across permutations as a reinforcement signal #ref("zheng2026pagrpo"). Reversal can also stabilize an incorrect prediction #ref("ok2026bias"). We count cases in which both orders are right, both are wrong or they disagree. We never equate stability with accuracy.
+Answer letters can carry preferences unrelated to the task. Contextual calibration estimates a bias from content-free inputs, and PriDe estimates option preferences through permutations #ref("zhao2021calibrate", "zheng2024pride"). PA-GRPO uses semantic agreement across permutations as a reinforcement signal #ref("zheng2026pagrpo"). Reversal can also stabilize an incorrect prediction #ref("ok2026bias").
 
-The outcome is a forced choice between two first-token scores. A freely generated answer can differ from that choice #ref("wang2024mismatch"). This distinction limits the conclusions we can draw about language models in ordinary use.
+For any fixed task state, let $R$ be the fraction of questions answered correctly in both orders and $W$ the fraction answered incorrectly in both. Disagreement contributes exactly one correct answer out of two. Hence
+$ "agreement" = R + W, quad "mean accuracy" = (1 + R - W)/2. $
+An update can raise agreement by converting disagreements to consistent errors.
+
+First-token choices can also differ from freely generated answers #ref("wang2024mismatch").

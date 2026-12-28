@@ -1,0 +1,4 @@
+# Rendering only. No GPU or model packages required.
+matplotlib==3.10.8
+numpy==2.4.6
+typst==0.15.2

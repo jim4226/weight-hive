@@ -206,5 +206,37 @@
     "venue": "Journal of Machine Learning Research 11, 2079–2107",
     "year": 2010,
     "url": "https://www.jmlr.org/papers/v11/cawley10a.html"
+  },
+  {
+    "key": "liusie2024teacher",
+    "authors": "Adian Liusie, Yassir Fathullah, Mark Gales",
+    "title": "Teacher-Student Training for Debiasing: General Permutation Debiasing for Large Language Models",
+    "venue": "Findings of ACL, 1376–1387",
+    "year": 2024,
+    "url": "https://aclanthology.org/2024.findings-acl.81/"
+  },
+  {
+    "key": "guda2025debias",
+    "authors": "Blessed Guda, Lawrence Francis, Gabrial Zencha Ashungafac, Carlee Joe-Wong, Moise Busogi",
+    "title": "Quantifying and Mitigating Selection Bias in LLMs: A Transferable LoRA Fine-Tuning and Efficient Majority Voting Approach",
+    "venue": "Findings of IJCNLP–AACL, 2019–2038",
+    "year": 2025,
+    "url": "https://aclanthology.org/2025.findings-ijcnlp.127/"
+  },
+  {
+    "key": "buchanan2026innate",
+    "authors": "Joy Buchanan, Joshua Foster",
+    "title": "The Innate Economic Preferences of Language Models",
+    "venue": "Preprint, arXiv 2607.26288v1",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.26288v1"
+  },
+  {
+    "key": "kumar2020shapley",
+    "authors": "I. Elizabeth Kumar, Suresh Venkatasubramanian, Carlos Scheidegger, Sorelle Friedler",
+    "title": "Problems with Shapley-value-based explanations as feature importance measures",
+    "venue": "Proceedings of ICML, 5491–5500",
+    "year": 2020,
+    "url": "https://proceedings.mlr.press/v119/kumar20e.html"
   }
 ]
