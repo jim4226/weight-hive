@@ -31,6 +31,7 @@ def models(root):
 def stage(args):
     if not plan.LOCK.exists():
         raise ValueError("Run from the repository root")
+    paired = plan.OUTPUT / "local-pairs-commitment.json"
     primary = plan.OUTPUT / "local-commitment.json"
     extra = plan.OUTPUT / "local-scale-commitment.json"
     if args.stage == "fetch":
@@ -60,6 +61,8 @@ def stage(args):
             run("prospect.predict", name, *flags)
         for phase in ("demo", "predict"):
             run("prospect.large", phase, "--assets", args.assets)
+        for name in (*plan.MODELS, "large"):
+            run("prospect.paired_predict", "predict", "--model", name, "--assets", args.assets)
     elif args.stage == "replay":
         for name in plan.MODELS:
             run("prospect.physical", name, *flags)
@@ -68,10 +71,13 @@ def stage(args):
         plan.OUTPUT.mkdir(exist_ok=True, parents=True)
         run("prospect.seal", "--out", primary)
         run("prospect.large", "seal", "--commitment", extra)
+        run("prospect.paired_predict", "seal", "--commitment", paired)
     elif args.stage == "grade":
+        run("prospect.paired_predict", "verify", "--commitment", paired)
         run("prospect.grade", "--commitment", primary, "--scale", extra)
         for name in (*plan.MODELS, "large"):
             run("prospect.analysis", name)
+        run("prospect.paired_grade", "--commitment", paired, "--primary", primary, "--large", extra)
 
 
 if __name__ == "__main__":
