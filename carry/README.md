@@ -59,6 +59,8 @@ This separate comparison gives the specialist all the weight, always supplies th
 
 Keeping the learned fraction recovered 45 correct banking answers over copying everything. It finished only four answers above the untouched classifier. Asking again saved **63.51%** of banking requests and **3.16%** of reader requests. With the supplied profile in sole control of the answer, relatively few reader decisions were clear enough to skip. The one additional correct reader answer came from just two changed decisions.
 
+The [local timing experiment](../dispatch/README.md) tests whether the savings outweigh the extra work of deciding when to call.
+
 ## Reproduce
 
 Run the audit and regenerate the HTML from public aggregates with a clean Python 3.11+ install.

@@ -91,6 +91,7 @@ def main():
         run("-I", "-S", "tools/audit_single.py")
         run("-I", "-S", "tools/audit_relay.py")
         run("-I", "-S", "tools/audit_carry.py")
+        run("-I", "-S", "tools/audit_dispatch.py")
         run("-I", "-S", "web/budget.py", "--check")
         run("-I", "-S", "web/veto.py", "--check")
         run("-I", "-S", "web/learn.py", "--check")

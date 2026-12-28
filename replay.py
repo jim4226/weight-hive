@@ -300,6 +300,7 @@ def main():
             "single",
             "relay",
             "carry",
+            "dispatch",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True

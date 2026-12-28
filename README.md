@@ -18,6 +18,8 @@ One small Qwen model can keep a correction local, share it with everyone, or cal
 | 32,710 earlier judgments, same scenario | 47.216% | 47.201% | **15.17%** |
 | 2,658 banking requests, correct locale, no feedback | 87.735% | 87.622% | **63.51%** |
 
+**Fewer calls can still take longer.** In a [paired CPU benchmark](dispatch/README.md), the selective rule saved 1,688 banking calls but took 2.20 microseconds per request, compared with 1.15 for always asking a small local head. Both clocks start after feature extraction.
+
 The reader comparison uses a live controller that already stops calling unreliable profiles. The banking comparison gives the entire prediction to the specialist or its copy. These are retrospective results. The small reader accuracy difference came with a measurable loss in probability quality. The [one-call shortcut](relay/README.md) missed its quality targets. None of these experiments demonstrates a language model improving its entire network without feedback.
 
 **Try the failure case.** With NumPy installed, run `python -m relay.example`, then `python -m relay.example --switch`. On the second run, a specialist's advice reverses and a local copy can keep giving yesterday's answer. Both interactive reports above run offline once saved as HTML.
