@@ -8,9 +8,12 @@ Run these from the repository root with Python 3.11 or later.
 
 ```sh
 python -I -S -O tools/audit_veto.py
+python -I -S -O tools/audit_streaming.py
 ```
 
-The command checks the locked files, the order of all 432 source assignments, the seven candidate outcomes per request, the rules for using an earlier passage, the evidence for four mixtures, and all confidence intervals. It does not need the underlying text, weights or a GPU. See [the probability identity](research.md) for which totals can be checked algebraically.
+The first command checks the locked files, the order of all 432 source assignments, the seven candidate outcomes per request, the rules for using an earlier passage, the evidence for four mixtures, and all confidence intervals. It does not need the underlying text, weights or a GPU. See [the probability identity](research.md) for which totals can be checked algebraically.
+
+The second checks all 108 batches of streamed comparisons against their code and input fingerprints. It reports discrepancies separately for top choices, routing decisions and loss. Both checks use only the Python standard library.
 
 ## Fresh model run
 

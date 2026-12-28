@@ -52,6 +52,14 @@ The best **observed** accuracy among 24 alternatives was 21,102 correct with fou
 
 The experiment supports checking retrieved evidence before trusting it. The simpler four-context mixture explains 1,400 of the best configuration’s 1,412 extra correct predictions. The remaining difference is too small to justify keeping a weight update on this evidence alone.
 
+## Could scoring an entire passage at once change the answer?
+
+We reran all 432 requests one token at a time. The [streamed model](online.py) receives the 32 visible tokens first. It issues ten forecasts before receiving the next actual token and updating its attention caches. It uses dense weight changes for the two edit paths. A separate [comparison](stream.py) reproduces the original archived batch results before checking each token.
+
+All **414,720** top predictions agreed across the two implementations. The four recorded decision fields agreed on every request. Small floating-point differences remained. The largest absolute difference in negative log probability on an observed token was **0.000235 nats**. This checks the implementation on the same 41,472 targets. It does not add independent examples to the study.
+
+[Streamed measurements](../results/veto/stream.json) · [Recheck the comparisons](reproduce.md#no-dependencies)
+
 ## What the benchmark leaves open
 
 The 24 policies share the same targets. Only the primary comparison was designated for inference. The other intervals are descriptive and unadjusted for multiple comparisons. Some documents recur between experiments, always at new positions here, and model pretraining overlap is unknown. These results are for one checkpoint and two public text sources. The adaptive rules need externally revealed tokens and compute more than one path. They provide no test of the quality of self-generated answers.
