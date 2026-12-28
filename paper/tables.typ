@@ -59,7 +59,7 @@
   set text(size:10pt,number-type:"lining",number-width:"tabular")
   table(
     columns:(2.48fr,1fr,1fr,1fr,1fr,1fr,1fr),
-    align:(left,right,right,right,right,right,right), inset:(x:4.5pt,y:4.1pt),
+    align:(left,right,right,right,right,right,right), inset:(x:4.5pt,y:3.45pt),
     hline,
     table.header([], ..names.map(n=>table.cell(colspan:2,align:center,strong(n))),
                  fine,[*Policy*], ..(([*New*],[*Return*])*3)),

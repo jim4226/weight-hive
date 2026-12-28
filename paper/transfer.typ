@@ -25,4 +25,4 @@ On Qwen 1.5B, mean accuracy fell in every interval. Of 55 tasks, 45 finished bel
 
 The primary Qwen gained 0.93 points on new arrivals in the last block relative to the first, after subtracting the unedited scores for those questions. On SmolLM2 and the larger Qwen, the corresponding changes were +0.21 and −2.75 points (Appendix I).
 
-The main Qwen initially chose B on only 4.47% of questions in one mapping and 4.02% in the other. Subtracting a single estimated letter preference, with no task labels, ended at 51.44% on the fixed panel. This cheap correction exceeded the 50.39% achieved by the checked model. We examine the effect of answer order in Section 9.
+The main Qwen initially chose B on only 4.47% of questions in one mapping and 4.02% in the other. Subtracting a single estimated letter preference, with no task labels, ended at 51.44% on the fixed panel. The checked model scored 50.39%, a difference of −1.05 points [−2.83, +0.50]. We examine the effect of answer order in Section 9.

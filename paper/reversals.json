@@ -1,0 +1,131 @@
+{
+  "large": {
+    "equal_mix": {
+      "better": 52,
+      "delta": 6.656013,
+      "interval": [
+        5.272254,
+        8.125
+      ],
+      "tied": 0,
+      "worse": 3
+    },
+    "fitted": {
+      "better": 53,
+      "delta": 8.892637,
+      "interval": [
+        7.383996,
+        10.428504
+      ],
+      "tied": 0,
+      "worse": 2
+    },
+    "gap_change": {
+      "better": 39,
+      "delta": 4.473248,
+      "interval": [
+        2.165009,
+        6.784446
+      ],
+      "tied": 0,
+      "worse": 16
+    },
+    "swapped": {
+      "better": 33,
+      "delta": 4.419389,
+      "interval": [
+        2.41063,
+        6.579664
+      ],
+      "tied": 0,
+      "worse": 22
+    },
+    "won_then_lost": 22
+  },
+  "qwen": {
+    "equal_mix": {
+      "better": 40,
+      "delta": 1.252071,
+      "interval": [
+        0.682114,
+        1.830907
+      ],
+      "tied": 0,
+      "worse": 15
+    },
+    "fitted": {
+      "better": 47,
+      "delta": 5.310724,
+      "interval": [
+        3.873698,
+        6.740057
+      ],
+      "tied": 0,
+      "worse": 8
+    },
+    "gap_change": {
+      "better": 46,
+      "delta": 8.117306,
+      "interval": [
+        5.871212,
+        10.313684
+      ],
+      "tied": 0,
+      "worse": 9
+    },
+    "swapped": {
+      "better": 15,
+      "delta": -2.806581,
+      "interval": [
+        -3.844697,
+        -1.772609
+      ],
+      "tied": 0,
+      "worse": 40
+    },
+    "won_then_lost": 37
+  },
+  "smol": {
+    "equal_mix": {
+      "better": 37,
+      "delta": 0.776515,
+      "interval": [
+        0.230824,
+        1.3154
+      ],
+      "tied": 0,
+      "worse": 18
+    },
+    "fitted": {
+      "better": 44,
+      "delta": 5.220762,
+      "interval": [
+        3.520952,
+        7.011127
+      ],
+      "tied": 0,
+      "worse": 11
+    },
+    "gap_change": {
+      "better": 45,
+      "delta": 8.888494,
+      "interval": [
+        5.824455,
+        12.204664
+      ],
+      "tied": 0,
+      "worse": 10
+    },
+    "swapped": {
+      "better": 14,
+      "delta": -3.667732,
+      "interval": [
+        -5.388849,
+        -2.131866
+      ],
+      "tied": 0,
+      "worse": 41
+    },
+    "won_then_lost": 36
+  }
+}
