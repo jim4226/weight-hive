@@ -144,6 +144,10 @@ table .status { display:block; font-size:.68rem; letter-spacing:.04em; color:var
 .methods p { color:var(--muted); margin-top:.35rem; font-size:.95rem }
 footer { padding:1.15rem 0 2.5rem; border-top:1px solid var(--border) }
 footer .note { font-size:.82rem }
+/* Leave room for desktop scrollbars and 24 CSS pixels between step centers. */
+@media (max-width:1160px) {
+  #strip { grid-template-columns:repeat(22,1fr); row-gap:7px }
+}
 @media (max-width:980px) {
   .wrap { width:calc(100% - 3rem) }
   .overview { grid-template-columns:1fr 1fr; gap:1rem 0 }
@@ -153,7 +157,6 @@ footer .note { font-size:.82rem }
   .spark { display:none }
   .task-scroll small { max-width:10rem }
   .model-row { gap:.6rem 1rem }
-  #strip { grid-template-columns:repeat(22,1fr); row-gap:7px }
   .evidence { gap:1.5rem }
   .evidence td,.evidence th { padding:.4rem }
 }
@@ -275,9 +278,9 @@ footer .note { font-size:.82rem }
         <a href="#inspection">Inspect one decision</a>
       </div>
       <div class="overview">
-        <figure>
-          <h3>Accuracy on new tasks</h3>
-          <svg id="curve" viewBox="0 0 420 155" role="img" aria-label="Mean accuracy at five checkpoints"></svg>
+        <figure aria-labelledby="curve-title">
+          <h3 id="curve-title">Accuracy on new tasks</h3>
+          <svg id="curve" viewBox="0 0 420 155" aria-hidden="true" focusable="false"></svg>
           <figcaption class="sr" id="values"></figcaption>
         </figure>
         <div id="new" class="metric"></div>
@@ -514,7 +517,6 @@ function chart(values) {
   el("curve").innerHTML = grid + line + marks +
     '<text x="225" y="151" text-anchor="middle">Edits offered</text>';
   const description = values.map((v,i) => `${data.checks[i]} offers, ${pct(v)} accuracy`).join(". ");
-  el("curve").setAttribute("aria-label", description);
   el("values").textContent = description;
 }
 function rank() {

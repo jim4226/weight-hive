@@ -1,0 +1,179 @@
+{
+  "large": {
+    "counts": {
+      "offers": 3520,
+      "post": 3101,
+      "pre": 2665,
+      "prior_den": 3440
+    },
+    "effects": {
+      "local": {
+        "fork": 2489,
+        "keep": 1031,
+        "local": 13.13742898,
+        "panel": 0.0,
+        "prior": 0.0,
+        "share": 0
+      },
+      "no_veto": {
+        "fork": 1323,
+        "keep": 257,
+        "local": 13.95419034,
+        "panel": -0.53439222,
+        "prior": -1.0929442,
+        "share": 1940
+      },
+      "observed": {
+        "fork": 923,
+        "keep": 1804,
+        "local": 9.18146307,
+        "panel": -0.1044895,
+        "prior": -0.25441116,
+        "share": 793
+      },
+      "rule": {
+        "fork": 908,
+        "keep": 1954,
+        "local": 9.12405303,
+        "panel": -0.05644155,
+        "prior": -0.17374241,
+        "share": 658
+      }
+    },
+    "signs": {
+      "fork_on_new": {
+        "gain": 337,
+        "loss": 571,
+        "tie": 15
+      },
+      "share_on_new": {
+        "gain": 354,
+        "loss": 420,
+        "tie": 19
+      },
+      "veto_local": {
+        "gain": 1190,
+        "loss": 256,
+        "tie": 101
+      }
+    }
+  },
+  "qwen": {
+    "counts": {
+      "offers": 3520,
+      "post": 2371,
+      "pre": 1655,
+      "prior_den": 3440
+    },
+    "effects": {
+      "local": {
+        "fork": 2456,
+        "keep": 1064,
+        "local": 12.61245265,
+        "panel": 0.0,
+        "prior": 0.0,
+        "share": 0
+      },
+      "no_veto": {
+        "fork": 1825,
+        "keep": 617,
+        "local": 11.87559186,
+        "panel": 0.06053073,
+        "prior": -0.20493571,
+        "share": 1078
+      },
+      "observed": {
+        "fork": 1366,
+        "keep": 1748,
+        "local": 10.17163826,
+        "panel": 0.00715608,
+        "prior": -0.06591387,
+        "share": 406
+      },
+      "rule": {
+        "fork": 654,
+        "keep": 2132,
+        "local": 8.59848485,
+        "panel": -0.01431216,
+        "prior": -0.09737272,
+        "share": 734
+      }
+    },
+    "signs": {
+      "fork_on_new": {
+        "gain": 640,
+        "loss": 674,
+        "tie": 52
+      },
+      "share_on_new": {
+        "gain": 213,
+        "loss": 179,
+        "tie": 14
+      },
+      "veto_local": {
+        "gain": 739,
+        "loss": 312,
+        "tie": 80
+      }
+    }
+  },
+  "smol": {
+    "counts": {
+      "offers": 3520,
+      "post": 2870,
+      "pre": 2294,
+      "prior_den": 3440
+    },
+    "effects": {
+      "local": {
+        "fork": 2095,
+        "keep": 1425,
+        "local": 5.87772254,
+        "panel": 0.0,
+        "prior": 0.0,
+        "share": 0
+      },
+      "no_veto": {
+        "fork": 1771,
+        "keep": 572,
+        "local": 6.36659564,
+        "panel": 0.04444301,
+        "prior": -0.19933751,
+        "share": 1177
+      },
+      "observed": {
+        "fork": 1051,
+        "keep": 2075,
+        "local": 4.18264678,
+        "panel": -0.00263645,
+        "prior": -0.05139771,
+        "share": 394
+      },
+      "rule": {
+        "fork": 515,
+        "keep": 2429,
+        "local": 3.80504261,
+        "panel": 0.00764032,
+        "prior": -0.06119323,
+        "share": 576
+      }
+    },
+    "signs": {
+      "fork_on_new": {
+        "gain": 511,
+        "loss": 491,
+        "tie": 49
+      },
+      "share_on_new": {
+        "gain": 201,
+        "loss": 186,
+        "tie": 7
+      },
+      "veto_local": {
+        "gain": 961,
+        "loss": 398,
+        "tie": 144
+      }
+    }
+  }
+}

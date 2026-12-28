@@ -61,6 +61,9 @@ def save(fig, where):
     where.parent.mkdir(exist_ok=True, parents=True)
     fig.savefig(where, format="svg", metadata={"Date": None, "Creator": "Weight Hive | Matplotlib"})
     plt.close(fig)
+    # Normalise Matplotlib's path separators and line endings on both platforms.
+    lines = where.read_text(encoding="utf8").splitlines()
+    where.write_bytes(("\n".join(line.rstrip() for line in lines) + "\n").encode("utf8"))
 
 
 def paths(items, where):
