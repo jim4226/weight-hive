@@ -206,6 +206,13 @@ def scores():
             f"    {combo['accuracy']:.2%} learned controller"
             f"    {1 - combo['call_rate']:.2%} calls skipped (half correct assignments)"
         )
+    adaptive = read("carry")["summary"]
+    for label, study in (("Readers", adaptive["additional"]["every"]), ("Banking", adaptive["bank"])):
+        active, gated = (study["methods"][m] for m in ("live", "gate"))
+        print(
+            f"{label:8s} reuse    {active['accuracy']:.3%} live    {gated['accuracy']:.3%} selective"
+            f"    {1 - gated['calls'] / active['calls']:.2%} fewer calls ({study['n']:,} requests)"
+        )
     single_call = read("relay")["summary"]["additional"]["every"]["tables"]["half"]
     print(
         f"Call budget      {single_call['once']['accuracy']:.2%} one call per session"
@@ -292,6 +299,7 @@ def main():
             "pulse",
             "single",
             "relay",
+            "carry",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True

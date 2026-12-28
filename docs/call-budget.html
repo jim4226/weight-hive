@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>How far can one call go? · Weight Hive</title>
+<style>:root {
+  --ink: #132e29;
+  --soft: #465d57;
+  --rule: #ccd4c9;
+  --sheet: #fffefa;
+  --pine: #00614b;
+  --rust: #9c411a;
+  --mint: #d9ebe1;
+  --paper: #f6f5ef;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    17px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+b,
+strong,
+button,
+output,
+table {
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h2,
+p,
+ul,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+.stamp strong {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.03;
+  font-weight: 400;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(48px, 6.3vw, 85px);
+  max-width: 15ch;
+}
+h2 {
+  font-size: clamp(31px, 3.05vw, 45px);
+  line-height: 1.13;
+}
+a {
+  color: var(--pine);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--rust);
+}
+:focus-visible {
+  outline: 3px solid #9b4800;
+  outline-offset: 4px;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bar,
+main {
+  width: min(1120px, 91.5%);
+  margin: auto;
+}
+.bar,
+.logo,
+nav,
+.panelhead,
+.select,
+.buttons,
+.charthead,
+.item,
+.ends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.bar {
+  padding: 21px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+.logo {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  gap: 11px;
+}
+.logo svg {
+  color: var(--pine);
+}
+nav {
+  gap: clamp(18px, 3vw, 44px);
+}
+nav a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+.hero,
+.duo,
+.strip,
+.traffic {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(32px, 7vw, 90px);
+  align-items: center;
+}
+.hero {
+  padding: clamp(44px, 5.8vw, 80px) 0;
+}
+.eyebrow,
+.charthead,
+.select,
+.label,
+.tally div > span {
+  font-weight: 650;
+  line-height: 1.48;
+  font-size: 14px;
+}
+.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--pine);
+  margin-bottom: 14px;
+}
+.dek {
+  font-size: clamp(18px, 1.5vw, 21px);
+  max-width: 57ch;
+  margin-top: 23px;
+  line-height: 1.53;
+  color: var(--soft);
+}
+.stamp {
+  border-left: 1px solid #98aa9e;
+  padding: 7px 0 7px clamp(26px, 4vw, 60px);
+  display: grid;
+  gap: 6px;
+}
+.stamp .eyebrow {
+  margin: 0;
+}
+.stamp strong {
+  font-size: clamp(52px, 6vw, 81px);
+  color: var(--pine);
+}
+.stamp span:not(.eyebrow) {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.stamp p {
+  font-size: 16px;
+  color: var(--soft);
+  margin-top: 9px;
+  max-width: 38ch;
+}
+section {
+  scroll-margin-top: 20px;
+}
+.card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: clamp(21px, 3.8vw, 48px);
+}
+.panelhead {
+  align-items: end;
+}
+.panelhead + .intro,
+.panelhead + p {
+  margin: 15px 0 27px;
+  max-width: 74ch;
+  color: var(--soft);
+}
+.select {
+  flex: none;
+  gap: 9px;
+  color: var(--soft);
+  flex-wrap: wrap;
+}
+select,
+button,
+input {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+select,
+button {
+  border: 1px solid #869f94;
+  border-radius: 7px;
+  background: transparent;
+  padding: 9px 14px;
+  min-height: 42px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25;
+}
+select {
+  max-width: 100%;
+  padding-right: 10px;
+}
+button[aria-pressed="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: white;
+}
+button:hover:not([aria-pressed="true"]) {
+  background: var(--mint);
+}
+.tally {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 22px 0;
+  margin-bottom: 28px;
+}
+.tally > div {
+  padding: 0 14px 0 clamp(22px, 3vw, 42px);
+  display: grid;
+  gap: 4px;
+  border-left: 1px solid var(--rule);
+}
+.tally > div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.tally > div:last-child {
+  padding-right: 0;
+}
+.tally b {
+  font-size: clamp(29px, 3.1vw, 43px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.tally small {
+  color: var(--soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#fixed,
+#accuracy {
+  color: var(--pine);
+}
+#broken,
+#mode {
+  color: var(--rust);
+}
+#mode {
+  text-align: right;
+}
+#curve {
+  display: block;
+  width: 100%;
+  height: 213px;
+  margin-top: 5px;
+}
+#drawing text {
+  font:
+    13px "Segoe UI",
+    Arial,
+    sans-serif;
+  fill: var(--soft);
+}
+.slider {
+  display: block;
+  margin: -18px 5px 6px 21px;
+}
+input[type="range"] {
+  margin: 0;
+  width: 100%;
+  height: 35px;
+  accent-color: var(--pine);
+  display: block;
+}
+.buttons {
+  margin: 0 0 20px;
+}
+.small,
+caption,
+summary,
+details,
+footer.bar {
+  font-size: 15px;
+  color: var(--soft);
+}
+details {
+  border-top: 1px solid var(--rule);
+  margin-top: 21px;
+  padding-top: 15px;
+}
+summary {
+  color: var(--pine);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+}
+.duo {
+  grid-template-columns: 1.03fr 1fr;
+  align-items: start;
+  margin: 60px 0;
+}
+.duo h2 + p,
+.notes h2 + p,
+.duo p + .small,
+.strip p + p {
+  margin-top: 15px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 16px;
+}
+caption {
+  text-align: left;
+  padding: 2px 0 10px;
+}
+th,
+td {
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 8px;
+  font-weight: 400;
+}
+thead th {
+  font-weight: 650;
+  font-size: 14px;
+  color: var(--soft);
+}
+th:first-child {
+  text-align: left;
+}
+.marked > * {
+  background: var(--mint);
+  color: #13352f;
+  font-weight: 600;
+}
+table + .small {
+  margin-top: 15px;
+}
+.strip {
+  grid-template-columns: 0.73fr 1.3fr;
+  padding: clamp(22px, 4vw, 48px);
+  color: #fffefa;
+  background: var(--ink);
+  align-items: start;
+  border-radius: 15px;
+  margin: 0 auto 36px;
+}
+.strip .eyebrow {
+  color: #b6e8cf;
+}
+.traffic {
+  grid-template-columns: 0.85fr 1.2fr;
+  align-items: start;
+  padding: 25px 0 28px;
+  border-block: 1px solid var(--rule);
+  margin-bottom: 20px;
+}
+#share {
+  display: block;
+  color: var(--pine);
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+.ends {
+  color: var(--soft);
+  font-size: 14px;
+}
+.item {
+  font-size: 16px;
+  line-height: 1.4;
+  position: relative;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+}
+.item:last-child {
+  margin-bottom: 0;
+}
+.item:after,
+.item i {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 8px;
+  background: #e7ece5;
+  width: 100%;
+  border-radius: 2px;
+}
+.item i {
+  background: #536964;
+  z-index: 1;
+}
+#specialist + i {
+  background: var(--pine);
+}
+#shared + i {
+  background: var(--rust);
+}
+#switch {
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+.notes {
+  max-width: 83ch;
+  padding: 50px 0;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 17px;
+}
+li {
+  margin-top: 9px;
+}
+footer.bar {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 920px) {
+  .hero,
+  .duo {
+    gap: 34px;
+  }
+  .hero {
+    grid-template-columns: 1.32fr 1fr;
+  }
+  .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+  .panelhead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .duo table {
+    font-size: 15px;
+  }
+  .select {
+    flex: none;
+  }
+  .tally > div {
+    padding: 0 8px 0 15px;
+  }
+}
+@media (max-width: 720px) {
+  .hero,
+  .duo,
+  .strip,
+  .traffic {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .bar {
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  nav {
+    gap: 19px;
+  }
+  .hero {
+    padding: 39px 0;
+  }
+  .stamp {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 20px 0 0;
+    grid-template-columns: auto 1fr;
+    gap: 8px 20px;
+    align-items: center;
+  }
+  .stamp .eyebrow,
+  .stamp p {
+    grid-column: 1/-1;
+    max-width: none;
+    margin: 0;
+  }
+  .stamp span:not(.eyebrow) {
+    max-width: 20ch;
+  }
+  .tally {
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 0;
+    padding: 17px 0;
+  }
+  .tally > div:nth-child(odd) {
+    padding-left: 0;
+    border: 0;
+  }
+  .charthead {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .charthead strong {
+    min-width: 100%;
+    text-align: left !important;
+  }
+  .buttons button,
+  .ends button {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 7px 10px;
+  }
+  .buttons {
+    gap: 5px;
+  }
+  .duo {
+    margin: 40px 0;
+  }
+  th,
+  td {
+    padding: 9px 5px;
+  }
+  table,
+  #steps,
+  .duo table {
+    font-size: 15px;
+  }
+  #steps th,
+  #steps td {
+    font-size: 13px;
+    padding: 9px 2px;
+  }
+  .traffic {
+    align-items: start;
+  }
+}
+@media (max-width: 450px) {
+  body {
+    font-size: 16px;
+  }
+  .bar,
+  main {
+    width: 93%;
+  }
+  .bar {
+    padding: 15px 0;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  nav {
+    width: 100%;
+  }
+  .hero {
+    padding: 30px 4px;
+  }
+  .card {
+    padding: 18px 14px;
+  }
+  .buttons button {
+    font-size: 13px;
+    padding: 8px 7px;
+  }
+  .tally small {
+    font-size: 13px;
+  }
+  .tally > div {
+    padding: 0 2px 0 12px;
+  }
+  .tally b {
+    font-size: 27px;
+  }
+  .stamp {
+    column-gap: 14px;
+  }
+  .stamp strong {
+    font-size: 46px;
+  }
+  .stamp span:not(.eyebrow) {
+    font-size: 15px;
+  }
+  .tablewrap {
+    overflow-x: auto;
+  }
+  #steps th,
+  #steps td {
+    font-size: 12px;
+  }
+  .label,
+  .select {
+    font-size: 15px;
+  }
+  h1 {
+    font-size: 45px;
+  }
+}
+@media print {
+  body {
+    background: white;
+    font-size: 12pt;
+  }
+  .bar,
+  main {
+    width: 100%;
+  }
+  .hero,
+  .duo {
+    padding: 15px 0;
+    margin: 0;
+  }
+  .strip {
+    color: var(--ink);
+    background: white;
+    border: 1px solid var(--rule);
+  }
+  .strip .eyebrow {
+    color: var(--pine);
+  }
+  section,
+  .card,
+  .tally {
+    break-inside: avoid;
+  }
+  button,
+  nav,
+  input,
+  .skip,
+  summary {
+    display: none !important;
+  }
+  .card {
+    padding: 16px;
+  }
+  h1 {
+    font-size: 33pt;
+  }
+  h2 {
+    font-size: 22pt;
+  }
+}
+
+.strip.light {
+  color: var(--ink);
+  background: var(--mint);
+}
+.strip.light .eyebrow {
+  color: var(--pine);
+}
+@media (max-width: 1080px) {
+  .panelhead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (min-width: 1081px) {
+  .panelhead > .select {
+    max-width: 46%;
+    justify-content: end;
+  }
+}
+@media (max-width: 540px) {
+  .select {
+    width: 100%;
+  }
+  .select select {
+    min-width: 65%;
+  }
+}
+
+#speech {
+  margin-top: 36px;
+}
+.situation,
+.speechresults {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: start;
+  gap: 35px;
+}
+.situation {
+  padding: 27px;
+  background: var(--paper);
+  border-radius: 11px;
+  margin: 27px 0;
+}
+h3 {
+  margin: 0 0 13px;
+  font:
+    400 31px/1.12 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.speechresults {
+  margin: 20px 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 27px;
+}
+#voteTable {
+  font-variant-numeric: tabular-nums;
+}
+#speech details[open] p {
+  margin-top: 12px;
+  max-width: 80ch;
+}
+#memory {
+  padding-bottom: 42px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0;
+}
+@media (max-width: 800px) {
+  .situation,
+  .speechresults {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .situation {
+    padding: 15px;
+  }
+  h3 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 450px) {
+  nav {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .situation {
+    padding: 13px;
+  }
+  .situation th,
+  .situation td {
+    font-size: 13px;
+  }
+  .situation td {
+    padding: 8px 3px;
+  }
+}
+
+.mast {
+  padding: clamp(35px, 4.3vw, 65px) 0;
+}
+.mast h1 {
+  max-width: none;
+  font-size: clamp(45px, 6vw, 84px);
+}
+em {
+  color: var(--pine);
+}
+.mast .dek {
+  max-width: 76ch;
+  margin-top: 16px;
+}
+.card {
+  padding: clamp(15px, 3vw, 40px);
+}
+.inputs,
+.lead,
+#meaning {
+  display: grid;
+  gap: clamp(20px, 3vw, 46px);
+  grid-template-columns: 1fr 1fr 1.35fr;
+}
+.inputs label {
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 650;
+  min-width: 0;
+}
+.inputs select {
+  display: block;
+  width: 100%;
+}
+.inputs select,
+.limit input[type="range"] {
+  margin-top: 6px;
+  height: 44px;
+}
+.limit output {
+  float: right;
+  color: var(--pine);
+  font-size: 16px;
+  line-height: 1.3;
+}
+.quick,
+.choose,
+.numbers,
+.how,
+.key,
+.links {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.quick {
+  margin: 14px 0 25px;
+  color: var(--soft);
+  font-size: 15px;
+}
+.choose button {
+  min-height: 36px;
+  padding: 7px 13px;
+}
+.lead {
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  background: #e3efe5;
+  border-radius: 13px;
+  padding: clamp(18px, 2.4vw, 34px);
+}
+.lead h2 {
+  font-size: clamp(32px, 3.2vw, 44px);
+}
+.lead .eyebrow {
+  margin: 0 0 7px;
+}
+#description {
+  margin-top: 10px;
+  line-height: 1.45;
+  font-size: 16px;
+}
+.numbers {
+  gap: clamp(20px, 2.2vw, 35px);
+  justify-content: center;
+}
+.numbers > div {
+  display: grid;
+  gap: 3px;
+}
+.numbers strong {
+  font:
+    400 clamp(41px, 4vw, 59px) / 1.1 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  color: var(--pine);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.numbers span {
+  font-size: 14px;
+  color: var(--soft);
+  font-weight: 600;
+}
+#difference {
+  padding: 12px 0 24px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--soft);
+  font-size: 15px;
+}
+.how {
+  margin: 28px 0 20px;
+  align-items: start;
+  gap: 27px;
+}
+.how p {
+  font-size: 16px;
+  color: var(--soft);
+  margin-top: 10px;
+  max-width: 73ch;
+}
+.headers,
+.statrow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 27% 13% 13% 47%;
+  align-items: stretch;
+  text-align: right;
+  padding: 0 16px;
+  gap: 0;
+}
+.headers {
+  font-weight: 650;
+  font-size: 14px;
+  color: var(--soft);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 10px;
+  align-items: end;
+}
+.headers span:first-child,
+.rname {
+  text-align: left;
+}
+.headers span:last-child {
+  text-align: center;
+  padding-left: 24px;
+}
+button.statrow {
+  scroll-margin-top: 10px;
+  border-radius: 0;
+  background: var(--sheet);
+  border: 0;
+  border-bottom: 1px solid #d9e1d8;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink);
+  position: relative;
+  --marker: #285d8a;
+}
+button.statrow:hover,
+button.statrow[aria-expanded="true"] {
+  background-color: #ebf1f4;
+  color: var(--ink);
+}
+button.statrow:focus-visible {
+  z-index: 1;
+}
+button.statrow.over {
+  --marker: var(--rust);
+  color: var(--soft);
+}
+button.statrow.win {
+  --marker: #00614b;
+  background-color: #deefe4;
+  color: #004c39;
+  font-weight: 700;
+}
+button.statrow[aria-expanded="true"] {
+  box-shadow: inset 4px 0 var(--marker);
+}
+.statrow > span {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  padding: 11px 0;
+}
+.statrow .rname {
+  justify-content: start;
+}
+.statrow .range {
+  position: relative;
+  padding: 0;
+  margin: 0 4px 0 35px;
+}
+.range:before {
+  content: "";
+  background: #809989;
+  position: absolute;
+  left: var(--zero);
+  top: 0;
+  height: calc(100% + 1px);
+  width: 1.5px;
+}
+.range i,
+.range u {
+  position: absolute;
+  background: var(--marker);
+}
+.range i {
+  height: 3px;
+  border-radius: 3px;
+}
+.range u {
+  height: 11px;
+  width: 11px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 1.5px var(--sheet);
+}
+.over .range u {
+  border-radius: 1px;
+  height: 9px;
+  width: 9px;
+}
+.win .range u {
+  border-radius: 2px;
+  transform: translateX(-50%) rotate(45deg);
+}
+#axis {
+  position: relative;
+  margin: 7px 20px 21px calc(53% + 34px);
+  height: 20px;
+  font-size: 14px;
+  color: var(--soft);
+}
+#axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+#axis span:first-child {
+  left: 0;
+}
+#axis span:last-child {
+  left: 100%;
+}
+.key {
+  font-size: 14px;
+  color: var(--soft);
+  justify-content: start;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 18px 0 10px;
+}
+.key i,
+.key b {
+  display: inline-block;
+  height: 10px;
+  width: 10px;
+  background: var(--pine);
+  border-radius: 1px;
+}
+.key i:first-child {
+  transform: rotate(45deg);
+  margin-left: 2px;
+}
+.key i:nth-child(2) {
+  background: #285d8a;
+  border-radius: 50%;
+  margin-left: 12px;
+}
+.key i:nth-child(3) {
+  background: var(--rust);
+  margin-left: 12px;
+}
+.key b {
+  height: 17px;
+  width: 2px;
+  background: #809989;
+  margin-left: 14px;
+}
+#details {
+  margin-top: 22px;
+  background: var(--paper);
+  padding: 20px;
+  border-radius: 9px;
+  margin-block: 8px 16px;
+}
+#details p {
+  font-size: 16px;
+}
+#details p + p {
+  font-variant-numeric: tabular-nums;
+  margin-top: 7px;
+}
+#details p:nth-child(3) {
+  font-weight: 600;
+  color: var(--pine);
+}
+#meaning {
+  grid-template-columns: 0.85fr 1.75fr;
+  padding: clamp(39px, 5vw, 70px) 0;
+}
+.notesbody p + p {
+  margin-top: 17px;
+}
+.links {
+  justify-content: start;
+  flex-wrap: wrap;
+  gap: 16px 27px;
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 24px;
+}
+@media (max-width: 935px) {
+  .inputs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .limit {
+    grid-column: 1/-1;
+  }
+  .lead {
+    grid-template-columns: 1fr;
+  }
+  .numbers {
+    justify-content: start;
+    gap: 44px;
+  }
+  #meaning {
+    grid-template-columns: 1fr;
+  }
+
+  .headers,
+  .statrow {
+    grid-template-columns: 27% 15% 15% 43%;
+    padding-inline: 7px;
+  }
+  #axis {
+    margin-inline: calc(57% + 33px) 10px;
+  }
+  .quick {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 690px) {
+  .inputs {
+    grid-template-columns: 1fr;
+  }
+  .statrow .range,
+  .headers span:last-child,
+  #axis {
+    display: none;
+  }
+  .headers,
+  .statrow {
+    grid-template-columns: 1fr 21% 27%;
+    padding-inline: 11px;
+  }
+  .statrow .rname {
+    padding-left: 14px;
+    position: relative;
+  }
+  .rname:before {
+    position: absolute;
+    left: 0;
+    content: "";
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: var(--marker);
+  }
+  .win .rname:before {
+    border-radius: 1px;
+    transform: rotate(45deg);
+  }
+  .over .rname:before {
+    border-radius: 1px;
+  }
+  .key b,
+  .key .vertical {
+    display: none;
+  }
+  .card .small {
+    font-size: 14px;
+  }
+  .numbers strong {
+    font-size: clamp(35px, 8vw, 49px);
+  }
+  .numbers {
+    gap: clamp(17px, 5.2vw, 28px);
+  }
+  .numbers span {
+    font-size: 13px;
+  }
+  .desktop {
+    display: none;
+  }
+  #details {
+    padding: 16px;
+  }
+}
+@media (max-width: 450px) {
+  .headers,
+  .statrow {
+    grid-template-columns: 1fr 22% 28%;
+    padding-inline: 6px;
+  }
+  button.statrow {
+    font-size: 13px;
+  }
+  .statrow .rname {
+    padding-left: 13px;
+  }
+  .headers {
+    font-size: 12px;
+  }
+  .how {
+    display: block;
+  }
+  .how button {
+    margin-top: 12px;
+  }
+  .choose {
+    gap: 6px;
+  }
+  .choose button {
+    padding-inline: 11px;
+  }
+  .key {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .key i:nth-child(n + 2) {
+    margin-left: 4px;
+  }
+  .lead {
+    padding-inline: 14px;
+  }
+  .numbers strong {
+    font-size: 30px;
+  }
+  .numbers span {
+    font-size: 12px;
+  }
+}
+@media print {
+  .card {
+    break-inside: auto;
+  }
+  button.statrow {
+    display: grid !important;
+  }
+}
+</style>
+</head>
+<body>
+<a href="#explore" class="skip">Skip to controls</a>
+<header class="bar">
+<div class="logo"><svg aria-hidden="true" viewBox="0 0 40 36" width="36" height="33"><path fill="currentColor" d="M10 0l8 4.6v9.2l-8 4.6-8-4.6V4.6zm20 0 8 4.6v9.2l-8 4.6-8-4.6V4.6z"/><path fill="var(--rust)" d="M20 17l8 4.6v9.2l-8 4.6-8-4.6V21.6z"/></svg>Weight Hive</div>
+<nav aria-label="Sections"><a href="#explore">Compare</a><a href="#meaning">How to read it</a><a href="https://github.com/jim4226/weight-hive">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="mast">
+<p class="eyebrow">Experiment &nbsp; / &nbsp; The price of advice</p>
+<h1>How far can <em>one call</em> go?</h1>
+<p class="dek">A specialist changes a model’s answer. Should the model remember that correction, ask again on a close decision, or keep calling? Set a budget and compare the results.</p>
+</div>
+<section id="explore" class="card" aria-label="Policy explorer">
+<div class="inputs">
+<label>Evidence<select id="sample"><option value="additional">4,952 new comments</option><option value="original">32,710 earlier judgments</option><option value="readers">32,710 known reader requests</option><option value="bank">2,658 banking requests</option></select></label>
+<label>Feedback<select id="feedback"><option value="every">After every answer</option><option value="quarter">Every fourth answer</option><option value="silent">No answers revealed</option></select></label>
+<label class="limit">Calls allowed per 1,000 <output id="cap" for="count">600</output><input id="count" type="range" min="0" max="1000" step="1" value="600" aria-label="Expected calls allowed per 1,000 requests"></label>
+</div>
+<div class="quick"><p id="context"></p><div class="choose" aria-label="Quick budgets" role="group"><button data-max="0">None</button><button data-max="100">100</button><button data-max="600">600</button><button data-max="1000">All</button></div></div>
+<div class="lead" role="status"><div><p class="eyebrow">Highest accuracy within budget</p><h2 id="name"></h2><p id="description"></p></div>
+<div class="numbers"><div><strong id="accuracy"></strong><span>accuracy</span></div><div><strong id="calls"></strong><span>calls per 1,000</span></div></div></div>
+<p id="difference"></p>
+<div class="how"><div><h2>What changed?</h2><p id="basis"></p></div><button id="reset">Reset</button></div>
+<div class="headers" aria-hidden="true"><span>Policy</span><span>Calls / 1,000</span><span>Accuracy</span><span>Change from live, in percentage points</span></div>
+<div id="rows"></div>
+<div id="axis" aria-hidden="true"></div>
+<div class="key"><i></i> Selected <i></i> Within budget <i></i> Over budget <b></b><span class="vertical">Live score</span></div>
+<p class="small">Select a row to inspect its rule and numbers. Intervals show the uncertainty of each accuracy difference versus the live policy. <span class="desktop">The vertical line marks zero difference.</span></p>
+<div class="inspect" id="details" hidden role="status"></div>
+</section>
+<section id="meaning">
+<div><p class="eyebrow">Read before using</p><h2>What counts as a call?</h2></div>
+<div class="notesbody">
+<p>One request for a complete score vector from a specialist. A batch of ten requests costs ten calls. A local calculation on the shared model’s scores costs zero calls here. The comparison omits training, setup, bandwidth, memory and elapsed time. It cannot tell you how much money a system would save.</p>
+<p><strong>Two experiments.</strong> The first two options give the correct reader profile to half the simulated sessions. Every other profile is equally likely in the remaining half. The last two options always supply the correct profile and withhold all labels. They compare direct specialist predictions with copies. The two 32,710 options use the same requests. The banking task uses transcripts.</p>
+<p><strong>What the model learns.</strong> On historical requests, we fit a rule to predict how other specialists would adjust each class score. We exclude the offered specialist’s own history from that fit. A new call reveals the remaining correction. The copy keeps a fraction of that remainder in its temporary weights and resets after at most 32 requests.</p>
+<p><strong>What the rankings mean.</strong> These are historical replays. The selection maximizes observed accuracy among the listed policies under your average call limit, breaking ties in favor of fewer calls. Budgets use unrounded rates. The paired 95% intervals resample groups 10,000 times, holding fitted models and session order fixed. They describe individual comparisons and do not correct for choosing the highest result. Test your choice on fresh traffic.</p>
+<div class="links"><a href="https://github.com/jim4226/weight-hive/tree/main/relay">One-call test ↗</a><a href="https://github.com/jim4226/weight-hive/tree/main/carry">Transfer test ↗</a><a href="https://github.com/jim4226/weight-hive/blob/main/web/budget.py">Calculations ↗</a></div>
+</div>
+</section>
+</main>
+<footer class="bar"><span>Weight Hive &nbsp; / &nbsp; Jaron Mohammed</span><a href="#explore">Back to controls ↑</a></footer>
+<script id="dataset" type="application/json">{"additional_every":{"n":4952,"sessions":192,"rows":{"live":{"accuracy":44.30303642238214,"calls":712.3935232780144,"diff":0.0,"lo":0.0,"hi":0.0,"loss":1.8158000347313523},"local":{"accuracy":43.11389337641357,"calls":0.0,"diff":-1.1891430459685703,"lo":-1.7174679802033919,"hi":-0.7230266107550696,"loss":1.872540245438327},"once":{"accuracy":43.17906447349097,"calls":38.77221324717286,"diff":-1.123971948891173,"lo":-1.5602055800293686,"hi":-0.6885186292966431,"loss":1.8572316683260592},"repeat":{"accuracy":42.120110637881226,"calls":38.77221324717286,"diff":-2.1829257845009065,"lo":-2.7514817597462224,"hi":-1.731324349863435,"loss":1.9040110046928644},"drop":{"accuracy":42.85275003671612,"calls":38.77221324717286,"diff":-1.45028638566603,"lo":-1.9068087442945891,"hi":-1.0865883810159704,"loss":1.8779757435896636},"four":{"accuracy":43.51731164635042,"calls":144.25607039702356,"diff":-0.7857247760317216,"lo":-1.1056548611574286,"hi":-0.44095565734704195,"loss":1.8440753734882296},"disagree":{"accuracy":43.54561364860234,"calls":103.54249277916483,"diff":-0.7574227737798003,"lo":-1.070318178764056,"hi":-0.44329100315796405,"loss":1.8430442211098568},"simple":{"accuracy":43.24316468399667,"calls":38.77221324717286,"diff":-1.0598717383854697,"lo":-1.4676817690305817,"hi":-0.6078415852033594,"loss":1.8634132269920018},"prior":{"accuracy":42.28410926714643,"calls":0.0,"diff":-2.018927155235717,"lo":-2.5414731254147314,"hi":-1.5431695213901908,"loss":1.8908026341516238},"unshrunk":{"accuracy":43.29854481813287,"calls":38.77221324717286,"diff":-1.0044916042492784,"lo":-1.377533524644901,"hi":-0.6235664413390339,"loss":1.8590932922233914},"carry":{"accuracy":43.36876438047682,"calls":38.77221324717286,"diff":-0.9342720419053205,"lo":-1.240656105204166,"hi":-0.6030868764233985,"loss":1.8566506176521484},"retry":{"accuracy":43.68498188671856,"calls":137.21575610711312,"diff":-0.6180545356635807,"lo":-0.9063619167246121,"hi":-0.3544774863895435,"loss":1.8434792649650218},"gate":{"accuracy":44.29829392470749,"calls":572.4684241445146,"diff":-0.0047424976746465435,"lo":-0.09269431474869541,"hi":0.06957483396224177,"loss":1.8208639831801643}}},"additional_quarter":{"n":4952,"sessions":192,"rows":{"live":{"accuracy":42.95280143927155,"calls":924.7013756302932,"diff":0.0,"lo":0.0,"hi":0.0,"loss":1.8525737992397135},"local":{"accuracy":41.17528271405493,"calls":0.0,"diff":-1.7775187252166251,"lo":-2.1732080957173205,"hi":-1.3882898569245417,"loss":1.9123913141758906},"once":{"accuracy":41.8256168306653,"calls":38.77221324717286,"diff":-1.1271846086062578,"lo":-1.472967662899014,"hi":-0.749443498338469,"loss":1.8895692069803784},"repeat":{"accuracy":39.28669775297401,"calls":38.77221324717286,"diff":-3.6661036862975482,"lo":-4.2729596948057695,"hi":-3.164665523156087,"loss":1.990598604211157},"drop":{"accuracy":41.35840431781466,"calls":38.77221324717286,"diff":-1.5943971214568955,"lo":-1.9391859837924599,"hi":-1.2233251233047522,"loss":1.9163946832129777},"four":{"accuracy":42.32067239437999,"calls":147.21324717285944,"diff":-0.6321290448915653,"lo":-0.9019744137166301,"hi":-0.3319751035155757,"loss":1.8774339272664344},"disagree":{"accuracy":42.48314118568561,"calls":121.25801635090812,"diff":-0.4696602535859405,"lo":-0.7476263573824566,"hi":-0.10786674693959383,"loss":1.8779466996513008},"simple":{"accuracy":41.936836050325546,"calls":38.77221324717286,"diff":-1.0159653889460027,"lo":-1.3266943965624913,"hi":-0.6667166808373491,"loss":1.8909259422533327},"prior":{"accuracy":40.87696431194008,"calls":0.0,"diff":-2.075837127331472,"lo":-2.4987392278141165,"hi":-1.643781887361179,"loss":1.9292214363385343},"unshrunk":{"accuracy":42.04790228618984,"calls":38.77221324717286,"diff":-0.904899153081705,"lo":-1.1799257784659245,"hi":-0.6087556179107303,"loss":1.8913541818568453},"carry":{"accuracy":42.143058207274684,"calls":38.77221324717286,"diff":-0.8097432319968669,"lo":-1.0626995342021253,"hi":-0.5106421356421358,"loss":1.8888824687988846},"retry":{"accuracy":42.477174817643316,"calls":145.48147060263378,"diff":-0.4756266216282374,"lo":-0.783628003367658,"hi":-0.18636060302727012,"loss":1.8776060741385412},"gate":{"accuracy":42.91271968473099,"calls":712.4134111714886,"diff":-0.040081754540559913,"lo":-0.1518174428837252,"hi":0.05066589461493904,"loss":1.8578347229972965}}},"additional_silent":{"n":4952,"sessions":192,"rows":{"live":{"accuracy":42.38339575072208,"calls":1000.0,"diff":0.0,"lo":0.0,"hi":0.0,"loss":1.873170975990937},"local":{"accuracy":40.95315024232633,"calls":0.0,"diff":-1.430245508395751,"lo":-1.880388687617603,"hi":-0.9978291503218202,"loss":1.9325193533361784},"once":{"accuracy":41.58298453027855,"calls":38.77221324717286,"diff":-0.8004112204435306,"lo":-1.179161747343565,"hi":-0.4220935841775223,"loss":1.9022023783594861},"repeat":{"accuracy":29.495734811768738,"calls":38.77221324717286,"diff":-12.887660938953347,"lo":-15.126156967161153,"hi":-11.114138874726773,"loss":2.2579541342982425},"drop":{"accuracy":40.99491481862241,"calls":38.77221324717286,"diff":-1.3884809320996725,"lo":-1.8119742277971616,"hi":-0.9906157144469097,"loss":1.9310457829271064},"four":{"accuracy":41.92811597395604,"calls":147.21324717285944,"diff":-0.45527977676604464,"lo":-0.8055466720528743,"hi":-0.09412650602409611,"loss":1.8919314077503966},"disagree":{"accuracy":41.98227223772457,"calls":129.09078670387234,"diff":-0.40112351299750365,"lo":-0.6974289994860196,"hi":-0.02613002613002431,"loss":1.8934142873261357},"simple":{"accuracy":41.58298453027855,"calls":38.77221324717286,"diff":-0.8004112204435306,"lo":-1.179161747343565,"hi":-0.4220935841775223,"loss":1.9022023783594861},"prior":{"accuracy":40.50873231507319,"calls":0.0,"diff":-1.8746634356488976,"lo":-2.3694196632185798,"hi":-1.4154221375831109,"loss":1.9413822872585043},"unshrunk":{"accuracy":41.71302075684144,"calls":38.77221324717286,"diff":-0.6703749938806484,"lo":-1.0101595191956643,"hi":-0.3487416538264013,"loss":1.905033374702913},"carry":{"accuracy":41.79639692563763,"calls":38.77221324717286,"diff":-0.5869988250844486,"lo":-0.8568713211249178,"hi":-0.3299912938467178,"loss":1.902746334015552},"retry":{"accuracy":41.96666789053703,"calls":145.7721398149508,"diff":-0.41672786018504926,"lo":-0.7308673629702248,"hi":-0.10999848277954873,"loss":1.893069614483776},"gate":{"accuracy":42.38339575072208,"calls":839.5919004259068,"diff":0.0,"lo":-0.00041127891290720334,"hi":0.00040678848625831497,"loss":1.8797022887968204}}},"original_every":{"n":32710,"sessions":1057,"rows":{"live":{"accuracy":47.2158222395153,"calls":698.0227990698795,"diff":0.0,"lo":0.0,"hi":0.0,"loss":1.8061640090140212},"local":{"accuracy":45.69856313054112,"calls":0.0,"diff":-1.5172591089741811,"lo":-1.776070101120926,"hi":-1.246071229164184,"loss":1.8675280787533186},"once":{"accuracy":46.22488257691559,"calls":32.31427697951697,"diff":-0.9909396625997065,"lo":-1.1400742997293727,"hi":-0.8361155942128974,"loss":1.8382788220870998},"repeat":{"accuracy":45.058248334769274,"calls":32.31427697951697,"diff":-2.1575739047460236,"lo":-2.451506560668839,"hi":-1.901081930968547,"loss":1.8942467567011332},"drop":{"accuracy":45.652520311645965,"calls":32.31427697951697,"diff":-1.5633019278693385,"lo":-1.8422338641690514,"hi":-1.3328354648328515,"loss":1.8710904009213036},"four":{"accuracy":46.49782755713664,"calls":126.03202616195586,"diff":-0.7179946823786625,"lo":-0.8501960808040474,"hi":-0.5890080375762161,"loss":1.8277186155547456},"disagree":{"accuracy":46.62284724345257,"calls":87.43711959089521,"diff":-0.5929749960627361,"lo":-0.7339710281641354,"hi":-0.45099114813342384,"loss":1.829094879791065},"simple":{"accuracy":46.04105870691013,"calls":32.31427697951697,"diff":-1.1747635326051713,"lo":-1.365742461408856,"hi":-0.9785496638339158,"loss":1.8448106285597923},"prior":{"accuracy":45.4155433886403,"calls":0.0,"diff":-1.8002788508749996,"lo":-2.1089172155218736,"hi":-1.5407140467150073,"loss":1.88185915930228},"unshrunk":{"accuracy":46.26156860565298,"calls":32.31427697951697,"diff":-0.954253633862317,"lo":-1.1163783135118994,"hi":-0.7955379248918042,"loss":1.8393730816415446},"carry":{"accuracy":46.28438157175546,"calls":32.31427697951697,"diff":-0.9314406677598364,"lo":-1.086155375640638,"hi":-0.773897878661011,"loss":1.8378748904342765},"retry":{"accuracy":46.5314332564409,"calls":120.05549225053963,"diff":-0.684388983074401,"lo":-0.8480962779319294,"hi":-0.5285022417151041,"loss":1.828196680666064},"gate":{"accuracy":47.201045922384964,"calls":592.1178307069472,"diff":-0.014776317130338031,"lo":-0.04248198218531101,"hi":0.013259656247572046,"loss":1.8080030155502027}}},"original_quarter":{"n":32710,"sessions":1057,"rows":{"live":{"accuracy":46.13087462827603,"calls":921.7543055130949,"diff":0.0,"lo":0.0,"hi":0.0,"loss":1.8488222900960263},"local":{"accuracy":44.48792418220727,"calls":0.0,"diff":-1.642950446068759,"lo":-1.9952180602000096,"hi":-1.351160276137403,"loss":1.9109010563323934},"once":{"accuracy":45.22451664304309,"calls":32.31427697951697,"diff":-0.9063579852329468,"lo":-1.0574712004986149,"hi":-0.7650394521863245,"loss":1.8768214849693468},"repeat":{"accuracy":42.74464300603096,"calls":32.31427697951697,"diff":-3.3862316222450737,"lo":-3.8640200467828825,"hi":-2.9874991909030353,"loss":1.98298062542208},"drop":{"accuracy":44.47551022298806,"calls":32.31427697951697,"diff":-1.6553644052879761,"lo":-2.093616343616344,"hi":-1.2924735068457325,"loss":1.916671565966009},"four":{"accuracy":45.474996062736814,"calls":128.767960868236,"diff":-0.6558785655392189,"lo":-0.7879581077673993,"hi":-0.5323825118122607,"loss":1.8672121471057035},"disagree":{"accuracy":45.60863140731683,"calls":104.23047349063859,"diff":-0.5222432209592095,"lo":-0.6821630114723324,"hi":-0.3693061613853685,"loss":1.8687378697281203},"simple":{"accuracy":45.224215558211284,"calls":32.31427697951697,"diff":-0.9066590700647565,"lo":-1.070991046523574,"hi":-0.7577816827288287,"loss":1.8776013968770051},"prior":{"accuracy":44.17470331563881,"calls":0.0,"diff":-1.9561713126372247,"lo":-2.483694928790097,"hi":-1.561523990843362,"loss":1.9286965422624232},"unshrunk":{"accuracy":45.22954244369714,"calls":32.31427697951697,"diff":-0.9013321845788984,"lo":-1.0368263149217518,"hi":-0.7717029898190217,"loss":1.8776559612940285},"carry":{"accuracy":45.27699804526463,"calls":32.31427697951697,"diff":-0.8538765830114033,"lo":-0.973948504370836,"hi":-0.7331197899324867,"loss":1.8762852732746047},"retry":{"accuracy":45.510500912518644,"calls":128.4013321845789,"diff":-0.6203737157573906,"lo":-0.7442710005466527,"hi":-0.4987211013342032,"loss":1.8675859314848593},"gate":{"accuracy":46.126126752082115,"calls":743.0873238653734,"diff":-0.004747876193918403,"lo":-0.030315973747460857,"hi":0.02021864640170274,"loss":1.8511588500661291}}},"original_silent":{"n":32710,"sessions":1057,"rows":{"live":{"accuracy":45.248580269216156,"calls":1000.0,"diff":0.0,"lo":0.0,"hi":0.0,"loss":1.8810165140963333},"local":{"accuracy":43.71446040966065,"calls":0.0,"diff":-1.5341198595555052,"lo":-2.0370639443628242,"hi":-1.118286586206152,"loss":1.941090725064133},"once":{"accuracy":44.48736833328701,"calls":32.31427697951697,"diff":-0.761211935929147,"lo":-0.8503665689149563,"hi":-0.6631177480498224,"loss":1.9048651299055634},"repeat":{"accuracy":36.23518894231214,"calls":32.31427697951697,"diff":-9.013391326904014,"lo":-9.760641805133329,"hi":-8.182430290422692,"loss":2.15424061787951},"drop":{"accuracy":43.74790398636318,"calls":32.31427697951697,"diff":-1.5006762828529863,"lo":-1.989347449115703,"hi":-1.0856237124335686,"loss":1.939100958849851},"four":{"accuracy":44.729787943636914,"calls":128.767960868236,"diff":-0.5187923255792399,"lo":-0.5923673846252515,"hi":-0.43647473263066033,"loss":1.8957344853803635},"disagree":{"accuracy":44.87532771925924,"calls":113.35496512048026,"diff":-0.3732525499569202,"lo":-0.4651043179397808,"hi":-0.28762437810945274,"loss":1.8974232979301437},"simple":{"accuracy":44.48736833328701,"calls":32.31427697951697,"diff":-0.761211935929147,"lo":-0.8503665689149563,"hi":-0.6631177480498224,"loss":1.9048651299055634},"prior":{"accuracy":43.785910156286185,"calls":0.0,"diff":-1.462670112929971,"lo":-1.9549502242643,"hi":-1.051238289114075,"loss":1.944866650248667},"unshrunk":{"accuracy":44.525837710643586,"calls":32.31427697951697,"diff":-0.7227425585725783,"lo":-0.8205823677977914,"hi":-0.6114568829091809,"loss":1.9054692202371297},"carry":{"accuracy":44.63855923959868,"calls":32.31427697951697,"diff":-0.6100210296174835,"lo":-0.7156940890212702,"hi":-0.5059025481560693,"loss":1.9031092942103505},"retry":{"accuracy":44.796675097041955,"calls":128.68157268187838,"diff":-0.4519051721742014,"lo":-0.5351028157557259,"hi":-0.3550921059365899,"loss":1.8959446978761498},"gate":{"accuracy":45.24580102461485,"calls":895.8932028941201,"diff":-0.002779244601316572,"lo":-0.006936718089054693,"hi":0.0002570473824005888,"loss":1.883635153080409}}},"readers":{"n":32710,"sessions":1057,"rows":{"live":{"accuracy":49.79822684194436,"calls":1000.0,"diff":0.0,"lo":0.0,"hi":0.0,"loss":null},"once":{"accuracy":47.06206053194742,"calls":32.31427697951697,"diff":-2.7361663099969427,"lo":-3.1592657660386503,"hi":-2.2121535181236673,"loss":null},"prior":{"accuracy":43.61663099969428,"calls":0.0,"diff":-6.1815958422500765,"lo":-7.971086574488544,"hi":-4.806205683211601,"loss":null},"unshrunk":{"accuracy":47.14154692754509,"calls":32.31427697951697,"diff":-2.656679914399266,"lo":-3.063438588477131,"hi":-2.167099489567476,"loss":null},"carry":{"accuracy":47.370834607153775,"calls":32.31427697951697,"diff":-2.427392234790584,"lo":-2.7902916995157114,"hi":-2.0090447032456877,"loss":null},"retry":{"accuracy":48.02506878630388,"calls":128.767960868236,"diff":-1.773158055640477,"lo":-2.0358354663968092,"hi":-1.4822169426616076,"loss":null},"gate":{"accuracy":49.80128401100581,"calls":968.3583002140018,"diff":0.003057169061449098,"lo":0.0,"hi":0.008699434536755112,"loss":null},"shared":{"accuracy":43.71446040966065,"calls":0.0,"diff":-6.0837664322837055,"lo":-7.934863543656318,"hi":-4.667218212421191,"loss":null}}},"bank":{"n":2658,"sessions":91,"rows":{"live":{"accuracy":87.73513920240782,"calls":1000.0,"diff":0.0,"lo":0.0,"hi":0.0,"loss":null},"once":{"accuracy":83.37095560571859,"calls":34.23626787057938,"diff":-4.36418359668924,"lo":-6.318480642804968,"hi":-2.6176024279210925,"loss":null},"prior":{"accuracy":84.87584650112866,"calls":0.0,"diff":-2.8592927012791574,"lo":-4.022783908864365,"hi":-1.762632197414806,"loss":null},"unshrunk":{"accuracy":83.44620015048909,"calls":34.23626787057938,"diff":-4.288939051918736,"lo":-6.263736263736264,"hi":-2.5321239606953894,"loss":null},"carry":{"accuracy":85.06395786305492,"calls":34.23626787057938,"diff":-2.6711813393528967,"lo":-3.749043611323642,"hi":-1.636788776305534,"loss":null},"retry":{"accuracy":85.74115876598947,"calls":131.67795334838223,"diff":-1.9939804364183598,"lo":-2.958801498127341,"hi":-1.139937106918239,"loss":null},"gate":{"accuracy":87.62227238525207,"calls":364.93604213694505,"diff":-0.11286681715575621,"lo":-0.34065102195306585,"hi":0.0,"loss":null},"shared":{"accuracy":84.91346877351393,"calls":0.0,"diff":-2.8216704288939054,"lo":-3.9237668161434978,"hi":-1.769578313253012,"loss":null}}}}</script>
+<script>"use strict";
+const RULE = {
+  shared: ["Shared model", "Use the original classifier on every request."],
+  live: [
+    "Live specialist",
+    "Request the real specialist scores whenever the controller still trusts that profile.",
+  ],
+  local: [
+    "Local learning",
+    "Start with the shared model and adjust 28 temporary class scores from revealed answers.",
+  ],
+  once: [
+    "Copy once",
+    "On the first call, subtract the shared scores from the specialist’s scores. Reuse that correction on later requests.",
+  ],
+  prior: [
+    "Shared correction",
+    "Apply the input-dependent correction learned from other specialists. Skip live advice entirely.",
+  ],
+  unshrunk: [
+    "Keep the full remainder",
+    "Ask once. Remove the part predicted from other specialists, then reuse everything left over.",
+  ],
+  carry: [
+    "Keep a learned fraction",
+    "Ask once. On the next request, apply what other specialists usually change. Keep a fraction of the first specialist’s remaining correction.",
+  ],
+  retry: [
+    "Up to four calls",
+    "Use the learned fraction, with up to four total calls. After the first, call when a typical score error could change the winning label.",
+  ],
+  gate: [
+    "Recheck close calls",
+    "Keep part of the first correction. Call again when the estimated error in the copy could change the top answer.",
+  ],
+  simple: [
+    "Copy with fixed updates",
+    "Reuse the first correction. Update the separate local head with a constant step of 0.5 after each disclosed label.",
+  ],
+  repeat: [
+    "Repeat the first answer",
+    "Reuse the entire initial specialist distribution. This ignores how the new input differs from the first.",
+  ],
+  drop: [
+    "Ask once and drop",
+    "Use the first live answer, then discard the specialist and rely on the two local heads.",
+  ],
+  four: [
+    "First four calls",
+    "Request up to four corrections in succession and then reuse their average.",
+  ],
+  disagree: [
+    "Ask on disagreement",
+    "Call once, then up to three more times whenever the cached correction would change the local winner.",
+  ],
+};
+function choose(table, budget) {
+  if (!Number.isInteger(budget) || budget < 0 || budget > 1000)
+    throw new RangeError("Invalid call budget");
+  const keys = Object.keys(table).sort(
+    (a, b) =>
+      table[a].calls - table[b].calls ||
+      table[b].accuracy - table[a].accuracy ||
+      a.localeCompare(b, "en"),
+  );
+  const winner = keys.reduce((prev, key) => {
+    const v = table[key];
+    return v.calls <= budget && (!prev || v.accuracy > table[prev].accuracy)
+      ? key
+      : prev;
+  }, null);
+  if (winner === null) throw new Error("No eligible rule");
+  return { keys, winner };
+}
+const fmt = (x, n = 2) => x.toFixed(n);
+const sign = (x) =>
+  Math.abs(x) < 0.00005
+    ? "0.000"
+    : (x < 0 ? "−" : "+") + fmt(Math.abs(x), Math.abs(x) < 0.001 ? 4 : 3);
+const call = (v) => (v === 0 || v === 1000 ? v.toString() : fmt(v, 1));
+if (typeof module !== "undefined" && module.exports)
+  module.exports = { choose, RULE };
+else {
+  const $ = (id) => document.getElementById(id);
+  const db = JSON.parse($("dataset").textContent);
+  let table, native;
+  function info(k) {
+    if (native && k === "live")
+      return "Obtain the correct specialist’s scores on every request. No outcomes are shown to the model.";
+    return RULE[k][1];
+  }
+  function inspect(k) {
+    const row = table[k];
+    const details = $("details");
+    const control = document.querySelector('[data-key="' + k + '"]');
+    const hide = control.getAttribute("aria-expanded") === "true";
+    document
+      .querySelectorAll(".statrow")
+      .forEach((btn) =>
+        btn.setAttribute(
+          "aria-expanded",
+          String(!hide && btn.dataset.key === k),
+        ),
+      );
+    details.hidden = hide;
+    if (hide) return;
+    control.insertAdjacentElement("afterend", details);
+    $("details").innerHTML =
+      "<h3>" +
+      RULE[k][0] +
+      "</h3><p>" +
+      info(k) +
+      "</p><p>" +
+      fmt(row.accuracy, 3) +
+      "% accuracy · " +
+      call(row.calls) +
+      " calls per 1,000" +
+      (row.loss != null ? " · " + fmt(row.loss, 5) + " nats per answer" : "") +
+      "</p><p>" +
+      comparison(k) +
+      "</p>";
+  }
+  function comparison(k) {
+    const r = table[k];
+    if (k === "live")
+      return "The live policy is the reference for this comparison.";
+    return (
+      "Compared with the live policy, accuracy changes by " +
+      sign(r.diff) +
+      " points. The paired 95% interval runs from " +
+      sign(r.lo) +
+      " to " +
+      sign(r.hi) +
+      "."
+    );
+  }
+  function draw() {
+    const src = $("sample").value;
+    native = src === "readers" || src === "bank";
+    if (native) $("feedback").value = "silent";
+    $("feedback").disabled = native;
+    const condition = native ? src : src + "_" + $("feedback").value;
+    const data = db[condition];
+    table = data.rows;
+    const count = +$("count").value;
+    const { keys, winner } = choose(table, count);
+
+    const v = table[winner];
+    $("cap").textContent = count.toLocaleString("en-US");
+    $("count").setAttribute("aria-valuetext", count + " per 1,000");
+    document
+      .querySelectorAll("[data-max]")
+      .forEach((btn) =>
+        btn.setAttribute("aria-pressed", String(count === +btn.dataset.max)),
+      );
+    $("context").textContent =
+      data.n.toLocaleString("en-US") +
+      " requests · " +
+      data.sessions.toLocaleString("en-US") +
+      " sessions · " +
+      (native ? "Correct key every time" : "Half of assignments correct");
+    $("name").textContent = RULE[winner][0];
+    $("description").textContent = info(winner);
+    $("accuracy").textContent = fmt(v.accuracy, 3) + "%";
+    $("calls").textContent = call(v.calls);
+    $("difference").textContent = comparison(winner);
+    $("basis").textContent = native
+      ? "Each method makes the entire decision using a known key. No feedback is revealed."
+      : "The live controller can stop calling a weak specialist. Most alternatives replace its advice with a local estimate.";
+    const lo = Math.floor(Math.min(-0.1, ...keys.map((k) => table[k].lo)));
+    const hi = Math.ceil(Math.max(0.1, ...keys.map((k) => table[k].hi)));
+    const scale = (x) => (100 * (x - lo)) / (hi - lo);
+    $("rows").style.setProperty("--zero", scale(0) + "%");
+    $("details").hidden = true;
+    $("explore").appendChild($("details"));
+    $("rows").innerHTML = keys
+      .map((k) => {
+        const t = table[k],
+          color = k === winner ? "win" : t.calls <= count ? "ok" : "over";
+        const badge =
+          k === winner
+            ? "selected"
+            : t.calls <= count
+              ? "within budget"
+              : "over budget";
+        return (
+          '<button type="button" aria-expanded="false" aria-controls="details" class="statrow ' +
+          color +
+          '" data-key="' +
+          k +
+          '" aria-label="' +
+          RULE[k][0] +
+          ", " +
+          badge +
+          ", " +
+          fmt(t.accuracy, 3) +
+          " percent, " +
+          call(t.calls) +
+          " calls per thousand. " +
+          comparison(k) +
+          '"><span class="rname">' +
+          RULE[k][0] +
+          '</span><span class="rcalls">' +
+          call(t.calls) +
+          '</span><span class="rscore">' +
+          fmt(t.accuracy, 3) +
+          '%</span><span class="range"><i style="left:' +
+          scale(t.lo) +
+          "%;width:" +
+          (scale(t.hi) - scale(t.lo)) +
+          '%"></i><u style="left:' +
+          scale(t.diff) +
+          '%"></u></span></button>'
+        );
+      })
+      .join("");
+    $("axis").innerHTML =
+      "<span>" +
+      lo +
+      '</span><span style="left:' +
+      scale(0) +
+      '%">0</span><span>+' +
+      hi +
+      "</span>";
+  }
+  $("rows").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-key]");
+    if (btn) inspect(btn.dataset.key);
+  });
+  $("count").oninput = draw;
+  $("sample").onchange = () => {
+    if (native && ["original", "additional"].includes($("sample").value))
+      $("feedback").value = "every";
+    draw();
+  };
+  $("feedback").onchange = draw;
+  document.querySelectorAll("[data-max]").forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        $("count").value = btn.dataset.max;
+        draw();
+      }),
+  );
+  $("reset").onclick = () => {
+    $("sample").value = "additional";
+    $("feedback").value = "every";
+    $("count").value = 600;
+    draw();
+  };
+  draw();
+}
+</script>
+</body>
+</html>

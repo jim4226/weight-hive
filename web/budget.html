@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>How far can one call go? · Weight Hive</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<a href="#explore" class="skip">Skip to controls</a>
+<header class="bar">
+<div class="logo"><svg aria-hidden="true" viewBox="0 0 40 36" width="36" height="33"><path fill="currentColor" d="M10 0l8 4.6v9.2l-8 4.6-8-4.6V4.6zm20 0 8 4.6v9.2l-8 4.6-8-4.6V4.6z"/><path fill="var(--rust)" d="M20 17l8 4.6v9.2l-8 4.6-8-4.6V21.6z"/></svg>Weight Hive</div>
+<nav aria-label="Sections"><a href="#explore">Compare</a><a href="#meaning">How to read it</a><a href="https://github.com/jim4226/weight-hive">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="mast">
+<p class="eyebrow">Experiment &nbsp; / &nbsp; The price of advice</p>
+<h1>How far can <em>one call</em> go?</h1>
+<p class="dek">A specialist changes a model’s answer. Should the model remember that correction, ask again on a close decision, or keep calling? Set a budget and compare the results.</p>
+</div>
+<section id="explore" class="card" aria-label="Policy explorer">
+<div class="inputs">
+<label>Evidence<select id="sample"><option value="additional">4,952 new comments</option><option value="original">32,710 earlier judgments</option><option value="readers">32,710 known reader requests</option><option value="bank">2,658 banking requests</option></select></label>
+<label>Feedback<select id="feedback"><option value="every">After every answer</option><option value="quarter">Every fourth answer</option><option value="silent">No answers revealed</option></select></label>
+<label class="limit">Calls allowed per 1,000 <output id="cap" for="count">600</output><input id="count" type="range" min="0" max="1000" step="1" value="600" aria-label="Expected calls allowed per 1,000 requests"></label>
+</div>
+<div class="quick"><p id="context"></p><div class="choose" aria-label="Quick budgets" role="group"><button data-max="0">None</button><button data-max="100">100</button><button data-max="600">600</button><button data-max="1000">All</button></div></div>
+<div class="lead" role="status"><div><p class="eyebrow">Highest accuracy within budget</p><h2 id="name"></h2><p id="description"></p></div>
+<div class="numbers"><div><strong id="accuracy"></strong><span>accuracy</span></div><div><strong id="calls"></strong><span>calls per 1,000</span></div></div></div>
+<p id="difference"></p>
+<div class="how"><div><h2>What changed?</h2><p id="basis"></p></div><button id="reset">Reset</button></div>
+<div class="headers" aria-hidden="true"><span>Policy</span><span>Calls / 1,000</span><span>Accuracy</span><span>Change from live, in percentage points</span></div>
+<div id="rows"></div>
+<div id="axis" aria-hidden="true"></div>
+<div class="key"><i></i> Selected <i></i> Within budget <i></i> Over budget <b></b><span class="vertical">Live score</span></div>
+<p class="small">Select a row to inspect its rule and numbers. Intervals show the uncertainty of each accuracy difference versus the live policy. <span class="desktop">The vertical line marks zero difference.</span></p>
+<div class="inspect" id="details" hidden role="status"></div>
+</section>
+<section id="meaning">
+<div><p class="eyebrow">Read before using</p><h2>What counts as a call?</h2></div>
+<div class="notesbody">
+<p>One request for a complete score vector from a specialist. A batch of ten requests costs ten calls. A local calculation on the shared model’s scores costs zero calls here. The comparison omits training, setup, bandwidth, memory and elapsed time. It cannot tell you how much money a system would save.</p>
+<p><strong>Two experiments.</strong> The first two options give the correct reader profile to half the simulated sessions. Every other profile is equally likely in the remaining half. The last two options always supply the correct profile and withhold all labels. They compare direct specialist predictions with copies. The two 32,710 options use the same requests. The banking task uses transcripts.</p>
+<p><strong>What the model learns.</strong> On historical requests, we fit a rule to predict how other specialists would adjust each class score. We exclude the offered specialist’s own history from that fit. A new call reveals the remaining correction. The copy keeps a fraction of that remainder in its temporary weights and resets after at most 32 requests.</p>
+<p><strong>What the rankings mean.</strong> These are historical replays. The selection maximizes observed accuracy among the listed policies under your average call limit, breaking ties in favor of fewer calls. Budgets use unrounded rates. The paired 95% intervals resample groups 10,000 times, holding fitted models and session order fixed. They describe individual comparisons and do not correct for choosing the highest result. Test your choice on fresh traffic.</p>
+<div class="links"><a href="https://github.com/jim4226/weight-hive/tree/main/relay">One-call test ↗</a><a href="https://github.com/jim4226/weight-hive/tree/main/carry">Transfer test ↗</a><a href="https://github.com/jim4226/weight-hive/blob/main/web/budget.py">Calculations ↗</a></div>
+</div>
+</section>
+</main>
+<footer class="bar"><span>Weight Hive &nbsp; / &nbsp; Jaron Mohammed</span><a href="#explore">Back to controls ↑</a></footer>
+<script id="dataset" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

@@ -4,7 +4,23 @@
 
 One small Qwen model can keep a correction local, share it with everyone, or call a specialist that remembers earlier feedback. The expensive mistake is sharing a correction that helps one person and hurts the next.
 
-[Download the interactive calculator](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-learn.html) · [Inspect the new test](single/README.md) · [Use the controller](handoff/README.md#use-the-controller) · [Verify the numbers](docs/reproduce.md) · [Research notes](docs/research.md)
+[Call budget explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/call-budget.html) · [Routing calculator](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-learn.html) · [Run the controller](handoff/README.md#use-the-controller) · [Verify the numbers](docs/reproduce.md) · [Research notes](docs/research.md)
+
+## The practical answer
+
+* **Share a correction** if it helps unrelated requests too. This worked better for [banking intent than personal preferences](perspective/placement_results.md).
+* **Keep a short-lived copy** when feedback is personal or the specialist might be wrong. Give the copy a chance to learn and stop asking for advice that consistently fails.
+* **Call again on a close decision.** A single answer rarely teaches a specialist's whole task. In the [latest experiment](carry/README.md), we saved the part of its correction that tended to transfer between inputs. We asked again when an error of typical size could change the winner.
+
+| Scenario | Live advice | Ask again on close decisions | Reduction in calls |
+|---|---:|---:|---:|
+| 4,952 reader judgments, half the sessions correctly routed, feedback every time | 44.303% | 44.298% | **19.64%** |
+| 32,710 earlier judgments, same scenario | 47.216% | 47.201% | **15.17%** |
+| 2,658 banking requests, correct locale, no feedback | 87.735% | 87.622% | **63.51%** |
+
+The reader comparison uses a live controller that already stops calling unreliable profiles. The banking comparison gives the entire prediction to the specialist or its copy. These are retrospective results. The small reader accuracy difference came with a measurable loss in probability quality. The [one-call shortcut](relay/README.md) missed its quality targets. None of these experiments demonstrates a language model improving its entire network without feedback.
+
+**Try the failure case.** With NumPy installed, run `python -m relay.example`, then `python -m relay.example --switch`. On the second run, a specialist's advice reverses and a local copy can keep giving yesterday's answer. Both interactive reports above run offline once saved as HTML.
 
 ## What to do when the specialist might be wrong
 

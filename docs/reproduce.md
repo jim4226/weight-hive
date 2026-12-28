@@ -4,6 +4,8 @@ Start from the repository root. Use a fresh checkout for model reruns. The commi
 
 ## Most recent studies
 
+* [Keeping a learned fraction](../carry/README.md#reproduce) tests what part of a specialist's answer is reusable and when to ask again. [Open the budget report](call-budget.html) after saving the repository.
+* [One-call copy](../relay/README.md#verify-or-rerun) includes a runnable NumPy demo and the tests that failed the quality targets.
 * [Separate comment test](../single/README.md#check-it) covers the prospective score and the [offline calculator](when-to-learn.html). Running `node web/learn.test.cjs` compares all 404 slider scenarios with the raw group totals.
 * [The stopping controller and the learned update](../handoff/reproduce.md) cover 1,057 simulated sessions, ordered feedback and two ways to update the weights.
 * [Four simultaneous streams](../pulse/reproduce.md) checks rolling weight changes directly on Qwen, including both shared and specialist updates.
