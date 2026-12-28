@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare three ways to test a proposed weight edit on 37 task families. Inspect the cases where the checks disagreed.">
+<title>Who needs a replay check? | Weight Hive</title>
+<style>
+:root{
+ --ink:#172735;--muted:#4e606e;--teal:#06635e;--blue:#365e80;--ochre:#8a530b;--border:#c6d3d5;
+ --paper:#fff;--subtle:#f4f7f7;--sea:#e7f4f0;--sand:#fbf4e7;--serif:Georgia,"Times New Roman",serif;
+ --sans:"Segoe UI",system-ui,sans-serif
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+main,footer,header{max-width:1040px;margin:auto;padding-inline:30px}
+header,.row,nav,.buttons,.switches,.filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;padding-block:20px 16px;border-bottom:1px solid var(--border)}
+a{color:var(--teal);text-underline-offset:3px}
+nav{gap:22px;font-size:14px}
+.brand{font:700 22px/1 var(--serif)}
+.brand i{color:var(--teal);font-weight:400}
+small,.fine,.source{color:var(--muted);font-size:.875rem}
+.kicker{font:700 .78rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--teal);margin:0 0 10px}
+h1,h2,h3{font-family:var(--serif);line-height:1.14;margin:0 0 .55em;font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(2.1rem,4.7vw,3.25rem);max-width:22ch}
+h2{font-size:clamp(1.65rem,3vw,2.15rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 14px;max-width:80ch}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:5%;padding-block:39px 25px;align-items:center}
+.hero p:not(.kicker){font-size:1.08rem;line-height:1.56}
+.diagram{margin:0;min-width:0}
+.diagram figcaption{margin-top:8px;font-size:.875rem;line-height:1.45;color:var(--muted)}
+.diagram svg{width:100%;display:block}
+section{padding-block:29px 33px;border-top:1px solid var(--border)}
+select,button{color:var(--ink);background:white;border:1px solid #a7babc;border-radius:5px;font:600 .92rem var(--sans);padding:9px 14px;min-height:41px;cursor:pointer}
+select{max-width:100%}
+button:hover{border-color:var(--teal);background:var(--sea)}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #d78d1e;outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+.switches{gap:7px;background:var(--subtle);padding:15px 18px;justify-content:space-between}
+.filters{gap:8px}
+.filters b,.filters label{font-size:.85rem;letter-spacing:.02em;margin-right:6px}
+.effects{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:23px 0 18px}
+.effect{min-width:0}
+.num{font:500 clamp(2rem,3.8vw,2.7rem)/1.16 var(--serif);letter-spacing:-.02em;display:block;margin:.14em 0;color:var(--teal)}
+.num small{font:500 15px var(--sans);letter-spacing:0}
+.effect svg{display:block;width:100%;height:auto}
+.effect p{font-size:.92rem;margin:0;line-height:1.4}
+.rule{padding:14px 18px;border-left:4px solid var(--teal);background:var(--sea);font-size:1rem;margin-bottom:14px}
+.rule.fail{background:var(--sand);border-color:var(--ochre)}
+.rule p{margin:0;max-width:none}
+.scroll{overflow-x:auto;margin:18px 0 11px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;text-align:right;white-space:nowrap}
+th,td{padding:12px 13px;border-bottom:1px solid var(--border)}
+thead th{font-size:.84rem;vertical-align:bottom;background:var(--subtle);color:var(--muted)}
+tr>*:first-child{text-align:left}
+tr.current{background:var(--sea)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.facts div{border-top:2px solid var(--blue);padding-top:12px}
+.facts div:last-child{border-color:var(--teal)}
+.facts span{display:block;font-size:.93rem}
+.facts strong{font:500 1.7rem/1.4 var(--serif);display:block}
+.row{justify-content:space-between;margin:20px 0 10px}
+#event{min-height:240px}
+#event h3{font-size:1.65rem;margin-bottom:4px;text-transform:capitalize;overflow-wrap:anywhere}
+#eventText{margin:6px 0}
+.tasktable{max-height:365px;border-block:1px solid var(--border)}
+.tasktable thead{position:sticky;top:0}
+.tasktable th[scope=row]{font-size:.9rem;font-weight:500;white-space:normal;line-height:1.2;min-width:170px}
+details{margin:20px 0 0}
+summary{font-weight:650;color:var(--teal);cursor:pointer}
+summary+p{margin-top:12px}
+footer{padding-block:20px 38px;border-top:1px solid var(--border)}
+footer p{max-width:100%;margin:0}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;gap:12px}.diagram{max-width:440px}
+ .switches{gap:16px}.effects{gap:18px}th,td{padding:10px}
+}
+@media(max-width:600px){
+ header,main,footer{padding-inline:17px}
+ .hero{padding-top:24px}.effects,.facts{grid-template-columns:1fr}
+ .effect svg{max-width:350px}.effect h3{margin-bottom:4px}
+ .buttons{gap:6px}.buttons button,select{font-size:.86rem;padding:9px 10px}
+ .filters{gap:7px}.filters b,.filters label{width:100%}.switches{padding:12px}
+ .facts div{display:grid;grid-template-columns:1fr auto;gap:0 6px;align-items:center}
+ .facts div span{grid-column:1/-1}
+ .facts strong{font-size:1.3rem}body{font-size:15px}
+}
+.bankview{display:grid;grid-template-columns:1fr 1.08fr;gap:28px;align-items:center;padding:18px 0 6px}
+.bankview>*{min-width:0}
+#nkeep{font-size:1.2rem;color:var(--teal)}
+#budget{display:block;width:100%;margin:12px 0;accent-color:var(--teal);height:27px;cursor:pointer}
+#budgetChart svg{width:100%;display:block}
+#budgetResult{margin-top:12px}
+#budgetResult td,#budgetResult th{font-size:clamp(.79rem,2vw,.93rem);padding:8px 4px}
+#budgetNote{font-size:.91rem;margin-top:12px}
+#budgetChart{margin:0}
+@media(max-width:800px){.bankview{grid-template-columns:1fr;gap:6px}#budgetChart{max-width:555px}}
+@media print{
+ header,main,footer{padding-inline:0}
+ .scroll{overflow:visible}.tasktable{max-height:none}
+ .buttons,.filters,nav{display:none}
+ .hero,.effects,.rule,.facts,table tr,svg{break-inside:avoid}
+ .tasktable th{position:static}body{font-size:12px}
+}
+</style></head>
+<body>
+<header><div class="brand">Weight <i>Hive</i></div>
+<nav aria-label="Resources"><a href="https://github.com/jim4226/weight-hive/blob/main/paper/weight-hive.pdf">Read paper</a>
+<a href="https://github.com/jim4226/weight-hive/blob/c7308e1ba86fce20273882e69fe16939c291e1f3/replaycheck/PROTOCOL.md">Study plan</a>
+<a href="https://github.com/jim4226/weight-hive/tree/main/replaycheck">Code</a></nav></header>
+<main>
+<div class="hero">
+<div>
+<p class="kicker">Continual learning &nbsp; / &nbsp; 37 task families</p>
+<h1>Which tasks can a weight edit still hurt?</h1>
+<p>A model can keep its weights, update them for everyone, or save a specialist for one task. Before sharing an edit, it gets 16 questions to check for damage to earlier tasks.</p>
+<p>Some answers come from frozen specialists. A shared edit cannot change them. Would spending those checks on the tasks still using the shared model prevent more mistakes?</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 385 204" role="img" aria-label="A shared edit can affect tasks A and B. Task C uses its own frozen specialist.">
+<g fill="#f4f7f7" stroke="#abc1c0" stroke-width="1.1">
+<rect x="8" y="7" width="181" height="49" rx="5" fill="#e7f4f0" stroke="#06635e"/>
+<rect x="209" y="7" width="168" height="49" rx="5"/>
+<rect x="8" y="107" width="85" height="41" rx="5" fill="#e7f4f0" stroke="#06635e"/>
+<rect x="104" y="107" width="85" height="41" rx="5" fill="#e7f4f0" stroke="#06635e"/>
+<rect x="250" y="107" width="86" height="41" rx="5"/></g>
+<path d="M99 56V79H50V106 M99 79H146V106" fill="none" stroke="#06635e" stroke-width="2"/>
+<path d="M293 56V106" fill="none" stroke="#647982" stroke-dasharray="4 3" stroke-width="2"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="15" text-anchor="middle" fill="#172735">
+<text x="99" y="37" font-weight="600">Shared model</text><text x="293" y="37" font-weight="600">Frozen specialist</text>
+<text x="50" y="133">Task A</text><text x="146" y="133">Task B</text><text x="293" y="133">Task C</text>
+<text x="99" y="179" fill="#06635e">Answers can change</text><text x="293" y="179" fill="#4e606e">Stay fixed</text>
+</g></svg>
+<figcaption>Illustrative routing. Each task comes with a known identifier. The model votes on a numerical update proposed by a solver.</figcaption>
+</figure></div>
+<noscript>This reader needs JavaScript. The linked paper and code are available without it.</noscript>
+<section aria-labelledby="mainTitle">
+<p class="kicker">01 &nbsp; / &nbsp; Paired results</p>
+<h2 id="mainTitle">Did the targeted check work?</h2>
+<p><b>Exposed</b> samples only affected tasks, covering a different task with each draw until all have been checked. <b>Original</b> samples all earlier tasks. <b>Random</b> replaces the old-task veto with a coin calibrated on the prior study. All three require improvement on new practice questions.</p>
+<div class="switches">
+<div class="filters"><label for="model">Model</label><select id="model"><option value="large">Qwen 1.5B · primary</option><option value="qwen">Qwen 0.5B</option><option value="smol">SmolLM2 360M</option></select></div>
+<div class="filters"><b>Compare Exposed with</b><div class="buttons" role="group" aria-label="Comparator"><button id="original" aria-pressed="true">Original</button><button id="random" aria-pressed="false">Random</button></div></div>
+</div>
+<div id="results" aria-live="polite"></div>
+<p class="fine">Each line shows a paired 95% interval over task orders. We keep the two answer mappings together and resample orders within each fixed panel. These intervals do not estimate uncertainty over other task collections.</p>
+<div class="scroll" tabindex="0" aria-label="All three live policies"><table>
+<thead><tr><th>Veto</th><th>Gain (pp)</th><th>Loss (pp)</th><th>Final (%)</th><th>Untouched (pp)</th><th>Writes</th><th>Specialists</th></tr></thead><tbody id="policies"></tbody></table></div>
+<p class="fine">All rows use the selected model. Gain is immediate improvement. Loss measures how much of a task’s score disappears after later updates. Final is accuracy on return. Untouched is the change on the seven unused tasks. Writes and saved specialists are averages per 30 decisions. A percentage point is abbreviated pp.</p>
+</section>
+<section aria-labelledby="eventsTitle">
+<p class="kicker">02 &nbsp; / &nbsp; At the same starting weights</p>
+<h2 id="eventsTitle">One proposal, two verdicts</h2>
+<p>Inspect every case where Original and Exposed disagreed on the same proposal. We start with the first disagreement in schedule order. A veto leaves the weights unchanged. These comparisons freeze the later decisions.</p>
+<div class="row"><div class="buttons"><button id="prev">Previous</button><button id="next">Next</button></div>
+<span id="number" class="fine"></span></div>
+<div id="event" aria-live="polite"></div>
+<details><summary>Would checking every earlier practice question catch the mistakes?</summary><p id="census"></p></details>
+<details><summary>Would simply approving fewer edits do as well?</summary><p id="matched"></p></details>
+</section>
+<section aria-labelledby="familyTitle">
+<p class="kicker">03 &nbsp; / &nbsp; Scores by task family</p>
+<h2 id="familyTitle">Where did the gains come from?</h2>
+<p id="scope"></p>
+<div class="filters"><label for="sort">Order by</label>
+<select id="sort"><option value="alpha">Name</option><option value="protect">Most loss prevented</option><option value="hurt">Least loss prevented</option><option value="final">Largest final gain</option></select></div>
+<div class="scroll tasktable" tabindex="0" aria-label="Individual task scores">
+<table><thead><tr><th>Family</th><th>Loss prevented (pp)</th><th>Gain difference (pp)</th><th>Final difference (pp)</th></tr></thead>
+<tbody id="tasks"></tbody></table></div>
+<p class="fine">Family averages cover only histories where the task arrived. A later improvement can make loss negative. Final differences include changes already inherited before the task arrived.</p>
+</section>
+<section aria-labelledby="banktitle">
+<p class="kicker">04 &nbsp; / &nbsp; Specialist storage · secondary comparison</p>
+<h2 id="banktitle">If you can keep only eight specialists, which eight?</h2>
+<p>Keep the shared model frozen. Fit one patch for each new task and score it on 32 separate practice questions. <b>Ranked</b> keeps the patches with the biggest gains. <b>Uniform</b> gives each patch the same chance to stay. Both store exactly the number you choose.</p>
+<div class="bankview"><div>
+<div class="filters"><label for="bankmodel">Model</label><select id="bankmodel"></select></div>
+<p style="margin:19px 0 0"><label for="budget">Specialists kept &nbsp; <b id="nkeep">8 of 30</b></label></p>
+<input type="range" id="budget" min="0" max="30" step="1" value="8">
+<p class="fine">At zero, every task uses the original model. At 30, every task has its own specialist.</p>
+<div id="budgetResult" aria-live="polite"></div><p id="budgetNote"></p>
+</div>
+<figure id="budgetChart"><div id="curve"></div>
+<figcaption class="fine">Points gained over uniform storage at each budget. The solid line uses the original answer letters. The dashed line swaps the letters on return, keeping the same specialists.</figcaption></figure>
+</div>
+<p class="fine">These are final accuracies on encountered keys. Uniform is the exact average over possible banks. The seven untouched tasks always use the frozen model. This extra comparison was specified before grading. The order intervals apply to the eight-slot test only.</p>
+</section></main>
+<footer><p class="fine">Research preprint · Jaron Mohammed · The reader works offline. Source links require an internet connection. <a href="https://github.com/jim4226/weight-hive/tree/main/results/replaycheck">Download the records</a>.</p></footer>
+<script>
+'use strict';
+const db=/*RECORDS*/null;
+const $=id=>document.getElementById(id);
+const format=x=>Math.abs(x)<0.005?'0.00':(x>0?'+':'−')+Math.abs(x).toFixed(2);
+const pretty=s=>s.replaceAll('_',' ').replace('/',' / ');
+const title=s=>s[0].toUpperCase()+s.slice(1);
+const plural=(x,w)=>x+' '+w+(x===1?'':'s');
+const tables=()=>db.models[$('model').value];
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let compare='original',active=0;
+function effect(heading,values,limit,hint){
+ const [c,a,b]=values;
+ const span=Math.ceil(Math.max(1.25,Math.abs(a),Math.abs(b))*1.14*2)/2;
+ const pos=x=>207+179*x/span;
+ const x=pos(limit),label=limit===0?'0':'−1';
+ return `<div class="effect"><h3>${heading}</h3>
+ <span class="num">${format(c)} <small>pp</small></span><p>95% interval &nbsp; ${format(a)} to ${format(b)}</p>
+ <svg aria-hidden="true" viewBox="0 0 414 78"><rect x="${x}" y="11" width="${386-x}" height="28" fill="#e7f4f0"/>
+ <path d="M28 25H386" stroke="#abc1c1"/><path d="M${x} 5V45" stroke="#7f4f0d" stroke-dasharray="3 2"/>
+ <path d="M${pos(a)} 25H${pos(b)}" stroke="#06635e" stroke-width="5"/>
+ <circle cx="${pos(c)}" cy="25" r="6" fill="#172735" stroke="white" stroke-width="1.2"/>
+ <g text-anchor="middle" fill="#4e606e" font-family="Segoe UI,Arial,sans-serif" font-size="13">
+ <text x="28" y="61">−${span}</text><text x="386" y="61">+${span}</text>
+ <text x="${x}" y="61" fill="#7f4f0d">${label}</text></g></svg><p>${hint}</p></div>`;
+}
+function updateBank(){
+ const records=tables().reference, k=Number($('budget').value);
+ const data=['fitted','reversed'].map(field=>records['curve_'+field]);
+ const labels=['Original','Swapped'],colors=['#06635e','#8a530b'];
+ $('nkeep').textContent=k+' of 30';
+ $('budget').setAttribute('aria-valuetext',k+' of 30 specialists');
+ const pic=(i)=>'<tr><th scope="row">'+labels[i]+'</th><td>'+data[i][k].ranked.toFixed(2)+'%</td><td>'+data[i][k].uniform.toFixed(2)+'%</td><td>'+format(data[i][k].difference)+'</td></tr>';
+ $('budgetResult').innerHTML='<table><thead><tr><th>Letters</th><th>Ranked</th><th>Uniform</th><th>Δ pp</th></tr></thead><tbody>'+pic(0)+pic(1)+'</tbody></table>';
+ const interval=i=>{const [,lo,hi]=tables().intervals[['fitted','reversed'][i]];return format(lo)+' to '+format(hi)};
+ $('budgetNote').textContent=k===8?'95% order intervals in points. Original '+interval(0)+'. Swapped '+interval(1)+'.':k===0||k===30?'Both methods store exactly the same keys at this budget.':'Both methods choose the bank before the test. Eight slots was the budget specified for comparison.';
+ const amp=Math.max(1,Math.ceil(Math.max(...data.flat().map(r=>Math.abs(r.difference)))));
+ const x=b=>41+12*b,y=d=>106-76*d/amp;
+ const line=(i)=>'<polyline points="'+data[i].map(r=>x(r.k)+','+y(r.difference)).join(' ')+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.8" '+(i?'stroke-dasharray="6 4"':'')+' stroke-linejoin="round"/>';
+ const circle=i=>'<circle cx="'+x(k)+'" cy="'+y(data[i][k].difference)+'" fill="'+colors[i]+'" stroke="white" stroke-width="1.5" r="'+(i?4:6.5)+'"/>';
+ let axes=[amp,0,-amp].map(d=>'<path d="M41 '+y(d)+'h360" stroke="'+(d?'#cfdbdc':'#839898')+'"/><text x="31" y="'+(y(d)+5)+'" text-anchor="end">'+(d>0?'+':'')+d+'</text>').join('');
+ axes+=[0,5,10,15,20,25,30].map(v=>'<text x="'+x(v)+'" y="205" text-anchor="middle">'+v+'</text>').join('');
+ $('curve').innerHTML='<svg viewBox="0 0 425 249" aria-hidden="true"><g fill="#4e606e" font-family="Segoe UI,Arial,sans-serif" font-size="14">'+axes+'<text x="41" y="14">Ranked minus uniform (pp)</text><text x="221" y="231" text-anchor="middle">Specialists kept</text><path d="M'+x(k)+' 23V185" stroke="#4e606e" stroke-dasharray="2 3"/>'+line(0)+line(1)+circle(0)+circle(1)+'</g></svg>';
+}
+$('bankmodel').innerHTML=$('model').innerHTML;
+$('bankmodel').onchange=()=>{$('model').value=$('bankmodel').value;active=0;refresh()};
+$('budget').oninput=updateBank;
+function refresh(){
+ $('bankmodel').value=$('model').value;updateBank();
+ const obj=tables(),n=obj.paired['exposed-'+compare], base=title(compare);
+ const target=n.protection.paired[1]>0,kept=n.gain.paired[1]>-1;
+ const ok=target&&kept;
+ $('results').innerHTML='<div class="effects">'+effect('Earlier loss prevented',n.protection.paired,0,'To pass, the entire interval must be above zero.')+
+ effect('Difference in immediate gain',n.gain.paired,-1,'To pass, the entire interval must be above −1 pp.')+
+ `</div><div class="rule ${ok?'':'fail'}"><p><strong>${ok?'Both criteria met':'Joint criterion missed'} against ${base}.</strong> ${target?'Earlier loss fell.':'A reduction in earlier loss was not established.'} ${kept?'Immediate learning cleared the retention study’s one-point tolerance.':'The interval allows too much of a drop in immediate learning.'}</p></div>`;
+ const body=Object.entries(obj.arms).sort((a,b)=>['original','exposed','random'].indexOf(a[0])-['original','exposed','random'].indexOf(b[0]));
+ $('policies').innerHTML=body.map(([name,r])=>`<tr class="${name==='exposed'?'current':''}"><th scope="row">${title(name)}</th><td>${format(r.gain)}</td><td>${format(r.loss)}</td><td>${r.final.toFixed(2)}</td><td>${format(r.unseen_net)}</td><td>${(r.shares/obj.histories).toFixed(2)}</td><td>${r.mean_forks.toFixed(2)}</td></tr>`).join('');
+ const all=obj.complete;
+ const fullLabel=k=>all[k].still_allowed+' of '+all[k].harmful;
+ $('census').textContent=`On the same proposals, a complete check would still allow ${fullLabel('actual_original')} harmful edits accepted by Original and ${fullLabel('actual_exposed')} accepted by Exposed. This calculation holds the starting weights and vote fixed. It spends up to 464 questions and cannot tell us how a new sequence of decisions would develop.`;
+ const f=obj.fixed, matched=f.count_matched,ex=f.exposed;
+ $('matched').textContent=`Across all original histories, Exposed would have accepted ${Math.round(ex.shares).toLocaleString('en-US')} shared edits. Its one-step contributions total ${format(ex.earlier_loss)} pp of earlier loss per encountered task. Choosing exactly as many eligible edits at random within each history gives an expected ${format(matched.earlier_loss)} pp. Lower loss is better. This holds the starting states fixed, so it answers a different question from the three live trajectories above.`;
+ $('scope').textContent=`Exposed compared with ${base}. Each of the 37 families appeared in 240 histories. Positive differences favor Exposed.`;
+ for(const id of ['original','random'])$(id).setAttribute('aria-pressed',String(id===compare));
+ drawEvent();familyTable();
+}
+function drawEvent(){
+ const ev=tables().events,n=ev.length;
+ if(!n){$('number').textContent='No disagreements';$('prev').disabled=$('next').disabled=true;$('event').innerHTML='';return}
+ const [run,step,i,j,e,m,p,v,a,b,c,d,old,now,delta,panel,lost,won,better,worse]=ev[active];
+ $('prev').disabled=active===0;$('next').disabled=active+1>=n;
+ $('number').textContent=`Disagreement ${active+1} of ${n}`;
+ const rule=(tag,left,right)=>`<div><b>${tag}</b><strong>${left} → ${right}</strong><span>${right>=left?'Allow the edit':'Veto the edit'} · earlier answers correct out of 16</span></div>`;
+ const move=x=>x>0?'gained '+x:x<0?'lost '+Math.abs(x):'had no net change in';
+ $('event').innerHTML=`<h3>${esc(pretty(db.names[i]))}</h3>
+ <p class="fine">History ${run} · Offer ${step} of 30 · ${j?'Reversed':'First'} mapping</p>
+ <p id="eventText">The model voted to share. On a separate practice check the new task improved from ${p} to ${v} out of 16. Of ${step-1} earlier keys, ${e} still used the parent. Frozen specialists answered ${m} of the original 16 checks.</p>
+ <div class="facts">${rule('Original',a,b)}${rule('Exposed',c,d)}
+ <div><b>New task, if shared</b><strong>${old} → ${now}</strong><span>Held-out answers correct out of 48</span></div></div>
+ <p class="fine"><b>Across all ${e*16} exposed practice questions,</b> ${better} answers improved and ${worse} regressed. A full check would ${better>=worse?'allow':'veto'} this edit${better===worse?' because ties pass':''}.</p>
+ <div class="rule ${delta<0?'fail':''}"><p><b>If shared,</b> the earlier tasks together ${move(delta)} correct answers out of ${e*48} exposed questions. Scores fell on ${plural(lost,'key')} and rose on ${plural(won,'key')}. The untouched panel ${move(panel)} correct answers out of 336.</p></div>`;
+}
+function familyTable(){
+ const values=Object.entries(tables().tasks).map(([k,s])=>({k,p:s[compare].loss-s.exposed.loss,g:s.exposed.gain-s[compare].gain,f:s.exposed.final-s[compare].final}));
+ const key=$('sort').value;
+ values.sort((a,b)=>({alpha:a.k.localeCompare(b.k),protect:b.p-a.p,hurt:a.p-b.p,final:b.f-a.f})[key]);
+ $('tasks').innerHTML=values.map(t=>`<tr><th scope="row">${esc(pretty(t.k))}</th><td>${format(t.p)}</td><td>${format(t.g)}</td><td>${format(t.f)}</td></tr>`).join('');
+ document.querySelector('.tasktable').scrollTop=0;
+}
+$('model').onchange=()=>{active=0;refresh()};
+$('prev').onclick=()=>{active--;drawEvent()};$('next').onclick=()=>{active++;drawEvent()};
+for(const id of ['original','random'])$(id).onclick=()=>{compare=id;refresh()};
+$('sort').onchange=familyTable;
+refresh();
+</script></body></html>
