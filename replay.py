@@ -190,6 +190,12 @@ def scores():
         f"    {board['text_preview']['all']['correct']:,} text preview"
         f"    ({manual['targets']:,} targets)"
     )
+    equal = read("dose")["summary"]["all"]
+    gain = equal["contrasts"]["call_over_write"]
+    print(
+        f"Matched norms    {gain['nats']:+.5f} nats saved by calling vs writing"
+        f"    {gain['net']:+} net correct    ({equal['targets']:,} targets)"
+    )
     for corpus, study in read("capacity").items():
         head, packed = (study["scores"][k]["macro"] for k in ("head", "packed"))
         print(
@@ -244,6 +250,7 @@ def main():
             "blind_timing",
             "reuse",
             "service",
+            "dose",
         ):
             subprocess.run(
                 [sys.executable, "-I", "-S", f"tools/audit_{name}.py"], cwd=ROOT, check=True

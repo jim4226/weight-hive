@@ -4,7 +4,7 @@
 
 One small Qwen model. A shared weight change affects every future request. A specialist keeps the change separate and applies it only when called. A third option leaves the weights alone.
 
-[Download the decision explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-write.html) · [Test your own numbers](docs/decide.md) · [Check the numbers](docs/reproduce.md) · [Try a banking request](forwarding/example.md) · [Research notes](docs/research.md)
+[Read the three-page brief](docs/decision-brief.pdf) · [Download the decision explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/when-to-write.html) · [Test your own numbers](docs/decide.md) · [Check the numbers](docs/reproduce.md) · [Try a banking request](forwarding/example.md) · [Research notes](docs/research.md)
 
 ## The short answer
 
@@ -16,6 +16,8 @@ One small Qwen model. A shared weight change affects every future request. A spe
 | 67 readers labeling comments | 43.40% | **45.09%** | 43.23% |
 
 These are **expected accuracies for one proposed edit**. Changing the traffic mix can flip the decision. A [rule selected on validation](perspective/placement_results.md) chose the better action for each task. Making a separate decision for every proposed edit did worse on both.
+
+**Control the size of a change first.** In a [matched test](dose/README.md), calling beat sharing by only **3 correct predictions in 52,992**, with no clear difference in prediction loss. Reading the closest history gained 1,200 over unchanged Qwen, including a loss of 88 on unfamiliar sources. The model should have a way to decline a lookup.
 
 * [**A shared model with personal tools**](perspective/README.md) went from 43.40% to 48.63% on 32,710 judgments. A lookup table supplied most of the gain. A full refit plus that table finished just two answers behind. [Giving the refit its own specialists](perspective/refit_results.md) reached 49.70% with selected specialists and **49.80%** with all 67 on the same test. A [faster check](perspective/runner_results.md) then skipped 68.7% of eligible specialist calls in the first system without changing a single top label.
 * [**One model serving several tasks**](forwarding/context_results.md) exposed a cost of sharing. A banking write changed 197 next-token choices on 1,024 unseen prose passages. A learned switch plus a constrained edit reduced that to six while retaining 99 of 102 net banking gains. A known banking-only service key avoided the changes entirely by construction.
@@ -58,6 +60,14 @@ A [blind test](blind/README.md) gave Qwen 32 tokens to decide whether to use one
 python -I -S shelf/play.py --group 1 --mode chosen --request 1
 python -I -S shelf/play.py --group 1 --mode manual --write A,C
 ```
+
+### Did the specialist win because it made a smaller change?
+
+The [follow-up on later passages](dose/README.md) matched the size of each weight change and forced both policies to act. On the same new requests, shrinking the sum of four edits saved **0.00606 nats per token** over writing all four at full strength. Calling instead of using that smaller shared change saved just **0.00035** (95% interval −0.00086 to +0.00145).
+
+Letting the model adjust the strength of a large specialist update after each observed token recovered **158** answers. Starting at half strength finished just 23 behind, within sampling uncertainty. When an edit appears to need a complicated controller, check the strength first.
+
+[Comparison of all 16 policies](dose/README.md#all-16-policies) · [Protocol fixed before scoring](dose/design.md) · [Audit the matched experiment](dose/reproduce.md)
 
 ## What if we install all the updates?
 

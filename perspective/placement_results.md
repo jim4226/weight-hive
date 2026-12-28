@@ -14,7 +14,9 @@ We chose the traffic mix [in advance](placement.md). Half of the requests match 
 | Net change, percentage points | Matching requests | Other requests | Call minus write in the stated mix |
 |---|---:|---:|---:|
 | Banking | +2.82 [+2.03, +3.65] | +0.04 [−0.15, +0.23] | −0.37 [−0.54, −0.21] |
-| Readers | +4.49 [+4.09, +4.90] | −4.83 [−5.10, −4.56] | +1.86 [+1.69, +2.02] |
+| Readers | +4.49 [+4.09, +4.90] | −4.83 [−5.10, −4.56] | +1.85 [+1.69, +2.02] |
+
+Differences use unrounded accuracies, so they can differ slightly from the subtraction of two rounded percentages.
 
 The banking correction repaired 100 and spoiled 25 answers when it matched. Its effect elsewhere was close to zero. Writing it let the model use the same change on requests where the lookup would have failed. The advantage could disappear with more reliable routing.
 
