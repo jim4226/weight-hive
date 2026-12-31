@@ -2,7 +2,7 @@
 
 **If a model can test a change to its own weights, will it know when to share that change and when to make a specialist?**
 
-[Read the preprint](paper/weight-hive.pdf) · [Download PDF](https://raw.githubusercontent.com/jim4226/weight-hive/main/paper/weight-hive.pdf) · [See one decision](docs/check-exposure.md) · [Save the interactive explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/check-exposure.html) · [Reproduce the study](replaycheck/README.md)
+[Replay a weight edit and test the backup rule](https://jim4226.github.io/jim4226/weight-hive/) · [Read the preprint](paper/weight-hive.pdf) · [Download PDF](https://raw.githubusercontent.com/jim4226/weight-hive/main/paper/weight-hive.pdf) · [See one decision](docs/check-exposure.md) · [Save the interactive explorer](https://raw.githubusercontent.com/jim4226/weight-hive/main/docs/check-exposure.html) · [Reproduce the study](replaycheck/README.md)
 
 **One proposed edit fixed four more answers on a new task and cost nine correct answers on earlier tasks.** Qwen had voted to share it. A check on 16 practice questions would have stopped the edit. Changing which 16 questions we asked let it through. [See the two checks side by side](docs/check-exposure.md).
 
@@ -23,6 +23,8 @@ We tried to fix that on **37 different task families**. For each new task, a sol
 **What if the supervisor keeps a rejected edit for its own task?** Saving it privately instead of discarding it raised Qwen 1.5B's score to 57.43%. Also checking every earlier practice block still exposed to an edit raised it to **59.71%**, up 3.57 points from the original rule using unrounded scores. This used about twice as much private storage and eight times as many earlier questions per arrival. Untouched tasks still lost 1.28 points relative to the frozen model. We designed this [four-way comparison](results/replaycheck/fallback.json) after seeing the first results on these same tasks.
 
 **Private edits helped when the task was familiar.** With a frozen parent and the correct task key supplied, keeping the eight edits with the largest practice gains scored 60.00% on Qwen 1.5B. Eight uniformly chosen edits scored 57.89%. When we reversed the answer letters, the advantage fell from 2.11 points to 0.22. [Inspect every storage budget](results/replaycheck/references.json) or [check the exact calculation over all task groups](results/replaycheck/capacity-sensitivity.json).
+
+**Would you spend the eighth slot on a backup?** With all slots working, eight different specialists beat the frozen Qwen 1.5B model on both answer mappings in 256 of 296 histories. Seven specialists plus a backup did so in 227. [Simulate one unavailable slot](replaycheck/OUTAGES.md) and the ordering flips. This exploratory replay uses the published counts. We did not observe real storage failures.
 
 [Recorded plan](replaycheck/PROTOCOL.md) · [All three policies](results/replaycheck/summary.json) · [Transfer at each checkpoint](results/replaycheck/trajectories.json) · [Check the chronology](paper/README.md)
 

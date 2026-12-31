@@ -76,6 +76,8 @@ Data terms and additional acknowledgments are in [NOTICES.md](NOTICES.md) and [a
 
 ## Secondary comparisons
 
+To try a fixed-budget backup policy on the published results, run `python -S -m replaycheck.outages --slots 8 --missing 1`. This [post hoc stress test](OUTAGES.md) compares the same bank with and without unavailable storage slots. No training or checkpoint is needed.
+
 [This addendum](BASELINES.md) was written during prediction and before the primary grading step. It compares sharing all updates, storing every specialist, counting practice answers directly and storing a fixed number of specialists. The code uses the saved upstream features and requires no additional GPU inference.
 
 To verify the publication, run the following from the repository root.
